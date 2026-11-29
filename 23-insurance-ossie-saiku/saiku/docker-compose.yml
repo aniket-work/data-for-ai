@@ -1,0 +1,37 @@
+# Saiku UI + Calcite runtime over the insurance OSSIE model + DuckDB.
+#
+# Saiku 4.9.1 ships quack-jdbc (jdbc:quack://) but not the official DuckDB
+# JDBC driver for local files. stage_saiku_home.sh drops duckdb_jdbc.jar into
+# saiku-home/plugins/ (Jetty extraClasspath).
+services:
+  saiku:
+    image: ghcr.io/spiculedata/saiku:4.9.1
+    container_name: insurance-saiku
+    # Run as the host user so saiku/home stays writable on Linux bind mounts.
+    user: "${SAIKU_UID:-10001}:${SAIKU_GID:-10001}"
+    ports:
+      # Saiku UI on http://127.0.0.1:18080/ui/
+      - "18080:8080"
+    environment:
+      SAIKU_HOME: /app/saiku-home
+      # Local demo password (>= 12 chars), set by run-local.sh from .runtime/saiku_admin_password.
+      SAIKU_ADMIN_PASSWORD: ${SAIKU_ADMIN_PASSWORD:?run ./run-local.sh or set SAIKU_ADMIN_PASSWORD}
+      SAIKU_TELEMETRY: "off"
+      SAIKU_SEED: "false"
+      # Allow OSSIE AI Query API to return aggregated metric cells (demo default).
+      SAIKU_AI_POLICY: aggregated
+    volumes:
+      - ./home:/app/saiku-home
+      # Bound OSSIE + DuckDB must live under saiku-home (allowed_directories).
+      - ./ossie-bound:/app/saiku-home/ossie:ro
+      - ../insurance.duckdb:/app/saiku-home/warehouse/insurance.duckdb
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "curl -sf http://127.0.0.1:8080/ui/ >/dev/null || curl -sf http://127.0.0.1:8080/ >/dev/null || exit 1",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 36
+      start_period: 60s

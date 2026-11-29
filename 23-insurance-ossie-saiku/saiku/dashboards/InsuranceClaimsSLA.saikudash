@@ -1,0 +1,198 @@
+{
+  "id": "insurance-claims-sla",
+  "name": "Insurance Claims SLA",
+  "version": 1,
+  "tags": [
+    "insurance",
+    "ossie",
+    "ontology"
+  ],
+  "layout": {
+    "cols": 12,
+    "tiles": [
+      {
+        "id": "hero",
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 2,
+        "type": "text",
+        "title": "Insurance Claims SLA",
+        "text": "# Insurance Claims SLA\n\nLive **OSSIE** metrics (Insurance Claims SLA \u2192 DuckDB) plus **ontology showcase** from `ontology.yaml`."
+      },
+      {
+        "id": "kpi-open",
+        "x": 0,
+        "y": 2,
+        "w": 4,
+        "h": 3,
+        "type": "kpi",
+        "title": "Open claims",
+        "cube": {
+          "kind": "ossie",
+          "connectionName": "Insurance Claims SLA",
+          "modelName": "insurance_claims_sla",
+          "catalog": "default",
+          "schema": "default",
+          "cubeName": "default"
+        },
+        "kpi": {
+          "measure": "open_claims_count",
+          "format": "number",
+          "comparison": "none"
+        }
+      },
+      {
+        "id": "kpi-avg",
+        "x": 4,
+        "y": 2,
+        "w": 4,
+        "h": 3,
+        "type": "kpi",
+        "title": "Avg settlement days",
+        "cube": {
+          "kind": "ossie",
+          "connectionName": "Insurance Claims SLA",
+          "modelName": "insurance_claims_sla",
+          "catalog": "default",
+          "schema": "default",
+          "cubeName": "default"
+        },
+        "kpi": {
+          "measure": "avg_settlement_days",
+          "format": "number",
+          "comparison": "none"
+        }
+      },
+      {
+        "id": "kpi-sla",
+        "x": 8,
+        "y": 2,
+        "w": 4,
+        "h": 3,
+        "type": "kpi",
+        "title": "SLA breach rate",
+        "cube": {
+          "kind": "ossie",
+          "connectionName": "Insurance Claims SLA",
+          "modelName": "insurance_claims_sla",
+          "catalog": "default",
+          "schema": "default",
+          "cubeName": "default"
+        },
+        "kpi": {
+          "measure": "sla_breach_rate",
+          "format": "number",
+          "comparison": "none"
+        }
+      },
+      {
+        "id": "chart-status",
+        "x": 0,
+        "y": 5,
+        "w": 6,
+        "h": 6,
+        "type": "chart",
+        "title": "Open claims by claim_status",
+        "chartType": "bar",
+        "cube": {
+          "kind": "ossie",
+          "connectionName": "Insurance Claims SLA",
+          "modelName": "insurance_claims_sla",
+          "catalog": "default",
+          "schema": "default",
+          "cubeName": "default"
+        },
+        "query": {
+          "kind": "inline",
+          "body": {
+            "rows": [
+              {
+                "dataset": "claim",
+                "field": "claim_status"
+              }
+            ],
+            "values": [
+              {
+                "metric": "open_claims_count"
+              }
+            ],
+            "columns": [],
+            "filters": []
+          }
+        }
+      },
+      {
+        "id": "chart-level",
+        "x": 6,
+        "y": 5,
+        "w": 6,
+        "h": 6,
+        "type": "chart",
+        "title": "Avg settlement by adjuster level",
+        "chartType": "bar",
+        "cube": {
+          "kind": "ossie",
+          "connectionName": "Insurance Claims SLA",
+          "modelName": "insurance_claims_sla",
+          "catalog": "default",
+          "schema": "default",
+          "cubeName": "default"
+        },
+        "query": {
+          "kind": "inline",
+          "body": {
+            "rows": [
+              {
+                "dataset": "adjuster",
+                "field": "professional_level"
+              }
+            ],
+            "values": [
+              {
+                "metric": "avg_settlement_days"
+              }
+            ],
+            "columns": [],
+            "filters": []
+          }
+        }
+      },
+      {
+        "id": "onto-c",
+        "x": 0,
+        "y": 11,
+        "w": 4,
+        "h": 10,
+        "type": "text",
+        "title": "Ontology \u2014 concepts",
+        "text": "# Ontology concepts\n\n5 concepts, 29 relationships.\n\n> Saiku executes the **semantic model**. Ontology is the concept map from ontology.yaml (showcase) \u2014 Saiku does not OWL-reason over it.\n\n## Adjuster\n\nA professional who assesses and manages insurance claims.\n\n## Claim\n\nA claim tracked from filing through settlement, including its status, reserved amount, and service-level compliance.\n\n## Customer\n\nA customer identified by name, business segment, and active or inactive status.\n\n## Incident\n\nAn event such as a collision, water damage, theft, or fire, recorded with its date and location.\n\n## InsurancePolicy\n\nAn insurance contract providing coverage for a specified product, with a defined status, annual premium, and effective date.\n"
+      },
+      {
+        "id": "onto-r",
+        "x": 4,
+        "y": 11,
+        "w": 4,
+        "h": 10,
+        "type": "text",
+        "title": "Ontology \u2014 relationships",
+        "text": "# Ontology relationships\n\n- {Claim} refers to {Adjuster}\n- {Claim} refers to {Incident}\n- {Claim} refers to {InsurancePolicy}\n- {Incident} refers to {Customer}\n- {InsurancePolicy} refers to {Customer}\n\nGraph sketch:\n\nCustomer <- InsurancePolicy / Incident <- **Claim** -> Adjuster\n"
+      },
+      {
+        "id": "onto-p",
+        "x": 8,
+        "y": 11,
+        "w": 4,
+        "h": 10,
+        "type": "text",
+        "title": "Ontology \u2014 SLA policy",
+        "text": "# SLA policy (ontology AI context)\n\nInsurance claim SLA conditions live as ontology requires / business rules. Prefer those over ad-hoc SQL when explaining settlement policy.\n\n## Metrics that operationalize this\n\n- **open_claims_count**: open claim volume\n- **avg_settlement_days**: mean settlement cycle (closed claims)\n- **sla_breach_rate**: share of closed claims past the 30-day SLA\n\n"
+      }
+    ]
+  },
+  "filters": [],
+  "filterPanel": {
+    "collapsed": false,
+    "filters": []
+  }
+}

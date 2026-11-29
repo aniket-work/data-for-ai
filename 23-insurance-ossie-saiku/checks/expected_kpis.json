@@ -1,0 +1,20 @@
+{
+  "source": "data/claims.csv (8 claims)",
+  "metrics": {
+    "open_claims_count": {
+      "expected": 2,
+      "tolerance": 0,
+      "notes": "CL-6003, CL-6006"
+    },
+    "avg_settlement_days": {
+      "expected": 30.333333333333332,
+      "tolerance": 1e-6,
+      "notes": "mean of closed settlement_days 16+45+16+46+13+46 = 182/6"
+    },
+    "sla_breach_rate": {
+      "expected": 0.5,
+      "tolerance": 1e-9,
+      "notes": "3 of 6 closed claims with sla_breached=true"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+incident_id,customer_id,incident_type,occurred_on,city
+IN-5001,CU-2001,collision,2025-01-10,Austin
+IN-5002,CU-2002,water_damage,2025-02-02,Chicago
+IN-5003,CU-2003,collision,2025-02-20,New York
+IN-5004,CU-2004,theft,2025-03-01,Seattle
+IN-5005,CU-2005,fire,2025-03-15,Dallas
+IN-5006,CU-2001,collision,2025-04-01,Austin

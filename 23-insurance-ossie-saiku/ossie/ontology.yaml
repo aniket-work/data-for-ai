@@ -1,0 +1,273 @@
+version: 0.3.0.dev0
+name: insurance_claims_sla_ontology
+description: 'Insurance claims ontology: the business concepts Claim, Adjuster, InsurancePolicy, Incident and Customer, their attributes, and how they relate.'
+ai_context:
+  instructions: Insurance claim SLA conditions live as ontology requires / business rules. Prefer those over ad-hoc SQL when explaining settlement policy.
+prefixes:
+  ins: https://example.com/insurance-claims#
+ontology:
+- concept: Adjuster
+  type: EntityType
+  description: A professional who assesses and manages insurance claims.
+  iri: ins:Adjuster
+  relationships:
+  - name: adjuster_id
+    description: The identifier assigned to the adjuster.
+    roles:
+    - concept: String
+    multiplicity: OneToOne
+    verbalizes:
+    - '{Adjuster} has Adjuster ID {String}'
+    iri: ins:Adjuster.adjuster_id
+  - name: adjuster_name
+    description: The adjuster's name.
+    roles:
+    - concept: String
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Adjuster} has Adjuster Name {String}'
+    iri: ins:Adjuster.adjuster_name
+  - name: geographic_region
+    description: The geographic region associated with the adjuster.
+    roles:
+    - concept: String
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Adjuster} has Geographic Region {String}'
+    iri: ins:Adjuster.geographic_region
+  - name: professional_level
+    description: The adjuster's professional level, such as senior or associate.
+    roles:
+    - concept: String
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Adjuster} has Professional Level {String}'
+    iri: ins:Adjuster.professional_level
+  identify_by:
+  - adjuster_id
+- concept: Claim
+  type: EntityType
+  description: A claim tracked from filing through settlement, including its status, reserved amount, and service-level compliance.
+  iri: ins:Claim
+  relationships:
+  - name: adjuster
+    description: Adjuster ID refers to Adjuster
+    roles:
+    - concept: Adjuster
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Claim} refers to {Adjuster}'
+    iri: ins:Claim.adjuster
+  - name: claim_id
+    description: The identifier for the claim.
+    roles:
+    - concept: String
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Claim} has Claim ID {String}'
+    iri: ins:Claim.claim_id
+  - name: claim_status
+    description: The claim's current status as open or closed.
+    roles:
+    - concept: String
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Claim} has Claim Status {String}'
+    iri: ins:Claim.claim_status
+  - name: days_to_settlement
+    description: The number of days taken to settle the claim.
+    roles:
+    - concept: Integer
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Claim} has Days To Settlement {Integer}'
+    iri: ins:Claim.days_to_settlement
+  - name: filed_date
+    description: 'The date the claim was filed. — format: YYYY-MM-DD'
+    roles:
+    - concept: Date
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Claim} has Filed Date {Date}'
+    iri: ins:Claim.filed_date
+  - name: incident
+    description: Incident ID refers to Incident
+    roles:
+    - concept: Incident
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Claim} refers to {Incident}'
+    iri: ins:Claim.incident
+  - name: insurancepolicy
+    description: Policy ID refers to Insurance Policy
+    roles:
+    - concept: InsurancePolicy
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Claim} refers to {InsurancePolicy}'
+    iri: ins:Claim.insurancepolicy
+  - name: reserve_amount
+    description: The monetary amount reserved for the claim.
+    roles:
+    - concept: Float
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Claim} has Reserve Amount {Float}'
+    iri: ins:Claim.reserve_amount
+  - name: service_level_agreement_breached
+    description: Indicates whether the claim breached its service-level agreement.
+    roles:
+    - concept: Boolean
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Claim} has Service Level Agreement Breached {Boolean}'
+    iri: ins:Claim.service_level_agreement_breached
+  - name: settlement_date
+    description: 'The date the claim was settled. — format: YYYY-MM-DD'
+    roles:
+    - concept: Date
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Claim} has Settlement Date {Date}'
+    iri: ins:Claim.settlement_date
+- concept: Customer
+  type: EntityType
+  description: A customer identified by name, business segment, and active or inactive status.
+  iri: ins:Customer
+  relationships:
+  - name: business_segment
+    description: The customer's business segment, such as retail or commercial.
+    roles:
+    - concept: String
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Customer} has Business Segment {String}'
+    iri: ins:Customer.business_segment
+  - name: customer_id
+    description: The identifier assigned to the customer.
+    roles:
+    - concept: String
+    multiplicity: OneToOne
+    verbalizes:
+    - '{Customer} has Customer ID {String}'
+    iri: ins:Customer.customer_id
+  - name: customer_status
+    description: The customer's active or inactive status.
+    roles:
+    - concept: String
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Customer} has Customer Status {String}'
+    iri: ins:Customer.customer_status
+  - name: full_name
+    description: The customer's full name.
+    roles:
+    - concept: String
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Customer} has Full Name {String}'
+    iri: ins:Customer.full_name
+  identify_by:
+  - customer_id
+- concept: Incident
+  type: EntityType
+  description: An event such as a collision, water damage, theft, or fire, recorded with its date and location.
+  iri: ins:Incident
+  relationships:
+  - name: city
+    description: The city where the incident occurred.
+    roles:
+    - concept: String
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Incident} has City {String}'
+    iri: ins:Incident.city
+  - name: customer
+    description: Customer ID refers to Customer
+    roles:
+    - concept: Customer
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Incident} refers to {Customer}'
+    iri: ins:Incident.customer
+  - name: incident_id
+    description: The identifier assigned to the incident.
+    roles:
+    - concept: String
+    multiplicity: OneToOne
+    verbalizes:
+    - '{Incident} has Incident ID {String}'
+    iri: ins:Incident.incident_id
+  - name: incident_type
+    description: The category of incident, such as collision, water damage, theft, or fire.
+    roles:
+    - concept: String
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Incident} has Incident Type {String}'
+    iri: ins:Incident.incident_type
+  - name: occurrence_date
+    description: 'The date on which the incident occurred. — format: YYYY-MM-DD'
+    roles:
+    - concept: Date
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Incident} has Occurrence Date {Date}'
+    iri: ins:Incident.occurrence_date
+  identify_by:
+  - incident_id
+- concept: InsurancePolicy
+  type: EntityType
+  description: An insurance contract providing coverage for a specified product, with a defined status, annual premium, and effective date.
+  iri: ins:InsurancePolicy
+  relationships:
+  - name: annual_premium
+    description: The annual premium amount for the insurance policy.
+    roles:
+    - concept: Float
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{InsurancePolicy} has Annual Premium {Float}'
+    iri: ins:InsurancePolicy.annual_premium
+  - name: customer
+    description: Customer ID refers to Customer
+    roles:
+    - concept: Customer
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{InsurancePolicy} refers to {Customer}'
+    iri: ins:InsurancePolicy.customer
+  - name: effective_date
+    description: 'The date on which the insurance policy takes effect. — format: YYYY-MM-DD'
+    roles:
+    - concept: Date
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{InsurancePolicy} has Effective Date {Date}'
+    iri: ins:InsurancePolicy.effective_date
+  - name: policy_id
+    description: The identifier for the insurance policy.
+    roles:
+    - concept: String
+    multiplicity: OneToOne
+    verbalizes:
+    - '{InsurancePolicy} has Policy ID {String}'
+    iri: ins:InsurancePolicy.policy_id
+  - name: policy_status
+    description: The policy's status, such as active or lapsed.
+    roles:
+    - concept: String
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{InsurancePolicy} has Policy Status {String}'
+    iri: ins:InsurancePolicy.policy_status
+  - name: product_type
+    description: The insurance product category, such as auto, home, or commercial.
+    roles:
+    - concept: String
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{InsurancePolicy} has Product Type {String}'
+    iri: ins:InsurancePolicy.product_type
+  identify_by:
+  - policy_id

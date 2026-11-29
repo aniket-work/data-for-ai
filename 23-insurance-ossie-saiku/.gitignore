@@ -1,0 +1,11 @@
+.runtime/
+insurance.duckdb
+insurance.duckdb.wal
+__pycache__/
+*.pyc
+.DS_Store
+saiku/home/
+saiku/ossie-bound/
+metricflow/
+checks/results.json
+checks/saiku_results.json

@@ -1,0 +1,7 @@
+policy_id,customer_id,product_type,status,annual_premium,effective_date
+PO-3001,CU-2001,auto,active,1200.00,2024-01-01
+PO-3002,CU-2002,home,active,980.00,2023-06-15
+PO-3003,CU-2003,auto,active,2400.00,2022-11-01
+PO-3004,CU-2004,auto,active,1100.00,2024-03-01
+PO-3005,CU-2005,commercial,active,8600.00,2021-09-01
+PO-3006,CU-2006,home,lapsed,750.00,2020-01-01

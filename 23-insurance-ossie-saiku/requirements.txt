@@ -1,0 +1,10 @@
+# Runtime helpers for the demo scripts.
+# Use Python 3.11–3.13 (MetricFlow does not support 3.14 yet).
+PyYAML>=6.0
+duckdb>=1.1.0
+metricflow>=0.213.0
+# Official packages (not all on PyPI yet) — install from ASF git:
+#   pip install "apache-ossie @ git+https://github.com/apache/ossie.git#subdirectory=python"
+#   pip install "apache-ossie-dbt @ git+https://github.com/apache/ossie-converters.git#subdirectory=dbt"
+apache-ossie @ git+https://github.com/apache/ossie.git#subdirectory=python
+apache-ossie-dbt @ git+https://github.com/apache/ossie-converters.git#subdirectory=dbt

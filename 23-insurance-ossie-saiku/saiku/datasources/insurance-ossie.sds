@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<dataSource>
+    <id>insurance-claims-sla-ossie</id>
+    <name>Insurance Claims SLA</name>
+    <type>OSSIE</type>
+    <!-- Paths under SAIKU_HOME so DuckDB file-engine confinement allows them. -->
+    <ossieYaml>/app/saiku-home/ossie/semantic_model.yaml</ossieYaml>
+    <location>jdbc:duckdb:/app/saiku-home/warehouse/insurance.duckdb</location>
+    <schema>default</schema>
+    <username></username>
+    <password></password>
+    <advanced>false</advanced>
+    <enabled>true</enabled>
+</dataSource>
