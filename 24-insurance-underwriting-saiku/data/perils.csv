@@ -1,0 +1,9 @@
+peril_id,peril_name,peril_class
+PRL-WIND,Wind,Natural
+PRL-HAIL,Hail,Natural
+PRL-FIRE-W,Wildfire,Natural
+PRL-FLOOD,Flood,Natural
+PRL-COLL,Collision,Manmade
+PRL-THEFT,Theft,Manmade
+PRL-FIRE,Fire,Manmade
+PRL-LIAB,Liability,Manmade

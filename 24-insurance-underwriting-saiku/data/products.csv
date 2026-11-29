@@ -1,0 +1,5 @@
+product_id,product_name,line_of_business
+PRD-PA,Personal Auto,Personal Lines
+PRD-HO,Homeowners,Personal Lines
+PRD-CP,Commercial Property,Commercial Lines
+PRD-CA,Commercial Auto,Commercial Lines

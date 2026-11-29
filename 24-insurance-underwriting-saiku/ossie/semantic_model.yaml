@@ -1,0 +1,727 @@
+version: 0.3.0.dev0
+name: insurance_underwriting
+description: 'P&C underwriting semantic model for a fictional regional book: policies, products, coverages, perils, parties, claims and expenses, with calendar-year 2025 underwriting KPIs as metrics.'
+datasets:
+- name: policy_result
+  source: insurance.main.policy_result
+  description: One row per policy with calendar-year 2025 written and earned premium, allocated underwriting expense, rolled-up incurred losses, claim count, earned exposure and renewal flags.
+  fields:
+  - name: policy_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: policy_id
+    datatype: String
+    description: The identifier for the insurance policy.
+  - name: product_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: product_id
+    datatype: String
+  - name: policyholder_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: policyholder_id
+    datatype: String
+  - name: insured_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: insured_id
+    datatype: String
+  - name: underwriter_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: underwriter_id
+    datatype: String
+  - name: written_premium_cy
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: written_premium_cy
+    datatype: Float
+    description: Full-term premium of the policy if it was issued in calendar year 2025, otherwise zero.
+  - name: earned_premium_cy
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: earned_premium_cy
+    datatype: Float
+    description: Portion of the term premium earned in calendar year 2025 (month pro-rata).
+  - name: earned_exposure_cy
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: earned_exposure_cy
+    datatype: Float
+    description: Earned policy-years in calendar year 2025 (month pro-rata).
+  - name: incurred_loss
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: incurred_loss
+    datatype: Float
+    description: Incurred losses on this policy in the book year.
+  - name: natural_incurred_loss
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: natural_incurred_loss
+    datatype: Float
+    description: Incurred losses on this policy caused by natural perils.
+  - name: manmade_incurred_loss
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: manmade_incurred_loss
+    datatype: Float
+    description: Incurred losses on this policy caused by manmade perils.
+  - name: allocated_expense
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: allocated_expense
+    datatype: Float
+    description: Calendar-year underwriting expense allocated by written premium within product.
+  - name: claim_count
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: claim_count
+    datatype: Integer
+    description: Number of claims on this policy in the book year.
+  - name: renewal_eligible
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: renewal_eligible
+    datatype: Boolean
+    description: True if the policy term ended in calendar year 2025.
+  - name: renewed
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: renewed
+    datatype: Boolean
+    description: True if an eligible policy was renewed in calendar year 2025.
+  - name: policy_status
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: policy_status
+    datatype: String
+    description: The policy's status, such as active or expired.
+  - name: effective_date
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: effective_date
+    datatype: Date
+    description: 'The date on which the policy takes effect. — format: YYYY-MM-DD'
+  - name: expiration_date
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: expiration_date
+    datatype: Date
+    description: 'The date on which the policy expires. — format: YYYY-MM-DD'
+  - name: line_of_business
+    datatype: String
+    description: Personal or commercial line, denormalized from product so slices need no extra join.
+  - name: product_name
+    datatype: String
+    description: Product name, denormalized from product.
+  primary_key:
+  - policy_id
+  unique_keys:
+  - - policy_id
+- name: insurance_policy
+  source: insurance.main.policies
+  description: An insurance contract for a product, with term premium, effective and expiration dates, and calendar-year written and earned amounts.
+  fields:
+  - name: policy_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: policy_id
+    datatype: String
+    description: The identifier for the insurance policy.
+  - name: product_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: product_id
+    datatype: String
+  - name: policyholder_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: policyholder_id
+    datatype: String
+  - name: insured_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: insured_id
+    datatype: String
+  - name: underwriter_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: underwriter_id
+    datatype: String
+  - name: term_premium
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: term_premium
+    datatype: Float
+    description: Full-term premium for the policy period.
+  - name: effective_date
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: effective_date
+    datatype: Date
+  - name: expiration_date
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: expiration_date
+    datatype: Date
+  - name: written_premium_cy
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: written_premium_cy
+    datatype: Float
+  - name: earned_premium_cy
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: earned_premium_cy
+    datatype: Float
+  - name: earned_exposure_cy
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: earned_exposure_cy
+    datatype: Float
+  - name: renewal_eligible
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: renewal_eligible
+    datatype: Boolean
+  - name: renewed
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: renewed
+    datatype: Boolean
+  - name: predecessor_policy_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: predecessor_policy_id
+    datatype: String
+  - name: policy_status
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: policy_status
+    datatype: String
+  primary_key:
+  - policy_id
+  unique_keys:
+  - - policy_id
+- name: product
+  source: insurance.main.products
+  description: An insurance product in a line of business, such as Personal Auto or Commercial Property.
+  fields:
+  - name: product_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: product_id
+    datatype: String
+    description: The identifier for the product.
+  - name: product_name
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: product_name
+    datatype: String
+    description: The product name.
+  - name: line_of_business
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: line_of_business
+    datatype: String
+    description: The line of business, such as Personal Lines or Commercial Lines.
+  primary_key:
+  - product_id
+  unique_keys:
+  - - product_id
+- name: coverage
+  source: insurance.main.coverages
+  description: A coverage type offered on a product, such as Collision or Dwelling.
+  fields:
+  - name: coverage_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: coverage_id
+    datatype: String
+    description: The identifier for the coverage.
+  - name: coverage_name
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: coverage_name
+    datatype: String
+    description: The coverage name.
+  - name: product_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: product_id
+    datatype: String
+  primary_key:
+  - coverage_id
+  unique_keys:
+  - - coverage_id
+- name: peril
+  source: insurance.main.perils
+  description: A cause of loss, classified as Natural or Manmade.
+  fields:
+  - name: peril_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: peril_id
+    datatype: String
+    description: The identifier for the peril.
+  - name: peril_name
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: peril_name
+    datatype: String
+    description: The peril name, such as Wind or Collision.
+  - name: peril_class
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: peril_class
+    datatype: String
+    description: 'The peril class: Natural or Manmade.'
+  primary_key:
+  - peril_id
+  unique_keys:
+  - - peril_id
+- name: party
+  source: insurance.main.parties
+  description: A person or organization that can play a role on a policy.
+  fields:
+  - name: party_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: party_id
+    datatype: String
+    description: The identifier for the party.
+  - name: party_name
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: party_name
+    datatype: String
+    description: The party's name.
+  - name: party_type
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: party_type
+    datatype: String
+    description: Person or Organization.
+  primary_key:
+  - party_id
+  unique_keys:
+  - - party_id
+- name: party_role
+  source: insurance.main.party_roles
+  description: 'A role a party plays on a policy: policyholder, insured, or underwriter.'
+  fields:
+  - name: party_role_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: party_role_id
+    datatype: String
+    description: Surrogate key for the policy/role/party combination.
+  - name: policy_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: policy_id
+    datatype: String
+  - name: role
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: role
+    datatype: String
+    description: 'The role name: policyholder, insured, or underwriter.'
+  - name: party_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: party_id
+    datatype: String
+  primary_key:
+  - party_role_id
+  unique_keys:
+  - - party_role_id
+- name: policy_coverage
+  source: insurance.main.policy_coverages
+  description: The coverages attached to a policy.
+  fields:
+  - name: policy_coverage_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: policy_coverage_id
+    datatype: String
+    description: Surrogate key for the policy/coverage combination.
+  - name: policy_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: policy_id
+    datatype: String
+  - name: coverage_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: coverage_id
+    datatype: String
+  primary_key:
+  - policy_coverage_id
+  unique_keys:
+  - - policy_coverage_id
+- name: claim
+  source: insurance.main.claims
+  description: A claim against a policy coverage, caused by a peril, with an incurred loss amount.
+  fields:
+  - name: claim_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: claim_id
+    datatype: String
+    description: The identifier for the claim.
+  - name: policy_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: policy_id
+    datatype: String
+  - name: coverage_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: coverage_id
+    datatype: String
+  - name: peril_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: peril_id
+    datatype: String
+  - name: incurred_loss
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: incurred_loss
+    datatype: Float
+    description: The incurred loss amount on the claim.
+  - name: report_date
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: report_date
+    datatype: Date
+    description: 'The date the claim was reported. — format: YYYY-MM-DD'
+  - name: claim_status
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: claim_status
+    datatype: String
+    description: The claim's status as open or closed.
+  primary_key:
+  - claim_id
+  unique_keys:
+  - - claim_id
+- name: expense
+  source: insurance.main.expenses
+  description: Calendar-year underwriting expenses recorded by product.
+  fields:
+  - name: expense_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: expense_id
+    datatype: String
+    description: The identifier for the expense record.
+  - name: product_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: product_id
+    datatype: String
+  - name: expense_category
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: expense_category
+    datatype: String
+  - name: amount
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: amount
+    datatype: Float
+    description: The calendar-year expense amount.
+  primary_key:
+  - expense_id
+  unique_keys:
+  - - expense_id
+relationships:
+- name: policy_result_product_id_to_product
+  from: policy_result
+  to: product
+  from_columns:
+  - product_id
+  to_columns:
+  - product_id
+- name: policy_result_policy_id_to_insurance_policy
+  from: policy_result
+  to: insurance_policy
+  from_columns:
+  - policy_id
+  to_columns:
+  - policy_id
+- name: policy_result_policyholder_id_to_party
+  from: policy_result
+  to: party
+  from_columns:
+  - policyholder_id
+  to_columns:
+  - party_id
+- name: insurance_policy_product_id_to_product
+  from: insurance_policy
+  to: product
+  from_columns:
+  - product_id
+  to_columns:
+  - product_id
+- name: coverage_product_id_to_product
+  from: coverage
+  to: product
+  from_columns:
+  - product_id
+  to_columns:
+  - product_id
+- name: claim_policy_id_to_insurance_policy
+  from: claim
+  to: insurance_policy
+  from_columns:
+  - policy_id
+  to_columns:
+  - policy_id
+- name: claim_policy_id_to_policy_result
+  from: claim
+  to: policy_result
+  from_columns:
+  - policy_id
+  to_columns:
+  - policy_id
+- name: claim_coverage_id_to_coverage
+  from: claim
+  to: coverage
+  from_columns:
+  - coverage_id
+  to_columns:
+  - coverage_id
+- name: claim_peril_id_to_peril
+  from: claim
+  to: peril
+  from_columns:
+  - peril_id
+  to_columns:
+  - peril_id
+- name: party_role_policy_id_to_insurance_policy
+  from: party_role
+  to: insurance_policy
+  from_columns:
+  - policy_id
+  to_columns:
+  - policy_id
+- name: party_role_party_id_to_party
+  from: party_role
+  to: party
+  from_columns:
+  - party_id
+  to_columns:
+  - party_id
+- name: policy_coverage_policy_id_to_insurance_policy
+  from: policy_coverage
+  to: insurance_policy
+  from_columns:
+  - policy_id
+  to_columns:
+  - policy_id
+- name: policy_coverage_coverage_id_to_coverage
+  from: policy_coverage
+  to: coverage
+  from_columns:
+  - coverage_id
+  to_columns:
+  - coverage_id
+- name: expense_product_id_to_product
+  from: expense
+  to: product
+  from_columns:
+  - product_id
+  to_columns:
+  - product_id
+ai_context:
+  instructions: Answer P&C underwriting questions with the metrics below for calendar year 2025. Loss ratio uses earned premium. Expense ratio uses the statutory/trade basis (underwriting expenses / written premium). Combined ratio is the sum of those two ratios. Retention is renewed / eligible, where eligible means the policy term ended in 2025. Frequency is claim count / earned exposures. Severity is incurred losses / claim count. Do not invent a different premium basis.
+  synonyms:
+  - insurance underwriting semantic model
+  - combined ratio model
+  - P&C underwriting KPIs
+  examples:
+  - What is the combined ratio?
+  - What are the loss and expense ratios?
+  - How does combined ratio differ by line of business?
+  - What is the policy retention rate?
+  - How much loss came from natural perils?
+metrics:
+- name: written_premium
+  expression:
+    sql: SUM(policy_result.written_premium_cy)
+  datatype: Float
+  description: Calendar-year 2025 written premium.
+  ai_context:
+    synonyms:
+    - gross written premium
+    - written premium CY
+- name: earned_premium
+  expression:
+    sql: SUM(policy_result.earned_premium_cy)
+  datatype: Float
+  description: Calendar-year 2025 earned premium (month pro-rata).
+  ai_context:
+    synonyms:
+    - earned premium CY
+    - net earned premium
+- name: incurred_losses
+  expression:
+    sql: SUM(policy_result.incurred_loss)
+  datatype: Float
+  description: Incurred losses rolled up to the policy for the book year.
+  ai_context:
+    synonyms:
+    - incurred claims
+    - losses incurred
+- name: underwriting_expenses
+  expression:
+    sql: SUM(policy_result.allocated_expense)
+  datatype: Float
+  description: Calendar-year underwriting expenses allocated to policies by written premium within product.
+  ai_context:
+    synonyms:
+    - UW expenses
+    - acquisition and general expenses
+- name: loss_ratio
+  expression:
+    sql: SUM(policy_result.incurred_loss) / NULLIF(SUM(policy_result.earned_premium_cy), 0)
+  datatype: Float
+  description: Incurred losses divided by earned premium.
+  ai_context:
+    instructions: Ratio, not a percent. Multiply by 100 only for display.
+    synonyms:
+    - LR
+    - claims ratio
+- name: expense_ratio
+  expression:
+    sql: SUM(policy_result.allocated_expense) / NULLIF(SUM(policy_result.written_premium_cy), 0)
+  datatype: Float
+  description: Underwriting expenses divided by written premium (statutory / trade basis).
+  ai_context:
+    instructions: This model uses the trade basis (written premium in the denominator), not the GAAP earned-premium basis.
+    synonyms:
+    - ER
+    - statutory expense ratio
+- name: combined_ratio
+  expression:
+    sql: SUM(policy_result.incurred_loss) / NULLIF(SUM(policy_result.earned_premium_cy), 0) + SUM(policy_result.allocated_expense) / NULLIF(SUM(policy_result.written_premium_cy), 0)
+  datatype: Float
+  description: Loss ratio plus expense ratio. Below 1.00 means an underwriting profit.
+  ai_context:
+    instructions: Sum of the two ratios, not a ratio of sums across mixed bases. A value of 0.86 means 86 percent.
+    synonyms:
+    - CR
+    - combined
+    - underwriting ratio
+- name: claim_frequency
+  expression:
+    sql: SUM(policy_result.claim_count) / NULLIF(SUM(policy_result.earned_exposure_cy), 0)
+  datatype: Float
+  description: Claim count divided by earned policy-year exposures.
+  ai_context:
+    synonyms:
+    - frequency
+    - claims per exposure
+- name: claim_severity
+  expression:
+    sql: SUM(policy_result.incurred_loss) / NULLIF(SUM(policy_result.claim_count), 0)
+  datatype: Float
+  description: Incurred losses divided by claim count.
+  ai_context:
+    synonyms:
+    - severity
+    - average claim size
+- name: retention_rate
+  expression:
+    sql: SUM(CASE WHEN policy_result.renewal_eligible AND policy_result.renewed THEN 1 ELSE 0 END) / NULLIF(SUM(CASE WHEN policy_result.renewal_eligible THEN 1 ELSE 0 END), 0)
+  datatype: Float
+  description: Policies renewed divided by policies whose term ended in calendar year 2025.
+  ai_context:
+    synonyms:
+    - renewal rate
+    - policy retention
+- name: natural_peril_losses
+  expression:
+    sql: SUM(policy_result.natural_incurred_loss)
+  datatype: Float
+  description: Incurred losses caused by natural perils (wind, hail, wildfire, flood).
+  ai_context:
+    synonyms:
+    - natural catastrophe losses
+    - natural peril incurred losses
+- name: manmade_peril_losses
+  expression:
+    sql: SUM(policy_result.manmade_incurred_loss)
+  datatype: Float
+  description: Incurred losses caused by manmade perils (collision, theft, fire, liability).
+  ai_context:
+    synonyms:
+    - manmade peril incurred losses

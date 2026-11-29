@@ -1,0 +1,5 @@
+expense_id,product_id,expense_category,amount
+EXP-PA,PRD-PA,underwriting,81000.00
+EXP-HO,PRD-HO,underwriting,63000.00
+EXP-CP,PRD-CP,underwriting,62400.00
+EXP-CA,PRD-CA,underwriting,33600.00

@@ -1,0 +1,506 @@
+version: 0.3.0.dev0
+name: insurance_underwriting_ontology
+description: 'P&C underwriting ontology: lines of business, products, coverages, perils, parties and their roles, policies, claims and underwriting expenses, the attributes they have, and how they relate.'
+ai_context:
+  instructions: Use these concepts and verbalized relationships to explain the book of business. Personal Auto and Homeowners are products; Personal Lines and Commercial Lines extend LineOfBusiness. NaturalPeril and ManmadePeril extend Peril. A PartyRole is played by a Party; the policyholder and the insured may be different parties. This ontology describes concepts and relations for agents to read. It is not an OWL reasoning engine and it does not execute regulatory rules.
+  counts:
+    concepts: 30
+prefixes:
+  insuw: https://example.com/insurance-underwriting#
+ontology:
+- concept: Party
+  type: EntityType
+  description: A person or organization that can play one or more roles on an insurance policy.
+  iri: insuw:Party
+  relationships:
+  - name: party_id
+    description: The identifier assigned to the party.
+    roles:
+    - concept: String
+    multiplicity: OneToOne
+    verbalizes:
+    - '{Party} has Party ID {String}'
+    iri: insuw:Party.party_id
+  - name: party_name
+    description: The party's name.
+    roles:
+    - concept: String
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Party} has Party Name {String}'
+    iri: insuw:Party.party_name
+  - name: party_type
+    description: Whether the party is a Person or an Organization.
+    roles:
+    - concept: String
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Party} has Party Type {String}'
+    iri: insuw:Party.party_type
+  identify_by:
+  - party_id
+- concept: Person
+  type: EntityType
+  description: A natural person who may be a policyholder, a named insured, or an underwriter.
+  iri: insuw:Person
+  relationships: []
+  extends:
+  - Party
+- concept: Organization
+  type: EntityType
+  description: A company or other legal entity that may be a policyholder or a named insured.
+  iri: insuw:Organization
+  relationships: []
+  extends:
+  - Party
+- concept: PartyRole
+  type: EntityType
+  description: A role a party plays on a policy. The same party can play different roles on different policies.
+  iri: insuw:PartyRole
+  relationships:
+  - name: played_by
+    description: The party that plays this role.
+    roles:
+    - concept: Party
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{PartyRole} is played by {Party}'
+    iri: insuw:PartyRole.played_by
+  - name: on_policy
+    description: The policy this role is attached to.
+    roles:
+    - concept: InsurancePolicy
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{PartyRole} is a role on {InsurancePolicy}'
+    iri: insuw:PartyRole.on_policy
+  - name: role_name
+    description: The name of the role, such as policyholder, insured, or underwriter.
+    roles:
+    - concept: String
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{PartyRole} has Role Name {String}'
+    iri: insuw:PartyRole.role_name
+- concept: Policyholder
+  type: EntityType
+  description: The party that holds the insurance contract and is responsible for the premium.
+  iri: insuw:Policyholder
+  relationships: []
+  extends:
+  - PartyRole
+- concept: InsuredParty
+  type: EntityType
+  description: The party whose risk is covered by the policy. This may be the same as, or different from, the policyholder.
+  iri: insuw:InsuredParty
+  relationships: []
+  extends:
+  - PartyRole
+- concept: Underwriter
+  type: EntityType
+  description: The party who accepted the risk and issued the policy.
+  iri: insuw:Underwriter
+  relationships: []
+  extends:
+  - PartyRole
+- concept: LineOfBusiness
+  type: EntityType
+  description: A top-level grouping of insurance products, such as Personal Lines or Commercial Lines.
+  iri: insuw:LineOfBusiness
+  relationships:
+  - name: line_name
+    description: The name of the line of business.
+    roles:
+    - concept: String
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{LineOfBusiness} has Line Name {String}'
+    iri: insuw:LineOfBusiness.line_name
+  identify_by:
+  - line_name
+- concept: PersonalLines
+  type: EntityType
+  description: Insurance products sold to individuals and households, including Personal Auto and Homeowners.
+  iri: insuw:PersonalLines
+  relationships: []
+  extends:
+  - LineOfBusiness
+- concept: CommercialLines
+  type: EntityType
+  description: Insurance products sold to businesses, including Commercial Property and Commercial Auto.
+  iri: insuw:CommercialLines
+  relationships: []
+  extends:
+  - LineOfBusiness
+- concept: Product
+  type: EntityType
+  description: An insurance product offered in a line of business.
+  iri: insuw:Product
+  relationships:
+  - name: product_id
+    description: The identifier for the product.
+    roles:
+    - concept: String
+    multiplicity: OneToOne
+    verbalizes:
+    - '{Product} has Product ID {String}'
+    iri: insuw:Product.product_id
+  - name: product_name
+    description: The product name.
+    roles:
+    - concept: String
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Product} has Product Name {String}'
+    iri: insuw:Product.product_name
+  - name: in_line
+    description: The line of business this product belongs to.
+    roles:
+    - concept: LineOfBusiness
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Product} belongs to {LineOfBusiness}'
+    iri: insuw:Product.in_line
+  identify_by:
+  - product_id
+- concept: PersonalAuto
+  type: EntityType
+  description: A personal motor insurance product in Personal Lines.
+  iri: insuw:PersonalAuto
+  relationships: []
+  extends:
+  - Product
+- concept: Homeowners
+  type: EntityType
+  description: A household property and liability product in Personal Lines.
+  iri: insuw:Homeowners
+  relationships: []
+  extends:
+  - Product
+- concept: CommercialProperty
+  type: EntityType
+  description: A commercial building and contents product in Commercial Lines.
+  iri: insuw:CommercialProperty
+  relationships: []
+  extends:
+  - Product
+- concept: CommercialAuto
+  type: EntityType
+  description: A commercial motor insurance product in Commercial Lines.
+  iri: insuw:CommercialAuto
+  relationships: []
+  extends:
+  - Product
+- concept: Coverage
+  type: EntityType
+  description: A typed risk-transfer scope on a product or policy, such as Collision, Dwelling, or Liability.
+  iri: insuw:Coverage
+  relationships:
+  - name: coverage_id
+    description: The identifier for the coverage.
+    roles:
+    - concept: String
+    multiplicity: OneToOne
+    verbalizes:
+    - '{Coverage} has Coverage ID {String}'
+    iri: insuw:Coverage.coverage_id
+  - name: coverage_name
+    description: The coverage name.
+    roles:
+    - concept: String
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Coverage} has Coverage Name {String}'
+    iri: insuw:Coverage.coverage_name
+  - name: on_product
+    description: The product that offers this coverage.
+    roles:
+    - concept: Product
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Coverage} is offered on {Product}'
+    iri: insuw:Coverage.on_product
+  - name: protects_against
+    description: A peril this coverage can respond to.
+    roles:
+    - concept: Peril
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Coverage} protects against {Peril}'
+    iri: insuw:Coverage.protects_against
+  identify_by:
+  - coverage_id
+- concept: Peril
+  type: EntityType
+  description: A cause of loss. Perils are classified as natural or manmade.
+  iri: insuw:Peril
+  relationships:
+  - name: peril_id
+    description: The identifier for the peril.
+    roles:
+    - concept: String
+    multiplicity: OneToOne
+    verbalizes:
+    - '{Peril} has Peril ID {String}'
+    iri: insuw:Peril.peril_id
+  - name: peril_name
+    description: The peril name, such as Wind or Collision.
+    roles:
+    - concept: String
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Peril} has Peril Name {String}'
+    iri: insuw:Peril.peril_name
+  identify_by:
+  - peril_id
+- concept: NaturalPeril
+  type: EntityType
+  description: A cause of loss arising from natural events, such as wind, hail, wildfire, or flood.
+  iri: insuw:NaturalPeril
+  relationships: []
+  extends:
+  - Peril
+- concept: ManmadePeril
+  type: EntityType
+  description: A cause of loss arising from human activity, such as collision, theft, fire, or liability.
+  iri: insuw:ManmadePeril
+  relationships: []
+  extends:
+  - Peril
+- concept: Wind
+  type: EntityType
+  description: Wind damage, including storm wind.
+  iri: insuw:Wind
+  relationships: []
+  extends:
+  - NaturalPeril
+- concept: Hail
+  type: EntityType
+  description: Hail damage.
+  iri: insuw:Hail
+  relationships: []
+  extends:
+  - NaturalPeril
+- concept: Wildfire
+  type: EntityType
+  description: Uncontrolled fire in wildland or at the wildland-urban interface.
+  iri: insuw:Wildfire
+  relationships: []
+  extends:
+  - NaturalPeril
+- concept: Flood
+  type: EntityType
+  description: Overflow of water onto normally dry land.
+  iri: insuw:Flood
+  relationships: []
+  extends:
+  - NaturalPeril
+- concept: Collision
+  type: EntityType
+  description: Impact of a vehicle with another object.
+  iri: insuw:Collision
+  relationships: []
+  extends:
+  - ManmadePeril
+- concept: Theft
+  type: EntityType
+  description: Loss caused by stealing.
+  iri: insuw:Theft
+  relationships: []
+  extends:
+  - ManmadePeril
+- concept: Fire
+  type: EntityType
+  description: Loss caused by fire other than wildfire.
+  iri: insuw:Fire
+  relationships: []
+  extends:
+  - ManmadePeril
+- concept: LiabilityPeril
+  type: EntityType
+  description: Legal liability for injury or damage to others.
+  iri: insuw:LiabilityPeril
+  relationships: []
+  extends:
+  - ManmadePeril
+- concept: InsurancePolicy
+  type: EntityType
+  description: An insurance contract for a product, with a term, premium, policyholder, insured party, and underwriter.
+  iri: insuw:InsurancePolicy
+  relationships:
+  - name: policy_id
+    description: The identifier for the policy.
+    roles:
+    - concept: String
+    multiplicity: OneToOne
+    verbalizes:
+    - '{InsurancePolicy} has Policy ID {String}'
+    iri: insuw:InsurancePolicy.policy_id
+  - name: has_product
+    description: The product this policy was issued for.
+    roles:
+    - concept: Product
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{InsurancePolicy} is a policy of {Product}'
+    iri: insuw:InsurancePolicy.has_product
+  - name: has_coverage
+    description: A coverage attached to the policy.
+    roles:
+    - concept: Coverage
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{InsurancePolicy} has coverage {Coverage}'
+    iri: insuw:InsurancePolicy.has_coverage
+  - name: held_by
+    description: The policyholder of the contract.
+    roles:
+    - concept: Policyholder
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{InsurancePolicy} is held by {Policyholder}'
+    iri: insuw:InsurancePolicy.held_by
+  - name: insures
+    description: The named insured whose risk is covered.
+    roles:
+    - concept: InsuredParty
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{InsurancePolicy} insures {InsuredParty}'
+    iri: insuw:InsurancePolicy.insures
+  - name: written_by
+    description: The underwriter who issued the policy.
+    roles:
+    - concept: Underwriter
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{InsurancePolicy} was written by {Underwriter}'
+    iri: insuw:InsurancePolicy.written_by
+  - name: term_premium
+    description: The full-term premium for the policy period.
+    roles:
+    - concept: Float
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{InsurancePolicy} has Term Premium {Float}'
+    iri: insuw:InsurancePolicy.term_premium
+  - name: effective_date
+    description: 'The date the policy takes effect. — format: YYYY-MM-DD'
+    roles:
+    - concept: Date
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{InsurancePolicy} has Effective Date {Date}'
+    iri: insuw:InsurancePolicy.effective_date
+  - name: expiration_date
+    description: 'The date the policy expires. — format: YYYY-MM-DD'
+    roles:
+    - concept: Date
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{InsurancePolicy} has Expiration Date {Date}'
+    iri: insuw:InsurancePolicy.expiration_date
+  - name: policy_status
+    description: The policy's status, such as active or expired.
+    roles:
+    - concept: String
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{InsurancePolicy} has Policy Status {String}'
+    iri: insuw:InsurancePolicy.policy_status
+  identify_by:
+  - policy_id
+- concept: Claim
+  type: EntityType
+  description: A demand for payment under a policy coverage, caused by a peril, with an incurred loss amount.
+  iri: insuw:Claim
+  relationships:
+  - name: claim_id
+    description: The identifier for the claim.
+    roles:
+    - concept: String
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Claim} has Claim ID {String}'
+    iri: insuw:Claim.claim_id
+  - name: on_policy
+    description: The policy the claim is made against.
+    roles:
+    - concept: InsurancePolicy
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Claim} is made against {InsurancePolicy}'
+    iri: insuw:Claim.on_policy
+  - name: under_coverage
+    description: The coverage the claim is presented under.
+    roles:
+    - concept: Coverage
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Claim} is presented under {Coverage}'
+    iri: insuw:Claim.under_coverage
+  - name: caused_by
+    description: The peril that caused the loss.
+    roles:
+    - concept: Peril
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Claim} was caused by {Peril}'
+    iri: insuw:Claim.caused_by
+  - name: incurred_loss
+    description: The incurred loss amount on the claim.
+    roles:
+    - concept: Float
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Claim} has Incurred Loss {Float}'
+    iri: insuw:Claim.incurred_loss
+  - name: report_date
+    description: 'The date the claim was reported. — format: YYYY-MM-DD'
+    roles:
+    - concept: Date
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Claim} has Report Date {Date}'
+    iri: insuw:Claim.report_date
+  - name: claim_status
+    description: The claim's status as open or closed.
+    roles:
+    - concept: String
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Claim} has Claim Status {String}'
+    iri: insuw:Claim.claim_status
+  identify_by:
+  - claim_id
+- concept: UnderwritingExpense
+  type: EntityType
+  description: A calendar-year underwriting expense allocated to a product, used in the expense ratio.
+  iri: insuw:UnderwritingExpense
+  relationships:
+  - name: expense_id
+    description: The identifier for the expense record.
+    roles:
+    - concept: String
+    multiplicity: OneToOne
+    verbalizes:
+    - '{UnderwritingExpense} has Expense ID {String}'
+    iri: insuw:UnderwritingExpense.expense_id
+  - name: for_product
+    description: The product these expenses were incurred for.
+    roles:
+    - concept: Product
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{UnderwritingExpense} was incurred for {Product}'
+    iri: insuw:UnderwritingExpense.for_product
+  - name: amount
+    description: The calendar-year expense amount.
+    roles:
+    - concept: Float
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{UnderwritingExpense} has Amount {Float}'
+    iri: insuw:UnderwritingExpense.amount
+  identify_by:
+  - expense_id

@@ -1,0 +1,12 @@
+.runtime/
+insurance.duckdb
+insurance.duckdb.wal
+__pycache__/
+*.pyc
+.DS_Store
+saiku/home/
+saiku/ossie-bound/
+checks/saiku_results.json
+checks/ontology_api.json
+checks/ontology_mcp.json
+checks/ontology_answer.md

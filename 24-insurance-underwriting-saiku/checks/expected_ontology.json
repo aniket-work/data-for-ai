@@ -1,0 +1,43 @@
+{
+  "connection": "Insurance Underwriting",
+  "model": "insurance_underwriting",
+  "min_concepts": 20,
+  "required_concepts": [
+    "Party",
+    "PartyRole",
+    "Policyholder",
+    "InsuredParty",
+    "Underwriter",
+    "LineOfBusiness",
+    "PersonalLines",
+    "CommercialLines",
+    "Product",
+    "PersonalAuto",
+    "Homeowners",
+    "CommercialProperty",
+    "CommercialAuto",
+    "Coverage",
+    "Peril",
+    "NaturalPeril",
+    "ManmadePeril",
+    "InsurancePolicy",
+    "Claim",
+    "UnderwritingExpense"
+  ],
+  "required_extends": {
+    "PersonalLines": "LineOfBusiness",
+    "CommercialLines": "LineOfBusiness",
+    "PersonalAuto": "Product",
+    "NaturalPeril": "Peril",
+    "ManmadePeril": "Peril",
+    "Policyholder": "PartyRole",
+    "InsuredParty": "PartyRole"
+  },
+  "required_verbalizations": [
+    "{InsurancePolicy} has coverage {Coverage}",
+    "{InsurancePolicy} is held by {Policyholder}",
+    "{Claim} was caused by {Peril}",
+    "{Product} belongs to {LineOfBusiness}"
+  ],
+  "question": "What business concepts are defined in this ontology? How are InsurancePolicy and Coverage related, and how are Wind and Wildfire related to Peril?"
+}

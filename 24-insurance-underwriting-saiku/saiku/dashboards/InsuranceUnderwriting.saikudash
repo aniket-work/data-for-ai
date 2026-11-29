@@ -1,0 +1,287 @@
+{
+  "id": "insurance-underwriting",
+  "name": "Insurance Underwriting",
+  "version": 1,
+  "tags": [
+    "insurance",
+    "ossie",
+    "underwriting",
+    "ontology"
+  ],
+  "layout": {
+    "cols": 12,
+    "tiles": [
+      {
+        "id": "hero",
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 2,
+        "type": "text",
+        "title": "P&C Underwriting \u2014 CY 2025",
+        "text": "# P&C Underwriting \u2014 calendar year 2025\n\nLive **OSSIE semantic model** metrics in this dashboard and the Query Editor. The **ontology** (concepts and relationships in the same package) is served to agents by Saiku's AI API, not as a reasoner \u2014 see the note at the bottom."
+      },
+      {
+        "id": "kpi-cr",
+        "x": 0,
+        "y": 2,
+        "w": 3,
+        "h": 3,
+        "type": "kpi",
+        "title": "Combined ratio",
+        "cube": {
+          "kind": "ossie",
+          "connectionName": "Insurance Underwriting",
+          "modelName": "insurance_underwriting",
+          "catalog": "default",
+          "schema": "default",
+          "cubeName": "default"
+        },
+        "kpi": {
+          "measure": "combined_ratio",
+          "format": "number",
+          "comparison": "none"
+        }
+      },
+      {
+        "id": "kpi-lr",
+        "x": 3,
+        "y": 2,
+        "w": 3,
+        "h": 3,
+        "type": "kpi",
+        "title": "Loss ratio",
+        "cube": {
+          "kind": "ossie",
+          "connectionName": "Insurance Underwriting",
+          "modelName": "insurance_underwriting",
+          "catalog": "default",
+          "schema": "default",
+          "cubeName": "default"
+        },
+        "kpi": {
+          "measure": "loss_ratio",
+          "format": "number",
+          "comparison": "none"
+        }
+      },
+      {
+        "id": "kpi-er",
+        "x": 6,
+        "y": 2,
+        "w": 3,
+        "h": 3,
+        "type": "kpi",
+        "title": "Expense ratio",
+        "cube": {
+          "kind": "ossie",
+          "connectionName": "Insurance Underwriting",
+          "modelName": "insurance_underwriting",
+          "catalog": "default",
+          "schema": "default",
+          "cubeName": "default"
+        },
+        "kpi": {
+          "measure": "expense_ratio",
+          "format": "number",
+          "comparison": "none"
+        }
+      },
+      {
+        "id": "kpi-ret",
+        "x": 9,
+        "y": 2,
+        "w": 3,
+        "h": 3,
+        "type": "kpi",
+        "title": "Retention rate",
+        "cube": {
+          "kind": "ossie",
+          "connectionName": "Insurance Underwriting",
+          "modelName": "insurance_underwriting",
+          "catalog": "default",
+          "schema": "default",
+          "cubeName": "default"
+        },
+        "kpi": {
+          "measure": "retention_rate",
+          "format": "number",
+          "comparison": "none"
+        }
+      },
+      {
+        "id": "kpi-wp",
+        "x": 0,
+        "y": 5,
+        "w": 3,
+        "h": 3,
+        "type": "kpi",
+        "title": "Written premium",
+        "cube": {
+          "kind": "ossie",
+          "connectionName": "Insurance Underwriting",
+          "modelName": "insurance_underwriting",
+          "catalog": "default",
+          "schema": "default",
+          "cubeName": "default"
+        },
+        "kpi": {
+          "measure": "written_premium",
+          "format": "number",
+          "comparison": "none"
+        }
+      },
+      {
+        "id": "kpi-ep",
+        "x": 3,
+        "y": 5,
+        "w": 3,
+        "h": 3,
+        "type": "kpi",
+        "title": "Earned premium",
+        "cube": {
+          "kind": "ossie",
+          "connectionName": "Insurance Underwriting",
+          "modelName": "insurance_underwriting",
+          "catalog": "default",
+          "schema": "default",
+          "cubeName": "default"
+        },
+        "kpi": {
+          "measure": "earned_premium",
+          "format": "number",
+          "comparison": "none"
+        }
+      },
+      {
+        "id": "kpi-loss",
+        "x": 6,
+        "y": 5,
+        "w": 3,
+        "h": 3,
+        "type": "kpi",
+        "title": "Incurred losses",
+        "cube": {
+          "kind": "ossie",
+          "connectionName": "Insurance Underwriting",
+          "modelName": "insurance_underwriting",
+          "catalog": "default",
+          "schema": "default",
+          "cubeName": "default"
+        },
+        "kpi": {
+          "measure": "incurred_losses",
+          "format": "number",
+          "comparison": "none"
+        }
+      },
+      {
+        "id": "kpi-freq",
+        "x": 9,
+        "y": 5,
+        "w": 3,
+        "h": 3,
+        "type": "kpi",
+        "title": "Claim frequency",
+        "cube": {
+          "kind": "ossie",
+          "connectionName": "Insurance Underwriting",
+          "modelName": "insurance_underwriting",
+          "catalog": "default",
+          "schema": "default",
+          "cubeName": "default"
+        },
+        "kpi": {
+          "measure": "claim_frequency",
+          "format": "number",
+          "comparison": "none"
+        }
+      },
+      {
+        "id": "chart-lob",
+        "x": 0,
+        "y": 8,
+        "w": 6,
+        "h": 6,
+        "type": "chart",
+        "title": "Combined ratio by line of business",
+        "chartType": "bar",
+        "cube": {
+          "kind": "ossie",
+          "connectionName": "Insurance Underwriting",
+          "modelName": "insurance_underwriting",
+          "catalog": "default",
+          "schema": "default",
+          "cubeName": "default"
+        },
+        "query": {
+          "kind": "inline",
+          "body": {
+            "rows": [
+              {
+                "dataset": "product",
+                "field": "line_of_business"
+              }
+            ],
+            "values": [
+              {
+                "metric": "combined_ratio"
+              }
+            ],
+            "columns": [],
+            "filters": []
+          }
+        }
+      },
+      {
+        "id": "chart-peril",
+        "x": 6,
+        "y": 8,
+        "w": 6,
+        "h": 6,
+        "type": "chart",
+        "title": "Incurred losses by peril class",
+        "chartType": "bar",
+        "cube": {
+          "kind": "ossie",
+          "connectionName": "Insurance Underwriting",
+          "modelName": "insurance_underwriting",
+          "catalog": "default",
+          "schema": "default",
+          "cubeName": "default"
+        },
+        "query": {
+          "kind": "inline",
+          "body": {
+            "rows": [],
+            "values": [
+              {
+                "metric": "natural_peril_losses"
+              },
+              {
+                "metric": "manmade_peril_losses"
+              }
+            ],
+            "columns": [],
+            "filters": []
+          }
+        }
+      },
+      {
+        "id": "onto-note",
+        "x": 0,
+        "y": 14,
+        "w": 12,
+        "h": 5,
+        "type": "text",
+        "title": "Ontology \u2014 AI API (not a reasoner)",
+        "text": "# Ontology for agents\n\nThe same OSSIE package includes an ontology: lines of business, products, coverages, perils, parties and roles, policies and claims.\n\nSaiku exposes it to AI agents as structured data:\n\n- `GET /rest/saiku/api/ai/ossie/ontology/Insurance Underwriting/insurance_underwriting`\n- MCP tool `describe_ossie_ontology` at `/rest/saiku/api/mcp`\n\nRun `python scripts/ask_ontology.py` (or `./run-local.sh --ask-ontology`) to fetch it and ask a local LLM a question such as how Policy relates to Coverage. Saiku does **not** run an OWL reasoner and does **not** execute regulatory rules; it makes the concept map readable so an agent can explain it."
+      }
+    ]
+  },
+  "filters": [],
+  "filterPanel": {
+    "collapsed": false,
+    "filters": []
+  }
+}

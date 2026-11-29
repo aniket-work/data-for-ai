@@ -1,0 +1,5 @@
+# Runtime helpers for the demo scripts. Python 3.11 or later.
+PyYAML>=6.0
+duckdb>=1.1.0
+# Official package (not all on PyPI yet) — install from ASF git:
+apache-ossie @ git+https://github.com/apache/ossie.git#subdirectory=python

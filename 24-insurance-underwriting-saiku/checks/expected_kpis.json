@@ -1,0 +1,77 @@
+{
+  "source": "data/*.csv, calendar year 2025, valuation 2025-12-31, month pro-rata earned premium",
+  "metrics": {
+    "written_premium": {
+      "expected": 1200000,
+      "tolerance": 0.01,
+      "notes": "policies issued in 2025"
+    },
+    "earned_premium": {
+      "expected": 1000000,
+      "tolerance": 0.01,
+      "notes": "month pro-rata of days in force in 2025"
+    },
+    "incurred_losses": {
+      "expected": 660000,
+      "tolerance": 0.01,
+      "notes": "10 claims"
+    },
+    "underwriting_expenses": {
+      "expected": 240000,
+      "tolerance": 0.01,
+      "notes": "expenses by product, allocated on the fact"
+    },
+    "loss_ratio": {
+      "expected": 0.66,
+      "tolerance": 1e-09,
+      "notes": "660000 / 1000000"
+    },
+    "expense_ratio": {
+      "expected": 0.2,
+      "tolerance": 1e-09,
+      "notes": "240000 / 1200000 (statutory / trade basis)"
+    },
+    "combined_ratio": {
+      "expected": 0.86,
+      "tolerance": 1e-09,
+      "notes": "0.66 + 0.20"
+    },
+    "claim_frequency": {
+      "expected": 0.5,
+      "tolerance": 1e-09,
+      "notes": "10 claims / 20 earned exposures"
+    },
+    "claim_severity": {
+      "expected": 66000,
+      "tolerance": 1e-06,
+      "notes": "660000 / 10"
+    },
+    "retention_rate": {
+      "expected": 0.8,
+      "tolerance": 1e-09,
+      "notes": "8 renewed / 10 eligible"
+    },
+    "natural_peril_losses": {
+      "expected": 300000,
+      "tolerance": 0.01,
+      "notes": "wildfire 80k + wind 60k + wind 160k"
+    },
+    "manmade_peril_losses": {
+      "expected": 360000,
+      "tolerance": 0.01,
+      "notes": "collision/theft/fire remainder"
+    }
+  },
+  "slices": {
+    "personal_lines_combined_ratio": {
+      "expected": 0.78,
+      "tolerance": 1e-09,
+      "notes": "LR 0.60 + ER 0.18"
+    },
+    "commercial_lines_combined_ratio": {
+      "expected": 1.04,
+      "tolerance": 1e-09,
+      "notes": "LR 0.80 + ER 0.24"
+    }
+  }
+}

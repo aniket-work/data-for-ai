@@ -1,0 +1,11 @@
+coverage_id,coverage_name,product_id
+CVG-PA-COLL,Collision,PRD-PA
+CVG-PA-COMP,Comprehensive,PRD-PA
+CVG-PA-LIAB,Auto Liability,PRD-PA
+CVG-HO-DWL,Dwelling,PRD-HO
+CVG-HO-PP,Personal Property,PRD-HO
+CVG-HO-LIAB,Personal Liability,PRD-HO
+CVG-CP-BLDG,Building,PRD-CP
+CVG-CP-BPP,Business Personal Property,PRD-CP
+CVG-CA-LIAB,Auto Liability,PRD-CA
+CVG-CA-PHYS,Physical Damage,PRD-CA

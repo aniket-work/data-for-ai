@@ -1,0 +1,63 @@
+version: 0.3.0.dev0
+name: insurance_underwriting_mapping
+description: Maps the insurance_underwriting datasets onto insurance_underwriting_ontology
+ontology_ref:
+  name: insurance_underwriting_ontology
+  iri: ./ontology.yaml
+semantic_model_ref:
+  name: insurance_underwriting
+  iri: ./semantic_model.yaml
+concept_mappings:
+- concept: Party
+  object_mappings:
+  - expression: party.party_id
+- concept: Product
+  object_mappings:
+  - expression: product.product_id
+- concept: Coverage
+  object_mappings:
+  - expression: coverage.coverage_id
+- concept: Peril
+  object_mappings:
+  - expression: peril.peril_id
+- concept: InsurancePolicy
+  object_mappings:
+  - expression: insurance_policy.policy_id
+  link_mappings:
+  - object_mapping:
+      expression: insurance_policy.policy_id
+    children:
+    - relationship: has_product
+      object_mapping:
+        concept: Product
+        expression: insurance_policy.product_id
+- concept: Claim
+  object_mappings:
+  - expression: claim.claim_id
+  link_mappings:
+  - object_mapping:
+      expression: claim.claim_id
+    children:
+    - relationship: on_policy
+      object_mapping:
+        concept: InsurancePolicy
+        expression: claim.policy_id
+    - relationship: under_coverage
+      object_mapping:
+        concept: Coverage
+        expression: claim.coverage_id
+    - relationship: caused_by
+      object_mapping:
+        concept: Peril
+        expression: claim.peril_id
+- concept: UnderwritingExpense
+  object_mappings:
+  - expression: expense.expense_id
+  link_mappings:
+  - object_mapping:
+      expression: expense.expense_id
+    children:
+    - relationship: for_product
+      object_mapping:
+        concept: Product
+        expression: expense.product_id
