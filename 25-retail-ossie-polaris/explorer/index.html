@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 25 · Polaris Semantic Model Explorer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="badge">Lesson 25</div>
+        <div class="titles">
+          <h1>Polaris Semantic Model Explorer</h1>
+          <p>Lesson companion UI for managing Apache OSSIE semantic models in Apache Polaris 1.9.1 — not the official Polaris Console.</p>
+        </div>
+      </div>
+      <div class="pill">Pair with the official Console at localhost:8080</div>
+    </header>
+
+    <section class="connect">
+      <label>Polaris URL
+        <input id="polarisUrl" value="http://localhost:8181" autocomplete="off">
+      </label>
+      <label>Catalog
+        <input id="catalog" value="ashgrove" autocomplete="off">
+      </label>
+      <label>Namespace
+        <input id="namespace" value="retail" autocomplete="off">
+      </label>
+      <label>Client ID
+        <input id="clientId" value="demo" autocomplete="off">
+      </label>
+      <label>Client secret (local demo)
+        <input id="clientSecret" type="password" value="local-demo" autocomplete="off">
+      </label>
+      <button id="connectBtn" type="button">Connect</button>
+    </section>
+
+    <div class="notice" id="honestNote">
+      Apache Polaris 1.9.1 catalogs the semantic model document only (<span class="mono">version</span> + <span class="mono">semantic_model</span>).
+      The ontology travels with the OSSIE package and is shown on the right so both are visible together.
+    </div>
+
+    <section class="main">
+      <aside class="card">
+        <div class="card-h">
+          <h2>Models in catalog</h2>
+          <span class="sub" id="modelCount">not connected</span>
+        </div>
+        <div class="card-b">
+          <div class="actions" style="margin-bottom:12px">
+            <button id="registerBtn" class="mint" type="button" disabled>Register package</button>
+            <button id="refreshBtn" class="secondary" type="button" disabled>Refresh</button>
+          </div>
+          <div id="modelList" class="model-list"><div class="empty">Connect to Polaris to list semantic models in the retail namespace.</div></div>
+        </div>
+      </aside>
+
+      <section class="card">
+        <div class="card-h">
+          <div>
+            <h2>Semantic model</h2>
+            <div class="sub">Stored in Apache Polaris</div>
+          </div>
+          <div id="modelMeta"></div>
+        </div>
+        <div class="card-b">
+          <div class="actions" style="margin-bottom:12px">
+            <button id="updateBtn" class="secondary" type="button" disabled>Update description</button>
+            <button id="deleteBtn" class="danger" type="button" disabled>Delete from catalog</button>
+          </div>
+          <div id="modelPane"><div class="empty">Select a semantic model, or register the Ashgrove package, to inspect metrics, datasets and relationships.</div></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-h">
+          <div>
+            <h2>Ontology</h2>
+            <div class="sub">From the OSSIE package — not stored by Polaris 1.9.1</div>
+          </div>
+          <span class="chip mint" id="ontCount">package</span>
+        </div>
+        <div class="card-b" id="ontPane"><div class="empty">The companion UI loads ontology.yaml from the local OSSIE package so you can read concepts and relationships beside the cataloged model.</div></div>
+      </section>
+    </section>
+
+    <pre class="log" id="log" aria-label="API activity log"></pre>
+    <footer class="footer">
+      <div>Code: github.com/aniket-work/data-for-ai (folder 25-retail-ossie-polaris)</div>
+      <div>Local demo only · feature flag ENABLE_SEMANTIC_MODELS · beta API</div>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

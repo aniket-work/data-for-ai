@@ -1,0 +1,957 @@
+{
+  "version": "0.3.0.dev0",
+  "name": "ashgrove_retail",
+  "description": "Omnichannel retail semantic model for fictional Ashgrove Mercantile. Defines sales, returns, fulfillment and inventory KPIs for Q3 2026 (1 July 2026 to 30 September 2026), as of 2026-09-30. All names and figures are made up.",
+  "datasets": [
+    {
+      "name": "sales_result",
+      "source": "retail.sales_result",
+      "description": "One row per order line in Q3 2026, with net amount, cost, quantity, channel and on-time flag.",
+      "primary_key": [
+        "order_id",
+        "line_id"
+      ],
+      "fields": [
+        {
+          "name": "order_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "order_id"
+              }
+            ]
+          },
+          "datatype": "String",
+          "description": "The order this line belongs to."
+        },
+        {
+          "name": "line_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "line_id"
+              }
+            ]
+          },
+          "datatype": "String",
+          "description": "The line number within the order."
+        },
+        {
+          "name": "product_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "product_id"
+              }
+            ]
+          },
+          "datatype": "String"
+        },
+        {
+          "name": "customer_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "customer_id"
+              }
+            ]
+          },
+          "datatype": "String"
+        },
+        {
+          "name": "channel_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "channel_id"
+              }
+            ]
+          },
+          "datatype": "String"
+        },
+        {
+          "name": "order_date",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "order_date"
+              }
+            ]
+          },
+          "datatype": "Date",
+          "description": "The calendar date the order was placed."
+        },
+        {
+          "name": "qty",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "qty"
+              }
+            ]
+          },
+          "datatype": "Int64",
+          "description": "Units on this line."
+        },
+        {
+          "name": "net_amount",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "net_amount"
+              }
+            ]
+          },
+          "datatype": "Float",
+          "description": "Net sales amount for this line, after discount, before returns."
+        },
+        {
+          "name": "cogs_amount",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "cogs_amount"
+              }
+            ]
+          },
+          "datatype": "Float",
+          "description": "Cost of goods for the units on this line."
+        },
+        {
+          "name": "on_time",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "on_time"
+              }
+            ]
+          },
+          "datatype": "Int64",
+          "description": "1 if the order was fulfilled by the promised date, else 0."
+        }
+      ]
+    },
+    {
+      "name": "orders",
+      "source": "retail.orders",
+      "description": "One row per customer order in Q3 2026.",
+      "primary_key": [
+        "order_id"
+      ],
+      "unique_keys": [
+        [
+          "order_id"
+        ]
+      ],
+      "fields": [
+        {
+          "name": "order_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "order_id"
+              }
+            ]
+          },
+          "datatype": "String"
+        },
+        {
+          "name": "customer_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "customer_id"
+              }
+            ]
+          },
+          "datatype": "String"
+        },
+        {
+          "name": "channel_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "channel_id"
+              }
+            ]
+          },
+          "datatype": "String"
+        },
+        {
+          "name": "order_date",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "order_date"
+              }
+            ]
+          },
+          "datatype": "Date"
+        },
+        {
+          "name": "status",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "status"
+              }
+            ]
+          },
+          "datatype": "String"
+        },
+        {
+          "name": "net_amount",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "net_amount"
+              }
+            ]
+          },
+          "datatype": "Float",
+          "description": "Order-level net sales."
+        },
+        {
+          "name": "on_time",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "on_time"
+              }
+            ]
+          },
+          "datatype": "Int64"
+        }
+      ]
+    },
+    {
+      "name": "order_lines",
+      "source": "retail.order_lines",
+      "description": "The products and quantities on each order.",
+      "primary_key": [
+        "order_id",
+        "line_id"
+      ],
+      "fields": [
+        {
+          "name": "order_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "order_id"
+              }
+            ]
+          },
+          "datatype": "String"
+        },
+        {
+          "name": "line_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "line_id"
+              }
+            ]
+          },
+          "datatype": "String"
+        },
+        {
+          "name": "product_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "product_id"
+              }
+            ]
+          },
+          "datatype": "String"
+        },
+        {
+          "name": "qty",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "qty"
+              }
+            ]
+          },
+          "datatype": "Int64"
+        },
+        {
+          "name": "unit_price",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "unit_price"
+              }
+            ]
+          },
+          "datatype": "Float"
+        },
+        {
+          "name": "line_amount",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "line_amount"
+              }
+            ]
+          },
+          "datatype": "Float"
+        }
+      ]
+    },
+    {
+      "name": "products",
+      "source": "retail.products",
+      "description": "The merchandise catalog: each product and its category and unit cost.",
+      "primary_key": [
+        "product_id"
+      ],
+      "fields": [
+        {
+          "name": "product_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "product_id"
+              }
+            ]
+          },
+          "datatype": "String"
+        },
+        {
+          "name": "product_name",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "product_name"
+              }
+            ]
+          },
+          "datatype": "String"
+        },
+        {
+          "name": "category",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "category"
+              }
+            ]
+          },
+          "datatype": "String"
+        },
+        {
+          "name": "unit_cost",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "unit_cost"
+              }
+            ]
+          },
+          "datatype": "Float"
+        }
+      ]
+    },
+    {
+      "name": "channels",
+      "source": "retail.channels",
+      "description": "Selling channels: Ashgrove stores and the digital storefront.",
+      "primary_key": [
+        "channel_id"
+      ],
+      "fields": [
+        {
+          "name": "channel_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "channel_id"
+              }
+            ]
+          },
+          "datatype": "String"
+        },
+        {
+          "name": "channel_name",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "channel_name"
+              }
+            ]
+          },
+          "datatype": "String"
+        },
+        {
+          "name": "channel_type",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "channel_type"
+              }
+            ]
+          },
+          "datatype": "String",
+          "description": "store or digital."
+        }
+      ]
+    },
+    {
+      "name": "customers",
+      "source": "retail.customers",
+      "description": "Customers who placed at least one Q3 order.",
+      "primary_key": [
+        "customer_id"
+      ],
+      "fields": [
+        {
+          "name": "customer_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "customer_id"
+              }
+            ]
+          },
+          "datatype": "String"
+        },
+        {
+          "name": "customer_name",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "customer_name"
+              }
+            ]
+          },
+          "datatype": "String"
+        },
+        {
+          "name": "segment",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "segment"
+              }
+            ]
+          },
+          "datatype": "String"
+        }
+      ]
+    },
+    {
+      "name": "returns",
+      "source": "retail.returns",
+      "description": "Merchandise returns posted against Q3 orders.",
+      "primary_key": [
+        "return_id"
+      ],
+      "fields": [
+        {
+          "name": "return_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "return_id"
+              }
+            ]
+          },
+          "datatype": "String"
+        },
+        {
+          "name": "order_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "order_id"
+              }
+            ]
+          },
+          "datatype": "String"
+        },
+        {
+          "name": "product_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "product_id"
+              }
+            ]
+          },
+          "datatype": "String"
+        },
+        {
+          "name": "return_date",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "return_date"
+              }
+            ]
+          },
+          "datatype": "Date"
+        },
+        {
+          "name": "return_amount",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "return_amount"
+              }
+            ]
+          },
+          "datatype": "Float"
+        },
+        {
+          "name": "qty_returned",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "qty_returned"
+              }
+            ]
+          },
+          "datatype": "Int64"
+        }
+      ]
+    },
+    {
+      "name": "inventory_positions",
+      "source": "retail.inventory_positions",
+      "description": "On-hand units and units sold in Q3, one row per product, as of 2026-09-30.",
+      "primary_key": [
+        "product_id"
+      ],
+      "fields": [
+        {
+          "name": "product_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "product_id"
+              }
+            ]
+          },
+          "datatype": "String"
+        },
+        {
+          "name": "on_hand",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "on_hand"
+              }
+            ]
+          },
+          "datatype": "Int64",
+          "description": "Units on hand at 30 September 2026."
+        },
+        {
+          "name": "units_sold_q3",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "units_sold_q3"
+              }
+            ]
+          },
+          "datatype": "Int64",
+          "description": "Units sold in Q3 2026."
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "sales_result_to_product",
+      "from": "sales_result",
+      "to": "products",
+      "from_columns": [
+        "product_id"
+      ],
+      "to_columns": [
+        "product_id"
+      ]
+    },
+    {
+      "name": "sales_result_to_channel",
+      "from": "sales_result",
+      "to": "channels",
+      "from_columns": [
+        "channel_id"
+      ],
+      "to_columns": [
+        "channel_id"
+      ]
+    },
+    {
+      "name": "sales_result_to_customer",
+      "from": "sales_result",
+      "to": "customers",
+      "from_columns": [
+        "customer_id"
+      ],
+      "to_columns": [
+        "customer_id"
+      ]
+    },
+    {
+      "name": "sales_result_to_order",
+      "from": "sales_result",
+      "to": "orders",
+      "from_columns": [
+        "order_id"
+      ],
+      "to_columns": [
+        "order_id"
+      ]
+    },
+    {
+      "name": "order_to_customer",
+      "from": "orders",
+      "to": "customers",
+      "from_columns": [
+        "customer_id"
+      ],
+      "to_columns": [
+        "customer_id"
+      ]
+    },
+    {
+      "name": "order_to_channel",
+      "from": "orders",
+      "to": "channels",
+      "from_columns": [
+        "channel_id"
+      ],
+      "to_columns": [
+        "channel_id"
+      ]
+    },
+    {
+      "name": "order_line_to_order",
+      "from": "order_lines",
+      "to": "orders",
+      "from_columns": [
+        "order_id"
+      ],
+      "to_columns": [
+        "order_id"
+      ]
+    },
+    {
+      "name": "order_line_to_product",
+      "from": "order_lines",
+      "to": "products",
+      "from_columns": [
+        "product_id"
+      ],
+      "to_columns": [
+        "product_id"
+      ]
+    },
+    {
+      "name": "return_to_order",
+      "from": "returns",
+      "to": "orders",
+      "from_columns": [
+        "order_id"
+      ],
+      "to_columns": [
+        "order_id"
+      ]
+    },
+    {
+      "name": "return_to_product",
+      "from": "returns",
+      "to": "products",
+      "from_columns": [
+        "product_id"
+      ],
+      "to_columns": [
+        "product_id"
+      ]
+    },
+    {
+      "name": "inventory_to_product",
+      "from": "inventory_positions",
+      "to": "products",
+      "from_columns": [
+        "product_id"
+      ],
+      "to_columns": [
+        "product_id"
+      ]
+    }
+  ],
+  "ai_context": {
+    "instructions": "Use this model for Ashgrove Mercantile's Q3 2026 retail KPIs. Net sales are before returns. Return rate is return amount divided by net sales. Gross margin is (net sales minus cost of goods) divided by net sales. Sell-through is units sold divided by (units sold plus units still on hand). On-time fulfillment is the share of orders fulfilled by the promised date. Channel type is store or digital.",
+    "synonyms": [
+      "Ashgrove",
+      "omnichannel retail",
+      "Q3 2026 sales"
+    ]
+  },
+  "metrics": [
+    {
+      "name": "net_sales",
+      "expression": {
+        "dialects": [
+          {
+            "dialect": "ANSI_SQL",
+            "expression": "SUM(sales_result.net_amount)"
+          }
+        ]
+      },
+      "datatype": "Float",
+      "description": "Q3 2026 net sales, after discounts and before returns.",
+      "ai_context": {
+        "synonyms": [
+          "GMV",
+          "sales",
+          "revenue"
+        ]
+      }
+    },
+    {
+      "name": "order_count",
+      "expression": {
+        "dialects": [
+          {
+            "dialect": "ANSI_SQL",
+            "expression": "COUNT(DISTINCT sales_result.order_id)"
+          }
+        ]
+      },
+      "datatype": "Int64",
+      "description": "Number of distinct orders placed in Q3 2026.",
+      "ai_context": {
+        "synonyms": [
+          "orders"
+        ]
+      }
+    },
+    {
+      "name": "average_order_value",
+      "expression": {
+        "dialects": [
+          {
+            "dialect": "ANSI_SQL",
+            "expression": "SUM(sales_result.net_amount) / COUNT(DISTINCT sales_result.order_id)"
+          }
+        ]
+      },
+      "datatype": "Float",
+      "description": "Net sales divided by the number of orders.",
+      "ai_context": {
+        "synonyms": [
+          "AOV",
+          "average ticket"
+        ]
+      }
+    },
+    {
+      "name": "units_sold",
+      "expression": {
+        "dialects": [
+          {
+            "dialect": "ANSI_SQL",
+            "expression": "SUM(sales_result.qty)"
+          }
+        ]
+      },
+      "datatype": "Int64",
+      "description": "Units sold on Q3 2026 order lines.",
+      "ai_context": {
+        "synonyms": [
+          "unit volume"
+        ]
+      }
+    },
+    {
+      "name": "units_per_transaction",
+      "expression": {
+        "dialects": [
+          {
+            "dialect": "ANSI_SQL",
+            "expression": "SUM(sales_result.qty) * 1.0 / COUNT(DISTINCT sales_result.order_id)"
+          }
+        ]
+      },
+      "datatype": "Float",
+      "description": "Units sold divided by the number of orders.",
+      "ai_context": {
+        "synonyms": [
+          "UPT"
+        ]
+      }
+    },
+    {
+      "name": "cost_of_goods",
+      "expression": {
+        "dialects": [
+          {
+            "dialect": "ANSI_SQL",
+            "expression": "SUM(sales_result.cogs_amount)"
+          }
+        ]
+      },
+      "datatype": "Float",
+      "description": "Cost of goods sold for Q3 2026 order lines.",
+      "ai_context": {
+        "synonyms": [
+          "COGS"
+        ]
+      }
+    },
+    {
+      "name": "gross_margin",
+      "expression": {
+        "dialects": [
+          {
+            "dialect": "ANSI_SQL",
+            "expression": "(SUM(sales_result.net_amount) - SUM(sales_result.cogs_amount)) / SUM(sales_result.net_amount)"
+          }
+        ]
+      },
+      "datatype": "Float",
+      "description": "Gross margin: (net sales minus cost of goods) divided by net sales.",
+      "ai_context": {
+        "synonyms": [
+          "merchandise margin"
+        ]
+      }
+    },
+    {
+      "name": "return_amount",
+      "expression": {
+        "dialects": [
+          {
+            "dialect": "ANSI_SQL",
+            "expression": "SUM(returns.return_amount)"
+          }
+        ]
+      },
+      "datatype": "Float",
+      "description": "Merchandise return amount posted against Q3 orders.",
+      "ai_context": {
+        "synonyms": [
+          "refunds"
+        ]
+      }
+    },
+    {
+      "name": "return_rate",
+      "expression": {
+        "dialects": [
+          {
+            "dialect": "ANSI_SQL",
+            "expression": "SUM(returns.return_amount) / SUM(sales_result.net_amount)"
+          }
+        ]
+      },
+      "datatype": "Float",
+      "description": "Return amount divided by net sales.",
+      "ai_context": {
+        "synonyms": [
+          "refund rate"
+        ]
+      }
+    },
+    {
+      "name": "on_time_fulfillment_rate",
+      "expression": {
+        "dialects": [
+          {
+            "dialect": "ANSI_SQL",
+            "expression": "AVG(orders.on_time)"
+          }
+        ]
+      },
+      "datatype": "Float",
+      "description": "Share of orders fulfilled by the promised date.",
+      "ai_context": {
+        "synonyms": [
+          "OTIF",
+          "on-time rate"
+        ]
+      }
+    },
+    {
+      "name": "digital_sales",
+      "expression": {
+        "dialects": [
+          {
+            "dialect": "ANSI_SQL",
+            "expression": "SUM(CASE WHEN channels.channel_type = 'digital' THEN sales_result.net_amount ELSE 0 END)"
+          }
+        ]
+      },
+      "datatype": "Float",
+      "description": "Net sales placed through the digital storefront."
+    },
+    {
+      "name": "sell_through_rate",
+      "expression": {
+        "dialects": [
+          {
+            "dialect": "ANSI_SQL",
+            "expression": "SUM(inventory_positions.units_sold_q3) * 1.0 / (SUM(inventory_positions.units_sold_q3) + SUM(inventory_positions.on_hand))"
+          }
+        ]
+      },
+      "datatype": "Float",
+      "description": "Units sold in Q3 divided by units sold plus units still on hand at 30 September 2026.",
+      "ai_context": {
+        "synonyms": [
+          "sell through"
+        ]
+      }
+    }
+  ]
+}

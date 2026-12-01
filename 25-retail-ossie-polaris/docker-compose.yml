@@ -1,0 +1,100 @@
+# Local demo stack for Lesson 25.
+# Apache Polaris 1.9.1 (semantic models enabled) + RustFS + official Polaris Console
+# + the Lesson 25 Polaris Semantic Model Explorer companion UI.
+# Credentials below are obviously local demo values, not for production.
+
+name: l25-retail-polaris
+
+services:
+  rustfs:
+    image: rustfs/rustfs:1.0.0-alpha.81
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      RUSTFS_ACCESS_KEY: polaris_demo
+      RUSTFS_SECRET_KEY: polaris_local
+      RUSTFS_VOLUMES: /data
+      RUSTFS_ADDRESS: ":9000"
+      RUSTFS_CONSOLE_ENABLE: "true"
+      RUSTFS_CONSOLE_ADDRESS: ":9001"
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail http://127.0.0.1:9000/health && curl --fail http://127.0.0.1:9001/rustfs/console/health"]
+      interval: 15s
+      timeout: 10s
+      retries: 8
+      start_period: 20s
+
+  bucket-setup:
+    image: amazon/aws-cli:2.42.6
+    depends_on:
+      rustfs:
+        condition: service_healthy
+    mem_limit: 256m
+    environment:
+      AWS_ACCESS_KEY_ID: polaris_demo
+      AWS_SECRET_ACCESS_KEY: polaris_local
+      AWS_ENDPOINT_URL: http://rustfs:9000
+    entrypoint: "/bin/sh"
+    command:
+      - "-c"
+      - "aws s3 mb s3://ashgrove || true; aws s3 ls"
+
+  polaris:
+    image: apache/polaris:1.9.1
+    ports:
+      - "8181:8181"
+      - "8182:8182"
+    depends_on:
+      rustfs:
+        condition: service_healthy
+      bucket-setup:
+        condition: service_completed_successfully
+    mem_limit: 1536m
+    environment:
+      AWS_REGION: us-west-2
+      AWS_ACCESS_KEY_ID: polaris_demo
+      AWS_SECRET_ACCESS_KEY: polaris_local
+      POLARIS_BOOTSTRAP_CREDENTIALS: POLARIS,demo,local-demo
+      polaris.realm-context.realms: POLARIS
+      quarkus.otel.sdk.disabled: "true"
+      JAVA_TOOL_OPTIONS: "-Xms256m -Xmx768m"
+      'polaris.features."ENABLE_SEMANTIC_MODELS"': "true"
+      quarkus.http.cors.enabled: "true"
+      quarkus.http.cors.origins: "http://localhost:8080,http://127.0.0.1:8080,http://localhost:8280,http://127.0.0.1:8280,http://localhost:5173,http://127.0.0.1:5173"
+      quarkus.http.cors.methods: "GET,POST,PUT,DELETE,PATCH,OPTIONS"
+      quarkus.http.cors.headers: "Content-Type,Authorization,Polaris-Realm,X-Request-ID"
+      quarkus.http.cors.exposed-headers: "*"
+      quarkus.http.cors.access-control-allow-credentials: "true"
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8182/q/health"]
+      interval: 2s
+      timeout: 10s
+      retries: 20
+      start_period: 20s
+
+  console:
+    image: apache/polaris-console:local
+    ports:
+      - "8080:8080"
+    depends_on:
+      polaris:
+        condition: service_healthy
+    mem_limit: 256m
+    environment:
+      VITE_POLARIS_API_URL: http://localhost:8181
+      VITE_POLARIS_REALM: POLARIS
+      VITE_POLARIS_PRINCIPAL_SCOPE: "PRINCIPAL_ROLE:ALL"
+      VITE_OAUTH_TOKEN_URL: http://localhost:8181/api/catalog/v1/oauth/tokens
+
+  explorer:
+    image: nginx:alpine
+    ports:
+      - "8280:80"
+    volumes:
+      - ./explorer:/usr/share/nginx/html:ro
+    mem_limit: 128m
+    depends_on:
+      polaris:
+        condition: service_healthy

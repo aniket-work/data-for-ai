@@ -1,0 +1,26 @@
+{
+  "name": "ashgrove_retail_ontology",
+  "concept_count": 12,
+  "concepts": [
+    "Merchant",
+    "Channel",
+    "StoreChannel",
+    "DigitalChannel",
+    "Customer",
+    "Category",
+    "Product",
+    "Order",
+    "OrderLine",
+    "Return",
+    "InventoryPosition",
+    "SalesMetric"
+  ],
+  "extends": {
+    "StoreChannel": [
+      "Channel"
+    ],
+    "DigitalChannel": [
+      "Channel"
+    ]
+  }
+}

@@ -1,0 +1,78 @@
+version: 0.3.0.dev0
+name: ashgrove_retail_mapping
+description: Maps the ashgrove_retail datasets onto ashgrove_retail_ontology.
+ontology_ref:
+  name: ashgrove_retail_ontology
+  iri: ./ontology.yaml
+semantic_model_ref:
+  name: ashgrove_retail
+  iri: ./semantic_model.yaml
+concept_mappings:
+- concept: Customer
+  object_mappings:
+  - expression: customers.customer_id
+- concept: Product
+  object_mappings:
+  - expression: products.product_id
+- concept: Channel
+  object_mappings:
+  - expression: channels.channel_id
+- concept: Category
+  object_mappings:
+  - expression: products.category
+- concept: Order
+  object_mappings:
+  - expression: orders.order_id
+  link_mappings:
+  - object_mapping:
+      expression: orders.order_id
+    children:
+    - relationship: placed_by
+      object_mapping:
+        concept: Customer
+        expression: orders.customer_id
+    - relationship: sold_through
+      object_mapping:
+        concept: Channel
+        expression: orders.channel_id
+- concept: OrderLine
+  object_mappings:
+  - expression: order_lines.line_id
+  link_mappings:
+  - object_mapping:
+      expression: order_lines.line_id
+    children:
+    - relationship: part_of
+      object_mapping:
+        concept: Order
+        expression: order_lines.order_id
+    - relationship: is_for
+      object_mapping:
+        concept: Product
+        expression: order_lines.product_id
+- concept: Return
+  object_mappings:
+  - expression: returns.return_id
+  link_mappings:
+  - object_mapping:
+      expression: returns.return_id
+    children:
+    - relationship: against_order
+      object_mapping:
+        concept: Order
+        expression: returns.order_id
+    - relationship: returned_product
+      object_mapping:
+        concept: Product
+        expression: returns.product_id
+- concept: InventoryPosition
+  object_mappings:
+  - expression: inventory_positions.product_id
+  link_mappings:
+  - object_mapping:
+      expression: inventory_positions.product_id
+    children:
+    - relationship: for_product
+      object_mapping:
+        concept: Product
+        expression: inventory_positions.product_id

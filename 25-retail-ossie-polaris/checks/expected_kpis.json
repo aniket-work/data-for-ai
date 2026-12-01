@@ -1,0 +1,26 @@
+{
+  "domain": "Ashgrove Mercantile",
+  "period": "Q3 2026",
+  "as_of": "2026-09-30",
+  "metrics": {
+    "net_sales": 4800000,
+    "order_count": 16000,
+    "average_order_value": 300,
+    "units_sold": 28800,
+    "units_per_transaction": 1.8,
+    "cost_of_goods": 2640000,
+    "gross_margin": 0.45,
+    "return_amount": 384000,
+    "return_rate": 0.08,
+    "on_time_fulfillment_rate": 0.945,
+    "digital_sales": 2976000,
+    "sell_through_rate": 0.72
+  },
+  "notes": {
+    "digital_sales_share": 0.62,
+    "store_sales_share": 0.38,
+    "ontology_concepts": 12,
+    "semantic_metrics": 12,
+    "datasets": 8
+  }
+}

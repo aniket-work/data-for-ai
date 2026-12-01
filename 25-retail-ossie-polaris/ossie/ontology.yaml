@@ -1,0 +1,343 @@
+version: 0.3.0.dev0
+name: ashgrove_retail_ontology
+description: 'Retail ontology for fictional Ashgrove Mercantile: the merchant, selling channels (store
+  vs digital), customers, products and categories, orders and order lines, returns and inventory positions,
+  and how they relate.'
+ai_context:
+  instructions: Use these concepts and verbalized relationships to explain Ashgrove's retail book.
+    StoreChannel and DigitalChannel extend Channel. An Order is placed by a Customer and sold through
+    a Channel. An OrderLine is part of an Order and is for a Product. A Return is against an Order.
+    An InventoryPosition is for a Product. This ontology describes concepts and relations for people
+    and AI agents to read. Apache Polaris 1.9.1 catalogs the semantic model document only; this ontology
+    travels with the OSSIE package.
+  counts:
+    concepts: 12
+prefixes:
+  ash: https://example.com/ashgrove-retail#
+ontology:
+- concept: Merchant
+  type: EntityType
+  description: The retail business that sells merchandise through stores and a digital storefront.
+  iri: ash:Merchant
+  relationships:
+  - name: merchant_name
+    description: The trading name of the merchant.
+    roles:
+    - concept: String
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Merchant} has name {String}'
+    iri: ash:Merchant.merchant_name
+  identify_by:
+  - merchant_name
+- concept: Channel
+  type: EntityType
+  description: A way Ashgrove sells merchandise to a customer, either a physical store or the digital
+    storefront.
+  iri: ash:Channel
+  relationships:
+  - name: channel_id
+    description: The identifier of the channel.
+    roles:
+    - concept: String
+    multiplicity: OneToOne
+    verbalizes:
+    - '{Channel} has Channel ID {String}'
+    iri: ash:Channel.channel_id
+  - name: channel_name
+    description: The display name of the channel.
+    roles:
+    - concept: String
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Channel} has Channel Name {String}'
+    iri: ash:Channel.channel_name
+  - name: operated_by
+    description: The merchant that operates this channel.
+    roles:
+    - concept: Merchant
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Channel} is operated by {Merchant}'
+    iri: ash:Channel.operated_by
+  identify_by:
+  - channel_id
+- concept: StoreChannel
+  type: EntityType
+  description: A physical Ashgrove store.
+  iri: ash:StoreChannel
+  extends:
+  - Channel
+  relationships: []
+- concept: DigitalChannel
+  type: EntityType
+  description: Ashgrove's digital storefront.
+  iri: ash:DigitalChannel
+  extends:
+  - Channel
+  relationships: []
+- concept: Customer
+  type: EntityType
+  description: A person or household who places an order with Ashgrove.
+  iri: ash:Customer
+  relationships:
+  - name: customer_id
+    description: The identifier of the customer.
+    roles:
+    - concept: String
+    multiplicity: OneToOne
+    verbalizes:
+    - '{Customer} has Customer ID {String}'
+    iri: ash:Customer.customer_id
+  - name: customer_name
+    description: The customer's name.
+    roles:
+    - concept: String
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Customer} has Customer Name {String}'
+    iri: ash:Customer.customer_name
+  - name: segment
+    description: The marketing segment, such as household or trade.
+    roles:
+    - concept: String
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Customer} is in segment {String}'
+    iri: ash:Customer.segment
+  identify_by:
+  - customer_id
+- concept: Category
+  type: EntityType
+  description: A merchandise category, such as Home, Apparel or Outdoor.
+  iri: ash:Category
+  relationships:
+  - name: category_name
+    description: The name of the category.
+    roles:
+    - concept: String
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Category} has name {String}'
+    iri: ash:Category.category_name
+  identify_by:
+  - category_name
+- concept: Product
+  type: EntityType
+  description: An item Ashgrove sells.
+  iri: ash:Product
+  relationships:
+  - name: product_id
+    description: The identifier of the product.
+    roles:
+    - concept: String
+    multiplicity: OneToOne
+    verbalizes:
+    - '{Product} has Product ID {String}'
+    iri: ash:Product.product_id
+  - name: product_name
+    description: The display name of the product.
+    roles:
+    - concept: String
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Product} has Product Name {String}'
+    iri: ash:Product.product_name
+  - name: in_category
+    description: The category this product belongs to.
+    roles:
+    - concept: Category
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Product} is in {Category}'
+    iri: ash:Product.in_category
+  - name: unit_cost
+    description: The unit cost of the product.
+    roles:
+    - concept: Decimal
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Product} has unit cost {Decimal}'
+    iri: ash:Product.unit_cost
+  identify_by:
+  - product_id
+- concept: Order
+  type: EntityType
+  description: A customer's purchase, placed through one channel on one date.
+  iri: ash:Order
+  relationships:
+  - name: order_id
+    description: The identifier of the order.
+    roles:
+    - concept: String
+    multiplicity: OneToOne
+    verbalizes:
+    - '{Order} has Order ID {String}'
+    iri: ash:Order.order_id
+  - name: placed_by
+    description: The customer who placed the order.
+    roles:
+    - concept: Customer
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Order} is placed by {Customer}'
+    iri: ash:Order.placed_by
+  - name: sold_through
+    description: The channel the order was sold through.
+    roles:
+    - concept: Channel
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Order} is sold through {Channel}'
+    iri: ash:Order.sold_through
+  - name: order_date
+    description: The date the order was placed.
+    roles:
+    - concept: Date
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Order} was placed on {Date}'
+    iri: ash:Order.order_date
+  - name: fulfillment_status
+    description: Whether the order was fulfilled on time.
+    roles:
+    - concept: String
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Order} has fulfillment status {String}'
+    iri: ash:Order.fulfillment_status
+  identify_by:
+  - order_id
+- concept: OrderLine
+  type: EntityType
+  description: One product and quantity on an order.
+  iri: ash:OrderLine
+  relationships:
+  - name: line_id
+    description: The line number on the order.
+    roles:
+    - concept: String
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{OrderLine} has Line ID {String}'
+    iri: ash:OrderLine.line_id
+  - name: part_of
+    description: The order this line belongs to.
+    roles:
+    - concept: Order
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{OrderLine} is part of {Order}'
+    iri: ash:OrderLine.part_of
+  - name: is_for
+    description: The product on this line.
+    roles:
+    - concept: Product
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{OrderLine} is for {Product}'
+    iri: ash:OrderLine.is_for
+  - name: quantity
+    description: The units on this line.
+    roles:
+    - concept: Integer
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{OrderLine} has quantity {Integer}'
+    iri: ash:OrderLine.quantity
+  - name: line_amount
+    description: The net amount of this line.
+    roles:
+    - concept: Decimal
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{OrderLine} has amount {Decimal}'
+    iri: ash:OrderLine.line_amount
+  identify_by:
+  - part_of
+  - line_id
+- concept: Return
+  type: EntityType
+  description: Merchandise sent back against an earlier order.
+  iri: ash:Return
+  relationships:
+  - name: return_id
+    description: The identifier of the return.
+    roles:
+    - concept: String
+    multiplicity: OneToOne
+    verbalizes:
+    - '{Return} has Return ID {String}'
+    iri: ash:Return.return_id
+  - name: against_order
+    description: The order this return is posted against.
+    roles:
+    - concept: Order
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Return} is against {Order}'
+    iri: ash:Return.against_order
+  - name: returned_product
+    description: The product being returned.
+    roles:
+    - concept: Product
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Return} returns {Product}'
+    iri: ash:Return.returned_product
+  - name: return_amount
+    description: The amount refunded.
+    roles:
+    - concept: Decimal
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{Return} has amount {Decimal}'
+    iri: ash:Return.return_amount
+  identify_by:
+  - return_id
+- concept: InventoryPosition
+  type: EntityType
+  description: How many units of a product are on hand, and how many were sold in the period.
+  iri: ash:InventoryPosition
+  relationships:
+  - name: for_product
+    description: The product this position is for.
+    roles:
+    - concept: Product
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{InventoryPosition} is for {Product}'
+    iri: ash:InventoryPosition.for_product
+  - name: on_hand
+    description: Units on hand at the as-of date.
+    roles:
+    - concept: Integer
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{InventoryPosition} has on hand {Integer}'
+    iri: ash:InventoryPosition.on_hand
+  - name: units_sold
+    description: Units sold in the period.
+    roles:
+    - concept: Integer
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{InventoryPosition} has units sold {Integer}'
+    iri: ash:InventoryPosition.units_sold
+  identify_by:
+  - for_product
+- concept: SalesMetric
+  type: ConceptType
+  description: A KPI defined once in the semantic model and managed in the catalog.
+  iri: ash:SalesMetric
+  relationships:
+  - name: metric_name
+    description: The name of the metric.
+    roles:
+    - concept: String
+    multiplicity: ManyToOne
+    verbalizes:
+    - '{SalesMetric} has name {String}'
+    iri: ash:SalesMetric.metric_name
+  identify_by:
+  - metric_name
