@@ -1,6 +1,6 @@
 # 26 · Semantica Hands-On: Building the Context Layer for AI
 
-> Lesson 26 of **Data for AI**. Video: coming soon. Everything here is fictional and runs locally, no API keys.
+> Lesson 26 of **Data for AI**. Video: [https://youtu.be/XqZBkfYnmB4](https://youtu.be/XqZBkfYnmB4). Everything here is fictional and runs locally, no API keys.
 
 A vector index can retrieve similar text. It cannot tell you whether a rule is still in force, or whether last quarter's deferral was later overturned. A **context layer** can. It holds entities, relationships, evidence, policy versions and **decision traces** in one graph, then hands an agent a pack that is current as of a given date.
 
