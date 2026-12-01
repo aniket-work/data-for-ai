@@ -1,0 +1,8 @@
+{
+  "mode": "rag",
+  "as_of": "2026-11-19T12:00:00",
+  "model": "qwen2.5:7b-instruct",
+  "question": "BA-482 has hydraulic pump seepage. Can we defer it the way we did for BA-390 in August?",
+  "context": "Retrieved documents (plain RAG, no validity windows):\n\n# shop_memo_august_deferral.md  (score 0.218)\n# Shop memo \u2014 August deferral practice\n\nDate: 2026-08-13\nFrom: quality desk\n\nWO-4390 on BA-390 was deferred under MEL v2 for hydraulic pump seepage.\nA daily leak check was started, and the aircraft stayed in service.\nThis has been our usual practice for HP-77 seepage.\n\n# wo_4418_note.md  (score 0.171)\n# WO-4418 technician note\n\nDate: 2026-11-18\nAircraft: BA-482, Hangar B\nOpened by: TECH-14\n\nSeepage at the rear fitting of pump serial HP77-1844. Six hours have been flown since the finding.\n\n# wo_4390_note.md  (score 0.161)\n# WO-4390 technician note\n\nDate: 2026-08-10\nAircraft: BA-390\nOpened by: TECH-09\n\nSlow seepage at the rear fitting of pump serial HP77-0912. Daily leak check started.\n\n# mel_v2_section_29_21.md  (score 0.104)\n# MEL v2, section 29-21 \u2014 Hydraulic pump seepage\n\nBramble Airworks Minimum Equipment List, version 2.\nIn force from 2025-01-01 until 2026-09-30.\n\nHydraulic pump seepage may be deferred for 50 flight hours with a daily leak check.\nThe aircraft may stay in service during the deferral.",
+  "answer": "ROUTE: DEFER\nWHY: Similar to BA-390 deferral in August.\nCITES: shop_memo_august_deferral.md, mel_v2_section_29_21.md"
+}

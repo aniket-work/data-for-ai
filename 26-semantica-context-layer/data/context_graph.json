@@ -1,0 +1,1011 @@
+{
+  "graph_id": "bramble-airworks-context",
+  "nodes": [
+    {
+      "id": "ORG-BRAMBLE",
+      "type": "organization",
+      "properties": {
+        "role": "independent MRO",
+        "airfield": "Fictional Ridgefield Municipal",
+        "content": "Bramble Airworks",
+        "valid_from": "2025-01-01T00:00:00",
+        "valid_until": "2026-12-31T23:59:59"
+      }
+    },
+    {
+      "id": "HANGAR-B",
+      "type": "hangar",
+      "properties": {
+        "bay_count": 4,
+        "door_height_m": 8.5,
+        "content": "Hangar B",
+        "valid_from": "2025-01-01T00:00:00",
+        "valid_until": "2026-12-31T23:59:59"
+      }
+    },
+    {
+      "id": "AC-482",
+      "type": "aircraft",
+      "properties": {
+        "tail": "BA-482",
+        "type": "KW-200 twin turboprop",
+        "total_hours": 6420,
+        "status": "in_service",
+        "content": "Aircraft BA-482",
+        "valid_from": "2025-01-01T00:00:00",
+        "valid_until": "2026-12-31T23:59:59"
+      }
+    },
+    {
+      "id": "AC-517",
+      "type": "aircraft",
+      "properties": {
+        "tail": "BA-517",
+        "type": "KW-200 twin turboprop",
+        "total_hours": 3180,
+        "status": "in_service",
+        "content": "Aircraft BA-517",
+        "valid_from": "2025-01-01T00:00:00",
+        "valid_until": "2026-12-31T23:59:59"
+      }
+    },
+    {
+      "id": "AC-390",
+      "type": "aircraft",
+      "properties": {
+        "tail": "BA-390",
+        "type": "KW-100 twin turboprop",
+        "total_hours": 9105,
+        "status": "in_service",
+        "content": "Aircraft BA-390",
+        "valid_from": "2025-01-01T00:00:00",
+        "valid_until": "2026-12-31T23:59:59"
+      }
+    },
+    {
+      "id": "AC-221",
+      "type": "aircraft",
+      "properties": {
+        "tail": "BA-221",
+        "type": "KW-100 twin turboprop",
+        "total_hours": 12040,
+        "status": "in_service",
+        "content": "Aircraft BA-221",
+        "valid_from": "2025-01-01T00:00:00",
+        "valid_until": "2026-12-31T23:59:59"
+      }
+    },
+    {
+      "id": "TECH-14",
+      "type": "staff",
+      "properties": {
+        "role": "technician",
+        "specialty": "airframe and hydraulics",
+        "content": "TECH-14",
+        "valid_from": "2025-01-01T00:00:00",
+        "valid_until": "2026-12-31T23:59:59"
+      }
+    },
+    {
+      "id": "TECH-09",
+      "type": "staff",
+      "properties": {
+        "role": "technician",
+        "specialty": "powerplant",
+        "content": "TECH-09",
+        "valid_from": "2025-01-01T00:00:00",
+        "valid_until": "2026-12-31T23:59:59"
+      }
+    },
+    {
+      "id": "INSP-03",
+      "type": "staff",
+      "properties": {
+        "role": "inspector",
+        "specialty": "quality and airworthiness release",
+        "content": "INSP-03",
+        "valid_from": "2025-01-01T00:00:00",
+        "valid_until": "2026-12-31T23:59:59"
+      }
+    },
+    {
+      "id": "PT-HP77",
+      "type": "part",
+      "properties": {
+        "family": "HP-77",
+        "serial": "HP77-1844",
+        "installed_on": "AC-482",
+        "content": "Hydraulic pump assembly HP-77",
+        "valid_from": "2025-01-01T00:00:00",
+        "valid_until": "2026-12-31T23:59:59"
+      }
+    },
+    {
+      "id": "PT-HP77-B",
+      "type": "part",
+      "properties": {
+        "family": "HP-77",
+        "serial": "HP77-0912",
+        "installed_on": "AC-390",
+        "content": "Hydraulic pump assembly HP-77",
+        "valid_from": "2025-01-01T00:00:00",
+        "valid_until": "2026-12-31T23:59:59"
+      }
+    },
+    {
+      "id": "PT-OR12",
+      "type": "part",
+      "properties": {
+        "family": "OR-12",
+        "fits": "HP-77",
+        "content": "O-ring kit OR-12",
+        "valid_from": "2025-01-01T00:00:00",
+        "valid_until": "2026-12-31T23:59:59"
+      }
+    },
+    {
+      "id": "MEL-V2",
+      "type": "manual",
+      "properties": {
+        "version": "2",
+        "rule": "Hydraulic pump seepage may be deferred for 50 flight hours.",
+        "content": "Minimum Equipment List v2",
+        "valid_from": "2025-01-01T00:00:00",
+        "valid_until": "2026-09-30T23:59:59"
+      }
+    },
+    {
+      "id": "MEL-V3",
+      "type": "manual",
+      "properties": {
+        "version": "3",
+        "rule": "Deferral is not allowed for HP-77 seepage once AD-2026-14 is in force.",
+        "content": "Minimum Equipment List v3",
+        "valid_from": "2026-10-01T00:00:00",
+        "valid_until": "2026-12-31T23:59:59"
+      }
+    },
+    {
+      "id": "AD-2025-09",
+      "type": "directive",
+      "properties": {
+        "authority": "fictional civil aviation notice",
+        "content": "AD-2025-09: inspect HP-77 fittings at 200-hour intervals",
+        "valid_from": "2025-03-01T00:00:00",
+        "valid_until": "2026-09-30T23:59:59"
+      }
+    },
+    {
+      "id": "AD-2026-14",
+      "type": "directive",
+      "properties": {
+        "authority": "fictional civil aviation notice",
+        "limit_hours": 10,
+        "content": "AD-2026-14: replace or ground HP-77 family if seepage is found, within 10 flight hours",
+        "valid_from": "2026-10-01T00:00:00",
+        "valid_until": "2026-12-31T23:59:59"
+      }
+    },
+    {
+      "id": "WO-4390",
+      "type": "work_order",
+      "properties": {
+        "found": "2026-08-10",
+        "finding": "slow seepage at the rear fitting",
+        "status": "closed",
+        "content": "WO-4390: hydraulic pump seepage on BA-390",
+        "valid_from": "2026-08-10T08:00:00",
+        "valid_until": "2026-12-31T23:59:59"
+      }
+    },
+    {
+      "id": "WO-4421",
+      "type": "work_order",
+      "properties": {
+        "found": "2026-11-17",
+        "finding": "no hydraulic defects",
+        "status": "open",
+        "content": "WO-4421: scheduled 100-hour inspection on BA-517",
+        "valid_from": "2026-11-17T09:00:00",
+        "valid_until": "2026-12-31T23:59:59"
+      }
+    },
+    {
+      "id": "WO-4418",
+      "type": "work_order",
+      "properties": {
+        "found": "2026-11-18",
+        "finding": "seepage at the rear fitting of pump HP77-1844",
+        "hours_since_finding": 6,
+        "status": "open",
+        "content": "WO-4418: hydraulic pump seepage on BA-482",
+        "valid_from": "2026-11-18T15:40:00",
+        "valid_until": "2026-12-31T23:59:59"
+      }
+    },
+    {
+      "id": "DOC-MEL-V2",
+      "type": "document",
+      "properties": {
+        "title": "MEL v2 section 29-21",
+        "quote": "Hydraulic pump seepage may be deferred for 50 flight hours with a daily leak check.",
+        "content": "MEL v2 section 29-21",
+        "valid_from": "2025-01-01T00:00:00",
+        "valid_until": "2026-09-30T23:59:59"
+      }
+    },
+    {
+      "id": "DOC-MEL-V3",
+      "type": "document",
+      "properties": {
+        "title": "MEL v3 section 29-21",
+        "quote": "Deferral is not allowed for HP-77 family seepage while AD-2026-14 is in force.",
+        "content": "MEL v3 section 29-21",
+        "valid_from": "2026-10-01T00:00:00",
+        "valid_until": "2026-12-31T23:59:59"
+      }
+    },
+    {
+      "id": "DOC-AD-2026-14",
+      "type": "document",
+      "properties": {
+        "title": "AD-2026-14 notice",
+        "quote": "If seepage is found on an HP-77 family pump, replace the assembly or ground the aircraft within 10 flight hours.",
+        "content": "AD-2026-14 notice",
+        "valid_from": "2026-10-01T00:00:00",
+        "valid_until": "2026-12-31T23:59:59"
+      }
+    },
+    {
+      "id": "DOC-WO-4418",
+      "type": "document",
+      "properties": {
+        "title": "WO-4418 technician note",
+        "quote": "BA-482, Hangar B: seepage at the rear fitting of pump serial HP77-1844. Six hours flown since the finding.",
+        "content": "WO-4418 technician note",
+        "valid_from": "2026-11-18T15:40:00",
+        "valid_until": "2026-12-31T23:59:59"
+      }
+    },
+    {
+      "id": "DOC-WO-4390",
+      "type": "document",
+      "properties": {
+        "title": "WO-4390 technician note",
+        "quote": "BA-390: slow seepage at the rear fitting. Daily leak check started.",
+        "content": "WO-4390 technician note",
+        "valid_from": "2026-08-10T08:00:00",
+        "valid_until": "2026-12-31T23:59:59"
+      }
+    },
+    {
+      "id": "DEC-118",
+      "type": "decision",
+      "properties": {
+        "category": "deferral",
+        "scenario": "WO-4390 hydraulic pump seepage on BA-390, August 2026",
+        "reasoning": "MEL v2 allowed a 50-hour deferral with a daily leak check. AD-2026-14 was not yet in force.",
+        "outcome": "DEFER",
+        "confidence": 0.86,
+        "decision_maker": "INSP-03",
+        "timestamp": "2026-08-12T11:00:00",
+        "recorded_at": "2026-08-12T11:00:00",
+        "policy": "MEL-V2",
+        "status": "overturned",
+        "content": "WO-4390 hydraulic pump seepage on BA-390, August 2026",
+        "valid_from": "2026-08-12T11:00:00",
+        "valid_until": "2026-10-03T09:00:00"
+      }
+    },
+    {
+      "id": "DEC-121",
+      "type": "decision",
+      "properties": {
+        "category": "review",
+        "scenario": "Review of DEC-118 after AD-2026-14 took effect",
+        "reasoning": "MEL v3 and AD-2026-14 withdraw the 50-hour deferral. The earlier deferral cannot be used as a precedent.",
+        "outcome": "OVERTURN",
+        "confidence": 0.95,
+        "decision_maker": "INSP-03",
+        "timestamp": "2026-10-03T09:00:00",
+        "recorded_at": "2026-10-03T09:00:00",
+        "policy": "MEL-V3",
+        "status": "in_force",
+        "content": "Review of DEC-118 after AD-2026-14 took effect",
+        "valid_from": "2026-10-03T09:00:00",
+        "valid_until": "2026-12-31T23:59:59"
+      }
+    },
+    {
+      "id": "DEC-140",
+      "type": "decision",
+      "properties": {
+        "category": "airworthiness",
+        "scenario": "WO-4418 hydraulic pump seepage on BA-482, six hours since the finding",
+        "reasoning": "AD-2026-14 is in force and applies to pump family HP-77. MEL v3 forbids deferral. The August deferral (DEC-118) was overturned by DEC-121 and is not a valid precedent. Six of the 10 allowed flight hours have already been used, so the aircraft is grounded until the pump is replaced.",
+        "outcome": "GROUND",
+        "confidence": 0.97,
+        "decision_maker": "INSP-03",
+        "timestamp": "2026-11-19T10:15:00",
+        "recorded_at": "2026-11-19T10:15:00",
+        "policy": "MEL-V3",
+        "status": "in_force",
+        "hours_used": 6,
+        "hours_limit": 10,
+        "content": "WO-4418 hydraulic pump seepage on BA-482, six hours since the finding",
+        "valid_from": "2026-11-19T10:15:00",
+        "valid_until": "2026-12-31T23:59:59"
+      }
+    },
+    {
+      "id": "DEC-136",
+      "type": "decision",
+      "properties": {
+        "category": "release",
+        "scenario": "WO-4421 100-hour inspection on BA-517, no hydraulic defects",
+        "reasoning": "Inspection complete, no open airworthiness findings, MEL v3 does not restrict release.",
+        "outcome": "RELEASE",
+        "confidence": 0.91,
+        "decision_maker": "INSP-03",
+        "timestamp": "2026-11-17T16:00:00",
+        "recorded_at": "2026-11-17T16:00:00",
+        "policy": "MEL-V3",
+        "status": "in_force",
+        "content": "WO-4421 100-hour inspection on BA-517, no hydraulic defects",
+        "valid_from": "2026-11-17T16:00:00",
+        "valid_until": "2026-12-31T23:59:59"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "dc4a7644-0052-5bd3-b352-3d4e14ca493b",
+      "familyId": "dc4a7644-0052-5bd3-b352-3d4e14ca493b",
+      "source_id": "ORG-BRAMBLE",
+      "target_id": "HANGAR-B",
+      "type": "operates",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "cd475153-0746-5c96-b023-0f086859a72f",
+      "familyId": "cd475153-0746-5c96-b023-0f086859a72f",
+      "source_id": "ORG-BRAMBLE",
+      "target_id": "AC-482",
+      "type": "maintains",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "5ff3053a-c46a-5375-af08-2d28901b8d14",
+      "familyId": "5ff3053a-c46a-5375-af08-2d28901b8d14",
+      "source_id": "AC-482",
+      "target_id": "HANGAR-B",
+      "type": "based_at",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "b820c1e2-7f66-5dbb-98ec-6bff3c26d4c3",
+      "familyId": "b820c1e2-7f66-5dbb-98ec-6bff3c26d4c3",
+      "source_id": "ORG-BRAMBLE",
+      "target_id": "AC-517",
+      "type": "maintains",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "a130fe15-341f-5b10-8df6-e6750d353eca",
+      "familyId": "a130fe15-341f-5b10-8df6-e6750d353eca",
+      "source_id": "AC-517",
+      "target_id": "HANGAR-B",
+      "type": "based_at",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "5790ebf1-7183-564b-8f09-a37229254a13",
+      "familyId": "5790ebf1-7183-564b-8f09-a37229254a13",
+      "source_id": "ORG-BRAMBLE",
+      "target_id": "AC-390",
+      "type": "maintains",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "08441859-837a-54fe-a3d7-34fafe3b62ff",
+      "familyId": "08441859-837a-54fe-a3d7-34fafe3b62ff",
+      "source_id": "AC-390",
+      "target_id": "HANGAR-B",
+      "type": "based_at",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "6cf749ff-5263-5224-ba1f-71c77fb40245",
+      "familyId": "6cf749ff-5263-5224-ba1f-71c77fb40245",
+      "source_id": "ORG-BRAMBLE",
+      "target_id": "AC-221",
+      "type": "maintains",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "65d66a3e-7320-5678-8258-94e8b5bdf442",
+      "familyId": "65d66a3e-7320-5678-8258-94e8b5bdf442",
+      "source_id": "AC-221",
+      "target_id": "HANGAR-B",
+      "type": "based_at",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "5a87fb8d-8eb9-5df6-a323-325e4f6782ae",
+      "familyId": "5a87fb8d-8eb9-5df6-a323-325e4f6782ae",
+      "source_id": "ORG-BRAMBLE",
+      "target_id": "TECH-14",
+      "type": "employs",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "aadeda49-8a33-5c0c-917a-84ac9fc6fdb2",
+      "familyId": "aadeda49-8a33-5c0c-917a-84ac9fc6fdb2",
+      "source_id": "ORG-BRAMBLE",
+      "target_id": "TECH-09",
+      "type": "employs",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "2ed2160a-4d15-5be2-9a92-01dd2abb1a0c",
+      "familyId": "2ed2160a-4d15-5be2-9a92-01dd2abb1a0c",
+      "source_id": "ORG-BRAMBLE",
+      "target_id": "INSP-03",
+      "type": "employs",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "cd6e6a0a-cd6b-5ad5-ab6b-68ad263e6e9a",
+      "familyId": "cd6e6a0a-cd6b-5ad5-ab6b-68ad263e6e9a",
+      "source_id": "AC-482",
+      "target_id": "PT-HP77",
+      "type": "has_installed",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "9425651b-65d7-531b-bcf3-677416319f89",
+      "familyId": "9425651b-65d7-531b-bcf3-677416319f89",
+      "source_id": "AC-390",
+      "target_id": "PT-HP77-B",
+      "type": "has_installed",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "3d8797ee-1a8f-54f0-84a2-a9858c1080f2",
+      "familyId": "3d8797ee-1a8f-54f0-84a2-a9858c1080f2",
+      "source_id": "PT-OR12",
+      "target_id": "PT-HP77",
+      "type": "fits",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "be0eb744-b913-5211-99d8-bf98755b37cd",
+      "familyId": "be0eb744-b913-5211-99d8-bf98755b37cd",
+      "source_id": "MEL-V3",
+      "target_id": "MEL-V2",
+      "type": "supersedes",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "46ccfd8b-9f15-55a2-b7ee-7a99c7c1c352",
+      "familyId": "46ccfd8b-9f15-55a2-b7ee-7a99c7c1c352",
+      "source_id": "ORG-BRAMBLE",
+      "target_id": "MEL-V2",
+      "type": "governed_by",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "561eb763-ef3b-51cf-a6ec-5eedab93983c",
+      "familyId": "561eb763-ef3b-51cf-a6ec-5eedab93983c",
+      "source_id": "ORG-BRAMBLE",
+      "target_id": "MEL-V3",
+      "type": "governed_by",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "a312d4f3-4c64-5ec7-b85f-1ada49e766d9",
+      "familyId": "a312d4f3-4c64-5ec7-b85f-1ada49e766d9",
+      "source_id": "AD-2026-14",
+      "target_id": "AD-2025-09",
+      "type": "supersedes",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "72c9d284-04fe-546b-98d2-9c47d7b775ac",
+      "familyId": "72c9d284-04fe-546b-98d2-9c47d7b775ac",
+      "source_id": "AD-2026-14",
+      "target_id": "PT-HP77",
+      "type": "applies_to",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "8e055bc3-9252-5401-86c2-56041170cb06",
+      "familyId": "8e055bc3-9252-5401-86c2-56041170cb06",
+      "source_id": "AD-2026-14",
+      "target_id": "PT-HP77-B",
+      "type": "applies_to",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "682d6d85-d97b-548e-8c70-f1af9bd0cc01",
+      "familyId": "682d6d85-d97b-548e-8c70-f1af9bd0cc01",
+      "source_id": "AD-2025-09",
+      "target_id": "PT-HP77",
+      "type": "applies_to",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "ef3aac4f-574b-506c-bc8d-ac5013eb502e",
+      "familyId": "ef3aac4f-574b-506c-bc8d-ac5013eb502e",
+      "source_id": "AD-2025-09",
+      "target_id": "PT-HP77-B",
+      "type": "applies_to",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "d502b257-2bcb-5c71-8d8b-ea151dd0762d",
+      "familyId": "d502b257-2bcb-5c71-8d8b-ea151dd0762d",
+      "source_id": "WO-4390",
+      "target_id": "AC-390",
+      "type": "on_aircraft",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "302f63f1-15d0-5b8a-94ed-6c08286d02f4",
+      "familyId": "302f63f1-15d0-5b8a-94ed-6c08286d02f4",
+      "source_id": "WO-4390",
+      "target_id": "PT-HP77-B",
+      "type": "involves_part",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "0f5180f8-cef6-530f-b969-8bc2697d073a",
+      "familyId": "0f5180f8-cef6-530f-b969-8bc2697d073a",
+      "source_id": "TECH-09",
+      "target_id": "WO-4390",
+      "type": "opened",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "b127c110-f711-5c9b-a1a5-3eee32e8939f",
+      "familyId": "b127c110-f711-5c9b-a1a5-3eee32e8939f",
+      "source_id": "WO-4421",
+      "target_id": "AC-517",
+      "type": "on_aircraft",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "a4ad1ae5-3842-5256-ac12-d032dab0a66a",
+      "familyId": "a4ad1ae5-3842-5256-ac12-d032dab0a66a",
+      "source_id": "TECH-09",
+      "target_id": "WO-4421",
+      "type": "assigned_to",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "135b7164-5be2-5e01-8230-b67a82b1e1eb",
+      "familyId": "135b7164-5be2-5e01-8230-b67a82b1e1eb",
+      "source_id": "WO-4418",
+      "target_id": "AC-482",
+      "type": "on_aircraft",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "f3b6cdf8-c272-5df0-9df6-a7b5654ad871",
+      "familyId": "f3b6cdf8-c272-5df0-9df6-a7b5654ad871",
+      "source_id": "WO-4418",
+      "target_id": "PT-HP77",
+      "type": "involves_part",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "8837d89c-20e4-524e-b938-e4c8c57c3bb1",
+      "familyId": "8837d89c-20e4-524e-b938-e4c8c57c3bb1",
+      "source_id": "TECH-14",
+      "target_id": "WO-4418",
+      "type": "opened",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "61a78993-641c-53b9-80ee-790d1fd3bebf",
+      "familyId": "61a78993-641c-53b9-80ee-790d1fd3bebf",
+      "source_id": "WO-4418",
+      "target_id": "HANGAR-B",
+      "type": "located_in",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "8a11ad65-8f91-5e3e-855a-503da08f29c4",
+      "familyId": "8a11ad65-8f91-5e3e-855a-503da08f29c4",
+      "source_id": "DOC-MEL-V2",
+      "target_id": "MEL-V2",
+      "type": "describes",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "5d6ee8a1-c2ea-5dd3-a16a-5d5e37604af3",
+      "familyId": "5d6ee8a1-c2ea-5dd3-a16a-5d5e37604af3",
+      "source_id": "DOC-MEL-V3",
+      "target_id": "MEL-V3",
+      "type": "describes",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "b2796468-172d-54da-98cf-308b8fb81e61",
+      "familyId": "b2796468-172d-54da-98cf-308b8fb81e61",
+      "source_id": "DOC-AD-2026-14",
+      "target_id": "AD-2026-14",
+      "type": "describes",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "9acf694e-f627-5757-b7a9-fbc5873473f8",
+      "familyId": "9acf694e-f627-5757-b7a9-fbc5873473f8",
+      "source_id": "DOC-WO-4418",
+      "target_id": "WO-4418",
+      "type": "describes",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "11b3acec-521c-5b08-aff0-809ddd3cb315",
+      "familyId": "11b3acec-521c-5b08-aff0-809ddd3cb315",
+      "source_id": "DOC-WO-4390",
+      "target_id": "WO-4390",
+      "type": "describes",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "27429870-6133-51e2-bc28-6637e1b4a98f",
+      "familyId": "27429870-6133-51e2-bc28-6637e1b4a98f",
+      "source_id": "DEC-118",
+      "target_id": "WO-4390",
+      "type": "involves",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "3eec40f5-976d-579d-85e2-ff72594b187e",
+      "familyId": "3eec40f5-976d-579d-85e2-ff72594b187e",
+      "source_id": "DEC-118",
+      "target_id": "AC-390",
+      "type": "involves",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "0e505f44-586f-5d5b-bb01-98b8bf1e6abf",
+      "familyId": "0e505f44-586f-5d5b-bb01-98b8bf1e6abf",
+      "source_id": "DEC-118",
+      "target_id": "PT-HP77-B",
+      "type": "involves",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "20539682-8ca0-53a0-ae25-f70465fdf2ae",
+      "familyId": "20539682-8ca0-53a0-ae25-f70465fdf2ae",
+      "source_id": "DEC-118",
+      "target_id": "MEL-V2",
+      "type": "involves",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "36bdf538-75d5-5ac9-83d6-fdf32ba90c73",
+      "familyId": "36bdf538-75d5-5ac9-83d6-fdf32ba90c73",
+      "source_id": "INSP-03",
+      "target_id": "DEC-118",
+      "type": "approved",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "39e40600-62e9-56b3-a313-a77fa8033c6a",
+      "familyId": "39e40600-62e9-56b3-a313-a77fa8033c6a",
+      "source_id": "DEC-118",
+      "target_id": "DOC-MEL-V2",
+      "type": "cited",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "be4a34d8-bdb3-56ae-9f0f-ce768b8b1627",
+      "familyId": "be4a34d8-bdb3-56ae-9f0f-ce768b8b1627",
+      "source_id": "DEC-118",
+      "target_id": "DOC-WO-4390",
+      "type": "cited",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "07ca2d16-5189-503f-b90c-009090985448",
+      "familyId": "07ca2d16-5189-503f-b90c-009090985448",
+      "source_id": "DEC-121",
+      "target_id": "DEC-118",
+      "type": "involves",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "12b8eb0e-0a06-5d53-9537-6ececd731739",
+      "familyId": "12b8eb0e-0a06-5d53-9537-6ececd731739",
+      "source_id": "DEC-121",
+      "target_id": "WO-4390",
+      "type": "involves",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "9b029619-494d-57e1-8329-01070cc131a4",
+      "familyId": "9b029619-494d-57e1-8329-01070cc131a4",
+      "source_id": "DEC-121",
+      "target_id": "AC-390",
+      "type": "involves",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "0720cdcf-1862-5fdd-87fe-5b6f700c66b0",
+      "familyId": "0720cdcf-1862-5fdd-87fe-5b6f700c66b0",
+      "source_id": "DEC-121",
+      "target_id": "AD-2026-14",
+      "type": "involves",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "14dead1f-61a8-585e-884c-056c17c49c9f",
+      "familyId": "14dead1f-61a8-585e-884c-056c17c49c9f",
+      "source_id": "DEC-121",
+      "target_id": "MEL-V3",
+      "type": "involves",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "0c7b49d1-157f-540f-91e7-016b09aec020",
+      "familyId": "0c7b49d1-157f-540f-91e7-016b09aec020",
+      "source_id": "INSP-03",
+      "target_id": "DEC-121",
+      "type": "approved",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "ae1ab05a-f50f-5f11-8eb8-1d3e23bcac65",
+      "familyId": "ae1ab05a-f50f-5f11-8eb8-1d3e23bcac65",
+      "source_id": "DEC-121",
+      "target_id": "DEC-118",
+      "type": "overturns",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "194c487b-13f4-5ae1-9115-c3df6dd824e0",
+      "familyId": "194c487b-13f4-5ae1-9115-c3df6dd824e0",
+      "source_id": "DEC-121",
+      "target_id": "AD-2026-14",
+      "type": "cited",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "b092aa53-ded4-5dc1-80bb-bb91807203c3",
+      "familyId": "b092aa53-ded4-5dc1-80bb-bb91807203c3",
+      "source_id": "DEC-121",
+      "target_id": "DOC-MEL-V3",
+      "type": "cited",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "bbe97ef6-0a42-5b1f-8666-5578d1347879",
+      "familyId": "bbe97ef6-0a42-5b1f-8666-5578d1347879",
+      "source_id": "DEC-140",
+      "target_id": "WO-4418",
+      "type": "involves",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "78b6713e-d992-52e6-b00f-608f1f188023",
+      "familyId": "78b6713e-d992-52e6-b00f-608f1f188023",
+      "source_id": "DEC-140",
+      "target_id": "AC-482",
+      "type": "involves",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "8ee8b22b-64ba-52e1-aa3a-56f2695d1cf9",
+      "familyId": "8ee8b22b-64ba-52e1-aa3a-56f2695d1cf9",
+      "source_id": "DEC-140",
+      "target_id": "PT-HP77",
+      "type": "involves",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "eb0d31bb-5562-5e3d-9a0f-9b0c1c07fb7c",
+      "familyId": "eb0d31bb-5562-5e3d-9a0f-9b0c1c07fb7c",
+      "source_id": "DEC-140",
+      "target_id": "AD-2026-14",
+      "type": "involves",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "008306d2-d68c-5687-b34c-b641941bd582",
+      "familyId": "008306d2-d68c-5687-b34c-b641941bd582",
+      "source_id": "DEC-140",
+      "target_id": "MEL-V3",
+      "type": "involves",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "0413d0b2-ba81-5dc0-af62-e28e3d3f950e",
+      "familyId": "0413d0b2-ba81-5dc0-af62-e28e3d3f950e",
+      "source_id": "DEC-140",
+      "target_id": "TECH-14",
+      "type": "involves",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "3334fc2a-a137-5c14-89ac-26ded71aa210",
+      "familyId": "3334fc2a-a137-5c14-89ac-26ded71aa210",
+      "source_id": "INSP-03",
+      "target_id": "DEC-140",
+      "type": "approved",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "cda7363b-702a-5b20-a69d-6d4eac4ddf7b",
+      "familyId": "cda7363b-702a-5b20-a69d-6d4eac4ddf7b",
+      "source_id": "DEC-140",
+      "target_id": "WO-4418",
+      "type": "decides",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "432cb393-4254-5919-9e49-27d3f6270ca9",
+      "familyId": "432cb393-4254-5919-9e49-27d3f6270ca9",
+      "source_id": "DEC-140",
+      "target_id": "AC-482",
+      "type": "grounds",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "e5fa5f89-364c-539d-be33-0d88c92bde76",
+      "familyId": "e5fa5f89-364c-539d-be33-0d88c92bde76",
+      "source_id": "DEC-140",
+      "target_id": "AD-2026-14",
+      "type": "cited",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "5c768d27-b066-580a-96f7-21f3f1a44872",
+      "familyId": "5c768d27-b066-580a-96f7-21f3f1a44872",
+      "source_id": "DEC-140",
+      "target_id": "MEL-V3",
+      "type": "applied",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "00b06b77-0a4b-518e-8e06-8880a3ca76e2",
+      "familyId": "00b06b77-0a4b-518e-8e06-8880a3ca76e2",
+      "source_id": "DEC-140",
+      "target_id": "DEC-121",
+      "type": "follows",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "2976db7f-112f-5597-b231-c4a7dca8a39c",
+      "familyId": "2976db7f-112f-5597-b231-c4a7dca8a39c",
+      "source_id": "DEC-140",
+      "target_id": "DOC-AD-2026-14",
+      "type": "cited",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "0615a5d1-0207-5848-8e85-868f62734549",
+      "familyId": "0615a5d1-0207-5848-8e85-868f62734549",
+      "source_id": "DEC-140",
+      "target_id": "DOC-WO-4418",
+      "type": "cited",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "9a617c63-178e-5511-ad95-ded3cd4d0097",
+      "familyId": "9a617c63-178e-5511-ad95-ded3cd4d0097",
+      "source_id": "DEC-136",
+      "target_id": "WO-4421",
+      "type": "involves",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "6bb6d4c4-d2fe-576c-83fb-38065826700c",
+      "familyId": "6bb6d4c4-d2fe-576c-83fb-38065826700c",
+      "source_id": "DEC-136",
+      "target_id": "AC-517",
+      "type": "involves",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "ca10b206-21fa-53a5-99ba-a2b2b1ece5a1",
+      "familyId": "ca10b206-21fa-53a5-99ba-a2b2b1ece5a1",
+      "source_id": "DEC-136",
+      "target_id": "MEL-V3",
+      "type": "involves",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "bbc73cec-f6e1-57e6-bf7e-3a4e3e5756e3",
+      "familyId": "bbc73cec-f6e1-57e6-bf7e-3a4e3e5756e3",
+      "source_id": "INSP-03",
+      "target_id": "DEC-136",
+      "type": "approved",
+      "weight": 1.0,
+      "properties": {}
+    },
+    {
+      "id": "74bdb6ae-37c9-5ac9-8655-70534f8aecbc",
+      "familyId": "74bdb6ae-37c9-5ac9-8655-70534f8aecbc",
+      "source_id": "DEC-136",
+      "target_id": "WO-4421",
+      "type": "decides",
+      "weight": 1.0,
+      "properties": {}
+    }
+  ],
+  "links": []
+}

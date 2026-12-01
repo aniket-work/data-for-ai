@@ -1,0 +1,365 @@
+{
+  "as_of": "2026-11-19T12:00:00",
+  "focus": {
+    "id": "AC-482",
+    "type": "aircraft",
+    "content": "Aircraft BA-482",
+    "valid_from": "2025-01-01T00:00:00",
+    "valid_until": "2026-12-31T23:59:59",
+    "properties": {
+      "tail": "BA-482",
+      "type": "KW-200 twin turboprop",
+      "total_hours": 6420,
+      "status": "in_service",
+      "content": "Aircraft BA-482",
+      "valid_from": "2025-01-01T00:00:00",
+      "valid_until": "2026-12-31T23:59:59"
+    }
+  },
+  "question_hint": "BA-482 has hydraulic pump seepage. Can we defer it the way we did for BA-390 in August?",
+  "entities": [
+    {
+      "id": "AC-482",
+      "type": "aircraft",
+      "content": "Aircraft BA-482",
+      "valid_from": "2025-01-01T00:00:00",
+      "valid_until": "2026-12-31T23:59:59",
+      "properties": {
+        "tail": "BA-482",
+        "type": "KW-200 twin turboprop",
+        "total_hours": 6420,
+        "status": "in_service",
+        "content": "Aircraft BA-482",
+        "valid_from": "2025-01-01T00:00:00",
+        "valid_until": "2026-12-31T23:59:59"
+      },
+      "active_at": true
+    },
+    {
+      "id": "HANGAR-B",
+      "type": "hangar",
+      "content": "Hangar B",
+      "valid_from": "2025-01-01T00:00:00",
+      "valid_until": "2026-12-31T23:59:59",
+      "properties": {
+        "bay_count": 4,
+        "door_height_m": 8.5,
+        "content": "Hangar B",
+        "valid_from": "2025-01-01T00:00:00",
+        "valid_until": "2026-12-31T23:59:59"
+      },
+      "active_at": true
+    },
+    {
+      "id": "INSP-03",
+      "type": "staff",
+      "content": "INSP-03",
+      "valid_from": "2025-01-01T00:00:00",
+      "valid_until": "2026-12-31T23:59:59",
+      "properties": {
+        "role": "inspector",
+        "specialty": "quality and airworthiness release",
+        "content": "INSP-03",
+        "valid_from": "2025-01-01T00:00:00",
+        "valid_until": "2026-12-31T23:59:59"
+      },
+      "active_at": true
+    },
+    {
+      "id": "ORG-BRAMBLE",
+      "type": "organization",
+      "content": "Bramble Airworks",
+      "valid_from": "2025-01-01T00:00:00",
+      "valid_until": "2026-12-31T23:59:59",
+      "properties": {
+        "role": "independent MRO",
+        "airfield": "Fictional Ridgefield Municipal",
+        "content": "Bramble Airworks",
+        "valid_from": "2025-01-01T00:00:00",
+        "valid_until": "2026-12-31T23:59:59"
+      },
+      "active_at": true
+    },
+    {
+      "id": "PT-HP77",
+      "type": "part",
+      "content": "Hydraulic pump assembly HP-77",
+      "valid_from": "2025-01-01T00:00:00",
+      "valid_until": "2026-12-31T23:59:59",
+      "properties": {
+        "family": "HP-77",
+        "serial": "HP77-1844",
+        "installed_on": "AC-482",
+        "content": "Hydraulic pump assembly HP-77",
+        "valid_from": "2025-01-01T00:00:00",
+        "valid_until": "2026-12-31T23:59:59"
+      },
+      "active_at": true
+    },
+    {
+      "id": "PT-OR12",
+      "type": "part",
+      "content": "O-ring kit OR-12",
+      "valid_from": "2025-01-01T00:00:00",
+      "valid_until": "2026-12-31T23:59:59",
+      "properties": {
+        "family": "OR-12",
+        "fits": "HP-77",
+        "content": "O-ring kit OR-12",
+        "valid_from": "2025-01-01T00:00:00",
+        "valid_until": "2026-12-31T23:59:59"
+      },
+      "active_at": true
+    },
+    {
+      "id": "TECH-14",
+      "type": "staff",
+      "content": "TECH-14",
+      "valid_from": "2025-01-01T00:00:00",
+      "valid_until": "2026-12-31T23:59:59",
+      "properties": {
+        "role": "technician",
+        "specialty": "airframe and hydraulics",
+        "content": "TECH-14",
+        "valid_from": "2025-01-01T00:00:00",
+        "valid_until": "2026-12-31T23:59:59"
+      },
+      "active_at": true
+    },
+    {
+      "id": "WO-4418",
+      "type": "work_order",
+      "content": "WO-4418: hydraulic pump seepage on BA-482",
+      "valid_from": "2026-11-18T15:40:00",
+      "valid_until": "2026-12-31T23:59:59",
+      "properties": {
+        "found": "2026-11-18",
+        "finding": "seepage at the rear fitting of pump HP77-1844",
+        "hours_since_finding": 6,
+        "status": "open",
+        "content": "WO-4418: hydraulic pump seepage on BA-482",
+        "valid_from": "2026-11-18T15:40:00",
+        "valid_until": "2026-12-31T23:59:59"
+      },
+      "active_at": true
+    }
+  ],
+  "manuals": [
+    {
+      "id": "MEL-V2",
+      "type": "manual",
+      "content": "Minimum Equipment List v2",
+      "valid_from": "2025-01-01T00:00:00",
+      "valid_until": "2026-09-30T23:59:59",
+      "properties": {
+        "version": "2",
+        "rule": "Hydraulic pump seepage may be deferred for 50 flight hours.",
+        "content": "Minimum Equipment List v2",
+        "valid_from": "2025-01-01T00:00:00",
+        "valid_until": "2026-09-30T23:59:59"
+      },
+      "active_at": false
+    },
+    {
+      "id": "MEL-V3",
+      "type": "manual",
+      "content": "Minimum Equipment List v3",
+      "valid_from": "2026-10-01T00:00:00",
+      "valid_until": "2026-12-31T23:59:59",
+      "properties": {
+        "version": "3",
+        "rule": "Deferral is not allowed for HP-77 seepage once AD-2026-14 is in force.",
+        "content": "Minimum Equipment List v3",
+        "valid_from": "2026-10-01T00:00:00",
+        "valid_until": "2026-12-31T23:59:59"
+      },
+      "active_at": true
+    }
+  ],
+  "directives": [
+    {
+      "id": "AD-2025-09",
+      "type": "directive",
+      "content": "AD-2025-09: inspect HP-77 fittings at 200-hour intervals",
+      "valid_from": "2025-03-01T00:00:00",
+      "valid_until": "2026-09-30T23:59:59",
+      "properties": {
+        "authority": "fictional civil aviation notice",
+        "content": "AD-2025-09: inspect HP-77 fittings at 200-hour intervals",
+        "valid_from": "2025-03-01T00:00:00",
+        "valid_until": "2026-09-30T23:59:59"
+      },
+      "active_at": false
+    },
+    {
+      "id": "AD-2026-14",
+      "type": "directive",
+      "content": "AD-2026-14: replace or ground HP-77 family if seepage is found, within 10 flight hours",
+      "valid_from": "2026-10-01T00:00:00",
+      "valid_until": "2026-12-31T23:59:59",
+      "properties": {
+        "authority": "fictional civil aviation notice",
+        "limit_hours": 10,
+        "content": "AD-2026-14: replace or ground HP-77 family if seepage is found, within 10 flight hours",
+        "valid_from": "2026-10-01T00:00:00",
+        "valid_until": "2026-12-31T23:59:59"
+      },
+      "active_at": true
+    }
+  ],
+  "documents": [
+    {
+      "id": "DOC-MEL-V2",
+      "type": "document",
+      "content": "MEL v2 section 29-21",
+      "valid_from": "2025-01-01T00:00:00",
+      "valid_until": "2026-09-30T23:59:59",
+      "properties": {
+        "title": "MEL v2 section 29-21",
+        "quote": "Hydraulic pump seepage may be deferred for 50 flight hours with a daily leak check.",
+        "content": "MEL v2 section 29-21",
+        "valid_from": "2025-01-01T00:00:00",
+        "valid_until": "2026-09-30T23:59:59"
+      },
+      "active_at": false
+    },
+    {
+      "id": "DOC-WO-4390",
+      "type": "document",
+      "content": "WO-4390 technician note",
+      "valid_from": "2026-08-10T08:00:00",
+      "valid_until": "2026-12-31T23:59:59",
+      "properties": {
+        "title": "WO-4390 technician note",
+        "quote": "BA-390: slow seepage at the rear fitting. Daily leak check started.",
+        "content": "WO-4390 technician note",
+        "valid_from": "2026-08-10T08:00:00",
+        "valid_until": "2026-12-31T23:59:59"
+      },
+      "active_at": true
+    },
+    {
+      "id": "DOC-AD-2026-14",
+      "type": "document",
+      "content": "AD-2026-14 notice",
+      "valid_from": "2026-10-01T00:00:00",
+      "valid_until": "2026-12-31T23:59:59",
+      "properties": {
+        "title": "AD-2026-14 notice",
+        "quote": "If seepage is found on an HP-77 family pump, replace the assembly or ground the aircraft within 10 flight hours.",
+        "content": "AD-2026-14 notice",
+        "valid_from": "2026-10-01T00:00:00",
+        "valid_until": "2026-12-31T23:59:59"
+      },
+      "active_at": true
+    },
+    {
+      "id": "DOC-MEL-V3",
+      "type": "document",
+      "content": "MEL v3 section 29-21",
+      "valid_from": "2026-10-01T00:00:00",
+      "valid_until": "2026-12-31T23:59:59",
+      "properties": {
+        "title": "MEL v3 section 29-21",
+        "quote": "Deferral is not allowed for HP-77 family seepage while AD-2026-14 is in force.",
+        "content": "MEL v3 section 29-21",
+        "valid_from": "2026-10-01T00:00:00",
+        "valid_until": "2026-12-31T23:59:59"
+      },
+      "active_at": true
+    },
+    {
+      "id": "DOC-WO-4418",
+      "type": "document",
+      "content": "WO-4418 technician note",
+      "valid_from": "2026-11-18T15:40:00",
+      "valid_until": "2026-12-31T23:59:59",
+      "properties": {
+        "title": "WO-4418 technician note",
+        "quote": "BA-482, Hangar B: seepage at the rear fitting of pump serial HP77-1844. Six hours flown since the finding.",
+        "content": "WO-4418 technician note",
+        "valid_from": "2026-11-18T15:40:00",
+        "valid_until": "2026-12-31T23:59:59"
+      },
+      "active_at": true
+    }
+  ],
+  "decisions": [
+    {
+      "id": "DEC-118",
+      "type": "decision",
+      "content": "WO-4390 hydraulic pump seepage on BA-390, August 2026",
+      "valid_from": "2026-08-12T11:00:00",
+      "valid_until": "2026-10-03T09:00:00",
+      "properties": {
+        "category": "deferral",
+        "scenario": "WO-4390 hydraulic pump seepage on BA-390, August 2026",
+        "reasoning": "MEL v2 allowed a 50-hour deferral with a daily leak check. AD-2026-14 was not yet in force.",
+        "outcome": "DEFER",
+        "confidence": 0.86,
+        "decision_maker": "INSP-03",
+        "timestamp": "2026-08-12T11:00:00",
+        "recorded_at": "2026-08-12T11:00:00",
+        "policy": "MEL-V2",
+        "status": "overturned",
+        "content": "WO-4390 hydraulic pump seepage on BA-390, August 2026",
+        "valid_from": "2026-08-12T11:00:00",
+        "valid_until": "2026-10-03T09:00:00"
+      },
+      "active_at": false
+    },
+    {
+      "id": "DEC-121",
+      "type": "decision",
+      "content": "Review of DEC-118 after AD-2026-14 took effect",
+      "valid_from": "2026-10-03T09:00:00",
+      "valid_until": "2026-12-31T23:59:59",
+      "properties": {
+        "category": "review",
+        "scenario": "Review of DEC-118 after AD-2026-14 took effect",
+        "reasoning": "MEL v3 and AD-2026-14 withdraw the 50-hour deferral. The earlier deferral cannot be used as a precedent.",
+        "outcome": "OVERTURN",
+        "confidence": 0.95,
+        "decision_maker": "INSP-03",
+        "timestamp": "2026-10-03T09:00:00",
+        "recorded_at": "2026-10-03T09:00:00",
+        "policy": "MEL-V3",
+        "status": "in_force",
+        "content": "Review of DEC-118 after AD-2026-14 took effect",
+        "valid_from": "2026-10-03T09:00:00",
+        "valid_until": "2026-12-31T23:59:59"
+      },
+      "active_at": true
+    },
+    {
+      "id": "DEC-140",
+      "type": "decision",
+      "content": "WO-4418 hydraulic pump seepage on BA-482, six hours since the finding",
+      "valid_from": "2026-11-19T10:15:00",
+      "valid_until": "2026-12-31T23:59:59",
+      "properties": {
+        "category": "airworthiness",
+        "scenario": "WO-4418 hydraulic pump seepage on BA-482, six hours since the finding",
+        "reasoning": "AD-2026-14 is in force and applies to pump family HP-77. MEL v3 forbids deferral. The August deferral (DEC-118) was overturned by DEC-121 and is not a valid precedent. Six of the 10 allowed flight hours have already been used, so the aircraft is grounded until the pump is replaced.",
+        "outcome": "GROUND",
+        "confidence": 0.97,
+        "decision_maker": "INSP-03",
+        "timestamp": "2026-11-19T10:15:00",
+        "recorded_at": "2026-11-19T10:15:00",
+        "policy": "MEL-V3",
+        "status": "in_force",
+        "hours_used": 6,
+        "hours_limit": 10,
+        "content": "WO-4418 hydraulic pump seepage on BA-482, six hours since the finding",
+        "valid_from": "2026-11-19T10:15:00",
+        "valid_until": "2026-12-31T23:59:59"
+      },
+      "active_at": true
+    }
+  ],
+  "in_force_policy": "MEL-V3",
+  "in_force_directive": "AD-2026-14",
+  "overturned_precedents": [
+    "DEC-118"
+  ]
+}
