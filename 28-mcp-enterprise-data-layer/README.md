@@ -1,6 +1,6 @@
 # 28 — MCP Explained: How AI Agents Connect to Enterprise Data
 
-> **Video:** Coming soon on [Data for AI](https://www.youtube.com/@data-4-ai)
+> **Video:** [https://youtu.be/aGqvXJvb6y8](https://youtu.be/aGqvXJvb6y8) on [Data for AI](https://www.youtube.com/@data-4-ai)
 
 AI agents are only as useful as the data they can reach, and only as safe as the rules around that data. The **Model Context Protocol (MCP)** is becoming the integration layer between agents and enterprise systems: each system is wrapped **once** as an MCP server, and any MCP-capable agent can discover what it offers, read its context and call its tools, while the **server** decides what each caller may see.
 
