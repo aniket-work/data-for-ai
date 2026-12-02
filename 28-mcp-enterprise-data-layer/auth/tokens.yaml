@@ -1,0 +1,4 @@
+# LOCAL DEMO credentials only. In production the MCP server validates OAuth access tokens
+# issued by your identity provider; here two fixed bearer strings stand in for them.
+local-demo-analyst:  {client_id: fleet-analyst-agent, role: analyst}
+local-demo-ops-lead: {client_id: ops-lead-agent,      role: ops_lead}

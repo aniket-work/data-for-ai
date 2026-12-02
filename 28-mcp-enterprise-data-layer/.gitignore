@@ -1,0 +1,4 @@
+data/*.duckdb
+audit/*.jsonl
+.venv/
+__pycache__/

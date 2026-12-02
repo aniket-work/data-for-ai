@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Tidewind MCP Agent Playground</title>
+<style>
+:root{--bg:#020617;--panel:#0b1224;--panel2:#0f172a;--line:#1e293b;--text:#e2e8f0;--mute:#94a3b8;--mint:#34d399;--teal:#2dd4bf;--amber:#fbbf24;--red:#f87171;--blue:#60a5fa;--violet:#a78bfa}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;overflow:hidden}
+code,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-ligatures:none}
+header{height:84px;display:flex;align-items:center;gap:22px;padding:0 32px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#03122b,#020617)}
+.logo{width:44px;height:44px;border-radius:12px;background:conic-gradient(from 200deg,var(--teal),var(--mint),#0ea5e9,var(--teal));display:grid;place-items:center;font-weight:800;color:#03212b;font-size:20px}
+h1{font-size:26px;margin:0;font-weight:700;letter-spacing:-.3px}h1 span{color:var(--mint)}
+.sub{color:var(--mute);font-size:15px;margin-top:3px}
+.roles{margin-left:auto;display:flex;gap:10px;align-items:center}
+.role{border:1px solid var(--line);background:var(--panel2);color:var(--mute);padding:10px 18px;border-radius:999px;font-size:17px;cursor:pointer;font-weight:600}
+.role.on{border-color:var(--mint);color:#022c22;background:var(--mint)}
+.cred{font-size:14px;color:var(--mute);margin-left:12px;line-height:1.35}.cred b{color:var(--text)}
+main{display:grid;grid-template-columns:600px 1fr 470px;gap:18px;padding:18px 24px;height:calc(100% - 84px)}
+.col{background:var(--panel);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;min-height:0}
+.col h2{font-size:15px;letter-spacing:1.4px;text-transform:uppercase;color:var(--mute);margin:0;padding:16px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+.col h2 em{font-style:normal;color:var(--teal);letter-spacing:.2px;text-transform:none}
+.scroll{overflow:auto;flex:1;padding:16px 18px}
+.ask{display:flex;gap:10px;padding:16px 18px;border-top:1px solid var(--line)}
+#q{flex:1;background:var(--panel2);border:1px solid #334155;color:var(--text);font-size:19px;padding:14px 16px;border-radius:12px;font-family:inherit}
+#go{background:var(--mint);color:#022c22;border:0;font-weight:700;font-size:18px;padding:0 24px;border-radius:12px;cursor:pointer}
+.msg{padding:14px 16px;border-radius:14px;margin-bottom:14px;font-size:19px;line-height:1.45}
+.msg.user{background:#13233f;border:1px solid #1d3a66;margin-left:60px}
+.msg.agent{background:#0b2a22;border:1px solid #145c45}
+.msg.agent.deny{background:#2a0f14;border-color:#7f1d1d}
+.msg .who{font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.wait{color:var(--amber);font-size:17px;display:flex;align-items:center;gap:10px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--amber);animation:p 1s infinite}@keyframes p{50%{opacity:.25}}
+.ev{border-left:3px solid var(--line);padding:6px 0 10px 16px;margin-left:8px;position:relative}
+.ev:before{content:"";position:absolute;left:-8px;top:12px;width:13px;height:13px;border-radius:50%;background:var(--line)}
+.ev .h{display:flex;gap:12px;align-items:baseline}
+.ev .k{font-family:"IBM Plex Mono",monospace;font-size:17px;font-weight:600}
+.ev .t{margin-left:auto;color:var(--mute);font-size:14px;font-family:"IBM Plex Mono",monospace}
+.ev .d{color:var(--mute);font-size:16px;margin-top:5px}
+.ev.hs:before{background:var(--blue)}.ev.hs .k{color:var(--blue)}
+.ev.ls:before{background:var(--violet)}.ev.ls .k{color:var(--violet)}
+.ev.rd:before{background:var(--teal)}.ev.rd .k{color:var(--teal)}
+.ev.call:before{background:var(--amber)}.ev.call .k{color:var(--amber)}
+.ev.ok:before{background:var(--mint)}.ev.ok .k{color:var(--mint)}
+.ev.no:before{background:var(--red)}.ev.no .k{color:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px}
+.chip{font-family:"IBM Plex Mono",monospace;font-size:14.5px;padding:4px 10px;border-radius:8px;background:var(--panel2);border:1px solid #334155;color:var(--text)}
+.chip.y{border-color:#166534;color:#86efac}.chip.n{border-color:#7f1d1d;color:#fca5a5;text-decoration:line-through}
+pre{background:#020a1a;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0 0;font-size:14.5px;line-height:1.45;white-space:pre-wrap;color:#cbd5e1;font-family:"IBM Plex Mono",monospace}
+table{border-collapse:collapse;margin-top:8px;font-size:16px;width:100%}th{color:var(--mute);font-weight:600;text-align:left;border-bottom:1px solid #334155;padding:6px 8px}td{padding:6px 8px;border-bottom:1px solid #111c33}tr:nth-child(even) td{background:#0a1530}td.n{text-align:right;font-family:"IBM Plex Mono",monospace}
+.denybox{background:#2a0f14;border:1px solid #7f1d1d;color:#fecaca;border-radius:10px;padding:10px 12px;margin-top:8px;font-size:17px}
+.denybox b{color:var(--red)}
+.au{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px;background:var(--panel2);font-size:15px}
+.au .r{display:flex;gap:8px;align-items:center}.au .n{font-family:"IBM Plex Mono",monospace;font-weight:600}
+.badge{font-size:12.5px;font-weight:800;padding:3px 8px;border-radius:6px;letter-spacing:.6px}
+.badge.ALLOW{background:#064e3b;color:#6ee7b7}.badge.DENY{background:#7f1d1d;color:#fecaca}
+.au .m{color:var(--mute);margin-top:5px;font-size:14px}.au .ts{margin-left:auto;color:var(--mute);font-family:"IBM Plex Mono",monospace;font-size:13px}
+.flash{animation:f 1.6s ease-out}@keyframes f{0%{box-shadow:0 0 0 3px var(--amber)}100%{box-shadow:none}}
+</style></head><body>
+<header><div class="logo">T</div><div><h1>Tidewind Fleet <span>MCP</span> Agent Playground</h1><div class="sub">Local agent (qwen2.5 7B on Ollama) &#8594; MCP over Streamable HTTP &#8594; DuckDB warehouse + governed semantic catalog</div></div>
+<div class="roles"><span style="color:var(--mute);font-size:15px">Agent role</span><button class="role on" data-r="analyst">analyst</button><button class="role" data-r="ops_lead">ops_lead</button>
+<div class="cred">client <b id="cid">fleet-analyst-agent</b><br>Authorization: Bearer <b>&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;</b></div></div></header>
+<main>
+<section class="col"><h2>Conversation <em id="rl">role: analyst</em></h2><div class="scroll" id="chat"></div>
+<div class="ask"><input id="q" placeholder="Ask the fleet data agent..." autocomplete="off"><button id="go">Ask</button></div></section>
+<section class="col"><h2>MCP wire <em>JSON-RPC between agent and server</em></h2><div class="scroll" id="wire"></div></section>
+<section class="col"><h2>Server audit log <em>every call, allowed or denied</em></h2><div class="scroll" id="audit"></div></section>
+</main>
+<script>
+let role='analyst',ids={};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+fetch('/api/roles').then(r=>r.json()).then(j=>{ids=j;});
+document.querySelectorAll('.role').forEach(b=>b.onclick=()=>{role=b.dataset.r;document.querySelectorAll('.role').forEach(x=>x.classList.toggle('on',x===b));$('#cid').textContent=ids[role]||'';$('#rl').textContent='role: '+role;});
+function add(el,html,cls){const d=document.createElement('div');d.className=cls;d.innerHTML=html;el.appendChild(d);el.scrollTop=el.scrollHeight;return d;}
+function tbl(rows){if(!rows||!rows.length)return '';const c=Object.keys(rows[0]);return '<table><tr>'+c.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr>'+rows.slice(0,8).map(r=>'<tr>'+c.map(x=>{const v=r[x];return typeof v==='number'?'<td class="n">'+v.toLocaleString()+'</td>':'<td>'+esc(v)+'</td>'}).join('')+'</tr>').join('')+'</table>';}
+function ev(e){const W=$('#wire'),t='<span class="t">'+e.t.toFixed(1)+' s</span>';
+ if(e.kind==='handshake')add(W,'<div class="h"><span class="k">initialize</span>'+t+'</div><div class="d">'+esc(e.server)+' v'+esc(e.version)+' &middot; MCP '+esc(e.protocol)+' &middot; role <b style="color:#e2e8f0">'+esc(e.role)+'</b> &middot; '+esc(e.auth)+'</div>','ev hs');
+ if(e.kind==='tools/list')add(W,'<div class="h"><span class="k">tools/list</span>'+t+'</div><div class="chips">'+e.tools.map(x=>'<span class="chip">'+esc(x.name)+'</span>').join('')+'</div>','ev ls');
+ if(e.kind==='resources/list')add(W,'<div class="h"><span class="k">resources/list</span>'+t+'</div><div class="chips">'+e.resources.map(x=>'<span class="chip">'+esc(x)+'</span>').join('')+'</div>','ev ls');
+ if(e.kind==='resources/read'){const m=e.metrics||e.tables;add(W,'<div class="h"><span class="k">resources/read '+esc(e.uri)+'</span>'+t+'</div><div class="d">'+(e.metrics?'governed metrics, catalog v'+esc(e.version):'tables readable by this role')+'</div><div class="chips">'+Object.entries(m).map(([k,v])=>'<span class="chip '+(v?'y':'n')+'">'+esc(k)+'</span>').join('')+'</div>','ev rd');}
+ if(e.kind==='thinking'){add(W,'<div class="h"><span class="k" style="color:#fbbf24">model is planning</span>'+t+'</div><div class="d">'+esc(e.model)+' chooses a tool from tools/list</div>','ev');}
+ if(e.kind==='tools/call')add(W,'<div class="h"><span class="k">tools/call '+esc(e.name)+'</span>'+t+'</div><pre>'+esc(JSON.stringify(e.arguments,null,1))+'</pre>','ev call');
+ if(e.kind==='result'){const d=e.data;let h='<div class="h"><span class="k">result</span>'+t+'</div>';
+   if(d.compiled_sql)h+='<div class="d">'+esc(d.label)+' &middot; catalog v'+esc(d.catalog_version)+' &middot; guardrails: '+esc(d.guardrails.join(', '))+'</div><pre>'+esc(d.compiled_sql)+'</pre>';
+   if(d.rows)h+=tbl(d.rows);
+   if(d.incident){h+=tbl([d.incident].map(i=>({incident:i.incident_id,sev:i.severity,site:i.site_name,category:i.category,lost_mwh:i.lost_mwh,work_order:i.work_order_status})));h+=tbl(d.customers_in_region.map(c=>({customer:c.customer_name,tier:c.tier,min_pct:c.min_availability_pct,site_oct_pct:c.site_availability_oct_pct,at_risk:c.at_risk?'YES':'no'})));}
+   add(W,h,'ev ok');}
+ if(e.kind==='denied')add(W,'<div class="h"><span class="k">result: error</span>'+t+'</div><div class="denybox"><b>PERMISSION_DENIED</b> '+esc(e.error)+'</div>','ev no');
+ if(e.kind==='error')add(W,'<div class="denybox">'+esc(e.text)+'</div>','ev no');
+}
+async function audit(){const j=await (await fetch('/api/audit')).json();$('#audit').innerHTML=j.map(a=>'<div class="au"><div class="r"><span class="badge '+a.decision+'">'+a.decision+'</span><span class="n">'+esc(a.name)+'</span><span class="ts">'+esc(a.ts.slice(11))+'</span></div><div class="m">'+esc(a.client)+' &middot; '+esc(a.role)+(a.reason?' &middot; <span style="color:#fca5a5">'+esc(a.reason)+'</span>':(a.rows!=null?' &middot; '+a.rows+' rows':''))+'</div></div>').join('');}
+audit();
+async function ask(){const q=$('#q').value.trim();if(!q)return;$('#q').value='';
+ add($('#chat'),'<div class="who">You &middot; '+role+'</div>'+esc(q),'msg user');
+ $('#wire').innerHTML='';
+ const w=add($('#chat'),'<span class="dot"></span>Agent is connecting to the MCP server...','wait');
+ const r=await fetch('/api/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({question:q,role})});
+ const rd=r.body.getReader(),dec=new TextDecoder();let buf='',denied=false;
+ while(true){const {done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let i;
+  while((i=buf.indexOf('\n'))>=0){const line=buf.slice(0,i);buf=buf.slice(i+1);if(!line)continue;const e=JSON.parse(line);
+   if(e.kind==='denied')denied=true;
+   if(e.kind==='thinking')w.innerHTML='<span class="dot"></span>Model is choosing a tool...';
+   if(e.kind==='tools/call')w.innerHTML='<span class="dot"></span>Calling '+esc(e.name)+'...';
+   if(e.kind==='answer'){w.remove();const m=add($('#chat'),'<div class="who">Agent</div>'+esc(e.text),'msg agent'+(denied?' deny':''));document.body.dataset.done=(+document.body.dataset.done||0)+1;}
+   else ev(e);
+   if(['tools/call','result','denied','resources/read'].includes(e.kind))audit();
+ }}
+ audit();setTimeout(audit,400);}
+$('#go').onclick=ask;$('#q').addEventListener('keydown',e=>{if(e.key==='Enter')ask();});
+</script></body></html>

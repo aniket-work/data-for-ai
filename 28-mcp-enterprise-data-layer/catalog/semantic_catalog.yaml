@@ -1,0 +1,96 @@
+# Tidewind Renewables governed semantic catalog (fictional company, synthetic data).
+# Exposed read-only to AI agents as MCP resources: catalog://metrics, catalog://tables, catalog://policies
+catalog:
+  name: tidewind_fleet
+  version: "1.4.0"
+  owner: Fleet Performance Office
+  as_of: "2026-10-31"
+
+guardrails:
+  - id: exclude_test_sites
+    description: The Commissioning Lab is a test site and never counts toward fleet numbers.
+    sql: "NOT s.is_test"
+  - id: active_assets_only
+    description: Decommissioned assets are excluded from availability and generation.
+    sql: "a.status = 'active'"
+
+dimensions:
+  region:     {sql: s.region,     description: "Operating region: Coastal, Prairie, Desert or North"}
+  site_name:  {sql: s.site_name,  description: "Generation site"}
+  technology: {sql: s.technology, description: "wind, solar or battery"}
+  month:      {sql: "strftime(g.day, '%Y-%m')", description: "Calendar month, e.g. 2026-10"}
+
+metrics:
+  fleet_availability_pct:
+    label: Fleet availability
+    description: Share of asset hours the equipment was available to generate. Contractual KPI for power purchase customers.
+    synonyms: [availability, uptime, time based availability]
+    sql: "ROUND(100.0 * SUM(g.available_hours) / (24.0 * COUNT(*)), 2)"
+    source: generation
+    format: percent
+    guardrails: [exclude_test_sites, active_assets_only]
+  energy_generated_mwh:
+    label: Energy generated
+    description: Metered energy delivered, in megawatt hours.
+    synonyms: [generation, output, production, mwh]
+    sql: "ROUND(SUM(g.actual_mwh), 1)"
+    source: generation
+    format: mwh
+    guardrails: [exclude_test_sites, active_assets_only]
+  performance_ratio_pct:
+    label: Performance ratio
+    description: Actual energy divided by expected energy for the weather, as a percent.
+    synonyms: [performance ratio, pr, efficiency]
+    sql: "ROUND(100.0 * SUM(g.actual_mwh) / SUM(g.expected_mwh), 2)"
+    source: generation
+    format: percent
+    guardrails: [exclude_test_sites, active_assets_only]
+  lost_energy_mwh:
+    label: Energy lost to incidents
+    description: Estimated energy not produced because of logged incidents, by incident open month.
+    synonyms: [lost production, downtime loss, lost mwh]
+    sql: "ROUND(SUM(i.lost_mwh), 1)"
+    source: incidents
+    format: mwh
+    guardrails: [exclude_test_sites]
+  mean_time_to_repair_hours:
+    label: Mean time to repair
+    description: Average hours from incident open to close, closed incidents only.
+    synonyms: [mttr, repair time, time to fix]
+    sql: "ROUND(AVG(date_diff('minute', i.opened_at, i.closed_at)) / 60.0, 1)"
+    source: incidents
+    filter: "i.status = 'closed'"
+    format: hours
+    guardrails: [exclude_test_sites]
+
+sources:
+  generation: "telemetry.generation_daily g JOIN ref.assets a ON a.asset_id = g.asset_id JOIN ref.sites s ON s.site_id = a.site_id"
+  incidents: "ops.incidents i JOIN ref.assets a ON a.asset_id = i.asset_id JOIN ref.sites s ON s.site_id = a.site_id"
+time_column:
+  generation: g.day
+  incidents: i.opened_at
+
+tables:
+  ref.sites:                 {system: reference data, description: "Generation sites with region, technology and capacity", classification: internal}
+  ref.assets:                {system: reference data, description: "Turbines, inverters and battery racks", classification: internal}
+  telemetry.generation_daily: {system: data platform,  description: "Daily expected and actual energy and available hours per asset", classification: internal}
+  ops.incidents:             {system: maintenance app, description: "Equipment incidents with severity, status and lost energy", classification: confidential}
+  ops.work_orders:           {system: maintenance app, description: "Repair work orders, assigned technician and cost", classification: confidential}
+  crm.offtakers:             {system: CRM,             description: "Power purchase customers and their contracted availability", classification: confidential, pii_columns: [contact_name, contact_phone]}
+  hr.technicians:            {system: HR,              description: "Field technicians", classification: restricted, pii_columns: [full_name, mobile_phone]}
+
+policies:
+  read_only: true
+  max_rows: 200
+  roles:
+    analyst:
+      description: Fleet performance analyst. Governed metrics and internal tables only.
+      scopes: [catalog:read, metrics:query, sql:read]
+      tables: [ref.sites, ref.assets, telemetry.generation_daily]
+      metrics: [fleet_availability_pct, energy_generated_mwh, performance_ratio_pct]
+    ops_lead:
+      description: Operations lead. Adds incidents, work orders and customer contract terms.
+      scopes: [catalog:read, metrics:query, sql:read, ops:detail]
+      tables: [ref.sites, ref.assets, telemetry.generation_daily, ops.incidents, ops.work_orders, crm.offtakers]
+      metrics: [fleet_availability_pct, energy_generated_mwh, performance_ratio_pct, lost_energy_mwh, mean_time_to_repair_hours]
+  never_exposed: "PII columns are never returned through MCP, for any role. Writes are never allowed."
