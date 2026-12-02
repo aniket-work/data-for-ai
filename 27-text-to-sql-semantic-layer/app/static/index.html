@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Halcyon Cloud · Text-to-SQL, raw vs semantic layer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#020617;--panel:#0b1222;--line:#1e293b;--ink:#e2e8f0;--dim:#94a3b8;--mint:#34d399;--red:#f87171;--amber:#fbbf24;--blue:#60a5fa}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",system-ui,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 36px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:14px;font-weight:700;font-size:24px}
+.logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#34d399,#0ea5e9);display:grid;place-items:center;color:#022c22;font-weight:800}
+.brand small{font-weight:500;color:var(--dim);font-size:17px;margin-left:6px}
+.stack{display:flex;gap:10px}.tag{border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--dim);font-size:15px}
+.tag b{color:var(--ink);font-weight:600}
+.askbar{padding:18px 36px 8px;display:flex;gap:14px;align-items:center}
+.askbar input{flex:1;background:var(--panel);border:1px solid #334155;border-radius:12px;color:var(--ink);font-size:22px;padding:14px 18px;font-family:inherit}
+button.go{background:var(--mint);color:#022c22;border:0;border-radius:12px;font-weight:700;font-size:20px;padding:14px 26px;cursor:pointer}
+.chips{padding:4px 36px 14px;display:flex;gap:10px;flex-wrap:wrap}
+.chip{border:1px solid #334155;background:#0f172a;color:#cbd5e1;border-radius:999px;padding:7px 14px;font-size:15px;cursor:pointer}
+.chip.on{border-color:var(--mint);color:var(--mint)}
+main{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:0 36px 20px}
+.col{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 22px;height:812px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.col.raw{border-top:4px solid #64748b}.col.sem{border-top:4px solid var(--mint)}
+.head{display:flex;justify-content:space-between;align-items:baseline}
+.head h2{margin:0;font-size:24px}.head .sub{color:var(--dim);font-size:15px}
+.status{font-size:16px;color:var(--dim);min-height:22px}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid #334155;border-top-color:var(--mint);border-radius:50%;animation:s 0.8s linear infinite;vertical-align:-2px;margin-right:8px}
+@keyframes s{to{transform:rotate(360deg)}}
+.answers{display:flex;gap:12px;flex-wrap:wrap}
+.big{background:#020617;border:1px solid var(--line);border-radius:12px;padding:12px 16px;min-width:200px}
+.big .k{color:var(--dim);font-size:14px;text-transform:none}.big .v{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums}
+.check{border-radius:12px;padding:12px 16px;font-size:18px;font-weight:600;display:none}
+.check.match{display:block;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.5);color:#6ee7b7}
+.check.mismatch,.check.error{display:block;background:rgba(248,113,113,.10);border:1px solid rgba(248,113,113,.5);color:#fca5a5}
+.check.refused{display:block;background:rgba(251,191,36,.10);border:1px solid rgba(251,191,36,.5);color:#fcd34d}
+table{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:tabular-nums}
+th{color:var(--dim);font-weight:600;text-align:left;border-bottom:1px solid #334155;padding:6px 8px}
+td{padding:6px 8px;border-bottom:1px solid #111a2e}td.n{text-align:right}tr:nth-child(even) td{background:#0d1528}
+.body{flex:1;overflow:auto;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:#334155 transparent}
+pre{flex-shrink:0}
+.lbl{color:var(--dim);font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-top:4px}
+pre{margin:0;background:#020617;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:14px/1.45 "IBM Plex Mono","DejaVu Sans Mono",monospace;font-variant-ligatures:none;white-space:pre-wrap;overflow:auto;color:#cbd5e1}
+.kw{color:#7dd3fc}.str{color:#fcd34d}.num{color:#f0abfc}.cm{color:#64748b}
+.lin{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:15px;background:#020617;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.lin .a{color:var(--dim)}.pill{display:inline-block;border:1px solid rgba(52,211,153,.5);color:#6ee7b7;border-radius:999px;padding:1px 9px;font-size:13px;margin:0 6px 4px 0}
+.plan{font:14px "IBM Plex Mono",monospace;color:#a7f3d0;background:#022c22;border-radius:8px;padding:8px 12px}
+.err{font:14px "IBM Plex Mono",monospace;color:#fca5a5}
+</style></head><body>
+<header>
+  <div class="brand"><div class="logo">H</div>Halcyon Cloud<small>Revenue questions, answered by two agents</small></div>
+  <div class="stack"><span class="tag">Model <b>qwen2.5:7b-instruct</b> (local)</span><span class="tag">Warehouse <b>DuckDB</b></span><span class="tag">Data through <b>2026-09-30</b></span></div>
+</header>
+<div class="askbar"><input id="q" placeholder="Ask a revenue question"><button class="go" id="go">Ask both agents</button></div>
+<div class="chips" id="chips"></div>
+<main>
+  <section class="col raw" id="raw">
+    <div class="head"><h2>Raw Text-to-SQL</h2><span class="sub">schema + sample rows, the model writes SQL</span></div>
+    <div class="status"></div><div class="answers"></div><div class="check"></div><div class="body"></div>
+  </section>
+  <section class="col sem" id="sem">
+    <div class="head"><h2>Semantic-Layer Agent</h2><span class="sub">governed metrics, compiled SQL</span></div>
+    <div class="status"></div><div class="answers"></div><div class="check"></div><div class="body"></div>
+  </section>
+</main>
+<script>
+const $=s=>document.querySelector(s);let META=null,QID=null;
+const KW=/\b(WITH|SELECT|FROM|WHERE|AND|OR|NOT|JOIN|LEFT|ON|USING|GROUP|BY|ORDER|AS|SUM|COUNT|COALESCE|CASE|WHEN|THEN|ELSE|END|OVER|PARTITION|ROW_NUMBER|row_number|FILTER|IS|NULL|DATE|BETWEEN|DESC|LIMIT|IN|DISTINCT|HAVING)\b/g;
+function hl(sql){return sql.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).split('\n').map(l=>{
+  if(l.trim().startsWith('--'))return `<span class="cm">${l}</span>`;
+  return l.replace(/'[^']*'/g,m=>`\u0001${m}\u0002`).replace(KW,'<span class="kw">$1</span>').replace(/\u0001/g,'<span class="str">').replace(/\u0002/g,'</span>')}).join('\n')}
+function isRate(c){return /nrr|retention|churn|rate|pct|percent/i.test(c)}
+function fmt(c,v){if(typeof v!=='number')return v??'';if(isRate(c)&&Math.abs(v)<=2)return (v*100).toFixed(2)+'%';
+  if(/arr|revenue|usd|amount|mrr/i.test(c))return '$'+v.toLocaleString('en-US',{maximumFractionDigits:0});return v.toLocaleString('en-US',{maximumFractionDigits:4})}
+function table(t){return `<table><tr>${t.columns.map(c=>`<th>${c}</th>`).join('')}</tr>${t.rows.map(r=>`<tr>${r.map((v,i)=>`<td class="${typeof v==='number'?'n':''}">${fmt(t.columns[i],v)}</td>`).join('')}</tr>`).join('')}</table>`}
+function bigs(tables){let h='';for(const t of tables){if(t.rows.length===1){t.rows[0].forEach((v,i)=>{if(typeof v==='number')h+=`<div class="big"><div class="k">${t.columns[i]}</div><div class="v">${fmt(t.columns[i],v)}</div></div>`})}}return h}
+function render(el,r){
+  const tables=r.parts?r.parts.map(p=>p.result):(r.result?[r.result]:[]);
+  el.querySelector('.status').innerHTML=`Answered in ${r.seconds}s`+(r.attempts>1?` · ${r.attempts} attempts (self-repair)`:'');
+  el.querySelector('.answers').innerHTML=bigs(tables);
+  const c=el.querySelector('.check');c.className='check '+(r.check?r.check.status:'');
+  c.textContent=r.check?((r.check.status==='match'?'✓ ':r.check.status==='refused'?'⚠ ':'✗ ')+r.check.text):'';
+  let b='';
+  if(r.refused)b+=`<div class="err">${r.refused}</div>`;
+  if(r.error)b+=`<div class="lbl">DuckDB error</div><div class="err">${r.error}</div>`;
+  if(r.plan)b+=`<div class="lbl">Plan chosen by the model</div><div class="plan">${JSON.stringify(r.plan)}</div>`;
+  if(tables.some(t=>t.rows.length>1))b+=`<div class="lbl">Result</div>`+tables.filter(t=>t.rows.length>1).map(table).join('');
+  if(r.lineage){const L=r.lineage;b+=`<div class="lbl">Metric lineage</div><div class="lin">`+L.metrics.map(m=>`<span class="a">${m.label}</span><span>${m.definition}</span>`).join('')+
+    `<span class="a">Owner</span><span>${L.owner} · v${L.version} · certified ${L.certified}</span><span class="a">Guardrails</span><span>${L.guardrails.map(g=>`<span class="pill">${g}</span>`).join('')}</span><span class="a">Grain</span><span>${L.grain}</span></div>`}
+  if(r.sql)b+=`<div class="lbl">${r.agent==='raw'?'SQL written by the model':'SQL compiled from the semantic layer'}</div><pre>${hl(r.sql)}</pre>`;
+  el.querySelector('.body').innerHTML=b;
+}
+async function ask(agent,el,q){
+  const t0=Date.now();el.querySelector('.answers').innerHTML='';el.querySelector('.body').innerHTML='';el.querySelector('.check').className='check';
+  const st=el.querySelector('.status');const tick=setInterval(()=>st.innerHTML=`<span class="spin"></span>${agent==='raw'?'Writing SQL from the schema':'Resolving governed metrics'} · ${((Date.now()-t0)/1000).toFixed(0)}s`,250);
+  const r=await (await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,agent,qid:QID})})).json();
+  clearInterval(tick);render(el,r);
+}
+function run(){const q=$('#q').value.trim();if(!q)return;const hit=Object.entries(META.questions).find(([k,v])=>v===q);QID=hit?hit[0]:null;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.k===QID));
+  ask('semantic',$('#sem'),q);ask('raw',$('#raw'),q)}
+(async()=>{META=await (await fetch('/api/meta')).json();
+  for(const [k,v] of Object.entries(META.questions)){const c=document.createElement('span');c.className='chip';c.dataset.k=k;c.textContent=v;c.onclick=()=>{$('#q').value=v;run()};$('#chips').appendChild(c)}
+  $('#go').onclick=run;$('#q').addEventListener('keydown',e=>{if(e.key==='Enter')run()});
+  const p=new URLSearchParams(location.search);if(p.get('q')){$('#q').value=META.questions[p.get('q')]||p.get('q');if(p.get('auto'))run()}
+})();
+</script></body></html>

@@ -1,0 +1,98 @@
+# Halcyon Cloud governed revenue semantic layer (fictional company).
+# Finance owns these definitions. The agent may only choose metrics, dimensions,
+# filters and periods from this file; it never writes the metric math itself.
+version: 3
+owner: Finance (CFO office)
+certified: "2026-Q3 close"
+as_of: "2026-09-30"
+fiscal_calendar: {quarters_start: [01-01, 04-01, 07-01, 10-01], current_quarter: "2026-Q3"}
+
+entities:
+  account:
+    table: accounts
+    key: account_id
+  arr_snapshot:
+    description: >
+      Point-in-time ARR per account. A line counts on date D when valid_from <= D and
+      (valid_to is null or valid_to > D). Grain rule: ONE row per account. When an upgrade
+      opens a new line before the old one ends, the most recent line wins (old line superseded).
+    sql: |
+      SELECT account_id, arr_usd FROM (
+        SELECT l.account_id, l.mrr_usd * 12 AS arr_usd,
+               row_number() OVER (PARTITION BY l.account_id
+                                  ORDER BY l.valid_from DESC, l.subscription_line_id DESC) AS rn
+        FROM subscription_lines l
+        WHERE NOT l.is_trial
+          AND l.valid_from <= DATE '{date}'
+          AND (l.valid_to IS NULL OR l.valid_to > DATE '{date}')
+      ) WHERE rn = 1
+
+guardrails:            # always applied, the agent cannot remove them
+  - id: exclude_internal_accounts
+    description: Internal, sandbox and QA orgs are not customers.
+    sql: "a.account_type = 'customer'"
+  - id: exclude_trials
+    description: Trial lines carry a list price but are not revenue.
+    applies_to: [arr, nrr, logo_churn_rate]
+    rule: "is_trial = false (inside arr_snapshot)"
+
+dimensions:
+  segment: {sql: a.segment, values: [Enterprise, Mid-Market, SMB], synonyms: [tier, customer segment]}
+  region:  {sql: a.region,  values: [North America, EMEA, APAC, LATAM], synonyms: [geo, territory]}
+  plan:    {sql: a.segment, description: plan family follows segment}
+
+metrics:
+  arr:
+    label: Active ARR
+    description: Annual recurring revenue of paying customers at the end of the period.
+    synonyms: [annual recurring revenue, active arr, run rate]
+    type: snapshot
+    at: period_end
+    format: usd
+  nrr:
+    label: Net Revenue Retention
+    description: >
+      ARR at period end from accounts that were paying at period start, divided by their
+      ARR at period start. Includes expansion, contraction and churn; excludes new logos.
+    synonyms: [net dollar retention, ndr, net retention]
+    type: cohort_ratio
+    format: percent
+  logo_churn_rate:
+    label: Logo churn rate
+    description: >
+      Share of accounts paying at period start that have no paid ARR at period end.
+      Uses subscription lines, never billing_status (billing_status lags collections).
+    synonyms: [customer churn, logo churn, churn rate]
+    type: cohort_ratio
+    format: percent
+  net_revenue:
+    label: Net revenue
+    description: >
+      Invoiced revenue in the period minus credit notes and refunds (stored as positive
+      amounts). Void documents are excluded.
+    synonyms: [revenue, net billings, net invoiced revenue]
+    type: flow
+    default_period: current_quarter
+    format: usd
+
+periods:
+  "2026-Q1": ["2026-01-01", "2026-03-31"]
+  "2026-Q2": ["2026-04-01", "2026-06-30"]
+  "2026-Q3": ["2026-07-01", "2026-09-30"]
+  "2025-Q4": ["2025-10-01", "2025-12-31"]
+
+example_plans:         # reviewed examples that teach the agent how to map questions to the layer
+  - question: "How much ARR do we have in EMEA, and what was SMB net retention last quarter?"
+    plan: {metrics: [{name: arr, group_by: [], filters: {region: EMEA}}, {name: nrr, group_by: [], filters: {segment: SMB}}], period: "2026-Q2"}
+  - question: "What was Q2 net retention and active SMB ARR?"
+    plan: {metrics: [{name: nrr, group_by: [], filters: {}}, {name: arr, group_by: [], filters: {segment: SMB}}], period: "2026-Q2"}
+  - question: "Logo churn by region for Q2"
+    plan: {metrics: [{name: logo_churn_rate, group_by: [region], filters: {}}], period: "2026-Q2"}
+  - question: "Net revenue per segment in Q1 without the sandbox and QA orgs"
+    note: internal, sandbox and QA orgs are already removed by the always-on guardrail, so no filter is needed
+    plan: {metrics: [{name: net_revenue, group_by: [segment], filters: {}}], period: "2026-Q1"}
+
+verified_answers:      # the CFO office signed off these numbers at the Q3 close
+  - question: Q3 NRR and active Enterprise ARR
+    nrr_2026_q3: 0.9710
+    enterprise_arr_2026_q3: 7752000

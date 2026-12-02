@@ -192,6 +192,10 @@ Click a thumbnail to watch on YouTube. Durations are approximate.
     <td><a href="https://youtu.be/XqZBkfYnmB4"><img src="assets/readme/thumbnails/26-semantica-context-layer.jpg" alt="Video 26 thumbnail" width="100%"></a></td>
     <td><b>26 · Semantica Hands-On: Building the Context Layer for AI</b><br><sub>Track B · Semantica · Official Explorer · Ollama · ~9 min</sub><br><br>Build a context layer for a fictional maintenance shop, Bramble Airworks, with Semantica 0.7.0: 28 entities and 72 relationships, policy versions, and decision traces. Start in the official Knowledge Explorer — live counts, a graph canvas, a temporal scrubber, and causal chains for an overturned deferral and a later ground decision. Then ask the same local model one trapped question twice: plain RAG says defer, citing an expired manual and a shop memo; the context pack says ground. Everything runs locally, with no paid API keys.<br><br>📁 <a href="26-semantica-context-layer/">26-semantica-context-layer</a> · 📐 <a href="26-semantica-context-layer/diagrams/context-layer.png">Architecture diagram</a> · ▶️ <a href="https://youtu.be/XqZBkfYnmB4">Watch on YouTube</a></td>
   </tr>
+  <tr>
+    <td><a href="#"><img src="assets/readme/thumbnails/27-text-to-sql-semantic-layer.jpg" alt="Video 27 thumbnail" width="100%"></a></td>
+    <td><b>27 · Build a Text-to-SQL Agent Using a Semantic Layer (Hands-On)</b><br><sub>Track B · Text-to-SQL · Semantic layer · DuckDB · Ollama · ~10 min</sub><br><br>Put raw Text-to-SQL and a semantic-layer agent side by side on real revenue questions for a fictional SaaS company, Halcyon Cloud. Same local model, same DuckDB warehouse, every answer checked against the CFO-verified close. Raw SQL overstates Enterprise ARR by $1.18M, fails on NRR, names the wrong churn segment and counts void invoices; the governed agent only picks metrics from a YAML semantic layer and a compiler writes the SQL, so it matches the close every time and refuses an undefined metric. Everything runs locally, with no paid API keys.<br><br>📁 <a href="27-text-to-sql-semantic-layer/">27-text-to-sql-semantic-layer</a> · 📐 <a href="27-text-to-sql-semantic-layer/diagrams/text-to-sql-semantic-layer.png">Architecture diagram</a> · ▶️ Coming soon</td>
+  </tr>
 </table>
 
 <details>
@@ -223,6 +227,7 @@ Click a thumbnail to watch on YouTube. Durations are approximate.
 | 24 | P&C underwriting KPIs and ontology from Apache Ossie, hands-on: one Apache Ossie package with a semantic model and an ontology, the KPIs run by Saiku over DuckDB in the Query Editor and a dashboard, and the ontology served through Saiku's AI API and MCP to a local LLM | [24-insurance-underwriting-saiku](24-insurance-underwriting-saiku/) | [Watch](https://youtu.be/9hdJS5ZM3Es) |
 | 25 | Apache Polaris hands-on: managing Apache OSSIE semantic models in the catalog — add, list, inspect, update with entity-version, delete and re-add, with the official Polaris Console and a lesson companion UI that shows the ontology from the package beside the model | [25-retail-ossie-polaris](25-retail-ossie-polaris/) | [Watch](https://youtu.be/gvI9FAhrXS4) |
 | 26 | Semantica hands-on: building a context layer for AI with the official Explorer — entities, policy versions and decision traces for a fictional shop, then plain RAG vs a context pack on the same local model | [26-semantica-context-layer](26-semantica-context-layer/) | [Watch](https://youtu.be/XqZBkfYnmB4) |
+| 27 | Build a Text-to-SQL agent using a semantic layer, hands-on: raw Text-to-SQL vs governed metrics side by side on revenue questions (ARR, NRR, churn, net revenue), checked against the close, fully local | [27-text-to-sql-semantic-layer](27-text-to-sql-semantic-layer/) | Coming soon |
 
 </details>
 
