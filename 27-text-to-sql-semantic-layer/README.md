@@ -1,6 +1,6 @@
 # 27 — Build a Text-to-SQL Agent Using a Semantic Layer (Hands-On)
 
-> **Video:** Coming soon on [Data for AI](https://www.youtube.com/@data-4-ai)
+> **Video:** [https://youtu.be/ZVcqbNPDBH0](https://youtu.be/ZVcqbNPDBH0) on [Data for AI](https://www.youtube.com/@data-4-ai)
 
 Ask a local model *"What was our active Enterprise ARR at the end of Q3?"* and raw Text-to-SQL writes a query that runs, returns a confident number, and is **$1.18M too high**. Nothing crashes. Nothing looks wrong.
 
