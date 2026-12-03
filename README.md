@@ -204,6 +204,10 @@ Click a thumbnail to watch on YouTube. Durations are approximate.
     <td><a href="https://youtu.be/a6RTWQb3XBU"><img src="assets/readme/thumbnails/29-nvidia-auto-ontology.jpg" alt="Video 29 thumbnail" width="100%"></a></td>
     <td><b>29 · NVIDIA Auto-Ontology Hands-On: Grounding AI Agents on Enterprise Data</b><br><sub>Track B · Auto-Ontology · Text-to-SQL · Certification · Postgres · Ollama · ~10 min</sub><br><br>Run the open-source NVIDIA Auto-Ontology library against a fictional specialty coffee roaster, Copperkettle Coffee Co., and show why an AI agent needs a certified meaning before it writes SQL. An ungrounded agent answers $31,164.93 for October revenue and counts 700 'active' customers off a stale flag. After an expert certifies Net Revenue and Active Subscribers, the same agent returns $24,292.65 from 330 shipped orders, and 234 subscribers, with the SQL and the steps. Also: three documented historical mismatches (NASA Mars Climate Orbiter, the Gimli Glider, Knight Capital) and the six ontology elements. Real Auto-Ontology UI, local models.<br><br>📁 <a href="29-nvidia-auto-ontology/">29-nvidia-auto-ontology</a> · 📐 <a href="29-nvidia-auto-ontology/diagrams/architecture.png">Architecture diagram</a> · <a href="https://youtu.be/a6RTWQb3XBU">Watch on YouTube</a></td>
   </tr>
+  <tr>
+    <td><a href="30-realtime-data-ai-agents/"><img src="assets/readme/thumbnails/30-realtime-data-ai-agents.jpg" alt="Video 30 thumbnail" width="100%"></a></td>
+    <td><b>30 · Why AI Agents Need Real-Time Data, Not Yesterday's Data</b><br><sub>Track B · Kafka · Flink · Event-driven agents · Real-time decisions · ~10 min</sub><br><br>A shipment-delay event fires in Apache Kafka, Apache Flink enriches it and finds the affected orders, and an event-driven AI agent checks live inventory and recommends a mitigation plan, while a batch agent reading last night's snapshot says everything is fine. Runs locally for a fictional outdoor retailer (Kafka 4.1 KRaft, Flink 1.20 SQL, DuckDB, a local Qwen2.5 7B). Includes a verified real-world story (Southwest Airlines, December 2022) and the Gartner agentic data streaming trend.<br><br>📁 <a href="30-realtime-data-ai-agents/">30-realtime-data-ai-agents</a> · 📐 <a href="30-realtime-data-ai-agents/docs/architecture.png">Architecture diagram</a> · Coming soon</td>
+  </tr>
 </table>
 
 <details>
@@ -238,6 +242,7 @@ Click a thumbnail to watch on YouTube. Durations are approximate.
 | 27 | Build a Text-to-SQL agent using a semantic layer, hands-on: raw Text-to-SQL vs governed metrics side by side on revenue questions (ARR, NRR, churn, net revenue), checked against the close, fully local | [27-text-to-sql-semantic-layer](27-text-to-sql-semantic-layer/) | [Watch](https://youtu.be/ZVcqbNPDBH0) |
 | 28 | MCP explained, hands-on: an MCP server that exposes a DuckDB warehouse and a semantic catalog to a local AI agent, with tools, resources, bearer auth, role permissions and an audit log | [28-mcp-enterprise-data-layer](28-mcp-enterprise-data-layer/) | [Watch](https://youtu.be/aGqvXJvb6y8) |
 | 29 | NVIDIA Auto-Ontology hands-on: ground a text-to-SQL agent on a fictional coffee roaster with a certified ontology (Net Revenue $24,292.65 vs a raw $31,164.93) | [folder](29-nvidia-auto-ontology/) | [YouTube](https://youtu.be/a6RTWQb3XBU) |
+| 30 | Why AI agents need real-time data: Kafka, Flink and an event-driven agent react to a shipment delay while a batch agent reading yesterday's snapshot misses it | [folder](30-realtime-data-ai-agents/) | Coming soon |
 
 </details>
 

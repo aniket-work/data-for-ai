@@ -1,0 +1,4 @@
+flask
+duckdb
+confluent-kafka
+requests

@@ -1,0 +1,82 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Fernhollow Operations Console</title>
+<style>
+:root{--bg:#0B1120;--panel:#0F172A;--line:#1E293B;--tx:#F8FAFC;--mut:#94A3B8;--blue:#3B82F6;--amb:#F59E0B}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font:20px/1.35 Inter,system-ui,sans-serif;width:1920px;height:1080px;overflow:hidden;padding:28px 40px}
+.mono{font-family:"IBM Plex Mono",monospace}
+header{white-space:nowrap;display:flex;align-items:center;height:64px;border-bottom:1px solid var(--line);margin-bottom:20px}
+h1{font-size:30px;font-weight:600;letter-spacing:-.3px}h1 span{color:var(--mut);font-weight:400;margin-left:14px;font-size:22px}
+.sp{flex:1}.clock{color:var(--mut);margin-right:28px;font-size:22px}
+.chip{border:1px solid var(--line);color:var(--mut);padding:5px 14px;border-radius:999px;font-size:17px;margin-right:10px}
+.chip b{color:var(--blue);font-weight:600}
+button{font:600 20px Inter;border-radius:10px;padding:12px 24px;cursor:pointer;border:1px solid var(--blue);background:var(--blue);color:#fff}
+button.ghost{background:transparent;color:var(--mut);border-color:var(--line);margin-left:12px}
+button.amb{background:transparent;color:var(--amb);border-color:var(--amb);font-size:17px;padding:8px 18px}
+button:disabled{opacity:.45;cursor:default}
+main{display:grid;grid-template-columns:520px 1fr 1fr;gap:20px;height:910px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;overflow:hidden}
+.ph{font-size:15px;letter-spacing:1.6px;text-transform:uppercase;color:var(--mut);margin-bottom:6px;font-weight:600}
+.pt{font-size:25px;font-weight:600;margin-bottom:12px}
+.col{display:flex;flex-direction:column;gap:20px;min-height:0}
+#stream{flex:1;overflow:hidden;font-size:15.5px;display:flex;flex-direction:column;justify-content:flex-end}
+.ev{display:flex;gap:10px;padding:3px 0;white-space:nowrap}.ev .tp{color:var(--blue);width:150px;flex:none}.ev .tp.amb{color:var(--amb)}.ev .x{color:var(--tx);overflow:hidden;text-overflow:ellipsis}
+.job{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:9px 0;font-size:17px}.job:first-of-type{border-top:0}.job .s{color:var(--blue)}
+.alert{border:1px solid var(--amb);border-radius:10px;padding:12px 16px;margin-top:12px;color:var(--tx);font-size:17px;display:none}.alert b{color:var(--amb)}
+.agent.live{border-color:var(--blue)}.agent.batch{border-color:var(--line)}
+.ag-h{display:flex;justify-content:space-between;align-items:flex-start}
+.tag{font-size:15px;padding:4px 12px;border-radius:999px;border:1px solid;white-space:nowrap}.tag.b{color:var(--blue);border-color:var(--blue)}.tag.a{color:var(--amb);border-color:var(--amb)}
+.steps{flex:1;overflow:hidden;display:flex;flex-direction:column;gap:9px;margin-top:6px}
+.st{border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-size:16.5px;color:var(--mut)}
+.st .tool{color:var(--tx);font-family:"IBM Plex Mono";font-size:16px;margin-bottom:2px}.st .tool i{color:var(--mut);font-style:normal}
+.live .st .tool b{color:var(--blue);font-weight:500}.batch .st .tool b{color:var(--amb);font-weight:500}
+.rec{border-top:1px solid var(--line);margin-top:10px;padding-top:12px;font-size:18px}
+.rec .hl{font-weight:600;font-size:21px;margin-bottom:6px}.live .rec .hl{color:var(--blue)}.batch .rec .hl{color:var(--amb)}.rec li{margin-left:20px;margin-bottom:3px}
+.idle{color:var(--mut);font-size:18px;margin:auto 0;text-align:center}
+.think{color:var(--mut);font-size:17px;margin-top:6px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:6px}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:8px 14px}.kpi .l{color:var(--mut);font-size:14px;letter-spacing:1px;text-transform:uppercase}.kpi .v{font-size:30px;font-weight:600}
+.v.b{color:var(--blue)}.v.a{color:var(--amb)}
+@keyframes bl{50%{opacity:.35}}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--blue);margin-right:8px;animation:bl 1.2s infinite}
+</style></head><body>
+<header><h1>Fernhollow Operations Console</h1><div class="sp"></div>
+<div class="clock" id="clock"></div><div class="chip">Kafka <b id="kchip">KRaft</b></div><div class="chip">Flink <b id="fchip">0 jobs</b></div><div class="chip">Local LLM <b>Qwen2.5 7B</b></div>
+<button id="fire" onclick="fire()">Fire shipment delay</button><button class="ghost" onclick="reset()">Reset</button></header>
+<main>
+<div class="col">
+ <div class="panel" style="flex:1.25"><div class="ph">Apache Kafka</div><div class="pt">Live event stream</div><div id="stream" class="mono"></div></div>
+ <div class="panel" style="flex:.85"><div class="ph">Apache Flink</div><div class="pt">Streaming jobs</div><div id="jobs"></div><div class="alert" id="alert"></div></div>
+</div>
+<div class="panel agent batch" id="p_batch">
+ <div class="ag-h"><div><div class="ph">Batch agent</div><div class="pt">Reads yesterday's data</div></div><span class="tag a">snapshot 02:00 · 8 h old</span></div>
+ <div class="kpis"><div class="kpi"><div class="l">Reno on hand</div><div class="v a" id="b_rno">40</div></div><div class="kpi"><div class="l">Inbound ETA</div><div class="v a">Dec 03</div></div></div>
+ <div class="steps" id="s_batch"><div class="idle">Scheduled batch run. Waiting.</div></div>
+ <div style="margin-top:8px"><button class="amb" id="bbtn" onclick="batch()">Run batch agent</button></div>
+</div>
+<div class="panel agent live" id="p_live">
+ <div class="ag-h"><div><div class="ph">Event-driven agent</div><div class="pt">Reads the live stream</div></div><span class="tag b">live state</span></div>
+ <div class="kpis"><div class="kpi"><div class="l">Reno on hand</div><div class="v b" id="l_rno">14</div></div><div class="kpi"><div class="l">At-risk orders</div><div class="v b" id="l_risk">0</div></div></div>
+ <div class="steps" id="s_live"><div class="idle">Waiting for a Kafka event to wake it up.</div></div>
+</div>
+</main>
+<script>
+let since=0,busy=false;const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const AMB=['shipment_events','delay_alerts'];
+async function fire(){await fetch('/api/fire',{method:'POST'});}
+async function batch(){await fetch('/api/batch',{method:'POST'});}
+async function reset(){await fetch('/api/reset',{method:'POST'});since=0;['batch','live'].forEach(a=>$('s_'+a).innerHTML='<div class="idle">'+(a=='live'?'Waiting for a Kafka event to wake it up.':'Scheduled batch run. Waiting.')+'</div>');$('stream').innerHTML='';$('alert').style.display='none';$('l_risk').textContent='0';}
+function stepHtml(e){return `<div class="st"><div class="tool"><b>${esc(e.tool)}</b><i>(${esc(e.args)})</i></div>${e.lines.map(l=>'<div>'+esc(l)+'</div>').join('')}</div>`}
+function recHtml(t){const L=t.split('\n').map(s=>s.trim()).filter(Boolean);const hl=(L.find(l=>l.startsWith('HEADLINE'))||'').replace(/^HEADLINE:\s*/,'');const bl=L.filter(l=>l.startsWith('-')).map(l=>'<li>'+esc(l.replace(/^-\s*/,''))+'</li>').join('');return `<div class="rec"><div class="hl">${esc(hl||t)}</div><ul>${bl}</ul></div>`}
+function onEvent(e){
+ if(e.type==='kafka'){const d=document.createElement('div');d.className='ev';d.innerHTML=`<span class="tp ${AMB.includes(e.topic)?'amb':''}">${e.topic}</span><span class="x">${esc(e.text)}</span>`;const s=$('stream');s.appendChild(d);while(s.children.length>17)s.removeChild(s.firstChild);
+  if(e.topic==='delay_alerts'){const a=$('alert');a.style.display='block';a.innerHTML='<b>Flink enriched delay</b>&nbsp; '+esc(e.text);}}
+ else if(e.type==='agent_start'){const s=$('s_'+e.agent);s.innerHTML='';s.dataset.n='';const t=document.createElement('div');t.className='think';t.innerHTML='<span class="dot"></span>Woken by '+esc(e.trigger);s.appendChild(t);}
+ else if(e.type==='step'){const s=$('s_'+e.agent);s.querySelectorAll('.think,.rec').forEach(x=>x.remove());s.insertAdjacentHTML('beforeend',stepHtml(e));}
+ else if(e.type==='agent_thinking'){const s=$('s_'+e.agent);s.insertAdjacentHTML('beforeend','<div class="think"><span class="dot"></span>Local LLM writing the recommendation...</div>');}
+ else if(e.type==='agent_done'){const s=$('s_'+e.agent);s.querySelectorAll('.think').forEach(x=>x.remove());s.insertAdjacentHTML('beforeend',recHtml(e.text));}
+}
+async function poll(){if(busy)return;busy=true;try{const r=await (await fetch('/api/events?since='+since)).json();r.events.forEach(onEvent);if(r.events.length)since=r.events[r.events.length-1].seq;
+ $('clock').textContent=r.sim;$('fchip').textContent=r.jobs.length+' jobs';$('l_rno').textContent=r.live_inv.RNO??'';$('b_rno').textContent=r.snap_inv.RNO??'';$('l_risk').textContent=r.at_risk.orders;
+ $('jobs').innerHTML=r.jobs.map(j=>`<div class="job"><span class="mono">${esc(j.name)}</span><span class="s">${j.state}</span></div>`).join('');$('bbtn').disabled=r.running.batch;}catch(e){}busy=false}
+setInterval(poll,350);poll();
+</script></body></html>
