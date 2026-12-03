@@ -1,6 +1,6 @@
 # Lesson 30: Why AI Agents Need Real-Time Data, Not Yesterday's Data
 
-> **Video:** Coming soon on [Data for AI](https://www.youtube.com/@data-4-ai)
+> **Video:** [https://youtu.be/yJxrknO2J8A](https://youtu.be/yJxrknO2J8A) on [Data for AI](https://www.youtube.com/@data-4-ai)
 
 Hands-on demo for the Data for AI video of the same name. A fictional outdoor-gear retailer, Fernhollow Outdoor Gear, gets a **shipment-delay event**. A streaming pipeline enriches it, an **event-driven agent** wakes up, checks **live inventory**, finds the **affected orders** and recommends a **mitigation plan**. A **batch agent** that reads last night's snapshot misses the delay completely.
 
