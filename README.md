@@ -200,6 +200,10 @@ Click a thumbnail to watch on YouTube. Durations are approximate.
     <td><a href="https://youtu.be/aGqvXJvb6y8"><img src="assets/readme/thumbnails/28-mcp-enterprise-data-layer.jpg" alt="Video 28 thumbnail" width="100%"></a></td>
     <td><b>28 · MCP Explained: How AI Agents Connect to Enterprise Data</b><br><sub>Track B · MCP · AI agents · Auth and permissions · DuckDB · Ollama · ~10 min</sub><br><br>Build a real MCP server for a fictional renewable energy operator, Tidewind Renewables, that exposes a DuckDB warehouse and a governed semantic catalog to a local AI agent. The agent discovers tools and resources, reads the metric catalog and calls governed metrics over Streamable HTTP; role-scoped bearer credentials, least-privilege checks and an audit log decide what each role may see. Same question, two roles: the analyst is denied, the ops lead is allowed; PII and writes are blocked for everyone. Also: MCP vs REST APIs vs data connectors vs agent-to-agent protocols. Everything runs locally, with no paid APIs.<br><br>📁 <a href="28-mcp-enterprise-data-layer/">28-mcp-enterprise-data-layer</a> · 📐 <a href="28-mcp-enterprise-data-layer/diagrams/mcp-enterprise-data-layer.png">Architecture diagram</a> · ▶️ <a href="https://youtu.be/aGqvXJvb6y8">Watch on YouTube</a></td>
   </tr>
+  <tr>
+    <td><a href="29-nvidia-auto-ontology/"><img src="assets/readme/thumbnails/29-nvidia-auto-ontology.jpg" alt="Video 29 thumbnail" width="100%"></a></td>
+    <td><b>29 · NVIDIA Auto-Ontology Hands-On: Grounding AI Agents on Enterprise Data</b><br><sub>Track B · Auto-Ontology · Text-to-SQL · Certification · Postgres · Ollama · ~10 min</sub><br><br>Run the open-source NVIDIA Auto-Ontology library against a fictional specialty coffee roaster, Copperkettle Coffee Co., and show why an AI agent needs a certified meaning before it writes SQL. An ungrounded agent answers $31,164.93 for October revenue and counts 700 'active' customers off a stale flag. After an expert certifies Net Revenue and Active Subscribers, the same agent returns $24,292.65 from 330 shipped orders, and 234 subscribers, with the SQL and the steps. Also: three documented historical mismatches (NASA Mars Climate Orbiter, the Gimli Glider, Knight Capital) and the six ontology elements. Real Auto-Ontology UI, local models.<br><br>📁 <a href="29-nvidia-auto-ontology/">29-nvidia-auto-ontology</a> · 📐 <a href="29-nvidia-auto-ontology/diagrams/architecture.png">Architecture diagram</a> · Coming soon</td>
+  </tr>
 </table>
 
 <details>
@@ -233,6 +237,7 @@ Click a thumbnail to watch on YouTube. Durations are approximate.
 | 26 | Semantica hands-on: building a context layer for AI with the official Explorer — entities, policy versions and decision traces for a fictional shop, then plain RAG vs a context pack on the same local model | [26-semantica-context-layer](26-semantica-context-layer/) | [Watch](https://youtu.be/XqZBkfYnmB4) |
 | 27 | Build a Text-to-SQL agent using a semantic layer, hands-on: raw Text-to-SQL vs governed metrics side by side on revenue questions (ARR, NRR, churn, net revenue), checked against the close, fully local | [27-text-to-sql-semantic-layer](27-text-to-sql-semantic-layer/) | [Watch](https://youtu.be/ZVcqbNPDBH0) |
 | 28 | MCP explained, hands-on: an MCP server that exposes a DuckDB warehouse and a semantic catalog to a local AI agent, with tools, resources, bearer auth, role permissions and an audit log | [28-mcp-enterprise-data-layer](28-mcp-enterprise-data-layer/) | [Watch](https://youtu.be/aGqvXJvb6y8) |
+| 29 | NVIDIA Auto-Ontology hands-on: ground a text-to-SQL agent on a fictional coffee roaster with a certified ontology (Net Revenue $24,292.65 vs a raw $31,164.93) | [folder](29-nvidia-auto-ontology/) | Coming soon |
 
 </details>
 
