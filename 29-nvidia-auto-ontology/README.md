@@ -1,6 +1,6 @@
 # NVIDIA Auto-Ontology Hands-On: Grounding AI Agents on Enterprise Data
 
-> **Video:** Coming soon on [Data for AI](https://www.youtube.com/@data-4-ai)
+> **Video:** [https://youtu.be/a6RTWQb3XBU](https://youtu.be/a6RTWQb3XBU) on [Data for AI](https://www.youtube.com/@data-4-ai)
 >
 > Lesson 29. Open-source library: [NVIDIA/auto-ontology](https://github.com/NVIDIA/auto-ontology). Fictional domain: Copperkettle Coffee Co., a specialty coffee roaster.
 
