@@ -1,0 +1,8 @@
+# Lesson-side binding for the Ossie compiler (not part of the Ossie spec).
+sources:
+  finance: { engine: duckdb, system: finance-ledger (DuckDB) }
+  oms: { engine: sqlite, system: order-management (its own database, read-only) }
+metrics:
+  net_revenue: { time_field: invoices.recognized_date }
+  sales_bookings: { time_field: orders.order_date }
+  gross_invoiced_amount: { time_field: invoices.invoice_date }

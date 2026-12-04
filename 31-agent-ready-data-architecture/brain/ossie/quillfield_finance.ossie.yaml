@@ -1,0 +1,150 @@
+# Apache Ossie (incubating) semantic model for Quillfield Medical Supply (fictional).
+# Spec: apache/ossie core-spec 0.3.0.dev0 (unreleased draft). Validated with the upstream validation/validate.py.
+version: "0.3.0.dev0"
+name: quillfield_finance
+description: >
+  Formal business definitions for Quillfield Medical Supply. Two teams use the word "revenue" for two different numbers;
+  this model defines both, names them differently, and states which one is certified.
+ai_context:
+  instructions: >
+    "Revenue" without qualification means net_revenue (certified by Finance Controllership).
+    sales_bookings is Sales' booking value and must always be labelled as bookings.
+    Never use gross_invoiced_amount as revenue: it includes tax, freight, void invoices and intercompany shipments.
+  synonyms: [revenue, recognized revenue, net sales]
+
+datasets:
+  - name: invoices
+    description: Finance ledger invoices with credits applied (one row per invoice). Lives in the finance ledger.
+    source: finance.ledger.invoice_net
+    primary_key: [invoice_id]
+    fields:
+      - name: invoice_id
+        expression: { sql: invoice_id }
+        datatype: String
+      - name: customer_id
+        expression: { sql: customer_id }
+        datatype: String
+      - name: recognized_date
+        description: Delivery confirmation date. Revenue is recognized on this date (policy REV-01 section 1.1).
+        expression: { sql: delivered_date }
+        datatype: Date
+        dimension: { is_time: true }
+      - name: invoice_date
+        description: Date the invoice was issued. Not the recognition date.
+        expression: { sql: invoice_date }
+        datatype: Date
+        dimension: { is_time: true }
+      - name: product_amount
+        description: Goods value, excluding tax and freight.
+        expression: { sql: product_amount }
+        datatype: Decimal
+      - name: credited_amount
+        description: Sum of credit memos issued against the invoice.
+        expression: { sql: credited_amount }
+        datatype: Decimal
+      - name: gross_total
+        description: Legacy column named revenue in the ledger. Goods plus freight plus tax. Not revenue.
+        expression: { sql: revenue }
+        datatype: Decimal
+        ai_context: { synonyms: [revenue column, invoice total] }
+      - name: status
+        expression: { sql: status }
+        datatype: String
+      - name: is_intercompany
+        expression: { sql: is_intercompany }
+        datatype: Boolean
+
+  - name: orders
+    description: Sales orders in the order management system. Lives in the order system, queried where it lives.
+    source: oms.main.orders
+    primary_key: [order_id]
+    fields:
+      - name: order_id
+        expression: { sql: order_id }
+        datatype: String
+      - name: customer_id
+        expression: { sql: customer_id }
+        datatype: String
+      - name: order_date
+        description: Booking date.
+        expression: { sql: order_date }
+        datatype: Date
+        dimension: { is_time: true }
+      - name: status
+        expression: { sql: status }
+        datatype: String
+      - name: order_total
+        description: Goods plus freight, excluding tax.
+        expression: { sql: order_total }
+        datatype: Decimal
+      - name: region
+        expression: { sql: region }
+        datatype: String
+
+  - name: customers
+    description: Customer master in the order management system.
+    source: oms.main.customers
+    primary_key: [customer_id]
+    fields:
+      - name: customer_id
+        expression: { sql: customer_id }
+        datatype: String
+      - name: name
+        expression: { sql: name }
+        datatype: String
+      - name: region
+        expression: { sql: region }
+        datatype: String
+
+relationships:
+  - name: invoice_customer
+    from: invoices
+    to: customers
+    from_columns: [customer_id]
+    to_columns: [customer_id]
+    cardinality: ManyToOne
+  - name: order_customer
+    from: orders
+    to: customers
+    from_columns: [customer_id]
+    to_columns: [customer_id]
+    cardinality: ManyToOne
+
+metrics:
+  - name: net_revenue
+    display_name: Net revenue (certified)
+    description: >
+      Finance's recognized revenue. Goods value of posted, delivered, external invoices, net of credit memos.
+      Excludes sales tax, freight, void invoices and intercompany shipments. Time dimension: invoices.recognized_date.
+    expression:
+      sql: >-
+        SUM(invoices.product_amount - invoices.credited_amount)
+        FILTER (WHERE invoices.status = 'posted' AND invoices.is_intercompany = FALSE AND invoices.recognized_date IS NOT NULL)
+    datatype: Decimal
+    ai_context:
+      instructions: Certified by Finance Controllership. Filter periods on invoices.recognized_date.
+      synonyms: [revenue, recognized revenue, net sales]
+    extended_metadata: { desired_direction: higher_is_better, group_labels: [Finance] }
+
+  - name: sales_bookings
+    display_name: Sales bookings
+    description: >
+      Sales' view of revenue. Value of non-cancelled orders on their booking date, including freight and orders not yet shipped.
+      Used for quota tracking, not for financial reporting. Time dimension: orders.order_date.
+    expression:
+      sql: SUM(orders.order_total) FILTER (WHERE orders.status <> 'cancelled')
+    datatype: Decimal
+    ai_context:
+      instructions: Always label this number as bookings, never as revenue. Filter periods on orders.order_date.
+      synonyms: [bookings, booked revenue, sales revenue]
+    extended_metadata: { desired_direction: higher_is_better, group_labels: [Sales] }
+
+  - name: gross_invoiced_amount
+    display_name: Gross invoiced amount (not revenue)
+    description: >
+      Sum of the ledger's legacy revenue column. Includes tax, freight, void invoices and intercompany shipments.
+      Exists so the difference is explicit. Time dimension: invoices.invoice_date.
+    expression:
+      sql: SUM(invoices.gross_total)
+    datatype: Decimal
+    extended_metadata: { group_labels: [Finance] }

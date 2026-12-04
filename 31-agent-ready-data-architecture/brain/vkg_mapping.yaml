@@ -1,0 +1,28 @@
+# VKG-style virtual mapping: business classes -> where their rows live. Nothing is copied into the graph;
+# instances resolve against the live sources at query time. (A full VKG engine such as Ontop does this with
+# R2RML mappings and SPARQL; this lesson keeps a small Python version.)
+classes:
+  Customer:
+    source: order-management
+    access: api
+    endpoint: /customers/{customer_id}
+    key: customer_id
+    knowledge_card: datasets/oms-customers
+  Order:
+    source: order-management
+    access: api
+    endpoint: /orders?customer_id={customer_id}
+    link: { customer_id: Customer }
+    knowledge_card: datasets/oms-orders
+  Invoice:
+    source: finance-ledger
+    access: sql
+    query: SELECT count(*) FROM ledger.invoices WHERE customer_id = ? AND status = 'posted'
+    link: { customer_id: Customer }
+    knowledge_card: datasets/finance-invoices
+  CustomerTerms:
+    source: finance-ledger
+    access: sql
+    query: SELECT customer_id, credit_limit, contract_margin_pct, payment_terms FROM ledger.customer_terms WHERE customer_id = ?
+    link: { customer_id: Customer }
+    knowledge_card: datasets/finance-customer-terms

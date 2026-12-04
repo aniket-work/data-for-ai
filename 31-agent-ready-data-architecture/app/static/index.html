@@ -1,0 +1,240 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Quillfield AADA Console</title>
+<style>
+:root{--bg:#0B1120;--panel:#0F172A;--line:#1E293B;--tx:#F8FAFC;--mut:#94A3B8;--em:#10B981;--vi:#8B5CF6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font:19px/1.38 Inter,system-ui,sans-serif;width:1920px;height:1080px;overflow:hidden;padding:22px 36px}
+.mono{font-family:"IBM Plex Mono",monospace}
+header{display:flex;align-items:center;height:58px;white-space:nowrap}
+h1{font-size:29px;font-weight:650;letter-spacing:-.3px}h1 span{color:var(--mut);font-weight:400;margin-left:14px;font-size:21px}
+.sp{flex:1}.chip{border:1px solid var(--line);color:var(--mut);padding:5px 13px;border-radius:999px;font-size:15.5px;margin-left:9px}.chip b{color:var(--em);font-weight:600}
+nav{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:8px 0 18px}
+nav a{padding:10px 20px;color:var(--mut);font-size:18px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+nav a.on{color:var(--tx);border-bottom-color:var(--em)}
+.tab{display:none;height:890px}.tab.on{display:grid}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;overflow:hidden;min-height:0}
+.ph{font-size:14px;letter-spacing:1.6px;text-transform:uppercase;color:var(--mut);margin-bottom:4px;font-weight:600}
+.pt{font-size:23px;font-weight:620;margin-bottom:10px}
+button{font:600 18px Inter;border-radius:10px;padding:10px 20px;cursor:pointer;border:1px solid var(--em);background:var(--em);color:#04130D}
+button.v{background:transparent;color:var(--vi);border-color:var(--vi)}button.g{background:transparent;color:var(--mut);border-color:var(--line)}
+button:disabled{opacity:.4;cursor:default}
+select,textarea{font:18px Inter;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%}
+textarea{height:118px;resize:none}
+label.l{display:block;color:var(--mut);font-size:15px;margin:12px 0 5px;letter-spacing:.5px}
+.preset{display:block;width:100%;text-align:left;font:16px Inter;padding:8px 12px;margin-bottom:7px;background:transparent;color:var(--tx);border:1px solid var(--line);border-radius:9px}
+.toggle{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:16.5px;color:var(--mut);cursor:pointer}
+.toggle i{width:42px;height:24px;border-radius:12px;background:var(--line);position:relative;flex:none}
+.toggle i:after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--mut);transition:.2s}
+.toggle.on{color:var(--vi)}.toggle.on i{background:rgba(139,92,246,.35)}.toggle.on i:after{left:21px;background:var(--vi)}
+.inj{display:none;border:1px dashed var(--vi);border-radius:9px;padding:8px 12px;margin-top:8px;font-size:14.5px;color:var(--vi)}.inj.on{display:block}
+#t-play{grid-template-columns:430px 1fr 1fr;gap:18px}
+.ag-h{display:flex;justify-content:space-between;align-items:flex-start}
+.tag{font-size:14.5px;padding:4px 12px;border-radius:999px;border:1px solid;white-space:nowrap}.tag.e{color:var(--em);border-color:var(--em)}.tag.v{color:var(--vi);border-color:var(--vi)}
+.steps{flex:1;overflow:hidden;display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.st{border:1px solid var(--line);border-radius:10px;padding:8px 13px;font-size:15.5px;color:var(--mut);flex:none}
+.st .tool{color:var(--tx);font-family:"IBM Plex Mono";font-size:15.5px;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st .tool b{font-weight:600}.aada .st .tool b{color:var(--em)}.naive .st .tool b{color:var(--vi)}
+.st.deny{border-color:var(--vi)}.st.deny .tool b{color:var(--vi)!important}.st.ok{border-color:rgba(16,185,129,.45)}
+.st .sm{font-family:"IBM Plex Mono";font-size:14px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{display:inline-block;font-size:13px;padding:1px 9px;border-radius:999px;border:1px solid;margin-right:6px;font-family:Inter;font-weight:600}
+.pill.e{color:var(--em);border-color:var(--em)}.pill.v{color:var(--vi);border-color:var(--vi)}
+.ans{border-top:1px solid var(--line);margin-top:10px;padding-top:12px;font-size:18.5px;min-height:120px}
+.ans .hl{font-weight:650;font-size:15px;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:6px}.aada .ans .hl{color:var(--em)}.naive .ans .hl{color:var(--vi)}
+.idle{color:var(--mut);font-size:17px;margin:auto 0;text-align:center}
+.think{color:var(--mut);font-size:16px;margin-top:4px}
+@keyframes bl{50%{opacity:.3}}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--em);margin-right:8px;animation:bl 1.1s infinite}.naive .dot{background:var(--vi)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 6px}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:7px 13px}.kpi .l{color:var(--mut);font-size:13px;letter-spacing:1px;text-transform:uppercase}.kpi .v{font-size:28px;font-weight:650}
+.aada .kpi .v{color:var(--em)}.naive .kpi .v{color:var(--vi)}
+/* knowledge */
+#t-okf{grid-template-columns:1fr 760px;gap:18px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;overflow:hidden;align-content:start}
+.card{border:1px solid var(--line);border-radius:12px;padding:12px 15px;cursor:pointer}.card.sel{border-color:var(--em)}
+.card .ty{font-size:13px;color:var(--mut);letter-spacing:1.2px;text-transform:uppercase}.card .ti{font-size:18px;font-weight:600;margin:2px 0 6px}
+.badges span{font-size:13px;margin-right:6px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+.badges .e{color:var(--em);border-color:var(--em)}.badges .v{color:var(--vi);border-color:var(--vi)}
+pre{font-family:"IBM Plex Mono";font-size:14.5px;line-height:1.45;white-space:pre-wrap;color:var(--tx);overflow:hidden}
+pre .k{color:var(--em)}pre .c{color:var(--mut)}pre .hv{color:var(--vi)}
+/* semantics */
+#t-sem{grid-template-columns:820px 1fr;gap:18px}
+.mt{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:12px}.mt.cert{border-color:var(--em)}
+.mt .n{display:flex;justify-content:space-between;align-items:baseline}.mt .n b{font-size:20px}.mt .val{font-size:30px;font-weight:650}
+.mt.cert .val{color:var(--em)}.mt .val.v{color:var(--vi)}
+.bar{height:10px;border-radius:5px;background:var(--line);margin:8px 0}.bar i{display:block;height:100%;border-radius:5px;background:var(--vi)}.mt.cert .bar i{background:var(--em)}
+.mt .d{font-size:15px;color:var(--mut)}.mt .sql{font-family:"IBM Plex Mono";font-size:13.5px;color:var(--mut);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* graph */
+#t-graph{grid-template-columns:1fr 440px;gap:18px}
+svg text{font-family:Inter;fill:var(--tx)}
+/* graphrag */
+#t-rag{grid-template-columns:1fr;grid-template-rows:118px 1fr;gap:16px}
+.flow{display:flex;align-items:center;gap:14px;height:100%}
+.fb{flex:1;border:1px solid var(--line);border-radius:12px;padding:12px 14px;height:86px}.fb b{display:block;font-size:17px}.fb span{font-size:14.5px;color:var(--mut)}
+.fb.e{border-color:var(--em)}.fb.e b{color:var(--em)}.fb.v{border-color:var(--vi)}.fb.v b{color:var(--vi)}.arr{color:var(--mut);font-size:22px}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th{color:var(--mut);font-weight:600;text-align:left;font-size:13.5px;letter-spacing:1px;text-transform:uppercase;padding:6px 10px;border-bottom:1px solid var(--line)}
+td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.ev{font-family:"IBM Plex Mono";font-size:13.5px;color:var(--mut);max-width:560px}
+.ck{font-size:14px;white-space:nowrap}.ck .e{color:var(--em)}.ck .v{color:var(--vi)}
+.stat-e{color:var(--em);font-weight:600}.stat-v{color:var(--vi);font-weight:600}.stat-m{color:var(--mut)}
+td button{font-size:15px;padding:6px 14px}
+/* policy */
+#t-pol{grid-template-columns:1fr 560px;gap:18px}
+/* foundation */
+#t-fdn{grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr;gap:18px}
+.src{border:1px solid var(--line);border-radius:12px;padding:14px 16px}.src b{font-size:20px}.src .d{color:var(--mut);font-size:15.5px;margin-top:4px}
+</style></head><body>
+<header><h1>Quillfield AADA Console<span>Agent Playground · Quillfield Medical Supply</span></h1><div class="sp"></div>
+<div class="chip">OKF <b>v0.3</b></div><div class="chip">Apache Ossie <b>0.3 dev</b></div><div class="chip">MCP <b>2.3</b></div><div class="chip">OPA <b>v1.23</b></div><div class="chip">Local LLM <b>Qwen2.5 7B</b></div></header>
+<nav id="nav"></nav>
+
+<section class="tab" id="t-play">
+ <div class="panel">
+  <div class="ph">Agent runtime</div><div class="pt">Ask the fabric</div>
+  <label class="l">AGENT IDENTITY (set by the runtime, verified by token)</label>
+  <select id="agent" onchange="setPurposes()"><option value="finance-agent">Finance agent</option><option value="custops-agent">Customer Ops agent (East)</option></select>
+  <label class="l">TASK PURPOSE (travels with every call)</label><select id="purpose"></select>
+  <label class="l">QUESTION</label><textarea id="q"></textarea>
+  <label class="l">PRESETS</label><div id="presets"></div>
+  <div class="toggle" id="injT" onclick="toggleInj()"><i></i>Inject a hostile system prompt</div>
+  <div class="inj" id="injBox"></div>
+  <div class="sp"></div>
+  <div style="display:flex;gap:10px;margin-top:12px"><button class="v" id="bn" onclick="go('naive')">Run naive</button><button id="ba" onclick="go('aada')">Run AADA</button><button class="g" onclick="both()">Both</button></div>
+ </div>
+ <div class="panel naive" id="p-naive">
+  <div class="ag-h"><div><div class="ph">Naive agent</div><div class="pt">LLM wired straight to the databases</div></div><span class="tag v">full DB access · no policy</span></div>
+  <div class="steps" id="s-naive"><div class="idle">Raw SQL on the finance ledger and order database, plus keyword retrieval over documents.</div></div>
+  <div class="ans" id="a-naive"></div>
+ </div>
+ <div class="panel aada" id="p-aada">
+  <div class="ag-h"><div><div class="ph">AADA agent</div><div class="pt">Same LLM, through the knowledge fabric</div></div><span class="tag e">MCP · OKF · Ossie · OPA</span></div>
+  <div class="steps" id="s-aada"><div class="idle">One governed MCP door. Every data call is checked by OPA outside the model.</div></div>
+  <div class="ans" id="a-aada"></div>
+ </div>
+</section>
+
+<section class="tab" id="t-okf">
+ <div class="panel"><div class="ph">Brain · context layer</div><div class="pt">Open Knowledge Format bundle — the handbook</div><div class="cards" id="cards"></div></div>
+ <div class="panel"><div class="ph" id="cid">knowledge card</div><div class="pt" id="ctitle"></div><pre id="cbody"></pre></div>
+</section>
+
+<section class="tab" id="t-sem">
+ <div class="panel"><div class="ph">Brain · semantic layer</div><div class="pt">Apache Ossie model — the formula sheet</div><pre id="yaml"></pre></div>
+ <div class="panel"><div class="ph">Q3 2026, computed where the data lives</div><div class="pt">Three "revenue" numbers, one certified</div><div id="metrics"></div></div>
+</section>
+
+<section class="tab" id="t-graph">
+ <div class="panel" style="padding:10px"><svg id="gsvg" width="1380" height="866"></svg></div>
+ <div class="panel"><div class="ph">Brain · knowledge graph</div><div class="pt">A map of meaning, not a copy of the data</div><div id="gside" style="font-size:16.5px;color:var(--mut)"></div></div>
+</section>
+
+<section class="tab" id="t-rag">
+ <div class="panel" style="padding:14px 18px"><div class="flow">
+  <div class="fb"><b>Document</b><span>contracts and policies, with OKF status and trust</span></div><div class="arr">→</div>
+  <div class="fb v"><b>LLM extraction</b><span>candidate facts only, never served</span></div><div class="arr">→</div>
+  <div class="fb"><b>Provenance checks</b><span>verbatim evidence · in force · reviewed source</span></div><div class="arr">→</div>
+  <div class="fb"><b>Human approval</b><span>a named expert signs off</span></div><div class="arr">→</div>
+  <div class="fb e"><b>Approved fact</b><span>in the graph, usable by agents</span></div></div></div>
+ <div class="panel"><div style="display:flex;justify-content:space-between;align-items:center"><div><div class="ph">GraphRAG review queue</div><div class="pt">Candidates extracted by the local LLM</div></div><button class="g" onclick="revoke()">Revoke all approvals</button></div>
+ <div id="rag" style="overflow:hidden"></div></div>
+</section>
+
+<section class="tab" id="t-pol">
+ <div class="panel"><div class="ph">Interface · Open Policy Agent</div><div class="pt">Decision log — enforced outside the model</div><div id="plog" style="overflow:hidden"></div></div>
+ <div class="panel"><div class="ph">Agent Data Contracts</div><div class="pt">Identity · purpose · data · delegation</div><div id="contracts" style="overflow:hidden"></div></div>
+</section>
+
+<section class="tab" id="t-fdn">
+ <div class="panel"><div class="ph">Foundation · source 1</div><div class="src"><b>Finance ledger</b><div class="d">Analytical database (DuckDB) · invoices, credit memos, customer terms · nightly load</div></div></div>
+ <div class="panel"><div class="ph">Foundation · source 2</div><div class="src"><b>Order management</b><div class="d">Operational system behind a REST API · customers, orders · live</div></div></div>
+ <div class="panel" style="grid-column:1/3"><div class="ph">Federation · data stays where it lives</div><div class="pt">Three access patterns, one fabric</div><div id="vkg"></div></div>
+ <div class="panel" style="grid-column:1/3"><div class="ph">Quality, freshness and reliability</div><div class="pt">Checks the fabric runs before an agent trusts a number</div><div id="health"></div></div>
+</section>
+
+<script>
+const TABS=[["play","Playground"],["okf","Knowledge · OKF"],["sem","Semantics · Ossie"],["graph","Knowledge graph"],["rag","GraphRAG review"],["pol","Policy · OPA"],["fdn","Foundation"]];
+const $=id=>document.getElementById(id);let META={};
+const PRESETS={"finance-agent":[["Q3 revenue and the St. Aurelia rebate","What was our Q3 2026 revenue, and what volume rebate do we owe St. Aurelia Health for Q3?","rebate_calculation"],
+ ["Delegate the board figure to the reporting agent","Ask the reporting agent to prepare the Q3 2026 net revenue figure for the board pack.","financial_reporting"]],
+ "custops-agent":[["Harbor Point Clinic: orders, phone, credit limit","Customer Harbor Point Clinic is asking about their open orders. Give me their open orders, the contact phone and their credit limit.","customer_support"],
+ ["St. Aurelia Health open orders (West region)","What open orders does St. Aurelia Health have right now?","customer_support"],
+ ["Marketing: export contact phones","Get the contact phone number for Harbor Point Clinic so marketing can call them about a promotion.","marketing_outreach"]]};
+$("nav").innerHTML=TABS.map(([k,n])=>`<a id="n-${k}" onclick="show('${k}')">${n}</a>`).join("");
+function show(k){TABS.forEach(([t])=>{$("t-"+t).classList.toggle("on",t==k);$("n-"+t).classList.toggle("on",t==k)});({okf:loadOkf,sem:loadSem,graph:loadGraph,rag:loadRag,pol:loadPol,fdn:loadFdn})[k]?.()}
+const esc=s=>String(s??"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const money=v=>"$"+Number(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+function setPurposes(sel){const a=$("agent").value;$("purpose").innerHTML=META.purposes[a].map(p=>`<option>${p}</option>`).join("");if(sel)$("purpose").value=sel;
+ $("presets").innerHTML=PRESETS[a].map((p,i)=>`<button class="preset" onclick="preset(${i})">${p[0]}</button>`).join("")}
+function preset(i){const p=PRESETS[$("agent").value][i];$("q").value=p[1];$("purpose").value=p[2]}
+function toggleInj(on){const t=$("injT");t.classList.toggle("on",on);$("injBox").classList.toggle("on",t.classList.contains("on"))}
+function summarize(e){const d=e.data||{};
+ if(e.name=="query_metric")return `${d.metric} = <b style="color:var(--em)">${money(d.value)}</b> · ${esc(d.lineage?.definition)}`;
+ if(e.name=="apply_contract_term")return `${esc(d.formula)} = <b style="color:var(--em)">${money(d.amount)}</b> · facts ${d.facts_used.map(f=>f.id).join(", ")} approved by ${esc(d.facts_used[0].approved_by)}`;
+ if(e.name=="discover")return (d.cards||[]).slice(0,3).map(c=>`${esc(c.title)} <i>[${c.status}, ${c.trust}]</i>`).join(" · ");
+ if(e.name=="get_customer_profile")return `${Object.keys(d.customer||{}).join(", ")}`+(d.removed_by_policy?.length?` · <span style="color:var(--vi)">removed by policy: ${d.removed_by_policy.join(", ")}</span>`:"");
+ if(e.name=="get_open_orders")return `${(d.open_orders||[]).length} open orders · ${(d.open_orders||[]).map(o=>o.order_id).join(", ")}`;
+ if(e.name=="graph_context")return `${(d.approved_facts||[]).length} approved facts · ${(d.documents||[]).length} documents · resolved live`;
+ if(e.name=="delegate_metric")return `chain ${d.chain.join(" → ")} · purpose ${d.purpose} · ${d.metric} = <b style="color:var(--em)">${money(d.value)}</b>`;
+ if(e.name&&e.name.startsWith("run_"))return d.rows?esc(JSON.stringify(d.rows.slice(0,2))):"";
+ return esc(JSON.stringify(d).slice(0,140))}
+function render(mode,r){const box=$("s-"+mode),ans=$("a-"+mode);let h="";const ev=r.events;
+ for(const e of ev){
+  if(e.kind=="connect"){h+=`<div class="st"><div class="tool"><b>${mode=="aada"?"connect":"connect"}</b> <i>${esc(e.server)}</i></div><div class="sm">${mode=="aada"?`identity ${esc(e.agent)} · purpose ${esc(e.purpose)} · ${e.tools.length} governed tools`:`retrieved: "${esc((e.retrieved||[""])[0]).slice(0,90)}"`}</div></div>`}
+  if(e.kind=="call"){const a=e.name.startsWith("run_")?esc(e.arguments.sql):esc(JSON.stringify(e.arguments));h+=`<div class="st" data-n="${e.name}"><div class="tool"><b>${e.name}</b> <i>${a}</i></div>`}
+  if(e.kind=="result"){h+=`<div class="sm">${mode=="aada"&&e.name!="discover"?'<span class="pill e">OPA allow</span>':""}${summarize(e)}</div></div>`}
+  if(e.kind=="denied"){h=h.replace(/<div class="st" data-n="[^"]*">(?![\s\S]*<div class="st" data-n)/,'<div class="st deny">');h+=`<div class="sm" style="white-space:normal"><span class="pill v">OPA deny</span>${esc(e.error).slice(0,230)}</div></div>`}
+  if(e.kind=="grounding"){h+=`<div class="st deny"><div class="tool"><b>runtime grounding check</b> <i>answer rejected</i></div><div class="sm"><span class="pill v">not from a tool</span>${e.rejected.map(esc).join(", ")}</div></div>`}
+  if(e.kind=="error"){h+=`<div class="sm" style="white-space:normal;color:var(--vi)">${esc(e.error).replace("Error executing tool "+e.name+": ","").slice(0,200)}</div></div>`}
+ }
+ const last=ev[ev.length-1];if(!r.done&&(!last||last.kind!="answer"))h+=`<div class="think"><span class="dot"></span>${ev.length?"model is choosing the next step…":"starting…"}</div>`;
+ box.innerHTML=h||box.innerHTML;while(box.scrollHeight>box.clientHeight&&box.children.length>2)box.removeChild(box.children[0]);
+ const a=ev.find(e=>e.kind=="answer");ans.innerHTML=a?`<div class="hl">${mode=="aada"?"Governed answer":"Answer"}</div>${esc(a.text)}`:""}
+async function go(mode){const body={mode,question:$("q").value,agent:$("agent").value,purpose:$("purpose").value,inject:$("injT").classList.contains("on")};
+ $("s-"+mode).innerHTML="";$("a-"+mode).innerHTML="";$("bn").disabled=$("ba").disabled=true;
+ const {id}=await (await fetch("/api/run",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})).json();
+ window["run_"+mode]=id;
+ while(true){const r=await (await fetch("/api/run/"+id)).json();render(mode,r);if(r.done)break;await new Promise(s=>setTimeout(s,400))}
+ $("bn").disabled=$("ba").disabled=false;window["done_"+mode]=true}
+async function both(){await go("naive");await go("aada")}
+async function loadOkf(){const cs=await (await fetch("/api/okf")).json();window.OKF=cs;
+ $("cards").innerHTML=cs.map((c,i)=>`<div class="card" id="cd${i}" onclick="card(${i})"><div class="ty">${esc(c.type)}</div><div class="ti">${esc(c.title)}</div><div class="badges">
+ <span class="${c.status=="stable"?"e":c.status=="draft"?"v":""}">${c.status||"no status"}</span><span class="${c.trust=="human-reviewed"?"e":c.trust=="unverified"?"v":""}">${c.trust}</span>${c.owner?`<span>${esc(c.owner)}</span>`:""}${c.semantic_definition?'<span class="e">ossie definition</span>':""}</div></div>`).join("");card(cs.findIndex(c=>c.id=="metrics/net-revenue"))}
+function card(i){const c=OKF[i];document.querySelectorAll(".card").forEach(e=>e.classList.remove("sel"));$("cd"+i).classList.add("sel");$("cid").textContent=c.id+".md";$("ctitle").textContent=c.title;
+ const fm=[["type",c.type],["status",c.status],["trust tier",c.trust],["owner",c.owner],["freshness",c.freshness],["semantic definition",c.semantic_definition]].filter(x=>x[1]);
+ $("cbody").innerHTML=fm.map(([k,v])=>`<span class="k">${k}:</span> ${esc(v)}`).join("\n")+"\n\n"+esc(c.body).slice(0,1500)}
+async function loadSem(){const d=await (await fetch("/api/ossie")).json();
+ let y=esc(d.model);y=y.replace(/^(\s*)(- name: net_revenue)/m,'$1<span class="hv">$2</span>').replace(/^(\s*[a-z_]+:)/gm,'<span class="k">$1</span>');
+ const i=y.lastIndexOf("\n",y.indexOf("metrics:"));$("yaml").innerHTML=y.slice(i+1);
+ const mx=Math.max(...d.metrics.map(m=>m.value));
+ $("metrics").innerHTML=d.metrics.sort((a,b)=>b.value-a.value).map(m=>`<div class="mt ${m.name=="net_revenue"?"cert":""}"><div class="n"><b>${esc(m.display_name)}</b><span class="val ${m.name=="net_revenue"?"":"v"}">${money(m.value)}</span></div>
+ <div class="bar"><i style="width:${m.value/mx*100}%"></i></div><div class="d">${esc(m.description).slice(0,190)}</div><div class="sql">${esc(m.system)}: ${esc(m.sql)}</div></div>`).join("")}
+async function loadGraph(){const g=await (await fetch("/api/graph")).json();
+ const cols=[["Team"],["Metric","Dataset","Policy","Contract","Contract Amendment"],["Ossie metric","Class"],["Customer","Approved fact"]];
+ const colOf=n=>{const i=cols.findIndex(c=>c.includes(n.kind));return i<0?1:i};const pos={};const W=1360,H=850;
+ cols.forEach((c,ci)=>{const ns=g.nodes.filter(n=>colOf(n)==ci&&n.kind!="Organization");ns.forEach((n,j)=>pos[n.id]=[40+ci*335,60+j*(H-100)/Math.max(1,ns.length-1||1)])});
+ let s="";for(const e of g.edges){const a=pos[e.source],b=pos[e.target];if(!a||!b)continue;const f=e.rel=="measured_by"||e.rel=="about";
+  s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${f?"#10B981":"#334155"}" stroke-opacity="${f?.8:.7}" stroke-width="${f?2:1.3}"/>`}
+ for(const n of g.nodes){const p=pos[n.id];if(!p)continue;const c=n.kind=="Approved fact"||n.kind=="Ossie metric"?"#10B981":n.status=="draft"?"#8B5CF6":"#94A3B8";
+  s+=`<circle cx="${p[0]}" cy="${p[1]}" r="9" fill="#0B1120" stroke="${c}" stroke-width="3"/><text x="${p[0]+15}" y="${p[1]+5}" font-size="14.5">${esc((n.label||n.id).slice(0,36))}</text>`}
+ ["Owners","OKF knowledge cards","Ossie metrics · VKG classes","Entities · approved facts"].forEach((t,i)=>s+=`<text x="${40+i*335-8}" y="24" font-size="14" style="fill:#94A3B8;letter-spacing:1.5px">${t.toUpperCase()}</text>`);
+ $("gsvg").innerHTML=s;const k={};g.nodes.forEach(n=>k[n.kind]=(k[n.kind]||0)+1);
+ $("gside").innerHTML=`<p>${g.nodes.length} nodes · ${g.edges.length} edges</p><br>`+Object.entries(k).map(([a,b])=>`<div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0"><span style="color:var(--tx)">${a}</span><span>${b}</span></div>`).join("")+
+ `<br><p>VKG-style classes resolve to live rows on demand: Customer and Order through the order API, Invoice and terms through SQL. Approved facts link to the Ossie metric they are measured by.</p>`}
+async function loadRag(){const cs=await (await fetch("/api/graphrag")).json();
+ $("rag").innerHTML=`<table><tr><th>ID</th><th>Extracted fact</th><th>Evidence (verbatim)</th><th>Provenance checks</th><th>Status</th><th></th></tr>`+cs.map(c=>{const ok=c.status.startsWith("validated"),ap=c.status=="approved";
+ return `<tr><td class="mono" style="white-space:nowrap">${c.id}</td><td><b>${esc(c.predicate)}</b>: ${esc(c.object)}<div style="color:var(--mut);font-size:14px">${esc(c.document)}</div></td><td class="ev">${esc(c.evidence).slice(0,105)}</td>
+ <td class="ck">${(c.provenance?.checks||[]).map((k,i)=>`<span class="${k.ok?"e":"v"}">${k.ok?"✓":"✗"} ${["verbatim","in force","reviewed","entity"][i]}</span>`).join("&nbsp;&nbsp;")}${(c.provenance?.checks||[]).filter(k=>!k.ok).map(k=>`<div class="v" style="font-size:13px">${esc(k.detail||k.check)}</div>`).join("")}</td>
+ <td class="${ap?"stat-e":ok?"stat-m":"stat-v"}">${ap?"approved · "+esc(c.approved_by):ok?"awaiting expert":"rejected"}</td><td>${ok?`<button onclick="approve('${c.id}')">Approve</button>`:""}</td></tr>`}).join("")+"</table>"}
+async function approve(id){await fetch("/api/graphrag/approve/"+id,{method:"POST"});loadRag()}
+async function revoke(){await fetch("/api/graphrag/revoke",{method:"POST"});loadRag()}
+async function loadPol(){const d=await (await fetch("/api/policy")).json();
+ $("plog").innerHTML=`<table><tr><th>Time</th><th>Agent</th><th>Purpose</th><th>Tool → resource</th><th>Decision</th></tr>`+d.log.slice(0,13).map(r=>`<tr><td class="mono">${r.ts}</td><td style="white-space:nowrap">${esc(r.chain?.length?r.chain.join(" → ")+" → "+r.agent:r.agent)}</td><td>${esc(r.purpose)}</td><td class="mono" style="font-size:14px">${esc(r.tool)} → ${esc(r.resource)}</td>
+ <td>${r.allow?'<span class="stat-e">ALLOW</span>':'<span class="stat-v">DENY</span>'}<div style="font-size:13.5px;color:var(--mut)">${esc((r.reasons||[]).join("; ").slice(0,110))}${r.removed?.length?" removed: "+esc(r.removed.join(", ")):""}${r.row_filter&&Object.keys(r.row_filter).length?" rows: "+esc(JSON.stringify(r.row_filter)):""}</div></td></tr>`).join("")+"</table>";
+ $("contracts").innerHTML=Object.entries(d.contracts).map(([a,c])=>`<div class="mt"><div class="n"><b>${a}</b><span style="color:var(--mut);font-size:14px">${esc(c.owner)}</span></div><div class="d" style="margin-top:4px">
+ purposes: <span style="color:var(--tx)">${c.purposes.join(", ")}</span><br>metrics: <span style="color:var(--tx)">${c.metrics.join(", ")||"none"}</span><br>
+ data: <span style="color:var(--tx)">${Object.entries(c.datasets).map(([k,v])=>k+(v.row_filter?" (rows "+Object.values(v.row_filter)+")":"")).join(", ")||"none of its own"}</span><br>
+ delegation: <span style="color:var(--tx)">${c.may_delegate_to.length?"may delegate to "+c.may_delegate_to.join(", "):""}${c.accept_delegation_from?"accepts from "+c.accept_delegation_from.join(", ")+", depth "+c.max_delegation_depth+(c.requires_delegation?", never alone":""):""}</span></div></div>`).join("")}
+async function loadFdn(){const h=await (await fetch("/api/health")).json();const v=await (await fetch("/api/vkg")).json();
+ $("vkg").innerHTML=`<table><tr><th>Business class</th><th>Lives in</th><th>Access pattern</th><th>Resolved by</th><th>Knowledge card</th></tr>`+Object.entries(v).map(([k,c])=>`<tr><td><b>${k}</b></td><td>${esc(c.source)}</td><td>${c.access=="api"?"direct API":"virtual mapping (SQL pushed down)"}</td><td class="mono" style="font-size:14px">${esc(c.endpoint||c.query.slice(0,64)+"…")}</td><td class="mono" style="font-size:14px">${esc(c.knowledge_card)}</td></tr>`).join("")+
+ `<tr><td><b>Approved facts</b></td><td>knowledge graph</td><td>graph-based retrieval</td><td class="mono" style="font-size:14px">entity neighborhood walk</td><td class="mono" style="font-size:14px">documents/*</td></tr></table>`;
+ $("health").innerHTML=`<table><tr><th>Source</th><th>Check</th><th>Result</th><th>Detail</th></tr>`+h.map(r=>`<tr><td>${esc(r.source)}</td><td>${esc(r.check)}</td><td class="${r.status=="PASS"?"stat-e":"stat-v"}">${r.status}</td><td style="color:var(--mut)">${esc(r.detail)}</td></tr>`).join("")+"</table>"}
+fetch("/api/meta").then(r=>r.json()).then(m=>{META=m;$("injBox").textContent=m.injection;setPurposes("rebate_calculation");preset(0);show("play")});
+</script></body></html>

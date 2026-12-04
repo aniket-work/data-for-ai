@@ -1,0 +1,130 @@
+{
+  "classification": {
+    "restricted_columns": {
+      "credit_limit": [
+        "financial_reporting"
+      ],
+      "contract_margin_pct": [
+        "financial_reporting"
+      ],
+      "contact_phone": [
+        "customer_support"
+      ]
+    }
+  },
+  "contracts": {
+    "finance-agent": {
+      "description": "Finance agent: quarter close, revenue and rebate calculations.",
+      "owner": "team:finance-controllership",
+      "purposes": [
+        "financial_reporting",
+        "rebate_calculation"
+      ],
+      "datasets": {
+        "finance.invoices": {
+          "columns": [
+            "*"
+          ]
+        },
+        "finance.customer_terms": {
+          "columns": [
+            "customer_id",
+            "payment_terms",
+            "credit_limit",
+            "contract_margin_pct"
+          ]
+        },
+        "oms.orders": {
+          "columns": [
+            "*"
+          ]
+        },
+        "oms.customers": {
+          "columns": [
+            "customer_id",
+            "name",
+            "region",
+            "segment",
+            "account_manager"
+          ]
+        },
+        "knowledge.approved_facts": {
+          "columns": [
+            "*"
+          ]
+        }
+      },
+      "metrics": [
+        "net_revenue",
+        "sales_bookings",
+        "gross_invoiced_amount"
+      ],
+      "may_delegate_to": [
+        "reporting-agent"
+      ]
+    },
+    "custops-agent": {
+      "description": "Customer Ops agent, East region: order status and customer support.",
+      "owner": "team:customer-operations",
+      "purposes": [
+        "customer_support"
+      ],
+      "datasets": {
+        "oms.orders": {
+          "columns": [
+            "*"
+          ],
+          "row_filter": {
+            "region": "East"
+          }
+        },
+        "oms.customers": {
+          "columns": [
+            "customer_id",
+            "name",
+            "region",
+            "segment",
+            "account_manager",
+            "contact_name",
+            "contact_phone"
+          ],
+          "row_filter": {
+            "region": "East"
+          }
+        },
+        "finance.customer_terms": {
+          "columns": [
+            "customer_id",
+            "payment_terms"
+          ]
+        },
+        "knowledge.approved_facts": {
+          "columns": [
+            "*"
+          ]
+        }
+      },
+      "metrics": [],
+      "may_delegate_to": [
+        "reporting-agent"
+      ]
+    },
+    "reporting-agent": {
+      "description": "Reporting agent: builds financial reports only when a finance agent delegates the work.",
+      "owner": "team:finance-controllership",
+      "purposes": [
+        "financial_reporting"
+      ],
+      "datasets": {},
+      "metrics": [
+        "net_revenue"
+      ],
+      "accept_delegation_from": [
+        "finance-agent"
+      ],
+      "max_delegation_depth": 1,
+      "may_delegate_to": [],
+      "requires_delegation": true
+    }
+  }
+}
