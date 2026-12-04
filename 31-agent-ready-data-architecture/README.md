@@ -1,6 +1,6 @@
 # Lesson 31: Agent-Ready Data Architecture (Hands-On) Using Open Knowledge Format, Apache Ossie and MCP
 
-> **Video:** Coming soon on [Data for AI](https://www.youtube.com/@data-4-ai)
+> **Video:** [https://youtu.be/JibGkikgHFg](https://youtu.be/JibGkikgHFg) on [Data for AI](https://www.youtube.com/@data-4-ai)
 
 Agents rarely fail because the model is not smart enough. They fail because the data does not explain itself.
 This lesson builds a small, fully local **Agent-Ready Data Architecture (AADA)** for a fictional distributor,
