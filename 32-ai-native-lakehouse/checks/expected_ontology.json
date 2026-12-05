@@ -1,0 +1,14 @@
+{
+  "connection": "Northvane Lakehouse",
+  "model": "northvane_quality",
+  "question": "Trace the path from a WarrantyClaim to a Supplier, step by step, and say where engineering bulletins fit in.",
+  "min_concepts": 22,
+  "required_concepts": ["Product", "Component", "Supplier", "ProductionLot", "FailureMode", "WarrantyClaim", "FaultEvent", "ServiceDocument", "EngineeringBulletin"],
+  "required_extends": {"Dishwasher": "Product", "DrainPump": "Component", "EngineeringBulletin": "ServiceDocument", "TechnicianNote": "ServiceDocument"},
+  "required_verbalizations": [
+    "{WarrantyClaim} replaced {Component}",
+    "{Component} is supplied by {Supplier}",
+    "{ServiceDocument} describes {FailureMode}",
+    "{EngineeringBulletin} supersedes {EngineeringBulletin}"
+  ]
+}

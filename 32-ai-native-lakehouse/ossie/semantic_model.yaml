@@ -1,0 +1,243 @@
+version: 0.3.0.dev0
+name: northvane_quality
+description: 'Product quality and warranty semantic model for Northvane Appliances (fictional): units shipped, warranty claims
+  and cost, claim rate per 1,000 units and connected-appliance fault events, read live from Apache Iceberg and Delta Lake
+  tables in the lakehouse.'
+ai_context:
+  instructions: Compare products with claim_rate_per_1000, not raw claim counts. Use quarter_label for quarters (Q2 2026,
+    Q3 2026). drain_fault_claims counts only E24 (drain fault) claims. Claim-level detail (failure code, component, supplier,
+    pump lot) lives in the warranty_claims Iceberg table.
+datasets:
+- name: product_quality
+  source: northvane.main.product_quality
+  description: 'One row per product, region and month (Jan-Sep 2026): units shipped and the warranty claims, warranty cost
+    and connected-appliance fault events for that month. Read live from the lakehouse: shipments and claims are Apache Iceberg
+    tables, fault events are a Delta Lake table.'
+  primary_key:
+  - month
+  - product_id
+  - region
+  fields:
+  - name: month
+    expression:
+      sql: month
+    datatype: Date
+    dimension:
+      is_time: true
+    description: First day of the month.
+  - name: month_label
+    expression:
+      sql: month_label
+    datatype: String
+    description: Month as YYYY-MM.
+  - name: quarter_label
+    expression:
+      sql: quarter_label
+    datatype: String
+    description: Quarter, for example Q3 2026.
+  - name: product_id
+    expression:
+      sql: product_id
+    datatype: String
+    description: Product model code, for example DW-400.
+  - name: product_name
+    expression:
+      sql: product_name
+    datatype: String
+    description: Product name, for example Quiet 400 Dishwasher.
+  - name: product_line
+    expression:
+      sql: product_line
+    datatype: String
+    description: Dishwashing, Laundry or Cooling.
+  - name: region
+    expression:
+      sql: region
+    datatype: String
+    description: 'Sales region: East, Central or West.'
+  - name: units_shipped
+    expression:
+      sql: units_shipped
+    datatype: Integer
+    description: Units shipped in the month.
+  - name: warranty_claims
+    expression:
+      sql: warranty_claims
+    datatype: Integer
+    description: Warranty claims opened in the month.
+  - name: warranty_cost
+    expression:
+      sql: warranty_cost
+    datatype: Float
+    description: Cost of those warranty claims (parts and labor).
+  - name: drain_fault_claims
+    expression:
+      sql: drain_fault_claims
+    datatype: Integer
+    description: Warranty claims in the month with fault code E24 (drain fault).
+  - name: fault_events
+    expression:
+      sql: fault_events
+    datatype: Integer
+    description: Fault events reported by connected appliances in the month.
+- name: product
+  source: northvane.main.products
+  description: Northvane appliance models.
+  primary_key:
+  - product_id
+  fields:
+  - name: product_id
+    expression:
+      sql: product_id
+    datatype: String
+  - name: product_name
+    expression:
+      sql: product_name
+    datatype: String
+  - name: product_line
+    expression:
+      sql: product_line
+    datatype: String
+- name: component
+  source: northvane.main.components
+  description: Components used in Northvane appliances.
+  primary_key:
+  - component_id
+  fields:
+  - name: component_id
+    expression:
+      sql: component_id
+    datatype: String
+  - name: component_name
+    expression:
+      sql: component_name
+    datatype: String
+  - name: component_type
+    expression:
+      sql: component_type
+    datatype: String
+  - name: supplier_id
+    expression:
+      sql: supplier_id
+    datatype: String
+- name: supplier
+  source: northvane.main.suppliers
+  description: Component suppliers.
+  primary_key:
+  - supplier_id
+  fields:
+  - name: supplier_id
+    expression:
+      sql: supplier_id
+    datatype: String
+  - name: supplier_name
+    expression:
+      sql: supplier_name
+    datatype: String
+relationships:
+- name: quality_product
+  from: product_quality
+  to: product
+  from_columns:
+  - product_id
+  to_columns:
+  - product_id
+- name: component_supplier
+  from: component
+  to: supplier
+  from_columns:
+  - supplier_id
+  to_columns:
+  - supplier_id
+metrics:
+- name: units_shipped
+  expression:
+    sql: SUM(product_quality.units_shipped)
+  datatype: Integer
+  description: Units shipped.
+  ai_context:
+    synonyms:
+    - shipments
+    - units sold
+- name: warranty_claims
+  expression:
+    sql: SUM(product_quality.warranty_claims)
+  datatype: Integer
+  description: Warranty claims opened.
+  ai_context:
+    synonyms:
+    - claims
+    - claim volume
+- name: warranty_cost
+  expression:
+    sql: SUM(product_quality.warranty_cost)
+  datatype: Float
+  description: Warranty cost (parts and labor).
+  ai_context:
+    synonyms:
+    - claim cost
+    - warranty spend
+- name: claim_rate_per_1000
+  expression:
+    sql: SUM(product_quality.warranty_claims) * 1000.0 / NULLIF(SUM(product_quality.units_shipped), 0)
+  datatype: Float
+  description: Warranty claims per 1,000 units shipped in the same period.
+  ai_context:
+    instructions: Use this to compare products of different volume. It is claims per 1,000 units shipped in the same period,
+      not per unit in service.
+    synonyms:
+    - claim rate
+    - failure rate
+    - claims per thousand
+- name: warranty_cost_per_unit
+  expression:
+    sql: SUM(product_quality.warranty_cost) / NULLIF(SUM(product_quality.units_shipped), 0)
+  datatype: Float
+  description: Warranty cost per unit shipped.
+  ai_context:
+    synonyms:
+    - cost per unit
+- name: avg_claim_cost
+  expression:
+    sql: SUM(product_quality.warranty_cost) / NULLIF(SUM(product_quality.warranty_claims), 0)
+  datatype: Float
+  description: Average cost of one warranty claim.
+  ai_context:
+    synonyms:
+    - average claim cost
+    - claim severity
+- name: fault_events
+  expression:
+    sql: SUM(product_quality.fault_events)
+  datatype: Integer
+  description: Fault events reported by connected appliances (Delta Lake telemetry).
+  ai_context:
+    synonyms:
+    - telemetry faults
+    - error events
+- name: fault_events_per_1000
+  expression:
+    sql: SUM(product_quality.fault_events) * 1000.0 / NULLIF(SUM(product_quality.units_shipped), 0)
+  datatype: Float
+  description: Fault events per 1,000 units shipped.
+  ai_context:
+    synonyms:
+    - fault rate
+- name: drain_fault_claims
+  expression:
+    sql: SUM(product_quality.drain_fault_claims)
+  datatype: Integer
+  description: Warranty claims with fault code E24 (drain fault).
+  ai_context:
+    synonyms:
+    - E24 claims
+    - drain claims
+- name: drain_fault_rate_per_1000
+  expression:
+    sql: SUM(product_quality.drain_fault_claims) * 1000.0 / NULLIF(SUM(product_quality.units_shipped), 0)
+  datatype: Float
+  description: E24 drain-fault claims per 1,000 units shipped.
+  ai_context:
+    synonyms:
+    - E24 rate
+    - drain fault rate

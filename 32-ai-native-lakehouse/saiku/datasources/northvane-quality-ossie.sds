@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<dataSource>
+    <id>northvane-quality-ossie</id>
+    <name>Northvane Lakehouse</name>
+    <type>OSSIE</type>
+    <!-- A small DuckDB file that holds only views over the Iceberg and Delta tables. -->
+    <ossieYaml>/app/saiku-home/ossie/semantic_model.yaml</ossieYaml>
+    <location>jdbc:duckdb:/app/saiku-home/lakehouse/serving/saiku.duckdb</location>
+    <schema>default</schema>
+    <username></username>
+    <password></password>
+    <advanced>false</advanced>
+    <enabled>true</enabled>
+</dataSource>

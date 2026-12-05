@@ -1,0 +1,5 @@
+failure_code,failure_name,component_type
+E24,Drain fault,Drain pump
+E09,Heating fault,Heater
+C3,Compressor overheat,Compressor
+B1,Control board reset,Control board

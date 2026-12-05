@@ -1,0 +1,6 @@
+component_id,component_name,component_type,supplier_id
+DP-22,Drain pump DP-22,Drain pump,SUP-CORVEL
+DP-30,Drain pump DP-30,Drain pump,SUP-HALDEN
+CM-8,Compressor CM-8,Compressor,SUP-ARKWRIGHT
+HE-15,Heater element HE-15,Heater,SUP-BEXLEY
+CB-1,Control board CB-1,Control board,SUP-LUMEN

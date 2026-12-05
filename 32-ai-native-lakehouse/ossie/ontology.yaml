@@ -1,0 +1,336 @@
+version: 0.3.0.dev0
+name: northvane_quality_ontology
+description: 'Product quality ontology for Northvane Appliances: products, components, suppliers, production lots, failure
+  modes, warranty claims, telemetry fault events and the service documents that explain them.'
+ai_context:
+  instructions: A WarrantyClaim is for a Product, has a FailureMode and replaced a Component; a Component is supplied by a
+    Supplier and built in a ProductionLot. ServiceDocuments (EngineeringBulletin, TechnicianNote, SupplierNotice) describe
+    FailureModes and apply to Products; an EngineeringBulletin can supersede an older one. This ontology gives agents business
+    context. It is not a reasoning engine.
+  counts:
+    concepts: 22
+prefixes:
+  nva: https://example.com/northvane-quality#
+ontology:
+- concept: Product
+  type: EntityType
+  description: An appliance model Northvane sells, such as the Quiet 400 Dishwasher.
+  iri: nva:Product
+  relationships:
+  - name: product_id
+    description: Model code.
+    roles:
+    - concept: String
+    verbalizes:
+    - '{Product} has Product ID {String}'
+    iri: nva:Product.product_id
+    multiplicity: OneToOne
+  - name: has_component
+    description: A component built into the product.
+    roles:
+    - concept: Component
+    verbalizes:
+    - '{Product} has component {Component}'
+    iri: nva:Product.has_component
+  - name: belongs_to_line
+    description: Product line.
+    roles:
+    - concept: ProductLine
+    verbalizes:
+    - '{Product} belongs to {ProductLine}'
+    iri: nva:Product.belongs_to_line
+    multiplicity: ManyToOne
+  identify_by:
+  - product_id
+- concept: ProductLine
+  type: EntityType
+  description: 'A product line: Dishwashing, Laundry or Cooling.'
+  iri: nva:ProductLine
+  relationships: []
+- concept: Dishwasher
+  type: EntityType
+  description: A dishwasher model.
+  iri: nva:Dishwasher
+  relationships: []
+  extends:
+  - Product
+- concept: Washer
+  type: EntityType
+  description: A clothes washer model.
+  iri: nva:Washer
+  relationships: []
+  extends:
+  - Product
+- concept: Dryer
+  type: EntityType
+  description: A clothes dryer model.
+  iri: nva:Dryer
+  relationships: []
+  extends:
+  - Product
+- concept: Refrigerator
+  type: EntityType
+  description: A refrigerator model.
+  iri: nva:Refrigerator
+  relationships: []
+  extends:
+  - Product
+- concept: Component
+  type: EntityType
+  description: A part built into a product.
+  iri: nva:Component
+  relationships:
+  - name: component_id
+    description: Part code.
+    roles:
+    - concept: String
+    verbalizes:
+    - '{Component} has Component ID {String}'
+    iri: nva:Component.component_id
+    multiplicity: OneToOne
+  - name: supplied_by
+    description: The supplier of the part.
+    roles:
+    - concept: Supplier
+    verbalizes:
+    - '{Component} is supplied by {Supplier}'
+    iri: nva:Component.supplied_by
+    multiplicity: ManyToOne
+  - name: built_in_lot
+    description: The production lot of a physical part.
+    roles:
+    - concept: ProductionLot
+    verbalizes:
+    - '{Component} is built in {ProductionLot}'
+    iri: nva:Component.built_in_lot
+    multiplicity: ManyToOne
+  identify_by:
+  - component_id
+- concept: DrainPump
+  type: EntityType
+  description: A drain pump, such as DP-22 or DP-30.
+  iri: nva:DrainPump
+  relationships: []
+  extends:
+  - Component
+- concept: Compressor
+  type: EntityType
+  description: A refrigeration compressor.
+  iri: nva:Compressor
+  relationships: []
+  extends:
+  - Component
+- concept: Heater
+  type: EntityType
+  description: A heating element.
+  iri: nva:Heater
+  relationships: []
+  extends:
+  - Component
+- concept: ControlBoard
+  type: EntityType
+  description: An electronic control board.
+  iri: nva:ControlBoard
+  relationships: []
+  extends:
+  - Component
+- concept: Supplier
+  type: EntityType
+  description: A company that supplies components to Northvane.
+  iri: nva:Supplier
+  relationships:
+  - name: supplier_id
+    description: Supplier code.
+    roles:
+    - concept: String
+    verbalizes:
+    - '{Supplier} has Supplier ID {String}'
+    iri: nva:Supplier.supplier_id
+    multiplicity: OneToOne
+  - name: issues
+    description: Quality notices from the supplier.
+    roles:
+    - concept: SupplierNotice
+    verbalizes:
+    - '{Supplier} issues {SupplierNotice}'
+    iri: nva:Supplier.issues
+  identify_by:
+  - supplier_id
+- concept: ProductionLot
+  type: EntityType
+  description: A production lot of a component, such as drain pump lot 26-07.
+  iri: nva:ProductionLot
+  relationships: []
+- concept: FailureMode
+  type: EntityType
+  description: A way a product fails, identified by a fault code such as E24 (drain fault).
+  iri: nva:FailureMode
+  relationships:
+  - name: failure_code
+    description: Fault code.
+    roles:
+    - concept: String
+    verbalizes:
+    - '{FailureMode} has Failure Code {String}'
+    iri: nva:FailureMode.failure_code
+    multiplicity: OneToOne
+  - name: affects
+    description: The kind of component that fails.
+    roles:
+    - concept: Component
+    verbalizes:
+    - '{FailureMode} affects {Component}'
+    iri: nva:FailureMode.affects
+    multiplicity: ManyToOne
+  identify_by:
+  - failure_code
+- concept: WarrantyClaim
+  type: EntityType
+  description: A customer claim to repair a product under warranty.
+  iri: nva:WarrantyClaim
+  relationships:
+  - name: claim_id
+    description: Claim number.
+    roles:
+    - concept: String
+    verbalizes:
+    - '{WarrantyClaim} has Claim ID {String}'
+    iri: nva:WarrantyClaim.claim_id
+    multiplicity: OneToOne
+  - name: for_product
+    description: The product being repaired.
+    roles:
+    - concept: Product
+    verbalizes:
+    - '{WarrantyClaim} is for {Product}'
+    iri: nva:WarrantyClaim.for_product
+    multiplicity: ManyToOne
+  - name: has_failure_mode
+    description: Why it failed.
+    roles:
+    - concept: FailureMode
+    verbalizes:
+    - '{WarrantyClaim} has failure mode {FailureMode}'
+    iri: nva:WarrantyClaim.has_failure_mode
+    multiplicity: ManyToOne
+  - name: replaced_component
+    description: The failed part.
+    roles:
+    - concept: Component
+    verbalizes:
+    - '{WarrantyClaim} replaced {Component}'
+    iri: nva:WarrantyClaim.replaced_component
+    multiplicity: ManyToOne
+  - name: on_lot
+    description: Lot of the failed part, when recorded.
+    roles:
+    - concept: ProductionLot
+    verbalizes:
+    - '{WarrantyClaim} involves {ProductionLot}'
+    iri: nva:WarrantyClaim.on_lot
+    multiplicity: ManyToOne
+  - name: in_region
+    description: Sales region.
+    roles:
+    - concept: Region
+    verbalizes:
+    - '{WarrantyClaim} is in {Region}'
+    iri: nva:WarrantyClaim.in_region
+    multiplicity: ManyToOne
+  identify_by:
+  - claim_id
+- concept: FaultEvent
+  type: EntityType
+  description: A fault reported by a connected appliance in the field (telemetry).
+  iri: nva:FaultEvent
+  relationships:
+  - name: reported_by
+    description: The reporting product.
+    roles:
+    - concept: Product
+    verbalizes:
+    - '{FaultEvent} is reported by {Product}'
+    iri: nva:FaultEvent.reported_by
+    multiplicity: ManyToOne
+  - name: signals
+    description: The fault code reported.
+    roles:
+    - concept: FailureMode
+    verbalizes:
+    - '{FaultEvent} signals {FailureMode}'
+    iri: nva:FaultEvent.signals
+    multiplicity: ManyToOne
+- concept: Shipment
+  type: EntityType
+  description: Units of a product shipped to a region in a month.
+  iri: nva:Shipment
+  relationships:
+  - name: of_product
+    description: The product shipped.
+    roles:
+    - concept: Product
+    verbalizes:
+    - '{Shipment} ships {Product}'
+    iri: nva:Shipment.of_product
+    multiplicity: ManyToOne
+  - name: to_region
+    description: Destination region.
+    roles:
+    - concept: Region
+    verbalizes:
+    - '{Shipment} goes to {Region}'
+    iri: nva:Shipment.to_region
+    multiplicity: ManyToOne
+- concept: Region
+  type: EntityType
+  description: 'A sales region: East, Central or West.'
+  iri: nva:Region
+  relationships: []
+- concept: ServiceDocument
+  type: EntityType
+  description: An unstructured service document stored in the lakehouse and indexed for vector search.
+  iri: nva:ServiceDocument
+  relationships:
+  - name: describes
+    description: Failure modes the document covers.
+    roles:
+    - concept: FailureMode
+    verbalizes:
+    - '{ServiceDocument} describes {FailureMode}'
+    iri: nva:ServiceDocument.describes
+  - name: applies_to
+    description: Products in scope.
+    roles:
+    - concept: Product
+    verbalizes:
+    - '{ServiceDocument} applies to {Product}'
+    iri: nva:ServiceDocument.applies_to
+- concept: EngineeringBulletin
+  type: EntityType
+  description: An official repair instruction from Northvane engineering. Only the active bulletin is valid.
+  iri: nva:EngineeringBulletin
+  relationships:
+  - name: supersedes
+    description: The older bulletin it replaces.
+    roles:
+    - concept: EngineeringBulletin
+    verbalizes:
+    - '{EngineeringBulletin} supersedes {EngineeringBulletin}'
+    iri: nva:EngineeringBulletin.supersedes
+    multiplicity: ManyToOne
+  extends:
+  - ServiceDocument
+- concept: TechnicianNote
+  type: EntityType
+  description: A field note written by a service technician after a repair.
+  iri: nva:TechnicianNote
+  relationships: []
+  extends:
+  - ServiceDocument
+- concept: SupplierNotice
+  type: EntityType
+  description: A quality notice sent by a supplier.
+  iri: nva:SupplierNotice
+  relationships: []
+  extends:
+  - ServiceDocument

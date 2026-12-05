@@ -1,0 +1,27 @@
+version: 0.3.0.dev0
+name: northvane_quality_mapping
+description: Maps the northvane_quality datasets onto northvane_quality_ontology
+ontology_ref:
+  name: northvane_quality_ontology
+  iri: ./ontology.yaml
+semantic_model_ref:
+  name: northvane_quality
+  iri: ./semantic_model.yaml
+concept_mappings:
+- concept: Product
+  object_mappings:
+  - expression: product.product_id
+- concept: Component
+  object_mappings:
+  - expression: component.component_id
+  link_mappings:
+  - object_mapping:
+      expression: component.component_id
+    children:
+    - relationship: supplied_by
+      object_mapping:
+        concept: Supplier
+        expression: component.supplier_id
+- concept: Supplier
+  object_mappings:
+  - expression: supplier.supplier_id
