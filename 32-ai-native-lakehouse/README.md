@@ -1,6 +1,6 @@
 # Lesson 32: Is the Traditional Data Warehouse Dead? The Rise of the AI Lakehouse
 
-> **Video:** coming soon on [Data for AI](https://www.youtube.com/@data-4-ai)
+> **Video:** [https://youtu.be/ACUHuoZ9Xos](https://youtu.be/ACUHuoZ9Xos) on [Data for AI](https://www.youtube.com/@data-4-ai)
 
 A warehouse can tell you **what** happened. This lesson builds a small, fully local **AI lakehouse** that can also tell you **why**,
 and what to do about it. It runs for a fictional appliance maker, **Northvane Appliances**, and combines:
