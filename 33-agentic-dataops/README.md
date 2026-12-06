@@ -1,6 +1,6 @@
 # Lesson 33: Can AI Agents Build, Monitor and Repair Data Pipelines?
 
-> **Video:** coming soon on [Data for AI](https://www.youtube.com/@data-4-ai)
+> **Video:** [https://youtu.be/igGWZZDv9iw](https://youtu.be/igGWZZDv9iw) on [Data for AI](https://www.youtube.com/@data-4-ai)
 
 Agentic data engineering and DataOps, hands-on and fully local. A **Dagster** pipeline loads nightly fare-tap exports for a fictional
 city transit agency, **Lumenford Transit**, guarded by a **data contract** and **blocking quality checks**. Then the fare vendor ships an
