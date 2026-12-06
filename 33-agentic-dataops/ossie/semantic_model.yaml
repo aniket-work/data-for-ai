@@ -1,0 +1,144 @@
+version: 0.3.0.dev0
+name: lumenford_ridership
+description: 'Ridership and fare revenue semantic model for Lumenford Transit (fictional): boardings, paid boardings, fare
+  revenue and average fare per boarding, per route and service day, read from the checked Parquet files the fare pipeline
+  publishes.'
+ai_context:
+  instructions: 'Use fare_revenue for money (US dollars) and boardings for ridership. avg_fare_per_boarding is the first metric
+    to check after a pipeline change: it is normally between 1.20 and 3.00 dollars. Data appears here only after every blocking
+    pipeline check passed, so the latest service_date shows how fresh the data is.'
+datasets:
+- name: ridership_daily
+  source: lumenford.serving.ridership_daily
+  description: 'One row per route and service day: boardings, paid boardings, fare revenue and unique fare cards. Published
+    by the fare pipeline only after every blocking data quality check passed.'
+  primary_key:
+  - service_date
+  - route_id
+  fields:
+  - name: service_date
+    expression:
+      sql: service_date
+    datatype: Date
+    dimension:
+      is_time: true
+    description: Service day.
+  - name: month_label
+    expression:
+      sql: month_label
+    datatype: String
+    description: Month as YYYY-MM.
+  - name: weekday
+    expression:
+      sql: weekday
+    datatype: String
+    description: Day of week, for example Tue.
+  - name: route_id
+    expression:
+      sql: route_id
+    datatype: String
+    description: Route code, for example LRB.
+  - name: route_name
+    expression:
+      sql: route_name
+    datatype: String
+    description: Route name, for example Blue Line.
+  - name: mode
+    expression:
+      sql: mode
+    datatype: String
+    description: Bus or Light rail.
+  - name: boardings
+    expression:
+      sql: boardings
+    datatype: Integer
+    description: Fare taps (boardings) on the route that day.
+  - name: paid_boardings
+    expression:
+      sql: paid_boardings
+    datatype: Integer
+    description: Boardings with a fare above zero (not youth, not transfer).
+  - name: fare_revenue
+    expression:
+      sql: fare_revenue
+    datatype: Float
+    description: 'Fare revenue in US dollars: the sum of the contract column fare_cents divided by 100.'
+  - name: unique_cards
+    expression:
+      sql: unique_cards
+    datatype: Integer
+    description: Distinct fare cards that tapped on the route that day.
+- name: route
+  source: lumenford.serving.routes
+  description: Lumenford Transit routes.
+  primary_key:
+  - route_id
+  fields:
+  - name: route_id
+    expression:
+      sql: route_id
+    datatype: String
+  - name: route_name
+    expression:
+      sql: route_name
+    datatype: String
+  - name: mode
+    expression:
+      sql: mode
+    datatype: String
+relationships:
+- name: ridership_route
+  from: ridership_daily
+  to: route
+  from_columns:
+  - route_id
+  to_columns:
+  - route_id
+metrics:
+- name: boardings
+  expression:
+    sql: SUM(ridership_daily.boardings)
+  datatype: Integer
+  description: Boardings (fare taps).
+  ai_context:
+    synonyms:
+    - ridership
+    - taps
+    - trips
+- name: paid_boardings
+  expression:
+    sql: SUM(ridership_daily.paid_boardings)
+  datatype: Integer
+  description: Boardings that paid a fare.
+  ai_context:
+    synonyms:
+    - paid trips
+- name: fare_revenue
+  expression:
+    sql: ROUND(SUM(ridership_daily.fare_revenue), 2)
+  datatype: Float
+  description: Fare revenue in US dollars.
+  ai_context:
+    instructions: Dollars, computed from the integer-cent fare in the vendor export (data contract fare_taps). A sudden 100x
+      change means a unit error, not real revenue.
+    synonyms:
+    - revenue
+    - fare income
+- name: avg_fare_per_boarding
+  expression:
+    sql: SUM(ridership_daily.fare_revenue) / NULLIF(SUM(ridership_daily.boardings), 0)
+  datatype: Float
+  description: Average fare revenue per boarding, in US dollars.
+  ai_context:
+    instructions: Normally between 1.20 and 3.00 dollars. Outside that range, suspect a data problem before a business change.
+    synonyms:
+    - average fare
+    - yield per boarding
+- name: paid_share
+  expression:
+    sql: SUM(ridership_daily.paid_boardings) * 1.0 / NULLIF(SUM(ridership_daily.boardings), 0)
+  datatype: Float
+  description: Share of boardings that paid a fare.
+  ai_context:
+    synonyms:
+    - paid ratio

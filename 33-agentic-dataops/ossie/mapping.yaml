@@ -1,0 +1,13 @@
+version: 0.3.0.dev0
+name: lumenford_ridership_mapping
+description: Maps the lumenford_ridership datasets onto lumenford_dataops_ontology
+ontology_ref:
+  name: lumenford_dataops_ontology
+  iri: ./ontology.yaml
+semantic_model_ref:
+  name: lumenford_ridership
+  iri: ./semantic_model.yaml
+concept_mappings:
+- concept: Route
+  object_mappings:
+  - expression: route.route_id

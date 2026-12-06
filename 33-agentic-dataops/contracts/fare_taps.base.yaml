@@ -1,0 +1,22 @@
+# Data contract for the fare system vendor's daily export (Brisklane Fare Systems, fictional).
+# run-local.sh copies this file to contracts/fare_taps.yaml; the pipeline reads that copy.
+# Any change to the copy (for example an adapter for a new export version) needs human approval.
+contract: fare_taps
+owner: Revenue data team
+source: landing/fare_taps/<service_date>.csv (+ .manifest.json)
+columns:
+  tap_id:       {type: string,    required: true}
+  tap_ts:       {type: timestamp, required: true}
+  card_id:      {type: string,    required: true}
+  route_id:     {type: string,    required: true}
+  stop_id:      {type: string,    required: true}
+  fare_product: {type: string,    required: true, allowed: [ADULT, REDUCED, YOUTH, TRANSFER]}
+  fare_cents:   {type: integer,   required: true, unit: US cents, description: Fare charged for the tap, in integer cents}
+  device_id:    {type: string,    required: false}
+extra_columns: ignore
+quality:
+  paid_fare_median_cents: [100, 400]
+  revenue_per_boarding_dollars: [1.20, 3.00]
+  volume_vs_same_weekday: 0.35
+changes_require_human_approval: true
+adapters: []

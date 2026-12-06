@@ -1,0 +1,9 @@
+route_id,route_name,mode
+B1,1 Harbour Loop,Bus
+B4,4 University,Bus
+B7,7 Crosstown,Bus
+B12,12 Airport Express,Bus
+B22,22 Northgate,Bus
+B30,30 Night Owl,Bus
+LRB,Blue Line,Light rail
+LRG,Green Line,Light rail

@@ -1,0 +1,14 @@
+{
+  "connection": "Lumenford Ridership",
+  "model": "lumenford_ridership",
+  "question": "A vendor export changes the name or unit of the fare column. Using the ontology, trace how that reaches the business metrics, and say what must happen before a fix reaches production.",
+  "min_concepts": 17,
+  "required_concepts": ["FareTap", "Route", "RidershipDay", "SemanticMetric", "VendorExport", "DataContract", "PipelineAsset", "QualityCheck", "Incident", "ProposedFix", "HumanApproval"],
+  "required_extends": {"BusRoute": "Route", "LightRailLine": "Route"},
+  "required_verbalizations": [
+    "{FareTap} is recorded in {VendorExport}",
+    "{VendorExport} is governed by {DataContract}",
+    "{ProposedFix} needs {HumanApproval}",
+    "{QualityCheck} enforces {DataContract}"
+  ]
+}

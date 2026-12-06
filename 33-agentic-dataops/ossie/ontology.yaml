@@ -1,0 +1,286 @@
+version: 0.3.0.dev0
+name: lumenford_dataops_ontology
+description: 'Ridership and DataOps ontology for Lumenford Transit: fare taps, routes and the published ridership fact, plus
+  the vendor export, data contract, pipeline assets, quality checks, runs, incidents, proposed fixes and human approvals around
+  them.'
+ai_context:
+  instructions: A FareTap is recorded in a VendorExport, which is governed by a DataContract. PipelineAssets feed each other
+    and are validated by QualityChecks; a failing blocking check stops everything downstream. fare_cents in the contract is
+    integer US cents and fare_revenue is dollars. A ProposedFix that changes a DataContract needs a HumanApproval before it
+    reaches production. This ontology gives agents business and operational context. It is not a reasoning engine.
+  counts:
+    concepts: 17
+prefixes:
+  lft: https://example.com/lumenford-dataops#
+ontology:
+- concept: FareTap
+  type: EntityType
+  description: 'One tap of a fare card on a bus or train validator: a boarding.'
+  iri: lft:FareTap
+  relationships:
+  - name: tap_id
+    description: Tap id from the vendor.
+    roles:
+    - concept: String
+    verbalizes:
+    - '{FareTap} has Tap ID {String}'
+    iri: lft:FareTap.tap_id
+    multiplicity: OneToOne
+  - name: fare_cents
+    description: Fare charged for the tap, in integer US cents (data contract fare_taps).
+    roles:
+    - concept: Integer
+    verbalizes:
+    - '{FareTap} has Fare Cents {Integer}'
+    iri: lft:FareTap.fare_cents
+    multiplicity: OneToOne
+  - name: uses_card
+    description: The card that tapped.
+    roles:
+    - concept: FareCard
+    verbalizes:
+    - '{FareTap} uses {FareCard}'
+    iri: lft:FareTap.uses_card
+    multiplicity: ManyToOne
+  - name: on_route
+    description: Route boarded.
+    roles:
+    - concept: Route
+    verbalizes:
+    - '{FareTap} is on {Route}'
+    iri: lft:FareTap.on_route
+    multiplicity: ManyToOne
+  - name: paid_with
+    description: Fare product.
+    roles:
+    - concept: FareProduct
+    verbalizes:
+    - '{FareTap} is paid with {FareProduct}'
+    iri: lft:FareTap.paid_with
+    multiplicity: ManyToOne
+  - name: recorded_in
+    description: The daily vendor file that delivers the tap.
+    roles:
+    - concept: VendorExport
+    verbalizes:
+    - '{FareTap} is recorded in {VendorExport}'
+    iri: lft:FareTap.recorded_in
+    multiplicity: ManyToOne
+  identify_by:
+  - tap_id
+- concept: FareCard
+  type: EntityType
+  description: A reloadable fare card. Identified only by a pseudonymous card id.
+  iri: lft:FareCard
+  relationships: []
+- concept: FareProduct
+  type: EntityType
+  description: 'A fare type: ADULT, REDUCED, YOUTH or TRANSFER.'
+  iri: lft:FareProduct
+  relationships: []
+- concept: Route
+  type: EntityType
+  description: A bus route or light rail line.
+  iri: lft:Route
+  relationships:
+  - name: route_id
+    description: Route code.
+    roles:
+    - concept: String
+    verbalizes:
+    - '{Route} has Route ID {String}'
+    iri: lft:Route.route_id
+    multiplicity: OneToOne
+  identify_by:
+  - route_id
+- concept: BusRoute
+  type: EntityType
+  description: A bus route.
+  iri: lft:BusRoute
+  relationships: []
+  extends:
+  - Route
+- concept: LightRailLine
+  type: EntityType
+  description: A light rail line.
+  iri: lft:LightRailLine
+  relationships: []
+  extends:
+  - Route
+- concept: RidershipDay
+  type: EntityType
+  description: Boardings and fare revenue of one route on one service day (the published fact).
+  iri: lft:RidershipDay
+  relationships:
+  - name: aggregates
+    description: Taps counted.
+    roles:
+    - concept: FareTap
+    verbalizes:
+    - '{RidershipDay} aggregates {FareTap}'
+    iri: lft:RidershipDay.aggregates
+  - name: for_route
+    description: Route.
+    roles:
+    - concept: Route
+    verbalizes:
+    - '{RidershipDay} is for {Route}'
+    iri: lft:RidershipDay.for_route
+    multiplicity: ManyToOne
+- concept: SemanticMetric
+  type: EntityType
+  description: A governed metric in the semantic model, such as fare_revenue or avg_fare_per_boarding.
+  iri: lft:SemanticMetric
+  relationships:
+  - name: computed_from
+    description: Source fact.
+    roles:
+    - concept: RidershipDay
+    verbalizes:
+    - '{SemanticMetric} is computed from {RidershipDay}'
+    iri: lft:SemanticMetric.computed_from
+    multiplicity: ManyToOne
+- concept: FareVendor
+  type: EntityType
+  description: The company that runs the fare collection system and delivers the daily export.
+  iri: lft:FareVendor
+  relationships: []
+- concept: VendorExport
+  type: EntityType
+  description: The fare vendor's daily file of fare taps, with an export version in its manifest.
+  iri: lft:VendorExport
+  relationships:
+  - name: delivered_by
+    description: Vendor.
+    roles:
+    - concept: FareVendor
+    verbalizes:
+    - '{VendorExport} is delivered by {FareVendor}'
+    iri: lft:VendorExport.delivered_by
+    multiplicity: ManyToOne
+  - name: governed_by
+    description: The contract that defines its columns, types and units.
+    roles:
+    - concept: DataContract
+    verbalizes:
+    - '{VendorExport} is governed by {DataContract}'
+    iri: lft:VendorExport.governed_by
+    multiplicity: ManyToOne
+- concept: DataContract
+  type: EntityType
+  description: The agreed columns, types, units and quality ranges of a source feed (contracts/fare_taps.yaml).
+  iri: lft:DataContract
+  relationships:
+  - name: change_requires
+    description: Every contract change needs a human approval.
+    roles:
+    - concept: HumanApproval
+    verbalizes:
+    - '{DataContract} change requires {HumanApproval}'
+    iri: lft:DataContract.change_requires
+- concept: PipelineAsset
+  type: EntityType
+  description: A data asset produced by the orchestrated pipeline, such as raw_fare_taps or fct_ridership_daily.
+  iri: lft:PipelineAsset
+  relationships:
+  - name: feeds
+    description: Downstream asset.
+    roles:
+    - concept: PipelineAsset
+    verbalizes:
+    - '{PipelineAsset} feeds {PipelineAsset}'
+    iri: lft:PipelineAsset.feeds
+  - name: validated_by
+    description: Checks on the asset.
+    roles:
+    - concept: QualityCheck
+    verbalizes:
+    - '{PipelineAsset} is validated by {QualityCheck}'
+    iri: lft:PipelineAsset.validated_by
+  - name: publishes
+    description: Published fact.
+    roles:
+    - concept: RidershipDay
+    verbalizes:
+    - '{PipelineAsset} publishes {RidershipDay}'
+    iri: lft:PipelineAsset.publishes
+- concept: QualityCheck
+  type: EntityType
+  description: A data quality or contract check. A blocking check that fails stops every downstream asset.
+  iri: lft:QualityCheck
+  relationships:
+  - name: enforces
+    description: Contract rule checked.
+    roles:
+    - concept: DataContract
+    verbalizes:
+    - '{QualityCheck} enforces {DataContract}'
+    iri: lft:QualityCheck.enforces
+    multiplicity: ManyToOne
+- concept: PipelineRun
+  type: EntityType
+  description: One orchestrated run of the pipeline for one service day.
+  iri: lft:PipelineRun
+  relationships:
+  - name: materializes
+    description: Assets built.
+    roles:
+    - concept: PipelineAsset
+    verbalizes:
+    - '{PipelineRun} materializes {PipelineAsset}'
+    iri: lft:PipelineRun.materializes
+- concept: Incident
+  type: EntityType
+  description: A failed pipeline run that needs diagnosis.
+  iri: lft:Incident
+  relationships:
+  - name: raised_by
+    description: Failed run.
+    roles:
+    - concept: PipelineRun
+    verbalizes:
+    - '{Incident} is raised by {PipelineRun}'
+    iri: lft:Incident.raised_by
+    multiplicity: ManyToOne
+  - name: traced_to
+    description: Source of the problem, when upstream.
+    roles:
+    - concept: VendorExport
+    verbalizes:
+    - '{Incident} is traced to {VendorExport}'
+    iri: lft:Incident.traced_to
+    multiplicity: ManyToOne
+- concept: ProposedFix
+  type: EntityType
+  description: A change proposed to repair an incident, for example a column adapter in the data contract.
+  iri: lft:ProposedFix
+  relationships:
+  - name: resolves
+    description: Incident.
+    roles:
+    - concept: Incident
+    verbalizes:
+    - '{ProposedFix} resolves {Incident}'
+    iri: lft:ProposedFix.resolves
+    multiplicity: ManyToOne
+  - name: changes
+    description: What it changes.
+    roles:
+    - concept: DataContract
+    verbalizes:
+    - '{ProposedFix} changes {DataContract}'
+    iri: lft:ProposedFix.changes
+    multiplicity: ManyToOne
+  - name: needs
+    description: Approval before production.
+    roles:
+    - concept: HumanApproval
+    verbalizes:
+    - '{ProposedFix} needs {HumanApproval}'
+    iri: lft:ProposedFix.needs
+    multiplicity: OneToOne
+- concept: HumanApproval
+  type: EntityType
+  description: A recorded yes or no from an accountable data engineer, with time and reason.
+  iri: lft:HumanApproval
+  relationships: []
