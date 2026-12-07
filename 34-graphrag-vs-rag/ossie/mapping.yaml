@@ -1,0 +1,19 @@
+version: 0.3.0.dev0
+name: halden_warranty_mapping
+description: Maps the halden_warranty datasets onto halden_product_ontology
+ontology_ref:
+  name: halden_product_ontology
+  iri: ./ontology.yaml
+semantic_model_ref:
+  name: halden_warranty
+  iri: ./semantic_model.yaml
+concept_mappings:
+- concept: WarrantyClaim
+  object_mappings:
+  - expression: warranty_claims.claim_id
+- concept: BikeModel
+  object_mappings:
+  - expression: bike_model.model_id
+- concept: Retailer
+  object_mappings:
+  - expression: retailer.retailer_id

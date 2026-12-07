@@ -1,0 +1,113 @@
+{
+  "question": {
+    "id": "q3",
+    "kind": "multi-hop",
+    "question": "Which retail partners received bikes whose battery packs can contain cells from the plant flagged in the June 2026 supplier audit?",
+    "facts": [
+      {
+        "label": "Harborline Cycles",
+        "pattern": "Harborline"
+      },
+      {
+        "label": "Pinegate Bikes",
+        "pattern": "Pinegate"
+      },
+      {
+        "label": "Cedar & Spoke",
+        "pattern": "Cedar"
+      },
+      {
+        "label": "Northfork Cycle Co.",
+        "pattern": "Northfork"
+      }
+    ],
+    "wrong": [
+      {
+        "label": "Lakeshore claimed",
+        "pattern": "Lakeshore",
+        "unless": "not|no |does ?n.t|exclud|only (carries|sells) (the )?Portage|PX-52|Kemora|except|unaffected"
+      }
+    ]
+  },
+  "graphrag_mode": "local",
+  "rag": {
+    "answer": "The context does not specify which plant was flagged in the June 2026 supplier audit or which battery cells originate from that plant. Therefore, it is not possible to determine which retail partners received bikes with battery packs from the flagged plant.",
+    "evidence": [
+      "14_distribution_2026",
+      "07_supplier_voltaris",
+      "18_cost_memo_q3",
+      "17_recycling_program"
+    ],
+    "usage": {
+      "llm_calls": 1,
+      "prompt_tokens": 748,
+      "completion_tokens": 50,
+      "seconds": 6.71
+    },
+    "usage_short": "1 LLM call \u00b7 798 tokens \u00b7 6.7 s",
+    "context_chars": 2578,
+    "check": {
+      "found": [],
+      "missing": [
+        "Harborline Cycles",
+        "Pinegate Bikes",
+        "Cedar & Spoke",
+        "Northfork Cycle Co."
+      ],
+      "wrong": [],
+      "score": 0,
+      "of": 4,
+      "pass": false
+    }
+  },
+  "graphrag": {
+    "answer": "- The Sallow Creek plant, flagged in the June 2026 supplier audit (QA-2026-031), produces VX-21 cells for PX-48 packs.\n- PX-48 revision C sources cells exclusively from the Sallow Creek plant.\n- Strata C3 uses the PX-48 battery pack, so Strata C3 bikes contain cells from Sallow Creek.\n- Retail partners carrying Strata C3 include: Harborline Cycles (Portland), Pinegate Bikes (Denver), and Northfork Cycle Co. (Boise).\n- Therefore, the retail partners that received bikes with battery packs from the flagged plant are: **Harborline Cycles, Pinegate Bikes, and Northfork Cycle Co.**",
+    "evidence": {
+      "seeds": [
+        "cell",
+        "Voltaris Energy",
+        "Halden",
+        "Brenvik plant",
+        "Sallow Creek plant",
+        "Pinegate Bikes",
+        "Strata C3",
+        "PX-52",
+        "Northfork Cycle Co."
+      ],
+      "entities": 30,
+      "relationships": 36,
+      "paths": [
+        "Voltaris Energy -operates-> Sallow Creek plant <-sources_cells_from- PX-48 revision C <-involves_revision- INC-0436 -involves_model-> Strata C3 <-makes- Halden",
+        "Voltaris Energy -operates-> Sallow Creek plant <-sources_cells_from- PX-48 revision C <-involves_revision- INC-0436 -involves_model-> Strata C3 <-sells- Northfork Cycle Co.",
+        "Brenvik plant <-operates- Voltaris Energy -operates-> Sallow Creek plant <-sources_cells_from- PX-48 revision C <-involves_revision- INC-0436 -reported_by-> Pinegate Bikes",
+        "Brenvik plant <-operates- Voltaris Energy -operates-> Sallow Creek plant <-sources_cells_from- PX-48 revision C <-involves_revision- INC-0436 -involves_model-> Strata C3"
+      ],
+      "communities": [
+        "Strata C3 Battery Anomaly Report",
+        "Sallow Creek Plant Quality Risk and Corrective Action"
+      ]
+    },
+    "usage": {
+      "llm_calls": 1,
+      "prompt_tokens": 2593,
+      "completion_tokens": 159,
+      "seconds": 32.86
+    },
+    "usage_short": "1 LLM call \u00b7 2,752 tokens \u00b7 32.9 s",
+    "context_chars": 9306,
+    "check": {
+      "found": [
+        "Harborline Cycles",
+        "Pinegate Bikes",
+        "Northfork Cycle Co."
+      ],
+      "missing": [
+        "Cedar & Spoke"
+      ],
+      "wrong": [],
+      "score": 3,
+      "of": 4,
+      "pass": false
+    }
+  }
+}

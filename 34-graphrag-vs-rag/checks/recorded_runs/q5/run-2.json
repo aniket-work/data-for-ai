@@ -1,0 +1,101 @@
+{
+  "question": {
+    "id": "q5",
+    "kind": "global",
+    "question": "What are the main risk themes across all of Halden's 2026 documents?",
+    "facts": [
+      {
+        "label": "cell quality and thermal incidents",
+        "pattern": "separator|thermal|overheat|swell|Sallow Creek"
+      },
+      {
+        "label": "traceability of pack revisions",
+        "pattern": "revision|traceab|part number"
+      },
+      {
+        "label": "single source and cost",
+        "pattern": "single[- ](source|supplier)|sole (supplier|source)|only (supplier|source)|reliance|tariff|dependen"
+      },
+      {
+        "label": "cargo rack welds",
+        "pattern": "rack|weld|Tornell"
+      },
+      {
+        "label": "firmware mitigation",
+        "pattern": "firmware|BMS 3\\.2|charg\\w* temperature"
+      }
+    ]
+  },
+  "graphrag_mode": "global",
+  "rag": {
+    "answer": "- **Quality risks**: Separator thickness defects in battery cells (from supplier audit) and a target to reduce warranty claims below 2% highlight quality control concerns.  \n- **Supply chain risks**: Reliance on external suppliers for critical components (like cells) and single-source part dependencies pose supply risks.  \n- **Safety risks**: Thin separators increase internal short-circuit risk during fast charging; damaged batteries from safety incidents require special handling.  \n- **Operational risks**: End-of-line testing at room temperature fails to simulate real-world conditions (e.g., hot-charge), leading to undetected defects.  \n- **Sustainability and compliance risks**: Battery take-back program aims to improve sustainability, but safety incidents require separate handling under dangerous goods rules.  \n\n*Sources: Supplier quality audit QA-2026-031, Halden Cycleworks 2026 overview, Battery take-back program update.*",
+    "evidence": [
+      "09_audit_qa_2026_031",
+      "01_company_overview",
+      "14_distribution_2026",
+      "17_recycling_program"
+    ],
+    "usage": {
+      "llm_calls": 1,
+      "prompt_tokens": 855,
+      "completion_tokens": 188,
+      "seconds": 21.31
+    },
+    "usage_short": "1 LLM call \u00b7 1,043 tokens \u00b7 21.3 s",
+    "context_chars": 3087,
+    "check": {
+      "found": [
+        "cell quality and thermal incidents",
+        "single source and cost"
+      ],
+      "missing": [
+        "traceability of pack revisions",
+        "cargo rack welds",
+        "firmware mitigation"
+      ],
+      "wrong": [],
+      "score": 2,
+      "of": 5,
+      "pass": false
+    }
+  },
+  "graphrag": {
+    "answer": "- **Product Safety and Design Flaws**: Bulging battery housing, cell swelling, and BMS faults (E7) in revision C packs indicate critical safety and reliability issues in design and manufacturing.  \n- **Supply Chain Vulnerability**: Over-reliance on single sources (Sallow Creek, Tarrow Bay, and single-source KM-18 cells) increases risk of disruption and quality inconsistency.  \n- **Manufacturing and Process Risks**: Transition to new facilities (Sallow Creek) and unverified components (e.g., new waterproof connector) introduce unknown reliability and quality risks.  \n- **Lack of Validation and Data**: Insufficient test data, field performance validation, and production capacity information limit risk assessment and mitigation.  \n- **Operational and Compliance Risks**: Pending corrective actions (e.g., CAPA-88) and firmware changes (BMS 3.2) that compromise thermal management pose near-term operational and compliance threats.",
+    "evidence": {
+      "communities_mapped": 7,
+      "points": 18,
+      "points_kept": 14,
+      "communities_used": [
+        "Strata C3 Battery Anomaly Report",
+        "PX-48 Pack Revision Transition and Associated Risks",
+        "Field Incident in Ridgeline T2 Model Linked to Battery Revision",
+        "Sallow Creek Plant Quality Risk and Corrective Action",
+        "Battery Pack Supply Chain Dependency",
+        "Revision B Component Changes and Associated Risks"
+      ]
+    },
+    "usage": {
+      "llm_calls": 8,
+      "prompt_tokens": 3838,
+      "completion_tokens": 1133,
+      "seconds": 150.98
+    },
+    "usage_short": "8 LLM calls \u00b7 4,971 tokens \u00b7 151.0 s",
+    "context_chars": 3368,
+    "check": {
+      "found": [
+        "cell quality and thermal incidents",
+        "traceability of pack revisions",
+        "single source and cost",
+        "firmware mitigation"
+      ],
+      "missing": [
+        "cargo rack welds"
+      ],
+      "wrong": [],
+      "score": 4,
+      "of": 5,
+      "pass": false
+    }
+  }
+}

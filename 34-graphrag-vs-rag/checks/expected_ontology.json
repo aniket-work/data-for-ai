@@ -1,0 +1,14 @@
+{
+  "connection": "Halden Warranty",
+  "model": "halden_warranty",
+  "question": "Using only this ontology, how can a Plant be connected to a Retailer? Give the chain of relationships, one hop per step.",
+  "min_concepts": 15,
+  "required_concepts": ["Supplier", "Plant", "CellModel", "BatteryPack", "PackRevision", "BikeModel", "Retailer", "QualityAudit", "EngineeringChange", "FieldIncident"],
+  "required_extends": {},
+  "required_verbalizations": [
+    "{PackRevision} sources cells from {Plant}",
+    "{BatteryPack} has revision {PackRevision}",
+    "{BikeModel} uses {BatteryPack}",
+    "{Retailer} sells {BikeModel}"
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "question": {
+    "id": "q4",
+    "kind": "multi-hop",
+    "question": "Is field incident INC-0419 connected to the findings of supplier audit QA-2026-031? Explain the chain.",
+    "facts": [
+      {
+        "label": "pack revision C",
+        "pattern": "revision C|rev\\.? ?C\\b"
+      },
+      {
+        "label": "Sallow Creek cells",
+        "pattern": "Sallow Creek"
+      },
+      {
+        "label": "thin separator",
+        "pattern": "separator"
+      },
+      {
+        "label": true,
+        "connected": null,
+        "pattern": "\\b(yes|likely|plausibl|probabl|is connected|are connected|linked|could be connected|may be connected|potentially connected)"
+      }
+    ]
+  },
+  "graphrag_mode": "local",
+  "rag": {
+    "answer": "Yes, field incident INC-0419 is connected to the findings of supplier audit QA-2026-031 through a causal chain:\n\n- Incident INC-0419 involved a bike (Ridgeline T2) with PX-48 revision C cells, which were supplied by Voltaris Energy.\n- The supplier audit QA-2026-031 found that Voltaris produced separators below the minimum thickness in several lots, increasing the risk of internal short circuits during fast charging at high temperatures.\n- In INC-0419, the customer charged the bike in a hot garage (38\u00b0C), a condition that exacerbates internal cell stress.\n- The resulting smoke and discolored cell group suggest internal shorting, consistent with thin separators.\n- Since the pack used in INC-0419 has the same revision (PX-48 C) as those in the audit, and the failure occurred under high-temperature charging, it aligns with the audit\u2019s risk findings.\n\nThus, the incident supports the supplier audit\u2019s conclusion that thin separators in certain lots contribute to thermal and safety failures under stress conditions.",
+    "evidence": [
+      "13_incident_inc0436",
+      "09_audit_qa_2026_031",
+      "11_incident_inc0419",
+      "10_incident_inc0412"
+    ],
+    "usage": {
+      "llm_calls": 1,
+      "prompt_tokens": 694,
+      "completion_tokens": 239,
+      "seconds": 30.85
+    },
+    "usage_short": "1 LLM call \u00b7 933 tokens \u00b7 30.8 s",
+    "context_chars": 2328,
+    "check": {
+      "found": [
+        "pack revision C",
+        "thin separator",
+        true
+      ],
+      "missing": [
+        "Sallow Creek cells"
+      ],
+      "wrong": [],
+      "score": 3,
+      "of": 4,
+      "pass": false
+    }
+  },
+  "graphrag": {
+    "answer": "Yes, field incident INC-0419 is connected to the findings of supplier audit QA-2026-031 through the following chain:\n\n- INC-0419 involves the Ridgeline T2 model with PX-48 revision C battery pack.  \n- PX-48 revision C sources cells from the Sallow Creek plant (PX-48 revision C --sources_cells_from--> Sallow Creek plant).  \n- QA-2026-031 audits the Sallow Creek plant and finds that separator thickness is below specification in sampled lots, increasing risk of internal short circuits during fast charging at high temperatures.  \n- The incident occurred during charging in a hot garage (38\u00b0C), with a discoloured cell group, indicating thermal stress or internal fault.  \n- The audit\u2019s finding that thin separators increase short-circuit risk under high-temperature fast charging directly correlates with the incident conditions.  \n\nThus, the incident is likely linked to quality issues in the Sallow Creek plant\u2019s cell production.",
+    "evidence": {
+      "seeds": [
+        "QA-2026-031",
+        "INC-0419",
+        "INC-0436",
+        "INC-0433",
+        "Revision B",
+        "field returns",
+        "1240",
+        "November 2025"
+      ],
+      "entities": 23,
+      "relationships": 21,
+      "paths": [
+        "INC-0419 -involves_model-> Ridgeline T2 -has_component-> 250 W mid-drive motor <-has_component- Portage L1 <-involves_model- INC-0433",
+        "QA-2026-031 -audits-> Sallow Creek plant <-sources_cells_from- PX-48 revision C <-involves_revision- INC-0419",
+        "QA-2026-031 -audits-> Sallow Creek plant <-sources_cells_from- PX-48 revision C <-involves_revision- INC-0436",
+        "INC-0436 -involves_model-> Strata C3 -has_component-> steel rear rack <-involves_component- INC-0433"
+      ],
+      "communities": [
+        "Field Incident in Ridgeline T2 Model Linked to Battery Revision",
+        "Sallow Creek Plant Quality Risk and Corrective Action"
+      ]
+    },
+    "usage": {
+      "llm_calls": 1,
+      "prompt_tokens": 1893,
+      "completion_tokens": 214,
+      "seconds": 44.42
+    },
+    "usage_short": "1 LLM call \u00b7 2,107 tokens \u00b7 44.4 s",
+    "context_chars": 6493,
+    "check": {
+      "found": [
+        "pack revision C",
+        "Sallow Creek cells",
+        "thin separator",
+        true
+      ],
+      "missing": [],
+      "wrong": [],
+      "score": 4,
+      "of": 4,
+      "pass": true
+    }
+  }
+}

@@ -1,0 +1,37 @@
+# Saiku (UI + Calcite + OSSIE AI API + MCP) over DuckDB views that read the
+# Parquet files built from data/ (warranty claims, bike models, retail partners).
+#
+# Saiku 4.9.1 does not ship the DuckDB JDBC driver for local files;
+# scripts/stage_saiku_home.sh drops it into saiku/home/plugins/.
+name: halden-graphrag
+services:
+  saiku:
+    image: ghcr.io/spiculedata/saiku:4.9.1
+    container_name: halden-saiku
+    # Run as the host user so saiku/home stays writable on Linux bind mounts.
+    user: "${SAIKU_UID:-10001}:${SAIKU_GID:-10001}"
+    # The DuckDB views use paths relative to this folder ("serving/...").
+    working_dir: /app/saiku-home
+    ports:
+      # Saiku UI on http://127.0.0.1:18084/ui/
+      - "127.0.0.1:18084:8080"
+    environment:
+      SAIKU_HOME: /app/saiku-home
+      HOME: /app/saiku-home
+      # Local demo password (>= 12 chars), set by run-local.sh from .runtime/saiku_admin_password.
+      SAIKU_ADMIN_PASSWORD: ${SAIKU_ADMIN_PASSWORD:?run ./run-local.sh or set SAIKU_ADMIN_PASSWORD}
+      SAIKU_TELEMETRY: "off"
+      SAIKU_SEED: "false"
+      # Allow the OSSIE AI Query API to return aggregated metric cells (demo default).
+      SAIKU_AI_POLICY: aggregated
+      JAVA_TOOL_OPTIONS: "-XX:+ExitOnOutOfMemoryError -Xmx768m"
+    volumes:
+      - ./home:/app/saiku-home
+      - ./ossie-bound:/app/saiku-home/ossie:ro
+      - ../serving:/app/saiku-home/serving
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://127.0.0.1:8080/ui/ >/dev/null || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 36
+      start_period: 60s

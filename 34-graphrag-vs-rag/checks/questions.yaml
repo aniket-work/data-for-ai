@@ -1,0 +1,51 @@
+# The same six questions go to both pipelines. "facts" are what a correct answer must contain
+# (checked automatically with a regular expression, then read by a human). "wrong" flags an
+# item that must not be claimed, unless the surrounding text says it is not affected.
+questions:
+- id: q1
+  kind: single-hop
+  question: What warranty does Halden give on the PX-48 battery pack?
+  facts:
+  - {label: 2 years, pattern: '\b(2|two)[ -]years?'}
+  - {label: 500 charge cycles, pattern: '500'}
+- id: q2
+  kind: single-hop
+  question: What does BMS firmware 3.2 change about charging?
+  facts:
+  - {label: cutoff 45 °C, pattern: '45'}
+  - {label: 3 A above 35 °C, pattern: '3\s?A\b.{0,80}35|35.{0,80}3\s?A\b'}
+- id: q3
+  kind: multi-hop
+  question: Which retail partners received bikes whose battery packs can contain cells from the plant flagged in the June 2026 supplier audit?
+  facts:
+  - {label: Harborline Cycles, pattern: 'Harborline'}
+  - {label: Pinegate Bikes, pattern: 'Pinegate'}
+  - {label: Cedar & Spoke, pattern: 'Cedar'}
+  - {label: Northfork Cycle Co., pattern: 'Northfork'}
+  wrong:
+  - {label: Lakeshore claimed, pattern: 'Lakeshore', unless: 'not|no |does ?n.t|exclud|only (carries|sells) (the )?Portage|PX-52|Kemora|except|unaffected'}
+- id: q4
+  kind: multi-hop
+  question: Is field incident INC-0419 connected to the findings of supplier audit QA-2026-031? Explain the chain.
+  facts:
+  - {label: pack revision C, pattern: 'revision C|rev\.? ?C\b'}
+  - {label: Sallow Creek cells, pattern: 'Sallow Creek'}
+  - {label: thin separator, pattern: 'separator'}
+  - {label: yes, connected, pattern: '\b(yes|likely|plausibl|probabl|is connected|are connected|linked|could be connected|may be connected|potentially connected)'}
+- id: q5
+  kind: global
+  question: What are the main risk themes across all of Halden's 2026 documents?
+  facts:
+  - {label: cell quality and thermal incidents, pattern: 'separator|thermal|overheat|swell|Sallow Creek'}
+  - {label: traceability of pack revisions, pattern: 'revision|traceab|part number'}
+  - {label: single source and cost, pattern: 'single[- ](source|supplier)|sole (supplier|source)|only (supplier|source)|reliance|tariff|dependen'}
+  - {label: cargo rack welds, pattern: 'rack|weld|Tornell'}
+  - {label: firmware mitigation, pattern: 'firmware|BMS 3\.2|charg\w* temperature'}
+- id: q6
+  kind: global
+  question: Summarize Halden's supplier relationships and the main risk attached to each supplier.
+  facts:
+  - {label: Voltaris Energy, pattern: 'Voltaris'}
+  - {label: Kemora Cells, pattern: 'Kemora'}
+  - {label: Tornell Metalworks, pattern: 'Tornell'}
+  - {label: Loopcell Recovery, pattern: 'Loopcell'}

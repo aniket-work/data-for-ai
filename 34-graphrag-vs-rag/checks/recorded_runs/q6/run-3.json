@@ -1,0 +1,91 @@
+{
+  "question": {
+    "id": "q6",
+    "kind": "global",
+    "question": "Summarize Halden's supplier relationships and the main risk attached to each supplier.",
+    "facts": [
+      {
+        "label": "Voltaris Energy",
+        "pattern": "Voltaris"
+      },
+      {
+        "label": "Kemora Cells",
+        "pattern": "Kemora"
+      },
+      {
+        "label": "Tornell Metalworks",
+        "pattern": "Tornell"
+      },
+      {
+        "label": "Loopcell Recovery",
+        "pattern": "Loopcell"
+      }
+    ]
+  },
+  "graphrag_mode": "global",
+  "rag": {
+    "answer": "- **Voltaris Energy**: Supplies VX-21 cells for the PX-48 battery pack. Primary risk is separator thickness below specification in some lots (lots 26-14, 26-16, 26-19), increasing internal short circuit risk during fast charging. Conditional approval granted with corrective action CAPA-88 (process control and hot-charge testing) due by September 30, 2026.  \n- **Kemora Cells**: Supplies KM-18 cells for the PX-52 pack. No audit findings since November 2025; field returns are normal. Risk is low, though Halden has not yet adopted Kemora\u2019s 21700 cell offer.  \n- **Retail partners**: Independent distributors (Harborline, Pinegate, Cedar & Spoke, Lakeshore, Northfork) carry specific models. No direct supply risk, but reliance on accurate data from the Halden dealer portal for service and warranty tracking.  \n\nMain risks: Voltaris poses a critical quality risk due to separator defects requiring immediate corrective action; Kemora has stable performance but limited product expansion.",
+    "evidence": [
+      "09_audit_qa_2026_031",
+      "14_distribution_2026",
+      "08_supplier_kemora",
+      "07_supplier_voltaris"
+    ],
+    "usage": {
+      "llm_calls": 1,
+      "prompt_tokens": 745,
+      "completion_tokens": 244,
+      "seconds": 21.03
+    },
+    "usage_short": "1 LLM call \u00b7 989 tokens \u00b7 21.0 s",
+    "context_chars": 2512,
+    "check": {
+      "found": [
+        "Voltaris Energy",
+        "Kemora Cells"
+      ],
+      "missing": [
+        "Tornell Metalworks",
+        "Loopcell Recovery"
+      ],
+      "wrong": [],
+      "score": 2,
+      "of": 4,
+      "pass": false
+    }
+  },
+  "graphrag": {
+    "answer": "- **Voltaris Energy (Strata C3 production):** Halden's Strata C3 production is entirely dependent on Voltaris Energy, creating a critical supply chain vulnerability. A 2026 warranty policy and battery take-back program are in place, but ongoing quality issues and a potential disruption in Voltaris's operations could halt production and raise safety/reliability concerns.  \n- **Tarrow Bay (KM-18 cells for Portage L1):** The Portage L1 relies exclusively on KM-18 cells produced at Tarrow Bay, with no alternative suppliers or backup models. This single-source dependency introduces high risk of production disruption if Tarrow Bay faces operational issues.  \n- **Supply data gap:** No current production capacity or supply levels for KM-18 cells are available, increasing uncertainty in long-term supply reliability.  \n- **Performance variability:** Battery faults in Strata C3, combined with rider weight and temperature-dependent range, may amplify safety and user confusion risks, compounding the impact of supplier-related failures.",
+    "evidence": {
+      "communities_mapped": 7,
+      "points": 6,
+      "points_kept": 6,
+      "communities_used": [
+        "Strata C3 Battery Anomaly Report",
+        "Battery Pack Supply Chain Dependency"
+      ]
+    },
+    "usage": {
+      "llm_calls": 8,
+      "prompt_tokens": 3335,
+      "completion_tokens": 522,
+      "seconds": 70.95
+    },
+    "usage_short": "8 LLM calls \u00b7 3,857 tokens \u00b7 71.0 s",
+    "context_chars": 1178,
+    "check": {
+      "found": [
+        "Voltaris Energy"
+      ],
+      "missing": [
+        "Kemora Cells",
+        "Tornell Metalworks",
+        "Loopcell Recovery"
+      ],
+      "wrong": [],
+      "score": 1,
+      "of": 4,
+      "pass": false
+    }
+  }
+}

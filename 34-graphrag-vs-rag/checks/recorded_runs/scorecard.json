@@ -1,0 +1,93 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "kind": "single-hop",
+      "runs": 3,
+      "rag_avg": 2.0,
+      "graphrag_avg": 2.0,
+      "rag_pass": 3,
+      "graphrag_pass": 3,
+      "of": 2
+    },
+    {
+      "id": "q2",
+      "kind": "single-hop",
+      "runs": 3,
+      "rag_avg": 2.0,
+      "graphrag_avg": 2.0,
+      "rag_pass": 3,
+      "graphrag_pass": 3,
+      "of": 2
+    },
+    {
+      "id": "q3",
+      "kind": "multi-hop",
+      "runs": 3,
+      "rag_avg": 0.0,
+      "graphrag_avg": 2.67,
+      "rag_pass": 0,
+      "graphrag_pass": 0,
+      "of": 4
+    },
+    {
+      "id": "q4",
+      "kind": "multi-hop",
+      "runs": 3,
+      "rag_avg": 3.0,
+      "graphrag_avg": 4.0,
+      "rag_pass": 0,
+      "graphrag_pass": 3,
+      "of": 4
+    },
+    {
+      "id": "q5",
+      "kind": "global",
+      "runs": 3,
+      "rag_avg": 2.0,
+      "graphrag_avg": 3.67,
+      "rag_pass": 0,
+      "graphrag_pass": 0,
+      "of": 5
+    },
+    {
+      "id": "q6",
+      "kind": "global",
+      "runs": 3,
+      "rag_avg": 2.0,
+      "graphrag_avg": 1.33,
+      "rag_pass": 0,
+      "graphrag_pass": 0,
+      "of": 4
+    }
+  ],
+  "wins": {
+    "rag": 1,
+    "graph": 3,
+    "tie": 2
+  },
+  "index": {
+    "vector": {
+      "documents": 19,
+      "chunks": 19,
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "dimensions": 384,
+      "llm_calls": 0,
+      "tokens": 0,
+      "seconds": 0.98
+    },
+    "graph": {
+      "chunks": 19,
+      "entities": 61,
+      "relationships": 70,
+      "communities": 19,
+      "reports": 7,
+      "modularity": 0.539,
+      "llm_calls": 26,
+      "prompt_tokens": 22557,
+      "completion_tokens": 11123,
+      "seconds": 1341.3,
+      "extract_seconds": 789.3
+    }
+  }
+}

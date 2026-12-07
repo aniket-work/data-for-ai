@@ -1,0 +1,92 @@
+{
+  "question": {
+    "id": "q2",
+    "kind": "single-hop",
+    "question": "What does BMS firmware 3.2 change about charging?",
+    "facts": [
+      {
+        "label": "cutoff 45 \u00b0C",
+        "pattern": "45"
+      },
+      {
+        "label": "3 A above 35 \u00b0C",
+        "pattern": "3\\s?A\\b.{0,80}35|35.{0,80}3\\s?A\\b"
+      }
+    ]
+  },
+  "graphrag_mode": "local",
+  "rag": {
+    "answer": "BMS firmware 3.2 changes the following about charging:\n- Lowers the charge temperature cutoff from 50\u00b0C to 45\u00b0C.\n- Limits charge current to 3 A when the temperature exceeds 35\u00b0C.\n- Logs cell group imbalance with the pack's internal revision and sends it to the dealer tool.",
+    "evidence": [
+      "15_firmware_bms_3_2",
+      "19_quality_review_minutes",
+      "13_incident_inc0436",
+      "05_battery_px48_spec"
+    ],
+    "usage": {
+      "llm_calls": 1,
+      "prompt_tokens": 745,
+      "completion_tokens": 68,
+      "seconds": 8.51
+    },
+    "usage_short": "1 LLM call \u00b7 813 tokens \u00b7 8.5 s",
+    "context_chars": 2660,
+    "check": {
+      "found": [
+        "cutoff 45 \u00b0C",
+        "3 A above 35 \u00b0C"
+      ],
+      "missing": [],
+      "wrong": [],
+      "score": 2,
+      "of": 2,
+      "pass": true
+    }
+  },
+  "graphrag": {
+    "answer": "BMS firmware 3.2 lowers the charge temperature cutoff from 50\u00b0C to 45\u00b0C.  \nAbove 35\u00b0C, it limits the charge current to 3 A.  \nIt logs cell group imbalance and sends the data to the dealer tool, including the pack's internal revision.  \nThese changes reduce risk during hot charging but do not alter the battery cells themselves.",
+    "evidence": {
+      "seeds": [
+        "BMS firmware 3.2",
+        "INC-0436",
+        "INC-0412",
+        "battery thermal",
+        "4 A smart charger",
+        "Halden 4 A charger",
+        "Revision B",
+        "PX-48 revision C"
+      ],
+      "entities": 20,
+      "relationships": 26,
+      "paths": [
+        "INC-0412 -involves_component-> cell group <-involves_component- INC-0419 -involves_model-> Ridgeline T2 -has_component-> Halden 4 A charger",
+        "4 A smart charger <-has_component- Strata C3 <-makes- Halden -makes-> Ridgeline T2 -has_component-> Halden 4 A charger",
+        "BMS firmware 3.2 -updates-> PX-48 -has_revision-> PX-48 revision C <-involves_revision- INC-0436",
+        "BMS firmware 3.2 -updates-> PX-48 -has_revision-> PX-48 revision C <-involves_revision- INC-0412"
+      ],
+      "communities": [
+        "Strata C3 Battery Anomaly Report",
+        "PX-48 Pack Revision Transition and Associated Risks"
+      ]
+    },
+    "usage": {
+      "llm_calls": 1,
+      "prompt_tokens": 1946,
+      "completion_tokens": 80,
+      "seconds": 19.31
+    },
+    "usage_short": "1 LLM call \u00b7 2,026 tokens \u00b7 19.3 s",
+    "context_chars": 7052,
+    "check": {
+      "found": [
+        "cutoff 45 \u00b0C",
+        "3 A above 35 \u00b0C"
+      ],
+      "missing": [],
+      "wrong": [],
+      "score": 2,
+      "of": 2,
+      "pass": true
+    }
+  }
+}

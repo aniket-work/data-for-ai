@@ -1,0 +1,154 @@
+version: 0.3.0.dev0
+name: halden_warranty
+description: 'Warranty semantic model for Halden Cycleworks (fictional e-bike maker): warranty claims and claim cost by bike
+  model, retail partner, failure category and month.'
+ai_context:
+  instructions: Use claims for counts and claim_cost for money (US dollars). Battery thermal claims are swelling, overheating
+    or smoke while charging. The dealer portal does not record the internal battery pack revision, so revision questions cannot
+    be answered from this model.
+datasets:
+- name: warranty_claims
+  source: halden.serving.warranty_claims
+  description: One row per warranty claim filed by a retail partner through the dealer portal (January to November 2026).
+    The portal records the bike model, the retail partner, the replaced part number and a failure category. It does not record
+    the internal pack revision.
+  primary_key:
+  - claim_id
+  fields:
+  - name: claim_id
+    expression:
+      sql: claim_id
+    datatype: String
+    description: Claim number, for example WC-26-0142.
+  - name: claim_date
+    expression:
+      sql: claim_date
+    datatype: Date
+    dimension:
+      is_time: true
+    description: Day the claim was filed.
+  - name: claim_month
+    expression:
+      sql: claim_month
+    datatype: String
+    description: Month as YYYY-MM.
+  - name: claim_quarter
+    expression:
+      sql: claim_quarter
+    datatype: String
+    description: Quarter, for example 2026-Q3.
+  - name: model_id
+    expression:
+      sql: model_id
+    datatype: String
+    description: 'Bike model code: STRATA_C3, RIDGELINE_T2 or PORTAGE_L1.'
+  - name: retailer_id
+    expression:
+      sql: retailer_id
+    datatype: String
+    description: Retail partner code.
+  - name: failure_category
+    expression:
+      sql: failure_category
+    datatype: String
+    description: Battery thermal, BMS fault, Motor, Frame and rack, Electrical or Other.
+  - name: part_number
+    expression:
+      sql: part_number
+    datatype: String
+    description: Replaced part number, for example PX-48 (no revision letter).
+  - name: claim_count
+    expression:
+      sql: claim_count
+    datatype: Integer
+    description: Always 1; summed to count claims.
+  - name: claim_cost_usd
+    expression:
+      sql: claim_cost_usd
+    datatype: Float
+    description: Cost of the claim to Halden in US dollars (parts and labour).
+- name: bike_model
+  source: halden.serving.bike_models
+  description: Halden bike models and the battery pack part each one uses.
+  primary_key:
+  - model_id
+  fields:
+  - name: model_id
+    expression:
+      sql: model_id
+    datatype: String
+  - name: model_name
+    expression:
+      sql: model_name
+    datatype: String
+    description: Strata C3, Ridgeline T2 or Portage L1.
+  - name: segment
+    expression:
+      sql: segment
+    datatype: String
+    description: City, Trail or Cargo.
+  - name: pack_part
+    expression:
+      sql: pack_part
+    datatype: String
+    description: 'Battery pack part number: PX-48 or PX-52.'
+- name: retailer
+  source: halden.serving.retailers
+  description: Halden's five retail partners.
+  primary_key:
+  - retailer_id
+  fields:
+  - name: retailer_id
+    expression:
+      sql: retailer_id
+    datatype: String
+  - name: retailer_name
+    expression:
+      sql: retailer_name
+    datatype: String
+  - name: city
+    expression:
+      sql: city
+    datatype: String
+relationships:
+- name: claim_model
+  from: warranty_claims
+  to: bike_model
+  from_columns:
+  - model_id
+  to_columns:
+  - model_id
+- name: claim_retailer
+  from: warranty_claims
+  to: retailer
+  from_columns:
+  - retailer_id
+  to_columns:
+  - retailer_id
+metrics:
+- name: claims
+  expression:
+    sql: SUM(warranty_claims.claim_count)
+  datatype: Integer
+  description: Number of warranty claims.
+  ai_context:
+    synonyms:
+    - warranty claims
+    - claim count
+- name: claim_cost
+  expression:
+    sql: ROUND(SUM(warranty_claims.claim_cost_usd), 2)
+  datatype: Float
+  description: Total warranty claim cost in US dollars.
+  ai_context:
+    synonyms:
+    - warranty cost
+    - claim spend
+- name: avg_claim_cost
+  expression:
+    sql: SUM(warranty_claims.claim_cost_usd) / NULLIF(SUM(warranty_claims.claim_count), 0)
+  datatype: Float
+  description: Average cost per warranty claim, in US dollars.
+  ai_context:
+    synonyms:
+    - cost per claim

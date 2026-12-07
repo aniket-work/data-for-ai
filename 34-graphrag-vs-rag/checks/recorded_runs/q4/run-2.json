@@ -1,0 +1,106 @@
+{
+  "question": {
+    "id": "q4",
+    "kind": "multi-hop",
+    "question": "Is field incident INC-0419 connected to the findings of supplier audit QA-2026-031? Explain the chain.",
+    "facts": [
+      {
+        "label": "pack revision C",
+        "pattern": "revision C|rev\\.? ?C\\b"
+      },
+      {
+        "label": "Sallow Creek cells",
+        "pattern": "Sallow Creek"
+      },
+      {
+        "label": "thin separator",
+        "pattern": "separator"
+      },
+      {
+        "label": true,
+        "connected": null,
+        "pattern": "\\b(yes|likely|plausibl|probabl|is connected|are connected|linked|could be connected|may be connected|potentially connected)"
+      }
+    ]
+  },
+  "graphrag_mode": "local",
+  "rag": {
+    "answer": "Yes, field incident INC-0419 is connected to the findings of supplier audit QA-2026-031 through a causal chain.\n\nBoth incidents involve the PX-48 revision C battery pack, which was supplied by Voltaris Energy.\n\nThe supplier audit found that separator thickness in some lots was below specification, increasing the risk of internal short circuits during fast charging at high temperatures.\n\nIncident INC-0419 occurred when the customer charged the bike in a hot garage (38\u00b0C), triggering overheating and smoke\u2014consistent with internal short circuit risks from thin separators.\n\nThe discoloured cell group in INC-0419 aligns with the known failure mode of thin separators under high-temperature charging.\n\nThus, the supplier quality defect (thin separators) likely contributed to the field failure observed in INC-0419.",
+    "evidence": [
+      "13_incident_inc0436",
+      "09_audit_qa_2026_031",
+      "11_incident_inc0419",
+      "10_incident_inc0412"
+    ],
+    "usage": {
+      "llm_calls": 1,
+      "prompt_tokens": 694,
+      "completion_tokens": 177,
+      "seconds": 17.19
+    },
+    "usage_short": "1 LLM call \u00b7 871 tokens \u00b7 17.2 s",
+    "context_chars": 2328,
+    "check": {
+      "found": [
+        "pack revision C",
+        "thin separator",
+        true
+      ],
+      "missing": [
+        "Sallow Creek cells"
+      ],
+      "wrong": [],
+      "score": 3,
+      "of": 4,
+      "pass": false
+    }
+  },
+  "graphrag": {
+    "answer": "Yes, field incident INC-0419 is connected to the findings of supplier audit QA-2026-031 through the following chain:\n\n- INC-0419 involves the Ridgeline T2 bike using PX-48 revision C battery packs.  \n- PX-48 revision C sources cells from the Sallow Creek plant (operated by Voltaris Energy).  \n- QA-2026-031 audits the Sallow Creek plant and finds that separator thickness in 3 of 12 lots is below specification, increasing the risk of internal short circuits during fast charging at high temperatures.  \n- The incident occurred when the bike was charged in a hot garage (38\u00b0C), which aligns with high-temperature charging conditions where separator failure is more likely.  \n- The finding of a discoloured cell group in INC-0419 matches the risk of internal short circuits due to thin separators.  \n\nThus, the quality defect identified in the audit (thin separators) directly contributes to the observed failure in the field incident.",
+    "evidence": {
+      "seeds": [
+        "QA-2026-031",
+        "INC-0419",
+        "INC-0436",
+        "INC-0433",
+        "Revision B",
+        "field returns",
+        "1240",
+        "November 2025"
+      ],
+      "entities": 23,
+      "relationships": 23,
+      "paths": [
+        "INC-0419 -involves_model-> Ridgeline T2 <-makes- Halden -sells_through-> Lakeshore E-Mobility <-reported_by- INC-0433",
+        "QA-2026-031 -audits-> Sallow Creek plant <-sources_cells_from- PX-48 revision C <-involves_revision- INC-0419",
+        "QA-2026-031 -audits-> Sallow Creek plant <-sources_cells_from- PX-48 revision C <-involves_revision- INC-0436",
+        "INC-0436 -involves_model-> Strata C3 -has_component-> steel rear rack <-involves_component- INC-0433"
+      ],
+      "communities": [
+        "Field Incident in Ridgeline T2 Model Linked to Battery Revision",
+        "Sallow Creek Plant Quality Risk and Corrective Action"
+      ]
+    },
+    "usage": {
+      "llm_calls": 1,
+      "prompt_tokens": 1953,
+      "completion_tokens": 222,
+      "seconds": 34.6
+    },
+    "usage_short": "1 LLM call \u00b7 2,175 tokens \u00b7 34.6 s",
+    "context_chars": 6701,
+    "check": {
+      "found": [
+        "pack revision C",
+        "Sallow Creek cells",
+        "thin separator",
+        true
+      ],
+      "missing": [],
+      "wrong": [],
+      "score": 4,
+      "of": 4,
+      "pass": true
+    }
+  }
+}

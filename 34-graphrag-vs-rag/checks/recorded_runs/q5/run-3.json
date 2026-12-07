@@ -1,0 +1,101 @@
+{
+  "question": {
+    "id": "q5",
+    "kind": "global",
+    "question": "What are the main risk themes across all of Halden's 2026 documents?",
+    "facts": [
+      {
+        "label": "cell quality and thermal incidents",
+        "pattern": "separator|thermal|overheat|swell|Sallow Creek"
+      },
+      {
+        "label": "traceability of pack revisions",
+        "pattern": "revision|traceab|part number"
+      },
+      {
+        "label": "single source and cost",
+        "pattern": "single[- ](source|supplier)|sole (supplier|source)|only (supplier|source)|reliance|tariff|dependen"
+      },
+      {
+        "label": "cargo rack welds",
+        "pattern": "rack|weld|Tornell"
+      },
+      {
+        "label": "firmware mitigation",
+        "pattern": "firmware|BMS 3\\.2|charg\\w* temperature"
+      }
+    ]
+  },
+  "graphrag_mode": "global",
+  "rag": {
+    "answer": "- **Quality risks**: Inconsistent separator thickness in battery cells from suppliers increases the risk of internal short circuits, especially under high-temperature fast charging. End-of-line testing is limited to room temperature, missing critical failure modes.  \n- **Supply chain risks**: Reliance on external suppliers for critical components like battery cells and frames introduces vulnerability; Halden aims to reduce single-source dependencies.  \n- **Safety and compliance risks**: Faulty batteries (e.g., thin separators) pose safety hazards; damaged batteries require special handling under dangerous goods rules.  \n- **Sustainability and lifecycle risks**: Battery take-back program is active but targets growth (to 2,000 packs by 2027), indicating ongoing focus on responsible end-of-life management.  \n- **Operational and testing gaps**: Lack of hot-charge testing in final quality checks exposes products to failure under real-world conditions.  \n\nSources: Supplier quality audit QA-2026-031, Halden Cycleworks: company overview (2026), Battery take-back program, 2026 update.",
+    "evidence": [
+      "09_audit_qa_2026_031",
+      "01_company_overview",
+      "14_distribution_2026",
+      "17_recycling_program"
+    ],
+    "usage": {
+      "llm_calls": 1,
+      "prompt_tokens": 855,
+      "completion_tokens": 226,
+      "seconds": 19.78
+    },
+    "usage_short": "1 LLM call \u00b7 1,081 tokens \u00b7 19.8 s",
+    "context_chars": 3087,
+    "check": {
+      "found": [
+        "cell quality and thermal incidents",
+        "single source and cost"
+      ],
+      "missing": [
+        "traceability of pack revisions",
+        "cargo rack welds",
+        "firmware mitigation"
+      ],
+      "wrong": [],
+      "score": 2,
+      "of": 5,
+      "pass": false
+    }
+  },
+  "graphrag": {
+    "answer": "- **Battery Safety and Reliability**: Bulging, swelling, discolouration, and BMS faults (e.g., E7) in PX-48 revision C packs indicate significant safety and performance risks, especially after prolonged warm charging.  \n- **Supply Chain Vulnerability**: Single-source dependencies (e.g., Sallow Creek for VX-21 cells, Tarrow Bay for KM-18 cells) increase risk of disruption and reduce resilience.  \n- **Design and Manufacturing Flaws**: Recurring faults in revision C packs and unverified components (e.g., new waterproof connector) suggest design or process deficiencies.  \n- **Insufficient Validation and Data Gaps**: Lack of field performance data, test validation, and production capacity information hampers risk assessment and mitigation.  \n- **Outstanding Corrective Actions**: Critical CAPA-88 due by September 30, 2026, highlights near-term operational risks and unresolved quality control issues.  \n\nKey documents: Strata C3 Battery Anomaly Report, PX-48 Pack Revision Transition and Associated Risks, Sallow Creek Plant Quality Risk and Corrective Action, Battery Pack Supply Chain Dependency, Revision B Component Changes and Associated Risks.",
+    "evidence": {
+      "communities_mapped": 7,
+      "points": 18,
+      "points_kept": 14,
+      "communities_used": [
+        "Strata C3 Battery Anomaly Report",
+        "PX-48 Pack Revision Transition and Associated Risks",
+        "Field Incident in Ridgeline T2 Model Linked to Battery Revision",
+        "Sallow Creek Plant Quality Risk and Corrective Action",
+        "Battery Pack Supply Chain Dependency",
+        "Revision B Component Changes and Associated Risks"
+      ]
+    },
+    "usage": {
+      "llm_calls": 8,
+      "prompt_tokens": 3738,
+      "completion_tokens": 1097,
+      "seconds": 476.2
+    },
+    "usage_short": "8 LLM calls \u00b7 4,835 tokens \u00b7 476.2 s",
+    "context_chars": 2969,
+    "check": {
+      "found": [
+        "cell quality and thermal incidents",
+        "traceability of pack revisions",
+        "single source and cost"
+      ],
+      "missing": [
+        "cargo rack welds",
+        "firmware mitigation"
+      ],
+      "wrong": [],
+      "score": 3,
+      "of": 5,
+      "pass": false
+    }
+  }
+}

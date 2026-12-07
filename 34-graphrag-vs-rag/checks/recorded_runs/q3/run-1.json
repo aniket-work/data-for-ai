@@ -1,0 +1,113 @@
+{
+  "question": {
+    "id": "q3",
+    "kind": "multi-hop",
+    "question": "Which retail partners received bikes whose battery packs can contain cells from the plant flagged in the June 2026 supplier audit?",
+    "facts": [
+      {
+        "label": "Harborline Cycles",
+        "pattern": "Harborline"
+      },
+      {
+        "label": "Pinegate Bikes",
+        "pattern": "Pinegate"
+      },
+      {
+        "label": "Cedar & Spoke",
+        "pattern": "Cedar"
+      },
+      {
+        "label": "Northfork Cycle Co.",
+        "pattern": "Northfork"
+      }
+    ],
+    "wrong": [
+      {
+        "label": "Lakeshore claimed",
+        "pattern": "Lakeshore",
+        "unless": "not|no |does ?n.t|exclud|only (carries|sells) (the )?Portage|PX-52|Kemora|except|unaffected"
+      }
+    ]
+  },
+  "graphrag_mode": "local",
+  "rag": {
+    "answer": "The context does not mention any plant flagged in a June 2026 supplier audit, nor does it specify which retail partners received bikes with battery packs from a particular plant. Therefore, no retail partners can be identified based on the provided information.",
+    "evidence": [
+      "14_distribution_2026",
+      "07_supplier_voltaris",
+      "18_cost_memo_q3",
+      "17_recycling_program"
+    ],
+    "usage": {
+      "llm_calls": 1,
+      "prompt_tokens": 748,
+      "completion_tokens": 51,
+      "seconds": 14.41
+    },
+    "usage_short": "1 LLM call \u00b7 799 tokens \u00b7 14.4 s",
+    "context_chars": 2578,
+    "check": {
+      "found": [],
+      "missing": [
+        "Harborline Cycles",
+        "Pinegate Bikes",
+        "Cedar & Spoke",
+        "Northfork Cycle Co."
+      ],
+      "wrong": [],
+      "score": 0,
+      "of": 4,
+      "pass": false
+    }
+  },
+  "graphrag": {
+    "answer": "- The Sallow Creek plant, flagged in the June 2026 audit (QA-2026-031), produces VX-21 cells used in PX-48 battery packs.  \n- The PX-48 revision C pack sources cells exclusively from the Sallow Creek plant.  \n- Strata C3 bikes use PX-48 packs, so any Strata C3 bikes sold through retail partners are affected.  \n- Retail partners carrying Strata C3 bikes are: Harborline Cycles (Portland), Pinegate Bikes (Denver), and Northfork Cycle Co. (Boise).  \n- Therefore, these three retail partners received bikes with battery packs using cells from the Sallow Creek plant.  \n\nAnswer: Harborline Cycles, Pinegate Bikes, and Northfork Cycle Co.",
+    "evidence": {
+      "seeds": [
+        "cell",
+        "Voltaris Energy",
+        "Halden",
+        "Brenvik plant",
+        "Sallow Creek plant",
+        "Pinegate Bikes",
+        "Strata C3",
+        "PX-52",
+        "Northfork Cycle Co."
+      ],
+      "entities": 30,
+      "relationships": 38,
+      "paths": [
+        "Voltaris Energy -operates-> Sallow Creek plant -produces-> VX-21 <-uses_cell- PX-48 <-uses_pack- Strata C3 <-makes- Halden",
+        "Voltaris Energy -operates-> Sallow Creek plant -produces-> VX-21 <-uses_cell- PX-48 <-uses_pack- Strata C3 <-sells- Northfork Cycle Co.",
+        "Brenvik plant <-operates- Voltaris Energy -operates-> Sallow Creek plant <-sources_cells_from- PX-48 revision C <-involves_revision- INC-0436 -reported_by-> Pinegate Bikes",
+        "Brenvik plant <-operates- Voltaris Energy -operates-> Sallow Creek plant -produces-> VX-21 <-uses_cell- PX-48 <-uses_pack- Strata C3"
+      ],
+      "communities": [
+        "Strata C3 Battery Anomaly Report",
+        "Sallow Creek Plant Quality Risk and Corrective Action"
+      ]
+    },
+    "usage": {
+      "llm_calls": 1,
+      "prompt_tokens": 2640,
+      "completion_tokens": 170,
+      "seconds": 44.26
+    },
+    "usage_short": "1 LLM call \u00b7 2,810 tokens \u00b7 44.3 s",
+    "context_chars": 9427,
+    "check": {
+      "found": [
+        "Harborline Cycles",
+        "Pinegate Bikes",
+        "Northfork Cycle Co."
+      ],
+      "missing": [
+        "Cedar & Spoke"
+      ],
+      "wrong": [],
+      "score": 3,
+      "of": 4,
+      "pass": false
+    }
+  }
+}

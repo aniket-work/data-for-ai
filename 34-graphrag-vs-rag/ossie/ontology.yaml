@@ -1,0 +1,279 @@
+version: 0.3.0.dev0
+name: halden_product_ontology
+description: 'Product, supply and quality ontology for Halden Cycleworks: suppliers, plants, cells, battery packs and their
+  revisions, bike models, retail partners, audits, engineering changes, field incidents, firmware and warranty claims.'
+ai_context:
+  instructions: A Supplier operates Plants that produce CellModels. A BatteryPack uses a CellModel and has PackRevisions;
+    each PackRevision sources cells from one Plant. BikeModels use BatteryPacks and Retailers sell BikeModels. QualityAudits
+    audit Plants and raise CorrectiveActions. FieldIncidents involve a BikeModel and, when the pack was opened, a PackRevision.
+    This ontology gives agents and extractors the business vocabulary. It is not a reasoning engine.
+  counts:
+    concepts: 15
+prefixes:
+  hdn: https://example.com/halden#
+ontology:
+- concept: Company
+  type: EntityType
+  description: 'An organisation that designs and sells bikes: Halden Cycleworks.'
+  iri: hdn:Company
+  relationships:
+  - name: makes
+    description: Bike models in the range.
+    roles:
+    - concept: BikeModel
+    verbalizes:
+    - '{Company} makes {BikeModel}'
+    iri: hdn:Company.makes
+  - name: sells_through
+    description: Retail partners.
+    roles:
+    - concept: Retailer
+    verbalizes:
+    - '{Company} sells through {Retailer}'
+    iri: hdn:Company.sells_through
+- concept: Supplier
+  type: EntityType
+  description: An outside company that supplies cells, components or services (for example cells, racks or recycling).
+  iri: hdn:Supplier
+  relationships:
+  - name: operates
+    description: Supplier plants.
+    roles:
+    - concept: Plant
+    verbalizes:
+    - '{Supplier} operates {Plant}'
+    iri: hdn:Supplier.operates
+  - name: supplies
+    description: Parts it makes for Halden.
+    roles:
+    - concept: Component
+    verbalizes:
+    - '{Supplier} supplies {Component}'
+    iri: hdn:Supplier.supplies
+  - name: recycles
+    description: Recycling partner role.
+    roles:
+    - concept: BatteryPack
+    verbalizes:
+    - '{Supplier} recycles {BatteryPack}'
+    iri: hdn:Supplier.recycles
+- concept: Plant
+  type: EntityType
+  description: A supplier's production site.
+  iri: hdn:Plant
+  relationships:
+  - name: produces
+    description: Cell types made there.
+    roles:
+    - concept: CellModel
+    verbalizes:
+    - '{Plant} produces {CellModel}'
+    iri: hdn:Plant.produces
+- concept: CellModel
+  type: EntityType
+  description: A lithium-ion cell type, for example VX-21 (21700) or KM-18 (18650).
+  iri: hdn:CellModel
+  relationships:
+  - name: cell_code
+    description: Cell type code.
+    roles:
+    - concept: String
+    verbalizes:
+    - '{CellModel} has Cell Code {String}'
+    iri: hdn:CellModel.cell_code
+    multiplicity: OneToOne
+  identify_by:
+  - cell_code
+- concept: BatteryPack
+  type: EntityType
+  description: A battery pack part number assembled by Halden, for example PX-48.
+  iri: hdn:BatteryPack
+  relationships:
+  - name: uses_cell
+    description: Cell type inside.
+    roles:
+    - concept: CellModel
+    verbalizes:
+    - '{BatteryPack} uses {CellModel}'
+    iri: hdn:BatteryPack.uses_cell
+    multiplicity: ManyToOne
+  - name: has_revision
+    description: Internal revisions.
+    roles:
+    - concept: PackRevision
+    verbalizes:
+    - '{BatteryPack} has revision {PackRevision}'
+    iri: hdn:BatteryPack.has_revision
+- concept: PackRevision
+  type: EntityType
+  description: An internal revision of a battery pack (A, B, C), printed only on the label inside the housing.
+  iri: hdn:PackRevision
+  relationships:
+  - name: sources_cells_from
+    description: Plant that made its cells.
+    roles:
+    - concept: Plant
+    verbalizes:
+    - '{PackRevision} sources cells from {Plant}'
+    iri: hdn:PackRevision.sources_cells_from
+    multiplicity: ManyToOne
+- concept: BikeModel
+  type: EntityType
+  description: 'A Halden bike model: Strata C3, Ridgeline T2 or Portage L1.'
+  iri: hdn:BikeModel
+  relationships:
+  - name: uses_pack
+    description: Battery pack part.
+    roles:
+    - concept: BatteryPack
+    verbalizes:
+    - '{BikeModel} uses {BatteryPack}'
+    iri: hdn:BikeModel.uses_pack
+    multiplicity: ManyToOne
+  - name: has_component
+    description: Major components.
+    roles:
+    - concept: Component
+    verbalizes:
+    - '{BikeModel} has {Component}'
+    iri: hdn:BikeModel.has_component
+- concept: Component
+  type: EntityType
+  description: A major bike component other than the battery, for example a motor or a rear rack.
+  iri: hdn:Component
+  relationships: []
+- concept: Retailer
+  type: EntityType
+  description: An independent retail partner that sells Halden bikes, runs service and files warranty claims.
+  iri: hdn:Retailer
+  relationships:
+  - name: sells
+    description: Models carried.
+    roles:
+    - concept: BikeModel
+    verbalizes:
+    - '{Retailer} sells {BikeModel}'
+    iri: hdn:Retailer.sells
+- concept: QualityAudit
+  type: EntityType
+  description: A supplier quality audit carried out by Halden.
+  iri: hdn:QualityAudit
+  relationships:
+  - name: audits
+    description: Audited site.
+    roles:
+    - concept: Plant
+    verbalizes:
+    - '{QualityAudit} audits {Plant}'
+    iri: hdn:QualityAudit.audits
+    multiplicity: ManyToOne
+  - name: raises
+    description: Required actions.
+    roles:
+    - concept: CorrectiveAction
+    verbalizes:
+    - '{QualityAudit} raises {CorrectiveAction}'
+    iri: hdn:QualityAudit.raises
+- concept: CorrectiveAction
+  type: EntityType
+  description: A corrective action (CAPA) a supplier must complete by a due date.
+  iri: hdn:CorrectiveAction
+  relationships:
+  - name: assigned_to
+    description: Responsible supplier.
+    roles:
+    - concept: Supplier
+    verbalizes:
+    - '{CorrectiveAction} is assigned to {Supplier}'
+    iri: hdn:CorrectiveAction.assigned_to
+    multiplicity: ManyToOne
+- concept: EngineeringChange
+  type: EntityType
+  description: An engineering change notice (ECN) that changes a part, a source or a process.
+  iri: hdn:EngineeringChange
+  relationships:
+  - name: introduces
+    description: New revision.
+    roles:
+    - concept: PackRevision
+    verbalizes:
+    - '{EngineeringChange} introduces {PackRevision}'
+    iri: hdn:EngineeringChange.introduces
+  - name: changes
+    description: Part changed.
+    roles:
+    - concept: BatteryPack
+    verbalizes:
+    - '{EngineeringChange} changes {BatteryPack}'
+    iri: hdn:EngineeringChange.changes
+    multiplicity: ManyToOne
+- concept: FieldIncident
+  type: EntityType
+  description: A safety or quality incident reported from the field (INC number).
+  iri: hdn:FieldIncident
+  relationships:
+  - name: involves_model
+    description: Bike model.
+    roles:
+    - concept: BikeModel
+    verbalizes:
+    - '{FieldIncident} involves {BikeModel}'
+    iri: hdn:FieldIncident.involves_model
+    multiplicity: ManyToOne
+  - name: involves_revision
+    description: Pack revision read from the inside label.
+    roles:
+    - concept: PackRevision
+    verbalizes:
+    - '{FieldIncident} involves {PackRevision}'
+    iri: hdn:FieldIncident.involves_revision
+    multiplicity: ManyToOne
+  - name: involves_component
+    description: Failed component.
+    roles:
+    - concept: Component
+    verbalizes:
+    - '{FieldIncident} involves {Component}'
+    iri: hdn:FieldIncident.involves_component
+    multiplicity: ManyToOne
+  - name: reported_by
+    description: Reporting retail partner.
+    roles:
+    - concept: Retailer
+    verbalizes:
+    - '{FieldIncident} is reported by {Retailer}'
+    iri: hdn:FieldIncident.reported_by
+    multiplicity: ManyToOne
+- concept: FirmwareRelease
+  type: EntityType
+  description: A battery management system (BMS) firmware release.
+  iri: hdn:FirmwareRelease
+  relationships:
+  - name: updates
+    description: Packs it applies to.
+    roles:
+    - concept: BatteryPack
+    verbalizes:
+    - '{FirmwareRelease} updates {BatteryPack}'
+    iri: hdn:FirmwareRelease.updates
+- concept: WarrantyClaim
+  type: EntityType
+  description: A warranty claim filed through the dealer portal (the warranty_claims dataset).
+  iri: hdn:WarrantyClaim
+  relationships:
+  - name: for_model
+    description: Bike model.
+    roles:
+    - concept: BikeModel
+    verbalizes:
+    - '{WarrantyClaim} is for {BikeModel}'
+    iri: hdn:WarrantyClaim.for_model
+    multiplicity: ManyToOne
+  - name: filed_by
+    description: Retail partner.
+    roles:
+    - concept: Retailer
+    verbalizes:
+    - '{WarrantyClaim} is filed by {Retailer}'
+    iri: hdn:WarrantyClaim.filed_by
+    multiplicity: ManyToOne

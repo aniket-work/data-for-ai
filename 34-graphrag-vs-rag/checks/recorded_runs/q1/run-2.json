@@ -1,0 +1,92 @@
+{
+  "question": {
+    "id": "q1",
+    "kind": "single-hop",
+    "question": "What warranty does Halden give on the PX-48 battery pack?",
+    "facts": [
+      {
+        "label": "2 years",
+        "pattern": "\\b(2|two)[ -]years?"
+      },
+      {
+        "label": "500 charge cycles",
+        "pattern": "500"
+      }
+    ]
+  },
+  "graphrag_mode": "local",
+  "rag": {
+    "answer": "Halden provides a 2-year warranty on the PX-48 battery pack, or 500 full charge cycles, whichever comes first. The warranty covers manufacturing defects and replaces the pack if it retains less than 70% of its capacity within that period. Wear parts like tyres, brake pads, and chains are not covered. The warranty applies to all PX-48 packs, regardless of internal revision. No change to service documentation or warranty terms is required under ECN-2026-117.",
+    "evidence": [
+      "05_battery_px48_spec",
+      "16_warranty_policy",
+      "06_ecn_2026_117",
+      "15_firmware_bms_3_2"
+    ],
+    "usage": {
+      "llm_calls": 1,
+      "prompt_tokens": 800,
+      "completion_tokens": 110,
+      "seconds": 13.39
+    },
+    "usage_short": "1 LLM call \u00b7 910 tokens \u00b7 13.4 s",
+    "context_chars": 2880,
+    "check": {
+      "found": [
+        "2 years",
+        "500 charge cycles"
+      ],
+      "missing": [],
+      "wrong": [],
+      "score": 2,
+      "of": 2,
+      "pass": true
+    }
+  },
+  "graphrag": {
+    "answer": "Halden provides a 2-year warranty or 500 charge cycles for PX-48 battery packs, as stated in the \"BatteryPacks (Component)\" entity. This warranty covers the battery pack regardless of revision, including PX-48 revision C. The warranty policy applies to all 2026 models, including those using VX-21 cells from the Sallow Creek plant. The warranty is part of Halden's standard policy and includes a battery take-back program. No specific revision-based differences in warranty duration are mentioned.",
+    "evidence": {
+      "seeds": [
+        "Halden",
+        "PX-48",
+        "BatteryPacks",
+        "PX-52",
+        "PX-48 revision C",
+        "Voltaris Energy",
+        "BMS firmware 3.2",
+        "battery thermal"
+      ],
+      "entities": 26,
+      "relationships": 37,
+      "paths": [
+        "Halden -makes-> Strata C3 -uses_pack-> PX-48 -uses_cell-> VX-21 <-produces- Sallow Creek plant <-operates- Voltaris Energy",
+        "PX-52 <-uses_pack- Portage L1 <-sells- Harborline Cycles -sells-> Strata C3 -uses_pack-> PX-48 <-updates- BMS firmware 3.2",
+        "PX-48 <-uses_pack- Strata C3 <-sells- Harborline Cycles -sells-> Portage L1 -uses_pack-> PX-52",
+        "PX-52 <-uses_pack- Portage L1 <-sells- Harborline Cycles <-reported_by- INC-0412 -involves_revision-> PX-48 revision C"
+      ],
+      "communities": [
+        "Strata C3 Battery Anomaly Report",
+        "PX-48 Pack Revision Transition and Associated Risks"
+      ]
+    },
+    "usage": {
+      "llm_calls": 1,
+      "prompt_tokens": 2573,
+      "completion_tokens": 114,
+      "seconds": 38.63
+    },
+    "usage_short": "1 LLM call \u00b7 2,687 tokens \u00b7 38.6 s",
+    "context_chars": 9111,
+    "check": {
+      "found": [
+        "2 years",
+        "500 charge cycles"
+      ],
+      "missing": [],
+      "wrong": [],
+      "score": 2,
+      "of": 2,
+      "pass": true
+    }
+  }
+}
