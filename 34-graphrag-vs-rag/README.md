@@ -1,6 +1,6 @@
 # Lesson 34: GraphRAG vs Traditional RAG
 
-> **Video:** coming soon on [Data for AI](https://www.youtube.com/@data-4-ai)
+> **Video:** [https://youtu.be/4IrpYXTuGKU](https://youtu.be/4IrpYXTuGKU) on [Data for AI](https://www.youtube.com/@data-4-ai)
 
 GraphRAG and traditional (vector) RAG, side by side, hands-on and fully local. Both pipelines index the same 19 short documents
 from a fictional e-bike maker, **Halden Cycleworks**, and answer the same six questions with the same local LLM. The answers are
