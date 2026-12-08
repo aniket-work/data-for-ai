@@ -228,6 +228,10 @@ Click a thumbnail to watch on YouTube. Durations are approximate.
     <td><a href="https://youtu.be/yniqe_UnPRE"><img src="assets/readme/thumbnails/35-ai-data-agent.jpg" alt="Video 35 thumbnail" width="100%"></a></td>
     <td><b>35 · Build an AI Data Agent that Actually Queries Your Enterprise Data</b><br><sub>Track B · Data agent · Text-to-SQL · Semantic layer · Saiku · Apache Ossie · MCP · DuckDB · Local LLM · ~12 min</sub><br><br>A naive text-to-SQL baseline and a data agent answer the same eight business questions for a fictional hotel group with the same local LLM. The data agent reads an Apache Ossie semantic model and ontology from Saiku over MCP, queries governed metrics (RevPAR, ADR, occupancy, room revenue), fixes its own failed calls, falls back to guarded read-only SQL on certified views, refuses personal data, says when data is missing, and checks every number against its tool results. Scored against hand-checked SQL over three runs. Includes a verified story (JPMorgan's 2012 value-at-risk spreadsheet, task force report, 2013).<br><br>📁 <a href="35-ai-data-agent/">35-ai-data-agent</a> · 📐 <a href="35-ai-data-agent/figures/architecture.png">Architecture diagram</a> · <a href="https://youtu.be/yniqe_UnPRE">Watch on YouTube</a></td>
   </tr>
+  <tr>
+    <td><img src="assets/readme/thumbnails/36-what-is-a-data-agent.jpg" alt="Video 36 thumbnail" width="100%"></td>
+    <td><b>36 · What Is a Data Agent? Explained Simply, with a Tiny Hands-On Example</b><br><sub>Track B · Data agent · Agent loop · Semantic layer · Saiku · MCP · Local LLM · ~7 min</sub><br><br>A short, simple explainer: what a data agent is (a language model plus tools, business context, a loop and guardrails), how it differs from a dashboard, a chatbot and plain text-to-SQL, a short history from SQL to MCP, and the use cases. Then a tiny script runs three questions on the Lesson 35 stack: an answer, a guardrail and an honest "not in the data".</td>
+  </tr>
 </table>
 
 <details>
@@ -269,6 +273,7 @@ Click a thumbnail to watch on YouTube. Durations are approximate.
 | 34 | GraphRAG vs traditional RAG, hands-on: a local knowledge graph with Leiden communities, local and global search, typed by an Apache Ossie ontology from Saiku, scored against vector RAG on six questions over three runs | [folder](34-graphrag-vs-rag/) | [YouTube](https://youtu.be/4IrpYXTuGKU) |
 | 35 | Build an AI data agent that actually queries your enterprise data: a naive text-to-SQL baseline vs a data agent grounded in an Apache Ossie semantic model and ontology from Saiku over MCP, with self-correction, guardrails and a grounding check, scored on eight questions over three runs | [folder](35-ai-data-agent/) | [YouTube](https://youtu.be/yniqe_UnPRE) |
 
+| 36 | What is a data agent? A simple explainer with a short history, the agent loop, use cases and a tiny hands-on script (three questions on the Lesson 35 stack: an answer, a guardrail, an honest "not in the data") | [folder](36-what-is-a-data-agent/) | Coming soon |
 </details>
 
 ## 🚀 Getting Started
