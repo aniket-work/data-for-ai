@@ -1,6 +1,6 @@
 # Lesson 35: Build an AI Data Agent that Actually Queries Your Enterprise Data
 
-> **Video:** coming soon on [Data for AI](https://www.youtube.com/@data-4-ai)
+> **Video:** [https://youtu.be/yniqe_UnPRE](https://youtu.be/yniqe_UnPRE) on [Data for AI](https://www.youtube.com/@data-4-ai)
 
 A hands-on, fully local AI data agent for a fictional hotel group, **Wrenfield Hotels** (5 hotels, 44,570 reservations,
 July to October 2026). Two agents answer the same eight business questions with the same local LLM, and every answer is
