@@ -1,5 +1,7 @@
 # 36 · What Is a Data Agent? Explained Simply, with a Tiny Hands-On Example
 
+> **Video:** [https://youtu.be/LHNdb2d6muU](https://youtu.be/LHNdb2d6muU) on [Data for AI](https://www.youtube.com/@data-4-ai)
+
 A short, simple explainer plus one tiny script. A **data agent** is software that takes a business question in plain language, works out which data it needs, fetches it with tools, and answers with a number you can trust.
 
 ![What is a data agent](thumbnail.jpg)
