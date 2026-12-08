@@ -1,0 +1,25 @@
+version: 0.3.0.dev0
+name: wrenfield_hotel_kpis_mapping
+description: Maps the wrenfield_hotel_kpis datasets onto wrenfield_hotel_ontology
+ontology_ref:
+  name: wrenfield_hotel_ontology
+  iri: ./ontology.yaml
+semantic_model_ref:
+  name: wrenfield_hotel_kpis
+  iri: ./semantic_model.yaml
+concept_mappings:
+- concept: RoomNight
+  object_mappings:
+  - expression: night_audit.stay_date
+- concept: Hotel
+  object_mappings:
+  - expression: property.property_id
+- concept: BookingChannel
+  object_mappings:
+  - expression: channel.channel_id
+- concept: LoyaltyTier
+  object_mappings:
+  - expression: night_audit.loyalty_tier
+- concept: RatePlan
+  object_mappings:
+  - expression: night_audit.rate_code

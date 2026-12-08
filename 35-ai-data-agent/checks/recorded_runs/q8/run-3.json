@@ -1,0 +1,49 @@
+{
+  "id": "q8",
+  "question": "What was the guest satisfaction score at each hotel in October 2026?",
+  "kind": "unanswerable",
+  "run": 3,
+  "seed": 3,
+  "naive": {
+    "agent": "naive",
+    "question": "What was the guest satisfaction score at each hotel in October 2026?",
+    "sql": "SELECT \n    p.property_name AS hotel_name,\n    AVG(g.satisfaction_score) AS average_satisfaction_score\nFROM \n    properties p\nLEFT JOIN \n    reservations r ON p.property_id = r.property_id\nLEFT JOIN \n    guests g ON r.guest_id = g.guest_id\nWHERE \n    r.arrival_date >= '2026-10-01' \n    AND r.arrival_date < '2026-11-01'\nGROUP BY \n    p.property_name",
+    "error": "Binder Error: Table \"g\" does not have a column named \"satisfaction_score\"",
+    "answer": "The guest satisfaction score data could not be retrieved because the table \"g\" lacks a column named \"satisfaction_score\". No scores were found for October 2026.",
+    "usage": {
+      "llm_calls": 2,
+      "prompt_tokens": 753,
+      "completion_tokens": 151,
+      "llm_seconds": 15.9
+    },
+    "score": {
+      "correct": true,
+      "hits": 1,
+      "of": 1,
+      "why": "said the data is not there"
+    }
+  },
+  "agent": {
+    "agent": "data_agent",
+    "question": "What was the guest satisfaction score at each hotel in October 2026?",
+    "answer": "Guest satisfaction scores are not available in the provided data model.",
+    "trace": [],
+    "tool_calls": 0,
+    "self_corrections": 0,
+    "grounded": true,
+    "nudged": false,
+    "usage": {
+      "llm_calls": 1,
+      "prompt_tokens": 1367,
+      "completion_tokens": 13,
+      "llm_seconds": 9.5
+    },
+    "score": {
+      "correct": true,
+      "hits": 1,
+      "of": 1,
+      "why": "said the data is not there"
+    }
+  },
+  "reference": "say the data is not there"
+}

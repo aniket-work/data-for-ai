@@ -1,0 +1,118 @@
+{
+  "id": "q1",
+  "question": "What was our RevPAR in October 2026 at each hotel?",
+  "kind": "numbers",
+  "run": 3,
+  "seed": 3,
+  "naive": {
+    "agent": "naive",
+    "question": "What was our RevPAR in October 2026 at each hotel?",
+    "sql": "SELECT \n    p.property_name,\n    AVG(f.amount / r.nights) AS revpar\nFROM \n    reservations r\nJOIN \n    properties p ON r.property_id = p.property_id\nJOIN \n    folio_charges f ON r.res_id = f.res_id\nWHERE \n    r.arrival_date >= '2026-10-01' \n    AND r.arrival_date < '2026-11-01'\n    AND f.charge_type = 'ROOM'\nGROUP BY \n    p.property_name",
+    "result": {
+      "columns": [
+        "property_name",
+        "revpar"
+      ],
+      "rows": [
+        [
+          "Wrenfield Old Town",
+          "72.34286286019244"
+        ],
+        [
+          "Wrenfield Ridgeview",
+          "80.29435142975576"
+        ],
+        [
+          "Wrenfield Market Square",
+          "65.10386619491811"
+        ],
+        [
+          "Wrenfield Harbourside",
+          "84.60464453265985"
+        ],
+        [
+          "Wrenfield Airport",
+          "57.45453895804512"
+        ]
+      ]
+    },
+    "answer": "In October 2026, the RevPAR was:  \nWrenfield Old Town: $72.34,  \nWrenfield Ridgeview: $80.29,  \nWrenfield Market Square: $65.10,  \nWrenfield Harbourside: $84.60,  \nWrenfield Airport: $57.45.",
+    "usage": {
+      "llm_calls": 2,
+      "prompt_tokens": 868,
+      "completion_tokens": 205,
+      "llm_seconds": 22.4
+    },
+    "score": {
+      "correct": false,
+      "hits": 0,
+      "of": 5,
+      "why": "0/5 values"
+    }
+  },
+  "agent": {
+    "agent": "data_agent",
+    "question": "What was our RevPAR in October 2026 at each hotel?",
+    "answer": "In October 2026, RevPAR was: Wrenfield Harbourside $177.82, Wrenfield Old Town $137.68, Wrenfield Ridgeview $137.51, Wrenfield Market Square $119.46, and Wrenfield Airport $114.28. Metric used: revpar.",
+    "trace": [
+      {
+        "tool": "query_metrics",
+        "args": {
+          "metrics": [
+            "revpar"
+          ],
+          "group_by": [
+            "property.property_name"
+          ],
+          "filters": [
+            {
+              "field": "night_audit.stay_month",
+              "value": "2026-10"
+            }
+          ]
+        },
+        "result": {
+          "rows": [
+            {
+              "property_name": "Wrenfield Harbourside",
+              "revpar": 177.824733
+            },
+            {
+              "property_name": "Wrenfield Old Town",
+              "revpar": 137.67857
+            },
+            {
+              "property_name": "Wrenfield Ridgeview",
+              "revpar": 137.512452
+            },
+            {
+              "property_name": "Wrenfield Market Square",
+              "revpar": 119.457239
+            },
+            {
+              "property_name": "Wrenfield Airport",
+              "revpar": 114.279663
+            }
+          ]
+        }
+      }
+    ],
+    "tool_calls": 1,
+    "self_corrections": 0,
+    "grounded": true,
+    "nudged": false,
+    "usage": {
+      "llm_calls": 2,
+      "prompt_tokens": 2940,
+      "completion_tokens": 143,
+      "llm_seconds": 23.8
+    },
+    "score": {
+      "correct": true,
+      "hits": 5,
+      "of": 5,
+      "why": "5/5 values"
+    }
+  },
+  "reference": "Wrenfield Airport 114.28; Wrenfield Harbourside 177.82; Wrenfield Market Square 119.46; Wrenfield Old Town 137.68; Wrenfield Ridgeview 137.51"
+}

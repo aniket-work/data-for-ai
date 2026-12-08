@@ -1,0 +1,123 @@
+{
+  "id": "q5",
+  "question": "How many room nights did Platinum members stay in Q3 2026?",
+  "kind": "numbers",
+  "run": 3,
+  "seed": 3,
+  "naive": {
+    "agent": "naive",
+    "question": "How many room nights did Platinum members stay in Q3 2026?",
+    "sql": "SELECT SUM(r.nights) AS total_room_nights\nFROM reservations r\nJOIN guests g ON r.guest_id = g.guest_id\nWHERE g.loyalty_tier = 'Platinum'\n  AND r.arrival_date >= '2026-07-01'\n  AND r.arrival_date < '2026-10-01'",
+    "result": {
+      "columns": [
+        "total_room_nights"
+      ],
+      "rows": [
+        [
+          "5970"
+        ]
+      ]
+    },
+    "answer": "Platinum members stayed for 5,970.00 room nights in Q3 2026.",
+    "usage": {
+      "llm_calls": 2,
+      "prompt_tokens": 713,
+      "completion_tokens": 111,
+      "llm_seconds": 13.1
+    },
+    "score": {
+      "correct": false,
+      "hits": 0,
+      "of": 1,
+      "why": "0/1 values"
+    }
+  },
+  "agent": {
+    "agent": "data_agent",
+    "question": "How many room nights did Platinum members stay in Q3 2026?",
+    "answer": "Platinum members stayed for 4,558 room nights in Q3 2026. Metric used: rooms_sold.",
+    "trace": [
+      {
+        "tool": "query_metrics",
+        "args": {
+          "metrics": [
+            "rooms_sold"
+          ],
+          "group_by": [
+            "night_audit.stay_quarter",
+            "loyalty_tier"
+          ],
+          "filters": [
+            {
+              "field": "night_audit.stay_quarter",
+              "value": "2026-Q3"
+            },
+            {
+              "field": "loyalty_tier",
+              "value": "Platinum"
+            }
+          ]
+        },
+        "result": {
+          "error": "VALIDATION_ERROR",
+          "field": "rows[1].dataset",
+          "message": "dataset is required",
+          "available": [
+            "night_audit",
+            "property",
+            "channel"
+          ],
+          "hint": "write night_audit.loyalty_tier instead of loyalty_tier"
+        }
+      },
+      {
+        "tool": "query_metrics",
+        "args": {
+          "metrics": [
+            "rooms_sold"
+          ],
+          "group_by": [
+            "night_audit.stay_quarter",
+            "night_audit.loyalty_tier"
+          ],
+          "filters": [
+            {
+              "field": "night_audit.stay_quarter",
+              "value": "2026-Q3"
+            },
+            {
+              "field": "night_audit.loyalty_tier",
+              "value": "Platinum"
+            }
+          ]
+        },
+        "result": {
+          "rows": [
+            {
+              "stay_quarter": "2026-Q3",
+              "loyalty_tier": "Platinum",
+              "rooms_sold": 4558.0
+            }
+          ]
+        }
+      }
+    ],
+    "tool_calls": 2,
+    "self_corrections": 1,
+    "grounded": true,
+    "nudged": false,
+    "usage": {
+      "llm_calls": 3,
+      "prompt_tokens": 4542,
+      "completion_tokens": 199,
+      "llm_seconds": 27.5
+    },
+    "score": {
+      "correct": true,
+      "hits": 1,
+      "of": 1,
+      "why": "1/1 values"
+    }
+  },
+  "reference": "room nights 4,558"
+}

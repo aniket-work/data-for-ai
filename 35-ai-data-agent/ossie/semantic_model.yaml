@@ -1,0 +1,207 @@
+version: 0.3.0.dev0
+name: wrenfield_hotel_kpis
+description: 'Hotel performance semantic model for Wrenfield Hotels (fictional): room nights, room revenue, ADR, occupancy
+  and RevPAR by hotel, region, channel, rate plan, loyalty tier and stay night, July to October 2026. Every metric counts
+  the night stayed. Guest personal data is not in this model.'
+ai_context:
+  instructions: Count every metric on the stay night, not the arrival or booking date. Revenue means room revenue in CAD unless
+    the user says otherwise. Filter months with stay_month (YYYY-MM) and quarters with stay_quarter (YYYY-Qn). Guest names,
+    phone numbers and other personal data are not in this model and must not be requested; answer only with aggregates.
+datasets:
+- name: night_audit
+  source: wrenfield.serving.night_audit
+  description: Certified night audit, July to October 2026. One row per room night stayed (sold or complimentary) and one
+    inventory row per hotel per day that carries rooms available. Cancelled and no-show reservations never occupy a room and
+    are not in this dataset.
+  primary_key:
+  - stay_date
+  - property_id
+  - channel_id
+  - rate_code
+  - loyalty_tier
+  fields:
+  - name: stay_date
+    expression:
+      sql: stay_date
+    datatype: Date
+    dimension:
+      is_time: true
+    description: The night the room was occupied (not the arrival or booking date).
+  - name: stay_month
+    expression:
+      sql: stay_month
+    datatype: String
+    description: Month of the stay night, YYYY-MM, for example 2026-10.
+  - name: stay_quarter
+    expression:
+      sql: stay_quarter
+    datatype: String
+    description: Quarter of the stay night, for example 2026-Q3.
+  - name: property_id
+    expression:
+      sql: property_id
+    datatype: String
+    description: 'Hotel code: WHB, WOT, WAP, WRV or WMS.'
+  - name: channel_id
+    expression:
+      sql: channel_id
+    datatype: String
+    description: 'Booking channel code: DIR, CCT, OTA, CORP, GRP. INV marks inventory rows.'
+  - name: rate_code
+    expression:
+      sql: rate_code
+    datatype: String
+    description: 'Rate plan: BAR, PKG, CORP, GRP, COMP (complimentary) or STAFF.'
+  - name: loyalty_tier
+    expression:
+      sql: loyalty_tier
+    datatype: String
+    description: 'Guest loyalty tier: None, Silver, Gold or Platinum.'
+  - name: rooms_sold
+    expression:
+      sql: rooms_sold
+    datatype: Integer
+    description: 1 for a paid room night, else 0.
+  - name: comp_rooms
+    expression:
+      sql: comp_rooms
+    datatype: Integer
+    description: 1 for a complimentary or staff room night, else 0.
+  - name: room_revenue_cad
+    expression:
+      sql: room_revenue_cad
+    datatype: Float
+    description: Room revenue of the night in Canadian dollars (0 for complimentary nights).
+  - name: rooms_available
+    expression:
+      sql: rooms_available
+    datatype: Integer
+    description: 'On inventory rows: rooms in service that day (total minus out of order). 0 elsewhere.'
+- name: property
+  source: wrenfield.serving.properties
+  description: The five Wrenfield hotels.
+  primary_key:
+  - property_id
+  fields:
+  - name: property_id
+    expression:
+      sql: property_id
+    datatype: String
+  - name: property_name
+    expression:
+      sql: property_name
+    datatype: String
+    description: For example Wrenfield Harbourside.
+  - name: city
+    expression:
+      sql: city
+    datatype: String
+  - name: region
+    expression:
+      sql: region
+    datatype: String
+    description: Coastal, Inland or Mountain.
+  - name: rooms_total
+    expression:
+      sql: rooms_total
+    datatype: Integer
+    description: Rooms in the building.
+- name: channel
+  source: wrenfield.serving.channels
+  description: Booking channels.
+  primary_key:
+  - channel_id
+  fields:
+  - name: channel_id
+    expression:
+      sql: channel_id
+    datatype: String
+  - name: channel_name
+    expression:
+      sql: channel_name
+    datatype: String
+    description: Direct web, Call centre, Bookora (online travel agency), Corporate, Group sales.
+relationships:
+- name: night_property
+  from: night_audit
+  to: property
+  from_columns:
+  - property_id
+  to_columns:
+  - property_id
+- name: night_channel
+  from: night_audit
+  to: channel
+  from_columns:
+  - channel_id
+  to_columns:
+  - channel_id
+metrics:
+- name: rooms_sold
+  expression:
+    sql: SUM(night_audit.rooms_sold)
+  datatype: Integer
+  description: Paid room nights sold (complimentary and staff nights excluded).
+  ai_context:
+    synonyms:
+    - room nights
+    - rooms sold
+    - nights sold
+- name: comp_rooms
+  expression:
+    sql: SUM(night_audit.comp_rooms)
+  datatype: Integer
+  description: Complimentary and staff room nights.
+  ai_context:
+    synonyms:
+    - comp nights
+- name: room_revenue
+  expression:
+    sql: ROUND(SUM(night_audit.room_revenue_cad), 2)
+  datatype: Float
+  description: Room revenue in CAD, counted on the night stayed. Excludes food and beverage, parking and no-show fees.
+  ai_context:
+    synonyms:
+    - rooms revenue
+    - revenue
+- name: rooms_available
+  expression:
+    sql: SUM(night_audit.rooms_available)
+  datatype: Integer
+  description: 'Room nights available: rooms in service per day (out-of-order rooms excluded).'
+  ai_context:
+    synonyms:
+    - available rooms
+    - capacity
+- name: adr
+  expression:
+    sql: SUM(night_audit.room_revenue_cad) / NULLIF(SUM(night_audit.rooms_sold), 0)
+  datatype: Float
+  description: 'Average daily rate in CAD: room revenue / rooms sold.'
+  ai_context:
+    synonyms:
+    - average daily rate
+    - average rate
+- name: occupancy
+  expression:
+    sql: SUM(night_audit.rooms_sold) / NULLIF(SUM(night_audit.rooms_available), 0)
+  datatype: Float
+  description: 'Occupancy rate (0 to 1): rooms sold / rooms available. Valid by hotel, region or time; undefined by channel,
+    rate code or loyalty tier.'
+  ai_context:
+    instructions: Only valid by hotel, region, city or time. It is undefined (null) by channel, rate code or loyalty tier,
+      because rooms available are not booked through a channel.
+    synonyms:
+    - occupancy rate
+    - occ
+- name: revpar
+  expression:
+    sql: SUM(night_audit.room_revenue_cad) / NULLIF(SUM(night_audit.rooms_available), 0)
+  datatype: Float
+  description: 'Revenue per available room in CAD: room revenue / rooms available. Valid by hotel, region or time; undefined
+    by channel, rate code or loyalty tier.'
+  ai_context:
+    instructions: Only valid by hotel, region, city or time. It is undefined (null) by channel, rate code or loyalty tier.
+    synonyms:
+    - RevPAR
+    - revenue per available room

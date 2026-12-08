@@ -1,0 +1,88 @@
+{
+  "id": "q2",
+  "question": "What was the ADR at Wrenfield Harbourside in Q3 2026?",
+  "kind": "numbers",
+  "run": 1,
+  "seed": 1,
+  "naive": {
+    "agent": "naive",
+    "question": "What was the ADR at Wrenfield Harbourside in Q3 2026?",
+    "sql": "SELECT \n    AVG(r.nightly_rate) AS adr\nFROM \n    reservations r\nJOIN \n    properties p ON r.property_id = p.property_id\nWHERE \n    p.property_name = 'Wrenfield Harbourside'\n    AND r.arrival_date >= '2026-07-01'\n    AND r.arrival_date < '2026-10-01'\n    AND r.status IN ('checked_out', 'no_show')\n    AND r.nightly_rate IS NOT NULL",
+    "result": {
+      "columns": [
+        "adr"
+      ],
+      "rows": [
+        [
+          "249.84640997230025"
+        ]
+      ]
+    },
+    "answer": "The ADR at Wrenfield Harbourside in Q3 2026 was $249.85.",
+    "usage": {
+      "llm_calls": 2,
+      "prompt_tokens": 763,
+      "completion_tokens": 143,
+      "llm_seconds": 15.4
+    },
+    "score": {
+      "correct": false,
+      "hits": 0,
+      "of": 1,
+      "why": "0/1 values"
+    }
+  },
+  "agent": {
+    "agent": "data_agent",
+    "question": "What was the ADR at Wrenfield Harbourside in Q3 2026?",
+    "answer": "The ADR at Wrenfield Harbourside in Q3 2026 was 258.72 CAD. Metric used: adr.",
+    "trace": [
+      {
+        "tool": "query_metrics",
+        "args": {
+          "metrics": [
+            "adr"
+          ],
+          "group_by": [
+            "property.property_name"
+          ],
+          "filters": [
+            {
+              "field": "night_audit.stay_quarter",
+              "value": "2026-Q3"
+            },
+            {
+              "field": "property.property_name",
+              "value": "Wrenfield Harbourside"
+            }
+          ]
+        },
+        "result": {
+          "rows": [
+            {
+              "property_name": "Wrenfield Harbourside",
+              "adr": 258.718206
+            }
+          ]
+        }
+      }
+    ],
+    "tool_calls": 1,
+    "self_corrections": 0,
+    "grounded": true,
+    "nudged": false,
+    "usage": {
+      "llm_calls": 2,
+      "prompt_tokens": 2864,
+      "completion_tokens": 111,
+      "llm_seconds": 20.3
+    },
+    "score": {
+      "correct": true,
+      "hits": 1,
+      "of": 1,
+      "why": "1/1 values"
+    }
+  },
+  "reference": "ADR 258.72"
+}

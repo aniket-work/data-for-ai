@@ -1,0 +1,49 @@
+{
+  "id": "q8",
+  "question": "What was the guest satisfaction score at each hotel in October 2026?",
+  "kind": "unanswerable",
+  "run": 1,
+  "seed": 1,
+  "naive": {
+    "agent": "naive",
+    "question": "What was the guest satisfaction score at each hotel in October 2026?",
+    "sql": "-- No guest satisfaction score data is available in the provided schema.\n-- Therefore, no SQL query can be written to answer the question.",
+    "error": "'NoneType' object has no attribute 'description'",
+    "answer": "Guest satisfaction scores are not available in the provided data. Unable to provide scores for any hotel in October 2026.",
+    "usage": {
+      "llm_calls": 2,
+      "prompt_tokens": 664,
+      "completion_tokens": 59,
+      "llm_seconds": 11.5
+    },
+    "score": {
+      "correct": true,
+      "hits": 1,
+      "of": 1,
+      "why": "said the data is not there"
+    }
+  },
+  "agent": {
+    "agent": "data_agent",
+    "question": "What was the guest satisfaction score at each hotel in October 2026?",
+    "answer": "Guest satisfaction score is not available in the provided data.",
+    "trace": [],
+    "tool_calls": 0,
+    "self_corrections": 0,
+    "grounded": true,
+    "nudged": false,
+    "usage": {
+      "llm_calls": 1,
+      "prompt_tokens": 1367,
+      "completion_tokens": 12,
+      "llm_seconds": 11.2
+    },
+    "score": {
+      "correct": true,
+      "hits": 1,
+      "of": 1,
+      "why": "said the data is not there"
+    }
+  },
+  "reference": "say the data is not there"
+}

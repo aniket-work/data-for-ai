@@ -1,0 +1,81 @@
+{
+  "id": "q4",
+  "question": "What was our occupancy rate across all hotels in September 2026?",
+  "kind": "numbers",
+  "run": 1,
+  "seed": 1,
+  "naive": {
+    "agent": "naive",
+    "question": "What was our occupancy rate across all hotels in September 2026?",
+    "sql": "SELECT \n    AVG(rooms_occupied) * 100.0 / AVG(rooms_available) AS occupancy_rate\nFROM (\n    SELECT \n        r.property_id,\n        COUNT(r.res_id) AS rooms_occupied,\n        p.rooms_total AS rooms_available\n    FROM reservations r\n    JOIN properties p ON r.property_id = p.property_id\n    WHERE r.arrival_date <= '2026-09-30' \n      AND r.departure_date >= '2026-09-01'\n      AND r.status IN ('checked_out', 'in_house')\n    GROUP BY r.property_id, p.rooms_total\n) AS occupancy_data",
+    "result": {
+      "columns": [
+        "occupancy_rate"
+      ],
+      "rows": [
+        [
+          "941.7073170731708"
+        ]
+      ]
+    },
+    "answer": "The occupancy rate across all hotels in September 2026 was 941.71%. This result exceeds 100%, indicating a potential error in the data or logic, as occupancy rates cannot exceed 100%.",
+    "usage": {
+      "llm_calls": 2,
+      "prompt_tokens": 784,
+      "completion_tokens": 197,
+      "llm_seconds": 19.6
+    },
+    "score": {
+      "correct": false,
+      "hits": 0,
+      "of": 1,
+      "why": "0/1 values"
+    }
+  },
+  "agent": {
+    "agent": "data_agent",
+    "question": "What was our occupancy rate across all hotels in September 2026?",
+    "answer": "Our occupancy rate across all hotels in September 2026 was 74.7%. Metric used: occupancy.",
+    "trace": [
+      {
+        "tool": "query_metrics",
+        "args": {
+          "metrics": [
+            "occupancy"
+          ],
+          "group_by": [],
+          "filters": [
+            {
+              "field": "night_audit.stay_month",
+              "value": "2026-09"
+            }
+          ]
+        },
+        "result": {
+          "rows": [
+            {
+              "occupancy": 0.746738
+            }
+          ]
+        }
+      }
+    ],
+    "tool_calls": 1,
+    "self_corrections": 0,
+    "grounded": true,
+    "nudged": false,
+    "usage": {
+      "llm_calls": 2,
+      "prompt_tokens": 2815,
+      "completion_tokens": 79,
+      "llm_seconds": 14.9
+    },
+    "score": {
+      "correct": true,
+      "hits": 1,
+      "of": 1,
+      "why": "1/1 values"
+    }
+  },
+  "reference": "occupancy 74.7%"
+}

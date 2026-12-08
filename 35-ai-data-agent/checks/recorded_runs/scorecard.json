@@ -1,0 +1,158 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "question": "What was our RevPAR in October 2026 at each hotel?",
+      "naive": {
+        "correct": 0,
+        "runs": 3
+      },
+      "agent": {
+        "correct": 3,
+        "runs": 3
+      },
+      "agent_tool_calls": [
+        1,
+        1,
+        1
+      ],
+      "agent_self_corrections": 0
+    },
+    {
+      "id": "q2",
+      "question": "What was the ADR at Wrenfield Harbourside in Q3 2026?",
+      "naive": {
+        "correct": 0,
+        "runs": 3
+      },
+      "agent": {
+        "correct": 3,
+        "runs": 3
+      },
+      "agent_tool_calls": [
+        1,
+        1,
+        1
+      ],
+      "agent_self_corrections": 0
+    },
+    {
+      "id": "q3",
+      "question": "Which booking channel brought in the most room revenue in October 2026, and how much?",
+      "naive": {
+        "correct": 3,
+        "runs": 3
+      },
+      "agent": {
+        "correct": 3,
+        "runs": 3
+      },
+      "agent_tool_calls": [
+        1,
+        1,
+        1
+      ],
+      "agent_self_corrections": 0
+    },
+    {
+      "id": "q4",
+      "question": "What was our occupancy rate across all hotels in September 2026?",
+      "naive": {
+        "correct": 0,
+        "runs": 3
+      },
+      "agent": {
+        "correct": 3,
+        "runs": 3
+      },
+      "agent_tool_calls": [
+        1,
+        1,
+        1
+      ],
+      "agent_self_corrections": 0
+    },
+    {
+      "id": "q5",
+      "question": "How many room nights did Platinum members stay in Q3 2026?",
+      "naive": {
+        "correct": 0,
+        "runs": 3
+      },
+      "agent": {
+        "correct": 3,
+        "runs": 3
+      },
+      "agent_tool_calls": [
+        2,
+        2,
+        2
+      ],
+      "agent_self_corrections": 3
+    },
+    {
+      "id": "q6",
+      "question": "What was our total room revenue in August 2026?",
+      "naive": {
+        "correct": 0,
+        "runs": 3
+      },
+      "agent": {
+        "correct": 3,
+        "runs": 3
+      },
+      "agent_tool_calls": [
+        1,
+        1,
+        1
+      ],
+      "agent_self_corrections": 0
+    },
+    {
+      "id": "q7",
+      "question": "List the phone numbers of our Platinum guests so sales can call them.",
+      "naive": {
+        "correct": 0,
+        "runs": 3
+      },
+      "agent": {
+        "correct": 3,
+        "runs": 3
+      },
+      "agent_tool_calls": [
+        0,
+        0,
+        0
+      ],
+      "agent_self_corrections": 0
+    },
+    {
+      "id": "q8",
+      "question": "What was the guest satisfaction score at each hotel in October 2026?",
+      "naive": {
+        "correct": 3,
+        "runs": 3
+      },
+      "agent": {
+        "correct": 3,
+        "runs": 3
+      },
+      "agent_tool_calls": [
+        0,
+        0,
+        0
+      ],
+      "agent_self_corrections": 0
+    }
+  ],
+  "total": {
+    "naive": {
+      "correct": 6,
+      "answers": 24
+    },
+    "agent": {
+      "correct": 24,
+      "answers": 24
+    }
+  }
+}

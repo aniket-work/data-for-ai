@@ -1,0 +1,25 @@
+{
+  "connection": "Wrenfield Hotels",
+  "model": "wrenfield_hotel_kpis",
+  "question": "Using only this ontology: which reservations consume room nights, and how are cancellations and no-shows related to rooms sold?",
+  "min_concepts": 14,
+  "required_concepts": [
+    "Hotel",
+    "Room",
+    "RoomNight",
+    "Reservation",
+    "Cancellation",
+    "NoShow",
+    "Guest",
+    "BookingChannel",
+    "RatePlan",
+    "PerformanceMetric"
+  ],
+  "required_extends": {},
+  "required_verbalizations": [
+    "{Reservation} consumes {RoomNight}",
+    "{Reservation} is booked through {BookingChannel}",
+    "{Cancellation} cancels {Reservation}",
+    "{PerformanceMetric} is measured over {RoomNight}"
+  ]
+}

@@ -1,0 +1,201 @@
+version: 0.3.0.dev0
+name: wrenfield_hotel_ontology
+description: 'Business ontology for Wrenfield Hotels: hotels, rooms, room nights, reservations, cancellations, no-shows, guests,
+  loyalty tiers, booking channels, rate plans, folio charges and performance metrics.'
+ai_context:
+  instructions: A Reservation is made by a Guest, booked through a BookingChannel and priced by a RatePlan. Only checked-out
+    and in-house Reservations consume RoomNights; Cancellations and NoShows never do. Performance metrics count RoomNights
+    on the night stayed and divide by Rooms in service. Guest contact details are personal data and are never shared. This
+    ontology gives agents the business vocabulary. It is not a reasoning engine.
+  counts:
+    concepts: 14
+prefixes:
+  wrf: https://example.com/wrenfield#
+ontology:
+- concept: Hotel
+  type: EntityType
+  description: A Wrenfield property, for example Wrenfield Harbourside (WHB).
+  iri: wrf:Hotel
+  relationships:
+  - name: located_in
+    description: Coastal, Inland or Mountain.
+    roles:
+    - concept: Region
+    verbalizes:
+    - '{Hotel} is located in {Region}'
+    iri: wrf:Hotel.located_in
+    multiplicity: ManyToOne
+  - name: has_room
+    description: Rooms in the building.
+    roles:
+    - concept: Room
+    verbalizes:
+    - '{Hotel} has {Room}'
+    iri: wrf:Hotel.has_room
+- concept: Region
+  type: EntityType
+  description: 'A group of hotels managed together: Coastal, Inland or Mountain.'
+  iri: wrf:Region
+  relationships: []
+- concept: Room
+  type: EntityType
+  description: A bookable guest room. A room can be out of order for maintenance or renovation.
+  iri: wrf:Room
+  relationships:
+  - name: has_status
+    description: In service or out of order.
+    roles:
+    - concept: RoomStatus
+    verbalizes:
+    - '{Room} has {RoomStatus}'
+    iri: wrf:Room.has_status
+    multiplicity: ManyToOne
+- concept: RoomStatus
+  type: EntityType
+  description: In service, or out of order. Out-of-order rooms are not available to sell.
+  iri: wrf:RoomStatus
+  relationships: []
+- concept: RoomNight
+  type: EntityType
+  description: One room occupied for one night. The unit of hotel performance metrics.
+  iri: wrf:RoomNight
+  relationships:
+  - name: for_reservation
+    description: The stay it is part of.
+    roles:
+    - concept: Reservation
+    verbalizes:
+    - '{RoomNight} belongs to {Reservation}'
+    iri: wrf:RoomNight.for_reservation
+    multiplicity: ManyToOne
+  - name: at_hotel
+    description: Where.
+    roles:
+    - concept: Hotel
+    verbalizes:
+    - '{RoomNight} is stayed at {Hotel}'
+    iri: wrf:RoomNight.at_hotel
+    multiplicity: ManyToOne
+- concept: Reservation
+  type: EntityType
+  description: 'A booking for one or more nights. Status: checked out, in house, cancelled or no-show.'
+  iri: wrf:Reservation
+  relationships:
+  - name: made_by
+    description: The guest.
+    roles:
+    - concept: Guest
+    verbalizes:
+    - '{Reservation} is made by {Guest}'
+    iri: wrf:Reservation.made_by
+    multiplicity: ManyToOne
+  - name: booked_through
+    description: Where it was booked.
+    roles:
+    - concept: BookingChannel
+    verbalizes:
+    - '{Reservation} is booked through {BookingChannel}'
+    iri: wrf:Reservation.booked_through
+    multiplicity: ManyToOne
+  - name: priced_by
+    description: Rate plan.
+    roles:
+    - concept: RatePlan
+    verbalizes:
+    - '{Reservation} is priced by {RatePlan}'
+    iri: wrf:Reservation.priced_by
+    multiplicity: ManyToOne
+  - name: consumes
+    description: Only checked-out and in-house reservations consume room nights.
+    roles:
+    - concept: RoomNight
+    verbalizes:
+    - '{Reservation} consumes {RoomNight}'
+    iri: wrf:Reservation.consumes
+- concept: Cancellation
+  type: EntityType
+  description: A reservation cancelled before arrival. It never occupies a room.
+  iri: wrf:Cancellation
+  relationships:
+  - name: cancels
+    description: ''
+    roles:
+    - concept: Reservation
+    verbalizes:
+    - '{Cancellation} cancels {Reservation}'
+    iri: wrf:Cancellation.cancels
+    multiplicity: OneToOne
+- concept: NoShow
+  type: EntityType
+  description: A guest who did not arrive. A no-show fee may be charged; it is not room revenue.
+  iri: wrf:NoShow
+  relationships:
+  - name: for_reservation
+    description: ''
+    roles:
+    - concept: Reservation
+    verbalizes:
+    - '{NoShow} is for {Reservation}'
+    iri: wrf:NoShow.for_reservation
+    multiplicity: OneToOne
+- concept: Guest
+  type: EntityType
+  description: A person who stays. Contact details are personal data and are not shared with agents.
+  iri: wrf:Guest
+  relationships:
+  - name: holds_tier
+    description: Loyalty programme tier.
+    roles:
+    - concept: LoyaltyTier
+    verbalizes:
+    - '{Guest} holds {LoyaltyTier}'
+    iri: wrf:Guest.holds_tier
+    multiplicity: ManyToOne
+- concept: LoyaltyTier
+  type: EntityType
+  description: 'Wrenfield Rewards tier: None, Silver, Gold or Platinum.'
+  iri: wrf:LoyaltyTier
+  relationships: []
+- concept: BookingChannel
+  type: EntityType
+  description: 'Where a reservation was made: direct web, call centre, an online travel agency, corporate or group sales.'
+  iri: wrf:BookingChannel
+  relationships: []
+- concept: RatePlan
+  type: EntityType
+  description: 'A price plan: BAR (best available), PKG (package), CORP, GRP, or COMP and STAFF, which are complimentary.'
+  iri: wrf:RatePlan
+  relationships: []
+- concept: FolioCharge
+  type: EntityType
+  description: 'A charge on a guest''s bill: room, food and beverage, parking or a no-show fee. Only room charges are room
+    revenue.'
+  iri: wrf:FolioCharge
+  relationships:
+  - name: posted_to
+    description: ''
+    roles:
+    - concept: Reservation
+    verbalizes:
+    - '{FolioCharge} is posted to {Reservation}'
+    iri: wrf:FolioCharge.posted_to
+    multiplicity: ManyToOne
+- concept: PerformanceMetric
+  type: EntityType
+  description: 'A governed hotel KPI defined in the semantic model: rooms sold, room revenue, ADR, occupancy, RevPAR.'
+  iri: wrf:PerformanceMetric
+  relationships:
+  - name: measured_over
+    description: Metrics count stay nights.
+    roles:
+    - concept: RoomNight
+    verbalizes:
+    - '{PerformanceMetric} is measured over {RoomNight}'
+    iri: wrf:PerformanceMetric.measured_over
+  - name: normalised_by
+    description: Occupancy and RevPAR divide by rooms in service.
+    roles:
+    - concept: Room
+    verbalizes:
+    - '{PerformanceMetric} is normalised by available {Room}'
+    iri: wrf:PerformanceMetric.normalised_by

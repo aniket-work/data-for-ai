@@ -1,0 +1,81 @@
+{
+  "id": "q6",
+  "question": "What was our total room revenue in August 2026?",
+  "kind": "numbers",
+  "run": 1,
+  "seed": 1,
+  "naive": {
+    "agent": "naive",
+    "question": "What was our total room revenue in August 2026?",
+    "sql": "SELECT SUM(fc.amount) AS total_room_revenue\nFROM folio_charges fc\nJOIN reservations r ON fc.res_id = r.res_id\nWHERE fc.charge_type = 'ROOM'\n  AND r.arrival_date <= '2026-08-31'\n  AND r.departure_date >= '2026-08-01'",
+    "result": {
+      "columns": [
+        "total_room_revenue"
+      ],
+      "rows": [
+        [
+          "5536424.249999979"
+        ]
+      ]
+    },
+    "answer": "Our total room revenue in August 2026 was $5,536,424.25.",
+    "usage": {
+      "llm_calls": 2,
+      "prompt_tokens": 717,
+      "completion_tokens": 109,
+      "llm_seconds": 8.8
+    },
+    "score": {
+      "correct": false,
+      "hits": 0,
+      "of": 1,
+      "why": "0/1 values"
+    }
+  },
+  "agent": {
+    "agent": "data_agent",
+    "question": "What was our total room revenue in August 2026?",
+    "answer": "Our total room revenue in August 2026 was $4,970,435.07. Metric used: room_revenue.",
+    "trace": [
+      {
+        "tool": "query_metrics",
+        "args": {
+          "metrics": [
+            "room_revenue"
+          ],
+          "group_by": [],
+          "filters": [
+            {
+              "field": "night_audit.stay_month",
+              "value": "2026-08"
+            }
+          ]
+        },
+        "result": {
+          "rows": [
+            {
+              "room_revenue": 4970435.07
+            }
+          ]
+        }
+      }
+    ],
+    "tool_calls": 1,
+    "self_corrections": 0,
+    "grounded": true,
+    "nudged": false,
+    "usage": {
+      "llm_calls": 2,
+      "prompt_tokens": 2815,
+      "completion_tokens": 88,
+      "llm_seconds": 15.2
+    },
+    "score": {
+      "correct": true,
+      "hits": 1,
+      "of": 1,
+      "why": "1/1 values"
+    }
+  },
+  "reference": "room revenue 4,970,435.07"
+}

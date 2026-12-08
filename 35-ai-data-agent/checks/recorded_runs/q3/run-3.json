@@ -1,0 +1,106 @@
+{
+  "id": "q3",
+  "question": "Which booking channel brought in the most room revenue in October 2026, and how much?",
+  "kind": "numbers",
+  "run": 3,
+  "seed": 3,
+  "naive": {
+    "agent": "naive",
+    "question": "Which booking channel brought in the most room revenue in October 2026, and how much?",
+    "sql": "SELECT \n    c.channel_name,\n    SUM(f.amount) AS total_room_revenue\nFROM reservations r\nJOIN channels c ON r.channel_id = c.channel_id\nJOIN folio_charges f ON r.res_id = f.res_id\nWHERE f.charge_type = 'ROOM'\n    AND f.charge_date >= '2026-10-01'\n    AND f.charge_date < '2026-11-01'\nGROUP BY c.channel_name\nORDER BY total_room_revenue DESC\nLIMIT 1",
+    "result": {
+      "columns": [
+        "channel_name",
+        "total_room_revenue"
+      ],
+      "rows": [
+        [
+          "Bookora (online travel agency)",
+          "1290600.670000004"
+        ]
+      ]
+    },
+    "answer": "Bookora (online travel agency) brought in $1,290,600.67 in room revenue.",
+    "usage": {
+      "llm_calls": 2,
+      "prompt_tokens": 779,
+      "completion_tokens": 146,
+      "llm_seconds": 16.8
+    },
+    "score": {
+      "correct": true,
+      "hits": 1,
+      "of": 1,
+      "why": "1/1 values"
+    }
+  },
+  "agent": {
+    "agent": "data_agent",
+    "question": "Which booking channel brought in the most room revenue in October 2026, and how much?",
+    "answer": "The OTA channel brought in the most room revenue in October 2026, totaling 1,290,600.67 CAD.",
+    "trace": [
+      {
+        "tool": "query_metrics",
+        "args": {
+          "metrics": [
+            "room_revenue"
+          ],
+          "group_by": [
+            "night_audit.channel_id"
+          ],
+          "filters": [
+            {
+              "field": "night_audit.stay_month",
+              "value": "2026-10"
+            }
+          ]
+        },
+        "result": {
+          "rows": [
+            {
+              "channel_id": "OTA",
+              "room_revenue": 1290600.67
+            },
+            {
+              "channel_id": "DIR",
+              "room_revenue": 1144098.16
+            },
+            {
+              "channel_id": "CORP",
+              "room_revenue": 539538.24
+            },
+            {
+              "channel_id": "CCT",
+              "room_revenue": 301173.05
+            },
+            {
+              "channel_id": "GRP",
+              "room_revenue": 271141.48
+            },
+            {
+              "channel_id": "INV",
+              "room_revenue": 0.0
+            }
+          ]
+        }
+      }
+    ],
+    "tool_calls": 1,
+    "self_corrections": 0,
+    "grounded": true,
+    "nudged": false,
+    "usage": {
+      "llm_calls": 2,
+      "prompt_tokens": 2953,
+      "completion_tokens": 93,
+      "llm_seconds": 524.3
+    },
+    "score": {
+      "correct": true,
+      "hits": 1,
+      "of": 1,
+      "why": "1/1 values"
+    }
+  },
+  "reference": "Bookora; room revenue 1,290,600.67"
+}
