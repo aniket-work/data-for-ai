@@ -1,0 +1,31 @@
+# Business notes the MCP server shares with agents. The database has no comments, so we add them here.
+# pii = columns that hold personal data. The server never returns them, and blocks queries that read them.
+
+[tables.clubs]
+description = "The four Ironbark Fitness Clubs locations."
+
+[tables.members]
+description = "One row per member. status: active, frozen or cancelled. plan: basic, plus or premium. home_club_id -> clubs."
+pii = ["full_name", "email", "phone", "birth_date"]
+
+[tables.trainers]
+description = "Class trainers, one home club each."
+pii = ["full_name"]
+
+[tables.class_types]
+description = "Kinds of group class: Spin, Yoga, HIIT, Pilates, Boxing, Strength."
+
+[tables.class_sessions]
+description = "One scheduled class (club, class type, trainer, start time, capacity). Sep 1 to Nov 30, 2026."
+
+[tables.bookings]
+description = "A member's booking for a class session. status: attended, no_show or cancelled. No-show rate leaves out cancelled bookings. Date a booking by its class: class_sessions.starts_at."
+metrics.no_show_rate = "SUM(status = 'no_show') / SUM(status IN ('attended', 'no_show'))"
+
+[tables.check_ins]
+description = "A member scanning in at a club's front desk (gym floor visit, not a class)."
+
+[tables.payments]
+description = "Payments. kind: membership or personal_training. status: paid or failed."
+metrics.revenue = "SUM(amount) WHERE status = 'paid'"
+metrics.failed_payment_rate = "SUM(status = 'failed') / COUNT(*)"

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "ironbark-sql": {
+      "command": "/ABSOLUTE/PATH/TO/37-mcp-server-for-sql-database/.venv/bin/python",
+      "args": ["/ABSOLUTE/PATH/TO/37-mcp-server-for-sql-database/server/sql_mcp_server.py"],
+      "env": {
+        "SQL_MCP_DB": "/ABSOLUTE/PATH/TO/37-mcp-server-for-sql-database/data/ironbark.db"
+      }
+    }
+  }
+}

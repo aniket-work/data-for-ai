@@ -232,6 +232,10 @@ Click a thumbnail to watch on YouTube. Durations are approximate.
     <td><a href="https://youtu.be/LHNdb2d6muU"><img src="assets/readme/thumbnails/36-what-is-a-data-agent.jpg" alt="Video 36 thumbnail" width="100%"></a></td>
     <td><b>36 · What Is a Data Agent? Explained Simply, with a Tiny Hands-On Example</b><br><sub>Track B · Data agent · Agent loop · Semantic layer · Saiku · MCP · Local LLM · ~7 min</sub><br><br>A short, simple explainer: what a data agent is (a language model plus tools, business context, a loop and guardrails), how it differs from a dashboard, a chatbot and plain text-to-SQL, a short history from SQL to MCP, and the use cases. Then a tiny script runs three questions on the Lesson 35 stack: an answer, a guardrail and an honest "not in the data".</td>
   </tr>
+  <tr>
+    <td><img src="assets/readme/thumbnails/37-mcp-server-for-sql-database.jpg" alt="Video 37 thumbnail" width="100%"></td>
+    <td><b>37 · Build an MCP Server for SQL Database: Connect Claude or AI Agents to Your Data</b><br><sub>Track B · MCP · MCP Python SDK · SQL · SQLite · sqlglot · Guardrails · Claude Desktop · Local LLM · ~12 min</sub><br><br>Build a safe MCP server for a SQL database in Python, step by step, and connect it to Claude Desktop or your own agent. Discovery tools (list_tables, describe_table) give the model business meaning; run_select passes a sqlglot query guard (one SELECT, known tables, no personal columns) and an SQLite engine wall (read-only file, query_only, authorizer, timeout, row cap), with an audit log. A local agent on a fictional gym chain answers two questions correctly and is refused on a DELETE and an email lookup; 11 of 11 guardrail checks pass. Includes a verified story (an AI coding agent wiping a production database during a code freeze, July 2025). Video coming soon.<br><br>📁 <a href="37-mcp-server-for-sql-database/">37-mcp-server-for-sql-database</a> · 📐 <a href="37-mcp-server-for-sql-database/architecture.png">Architecture diagram</a></td>
+  </tr>
 </table>
 
 <details>
@@ -274,6 +278,7 @@ Click a thumbnail to watch on YouTube. Durations are approximate.
 | 35 | Build an AI data agent that actually queries your enterprise data: a naive text-to-SQL baseline vs a data agent grounded in an Apache Ossie semantic model and ontology from Saiku over MCP, with self-correction, guardrails and a grounding check, scored on eight questions over three runs | [folder](35-ai-data-agent/) | [YouTube](https://youtu.be/yniqe_UnPRE) |
 
 | 36 | What is a data agent? A simple explainer with a short history, the agent loop, use cases and a tiny hands-on script (three questions on the Lesson 35 stack: an answer, a guardrail, an honest "not in the data") | [folder](36-what-is-a-data-agent/) | [YouTube](https://youtu.be/LHNdb2d6muU) |
+| 37 | Build an MCP server for a SQL database: discovery tools, a query guard and an engine wall, connected to Claude Desktop or a local agent (two right answers, two refusals, 11/11 guardrail checks) | [folder](37-mcp-server-for-sql-database/) | Coming soon |
 </details>
 
 ## 🚀 Getting Started
