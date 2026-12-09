@@ -1,6 +1,6 @@
 # 37 · Build an MCP Server for SQL Database: Connect Claude or AI Agents to Your Data
 
-> **Video:** Coming soon on [Data for AI](https://www.youtube.com/@data-4-ai)
+> **Video:** [https://youtu.be/kyz0k8rOjFM](https://youtu.be/kyz0k8rOjFM) on [Data for AI](https://www.youtube.com/@data-4-ai)
 
 Build a **safe MCP server for a SQL database** in Python, step by step, then connect it to Claude Desktop or your own AI agent. The agent can explore the schema and answer questions with real SQL, but it **cannot change data** and **cannot read personal information**. Everything runs locally: SQLite, the official MCP Python SDK, sqlglot and a small local model. No paid APIs.
 
