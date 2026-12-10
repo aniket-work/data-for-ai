@@ -1,5 +1,7 @@
 # Lesson 38 · Insurance Claims SLA KPIs with Saiku and DuckDB
 
+[Watch Lesson 38 on YouTube](https://youtu.be/irQHWy-1yPA)
+
 ## Setup
 
 Requires **Python 3.12**. Create a fresh virtual environment, then install the dependencies.
