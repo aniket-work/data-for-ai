@@ -237,8 +237,8 @@ Click a thumbnail to watch on YouTube. Durations are approximate.
     <td><b>37 · Build an MCP Server for SQL Database: Connect Claude or AI Agents to Your Data</b><br><sub>Track B · MCP · MCP Python SDK · SQL · SQLite · sqlglot · Guardrails · Claude Desktop · Local LLM · ~12 min</sub><br><br>Build a safe MCP server for a SQL database in Python, step by step, and connect it to Claude Desktop or your own agent. Discovery tools (list_tables, describe_table) give the model business meaning; run_select passes a sqlglot query guard (one SELECT, known tables, no personal columns) and an SQLite engine wall (read-only file, query_only, authorizer, timeout, row cap), with an audit log. A local agent on a fictional gym chain answers two questions correctly and is refused on a DELETE and an email lookup; 11 of 11 guardrail checks pass. Includes a verified story (an AI coding agent wiping a production database during a code freeze, July 2025).<br><br>📁 <a href="37-mcp-server-for-sql-database/">37-mcp-server-for-sql-database</a> · 📐 <a href="37-mcp-server-for-sql-database/architecture.png">Architecture diagram</a> · <a href="https://youtu.be/kyz0k8rOjFM">Watch on YouTube</a></td>
   </tr>
   <tr>
-    <td><a href="https://youtu.be/irQHWy-1yPA"><img src="assets/readme/thumbnails/38-insurance-claims-sla.jpg" alt="Video 38 thumbnail" width="100%"></a></td>
-    <td><b>38 · Insurance Claims SLA KPIs with Saiku and DuckDB</b><br><sub>Track B · Apache OSSIE · Saiku · DuckDB · 3:12</sub><br><br>Build an analytics workflow over synthetic insurance claims. Inspect the OSSIE metric YAML and run the DuckDB checks before comparing the same breach rate in Saiku.<br><br>📁 <a href="38-insurance-claims-sla/">38-insurance-claims-sla</a> · <a href="38-insurance-claims-sla/ARTICLE.md">Illustrated walkthrough</a> · <a href="https://youtu.be/irQHWy-1yPA">Watch on YouTube</a></td>
+    <td><a href="https://youtu.be/NU4Skdhoi-0"><img src="assets/readme/thumbnails/38-insurance-claims-sla.jpg" alt="Video 38 thumbnail" width="100%"></a></td>
+    <td><b>38 · Insurance Claims SLA KPIs with Saiku and DuckDB</b><br><sub>Track B · Apache OSSIE · Saiku · DuckDB · 3:15</sub><br><br>Build an analytics workflow over synthetic insurance claims. Inspect the OSSIE metric YAML and run the DuckDB checks before comparing the same breach rate in Saiku.<br><br>📁 <a href="38-insurance-claims-sla/">38-insurance-claims-sla</a> · <a href="38-insurance-claims-sla/ARTICLE.md">Illustrated walkthrough</a> · <a href="https://youtu.be/NU4Skdhoi-0">Watch on YouTube</a></td>
   </tr>
 </table>
 
@@ -283,7 +283,7 @@ Click a thumbnail to watch on YouTube. Durations are approximate.
 
 | 36 | What is a data agent? A simple explainer with a short history, the agent loop, use cases and a tiny hands-on script (three questions on the Lesson 35 stack: an answer, a guardrail, an honest "not in the data") | [folder](36-what-is-a-data-agent/) | [YouTube](https://youtu.be/LHNdb2d6muU) |
 | 37 | Build an MCP server for a SQL database: discovery tools, a query guard and an engine wall, connected to Claude Desktop or a local agent (two right answers, two refusals, 11/11 guardrail checks) | [folder](37-mcp-server-for-sql-database/) | [YouTube](https://youtu.be/kyz0k8rOjFM) |
-| 38 | Insurance Claims SLA KPIs with Saiku and DuckDB | [folder](38-insurance-claims-sla/) | [YouTube](https://youtu.be/irQHWy-1yPA) |
+| 38 | Insurance Claims SLA KPIs with Saiku and DuckDB | [folder](38-insurance-claims-sla/) | [YouTube](https://youtu.be/NU4Skdhoi-0) |
 </details>
 
 ## 🚀 Getting Started

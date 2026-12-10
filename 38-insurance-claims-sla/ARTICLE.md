@@ -1,6 +1,6 @@
 # Build an Insurance Claims SLA Dashboard
 
-[Watch Lesson 38](https://youtu.be/irQHWy-1yPA)
+[Watch Lesson 38](https://youtu.be/NU4Skdhoi-0)
 
 Build a Saiku dashboard that shows open claims, mean settlement days, and the SLA breach rate. The dashboard reads metrics defined in OSSIE YAML and calculated over synthetic claims data in DuckDB.
 
@@ -10,9 +10,9 @@ If you have not completed the environment setup yet, start with the [setup instr
 
 ![Full Saiku app showing the Insurance Claims SLA dashboard with KPI tiles displaying 2 open claims, 30.33 mean settlement days, and 0.5 raw breach rate, with two charts below](docs/figures/01-dashboard.png)
 
-Open Dashboards in the Saiku navigation bar, then select Insurance Claims SLA. The top row shows three loaded KPI tiles. The left tile reads 2, representing open claims. The center tile reads 30.33, the mean settlement days across closed claims. The right tile reads 0.5, the raw breach rate. The lower edge of the frame shows the chart titles. In the [chart close-up at 0:23](https://youtu.be/irQHWy-1yPA?t=23), the left chart counts open claims by status and the right chart compares average settlement days by adjuster level.
+Open Dashboards in the Saiku navigation bar, then select Insurance Claims SLA. The top row shows three loaded KPI tiles. The left tile reads 2, representing open claims. The center tile reads 30.33, the mean settlement days across closed claims. The right tile reads 0.5, the raw breach rate. The lower edge of the frame shows the chart titles. In the [chart close-up at 0:26](https://youtu.be/NU4Skdhoi-0?t=26), the left chart counts open claims by status and the right chart compares average settlement days by adjuster level.
 
-[See the full dashboard at 0:00](https://youtu.be/irQHWy-1yPA?t=0)
+[See the full dashboard at 0:04](https://youtu.be/NU4Skdhoi-0?t=4)
 
 ## Architecture
 
@@ -22,7 +22,7 @@ The diagram traces the full request path. A Saiku dashboard requests a named met
 
 The metric lives in `semantic_model.yaml`. The ontology describes business concepts and relationships, and the mapping aligns them with model fields. The loader exposes those field names through a Python alias table.
 
-[Watch the architecture explanation at 1:03](https://youtu.be/irQHWy-1yPA?t=63)
+[Watch the architecture explanation at 1:06](https://youtu.be/NU4Skdhoi-0?t=66)
 
 ## Project Structure
 
@@ -37,7 +37,7 @@ Start with these four files.
 - [mapping.yaml](ossie/mapping.yaml) — concept-to-field alignment
 - [expected_kpis.json](checks/expected_kpis.json) — checked-in fixture values
 
-[Watch the project tree at 1:23](https://youtu.be/irQHWy-1yPA?t=83)
+[Watch the project tree at 1:26](https://youtu.be/NU4Skdhoi-0?t=86)
 
 ## The SLA Breach Rate Metric
 
@@ -47,7 +47,7 @@ The `sla_breach_rate` metric is defined as a SQL expression in the semantic mode
 
 The SQL uses `NULLIF` on the denominator to prevent a division-by-zero error. With zero closed claims, `NULLIF` makes the denominator null and the rate is null. With this fixture, 3 ÷ 6 gives 0.5, or 50%.
 
-[Watch the metric SQL explanation at 1:41](https://youtu.be/irQHWy-1yPA?t=101)
+[Watch the metric SQL explanation at 1:44](https://youtu.be/NU4Skdhoi-0?t=104)
 
 ## Loading Data and Running Checks
 
@@ -64,7 +64,7 @@ The environment requires Python 3.12 with pinned dependencies. The loader create
 
 If you need a clean slate, re-run the loader using a fresh database path to avoid stale state.
 
-[Watch the terminal demonstration at 2:02](https://youtu.be/irQHWy-1yPA?t=122)
+[Watch the terminal demonstration at 2:05](https://youtu.be/NU4Skdhoi-0?t=125)
 
 ## Querying Through Saiku
 
@@ -74,7 +74,7 @@ To query the metric directly in Saiku, pick the Insurance Claims SLA model from 
 
 For full Saiku runtime setup including server configuration and JDBC wiring, see the [Saiku runtime setup guide](../23-insurance-ossie-saiku/README.md). The two commands in this folder validate the DuckDB views and YAML definitions independently of Saiku.
 
-[Watch the query editor walkthrough at 2:48](https://youtu.be/irQHWy-1yPA?t=168)
+[Watch the query editor walkthrough at 2:51](https://youtu.be/NU4Skdhoi-0?t=171)
 
 ## Next Step
 
