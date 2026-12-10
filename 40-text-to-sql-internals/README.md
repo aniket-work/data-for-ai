@@ -1,6 +1,6 @@
 # Lesson 40 · How Text-to-SQL Works Inside (Hands-On)
 
-Video: Coming soon · Part of [Data for AI](../README.md)
+Video: [https://youtu.be/qvJ6XmUhhXQ](https://youtu.be/qvJ6XmUhhXQ) · Part of [Data for AI](../README.md)
 
 A text-to-SQL pipeline you can open up. A plain-English question goes through **nine stages**, and every stage prints (and saves) what it produced: the parsed question, the schema linking scores, the exact prompt, the raw model output, the parse tree, the safety rewrite, the result, the repair message and the checks. The data belongs to a fictional chain of music schools, **Thistledown Music Schools**.
 
