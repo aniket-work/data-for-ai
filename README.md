@@ -240,6 +240,10 @@ Click a thumbnail to watch on YouTube. Durations are approximate.
     <td><a href="https://youtu.be/NU4Skdhoi-0"><img src="assets/readme/thumbnails/38-insurance-claims-sla.jpg" alt="Video 38 thumbnail" width="100%"></a></td>
     <td><b>38 · Insurance Claims SLA KPIs with Saiku and DuckDB</b><br><sub>Track B · Apache OSSIE · Saiku · DuckDB · 3:15</sub><br><br>Build an analytics workflow over synthetic insurance claims. Inspect the OSSIE metric YAML and run the DuckDB checks before comparing the same breach rate in Saiku.<br><br>📁 <a href="38-insurance-claims-sla/">38-insurance-claims-sla</a> · <a href="38-insurance-claims-sla/ARTICLE.md">Illustrated walkthrough</a> · <a href="https://youtu.be/NU4Skdhoi-0">Watch on YouTube</a></td>
   </tr>
+  <tr>
+    <td><img src="assets/readme/thumbnails/39-supply-chain-data-agent.jpg" alt="Video 39 thumbnail" width="100%"></td>
+    <td><b>39 · Build a Supply Chain Data Agent (Hands-On): Stockouts, Late Suppliers, Verified Answers</b><br><sub>Track B · Data agent · Supply chain · SQLite · sqlglot · Guardrails · Human in the loop · Local LLM · ~12 min</sub><br><br>A fully local data agent for a fictional kitchenware distributor answers the questions planners ask every morning: which supplier is late, which products will run out, and when the next purchase order arrives. A metric catalog (days of supply, stockout date, on-time rate, lead time slip, fill rate), certified views, five tools (four read-only, one draft-only) and the Lesson 37 query guard keep it safe; every answer shows its SQL and is checked against hand-written SQL on the raw tables. One investigation: Harrowgate Castings at 57.9% on time, three Dallas SKUs under 10 days of supply, the next skillet PO 18 days late, and a change request turned into a draft for a planner. Includes a verified story (a 2001 demand-planning software failure). Video coming soon.<br><br>📁 <a href="39-supply-chain-data-agent/">39-supply-chain-data-agent</a> · 📐 <a href="39-supply-chain-data-agent/architecture.png">Architecture diagram</a></td>
+  </tr>
 </table>
 
 <details>
@@ -284,6 +288,7 @@ Click a thumbnail to watch on YouTube. Durations are approximate.
 | 36 | What is a data agent? A simple explainer with a short history, the agent loop, use cases and a tiny hands-on script (three questions on the Lesson 35 stack: an answer, a guardrail, an honest "not in the data") | [folder](36-what-is-a-data-agent/) | [YouTube](https://youtu.be/LHNdb2d6muU) |
 | 37 | Build an MCP server for a SQL database: discovery tools, a query guard and an engine wall, connected to Claude Desktop or a local agent (two right answers, two refusals, 11/11 guardrail checks) | [folder](37-mcp-server-for-sql-database/) | [YouTube](https://youtu.be/kyz0k8rOjFM) |
 | 38 | Insurance Claims SLA KPIs with Saiku and DuckDB | [folder](38-insurance-claims-sla/) | [YouTube](https://youtu.be/NU4Skdhoi-0) |
+| 39 | Build a supply chain data agent: a metric catalog, certified views, five tools (four read-only, one draft-only), evidence SQL and gold checks on the raw tables (4 of 4 answers verified, a change request turned into a draft) | [folder](39-supply-chain-data-agent/) | Coming soon |
 </details>
 
 ## 🚀 Getting Started

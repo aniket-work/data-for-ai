@@ -1,0 +1,58 @@
+# The business knowledge the agent gets. The database has no comments, so we write them here once.
+# pii = columns with personal data: never returned, and queries that read them are blocked.
+# Prefer the certified views: they already join the raw tables the way planners do.
+
+[tables.stock_position]
+certified = true
+description = "CERTIFIED VIEW. Stock right now (end of 2026-11-30) per SKU and distribution center: on_hand, safety_stock, avg_daily_units (last 28 days of demand) and days_of_supply = on_hand / avg_daily_units. dc_code: DAL (Dallas), ATL (Atlanta), SAC (Sacramento)."
+
+[tables.supplier_deliveries]
+certified = true
+description = "CERTIFIED VIEW. One row per purchase order with its shipment: supplier_name, sku_code, dc_code, qty, promised_date, eta_date, received_date (NULL while open), status (open or received), days_late (received or ETA minus promised), on_time (1 or 0 once received, NULL while open)."
+
+[tables.demand_last_28d]
+certified = true
+description = "CERTIFIED VIEW. Customer demand per sku_id and dc_id from 2026-11-03 to 2026-11-30: units_28d and avg_daily_units."
+
+[tables.distribution_centers]
+description = "The three distribution centers: DAL Dallas, ATL Atlanta, SAC Sacramento."
+
+[tables.suppliers]
+description = "Suppliers, their country and promised_lead_days."
+pii = ["contact_name", "contact_email"]
+
+[tables.skus]
+description = "Products (SKUs): sku_code, name, category, supplier_id, unit_cost."
+
+[tables.inventory]
+description = "Raw stock snapshot per sku_id and dc_id at end of 2026-11-30."
+
+[tables.order_lines]
+description = "Raw customer order lines, Sep 1 to Nov 30 2026: qty_ordered and qty_shipped per sku and DC."
+
+[tables.purchase_orders]
+description = "Raw purchase orders to suppliers: qty, order_date, promised_date, status open or received."
+
+[tables.shipments]
+description = "Raw inbound shipments, one per purchase order: carrier, shipped_date, eta_date, received_date."
+
+# --------------------------------------------------------------------------------------------- metrics
+[metrics.on_time_rate]
+meaning = "Share of deliveries that arrived on or before the promised date. Count only deliveries received in the period."
+sql = "ROUND(100 * AVG(on_time), 1) FROM supplier_deliveries WHERE received_date >= :start AND received_date < :end"
+
+[metrics.days_of_supply]
+meaning = "How many days current stock lasts at the recent demand rate. Below 10 days is a stockout risk."
+sql = "days_of_supply FROM stock_position"
+
+[metrics.stockout_date]
+meaning = "The day stock runs out if nothing arrives: the snapshot date plus days_of_supply."
+sql = "date('2026-11-30', '+' || CAST(days_of_supply AS INTEGER) || ' days') FROM stock_position"
+
+[metrics.lead_time_slip]
+meaning = "Average days late against the promised date (negative = early)."
+sql = "ROUND(AVG(days_late), 1) FROM supplier_deliveries"
+
+[metrics.fill_rate]
+meaning = "Share of ordered customer units that shipped."
+sql = "ROUND(100.0 * SUM(qty_shipped) / SUM(qty_ordered), 1) FROM order_lines"
