@@ -1,6 +1,6 @@
 # Lesson 39 · Build a Supply Chain Data Agent (Hands-On)
 
-Video: coming soon · Part of [Data for AI](../README.md)
+Video: [https://youtu.be/AEQD36b6GXw](https://youtu.be/AEQD36b6GXw) · Part of [Data for AI](../README.md)
 
 A small, fully local data agent for a fictional kitchenware distributor, **Brindlewood Kitchen Supply**. It answers the questions planners ask every morning (which supplier is late, which products will run out, when the next purchase order arrives) and shows the SQL behind every number. Every demo answer is checked against hand-written SQL on the raw tables. The agent can read but never write: a change request becomes a **draft** for a human planner to approve.
 
