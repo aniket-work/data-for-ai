@@ -279,6 +279,7 @@ Click a thumbnail to watch on YouTube. Durations are approximate.
 
 | 36 | What is a data agent? A simple explainer with a short history, the agent loop, use cases and a tiny hands-on script (three questions on the Lesson 35 stack: an answer, a guardrail, an honest "not in the data") | [folder](36-what-is-a-data-agent/) | [YouTube](https://youtu.be/LHNdb2d6muU) |
 | 37 | Build an MCP server for a SQL database: discovery tools, a query guard and an engine wall, connected to Claude Desktop or a local agent (two right answers, two refusals, 11/11 guardrail checks) | [folder](37-mcp-server-for-sql-database/) | [YouTube](https://youtu.be/kyz0k8rOjFM) |
+| 38 | Insurance Claims SLA KPIs with Saiku and DuckDB | [folder](38-insurance-claims-sla/) | |
 </details>
 
 ## 🚀 Getting Started

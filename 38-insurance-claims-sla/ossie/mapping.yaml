@@ -1,0 +1,38 @@
+version: 0.3.0.dev0
+name: insurance_claims_sla_mapping
+description: Maps the insurance_claims_sla datasets onto insurance_claims_sla_ontology
+ontology_ref:
+  name: insurance_claims_sla_ontology
+  iri: ./ontology.yaml
+semantic_model_ref:
+  name: insurance_claims_sla
+  iri: ./semantic_model.yaml
+concept_mappings:
+- concept: Adjuster
+  object_mappings:
+  - expression: adjuster.adjuster_id
+- concept: Customer
+  object_mappings:
+  - expression: customer.customer_id
+- concept: Incident
+  object_mappings:
+  - expression: incident.incident_id
+  link_mappings:
+  - object_mapping:
+      expression: incident.incident_id
+    children:
+    - relationship: customer
+      object_mapping:
+        concept: Customer
+        expression: incident.customer_id
+- concept: InsurancePolicy
+  object_mappings:
+  - expression: insurance_policy.policy_id
+  link_mappings:
+  - object_mapping:
+      expression: insurance_policy.policy_id
+    children:
+    - relationship: customer
+      object_mapping:
+        concept: Customer
+        expression: insurance_policy.customer_id

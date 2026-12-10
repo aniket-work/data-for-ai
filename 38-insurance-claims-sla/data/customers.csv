@@ -1,0 +1,7 @@
+customer_id,name,segment,status
+CU-2001,Ava Chen,retail,active
+CU-2002,Noah Patel,retail,active
+CU-2003,Mia Kowalski,commercial,active
+CU-2004,Liam Okafor,retail,active
+CU-2005,Sofia Alvarez,commercial,active
+CU-2006,Ethan Brooks,retail,inactive

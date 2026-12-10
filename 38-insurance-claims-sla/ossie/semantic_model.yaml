@@ -1,0 +1,317 @@
+version: 0.3.0.dev0
+name: insurance_claims_sla
+description: 'Insurance claims SLA semantic model: claims, adjusters, policies, incidents and customers, with the claim settlement KPIs (open claims, average settlement days, SLA breach rate) as metrics.'
+datasets:
+- name: adjuster
+  source: insurance.main.adjusters
+  description: A professional who assesses and manages insurance claims.
+  unique_keys:
+  - - adjuster_id
+  fields:
+  - name: professional_level
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: level
+    datatype: String
+    description: The adjuster's professional level, such as senior or associate.
+  - name: adjuster_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: adjuster_id
+    datatype: String
+    description: The identifier assigned to the adjuster.
+  - name: adjuster_name
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: name
+    datatype: String
+    description: The adjuster's name.
+  - name: geographic_region
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: region
+    datatype: String
+    description: The geographic region associated with the adjuster.
+  primary_key:
+  - adjuster_id
+- name: claim
+  source: insurance.main.claims
+  description: A claim tracked from filing through settlement, including its status, reserved amount, and service-level compliance.
+  fields:
+  - name: reserve_amount
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: reserve_amount
+    datatype: Float
+    description: The monetary amount reserved for the claim.
+  - name: service_level_agreement_breached
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: sla_breached
+    datatype: Boolean
+    description: Indicates whether the claim breached its service-level agreement.
+  - name: claim_status
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: status
+    datatype: String
+    description: The claim's current status as open or closed.
+  - name: settlement_date
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: settled_on
+    datatype: Date
+    description: 'The date the claim was settled. — format: YYYY-MM-DD'
+  - name: filed_date
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: filed_on
+    datatype: Date
+    description: 'The date the claim was filed. — format: YYYY-MM-DD'
+  - name: claim_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: claim_id
+    datatype: String
+    description: The identifier for the claim.
+  - name: days_to_settlement
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: settlement_days
+    datatype: Integer
+    description: The number of days taken to settle the claim.
+  - name: adjuster_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: adjuster_id
+    datatype: String
+  - name: policy_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: policy_id
+    datatype: String
+  - name: incident_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: incident_id
+    datatype: String
+  primary_key:
+  - claim_id
+  unique_keys:
+  - - claim_id
+- name: customer
+  source: insurance.main.customers
+  description: A customer identified by name, business segment, and active or inactive status.
+  unique_keys:
+  - - customer_id
+  fields:
+  - name: full_name
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: name
+    datatype: String
+    description: The customer's full name.
+  - name: customer_status
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: status
+    datatype: String
+    description: The customer's active or inactive status.
+  - name: business_segment
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: segment
+    datatype: String
+    description: The customer's business segment, such as retail or commercial.
+  - name: customer_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: customer_id
+    datatype: String
+    description: The identifier assigned to the customer.
+  primary_key:
+  - customer_id
+- name: incident
+  source: insurance.main.incidents
+  description: An event such as a collision, water damage, theft, or fire, recorded with its date and location.
+  unique_keys:
+  - - incident_id
+  fields:
+  - name: city
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: city
+    datatype: String
+    description: The city where the incident occurred.
+  - name: occurrence_date
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: occurred_on
+    datatype: Date
+    description: 'The date on which the incident occurred. — format: YYYY-MM-DD'
+  - name: incident_type
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: incident_type
+    datatype: String
+    description: The category of incident, such as collision, water damage, theft, or fire.
+  - name: incident_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: incident_id
+    datatype: String
+    description: The identifier assigned to the incident.
+  - name: customer_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: customer_id
+    datatype: String
+  primary_key:
+  - incident_id
+- name: insurance_policy
+  source: insurance.main.policies
+  description: An insurance contract providing coverage for a specified product, with a defined status, annual premium, and effective date.
+  unique_keys:
+  - - policy_id
+  fields:
+  - name: effective_date
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: effective_date
+    datatype: Date
+    description: 'The date on which the insurance policy takes effect. — format: YYYY-MM-DD'
+  - name: annual_premium
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: annual_premium
+    datatype: Float
+    description: The annual premium amount for the insurance policy.
+  - name: policy_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: policy_id
+    datatype: String
+    description: The identifier for the insurance policy.
+  - name: policy_status
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: status
+    datatype: String
+    description: The policy's status, such as active or lapsed.
+  - name: product_type
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: product_type
+    datatype: String
+    description: The insurance product category, such as auto, home, or commercial.
+  - name: customer_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: customer_id
+    datatype: String
+  primary_key:
+  - policy_id
+relationships:
+- name: claim_adjuster_id_to_adjuster
+  from: claim
+  to: adjuster
+  from_columns:
+  - adjuster_id
+  to_columns:
+  - adjuster_id
+- name: claim_policy_id_to_insurance_policy
+  from: claim
+  to: insurance_policy
+  from_columns:
+  - policy_id
+  to_columns:
+  - policy_id
+- name: claim_incident_id_to_incident
+  from: claim
+  to: incident
+  from_columns:
+  - incident_id
+  to_columns:
+  - incident_id
+- name: insurance_policy_customer_id_to_customer
+  from: insurance_policy
+  to: customer
+  from_columns:
+  - customer_id
+  to_columns:
+  - customer_id
+- name: incident_customer_id_to_customer
+  from: incident
+  to: customer
+  from_columns:
+  - customer_id
+  to_columns:
+  - customer_id
+ai_context:
+  instructions: Answer insurance claim SLA questions with the metrics below. Settlement days are measured only on closed claims. SLA breach uses service_level_agreement_breached (target 30 days). Open claims are those with claim_status = open.
+  synonyms:
+  - insurance claims SLA semantic model
+  - claim settlement delay model
+  examples:
+  - What is the average settlement time in days?
+  - How many claims are still open?
+  - What share of closed claims breached the SLA?
+metrics:
+- name: avg_settlement_days
+  expression:
+    sql: AVG(CASE WHEN claim.claim_status = 'closed' THEN claim.days_to_settlement ELSE NULL END)
+  datatype: Float
+  description: Average settlement days for closed claims.
+  ai_context:
+    instructions: Ignore open claims (null days_to_settlement).
+    synonyms:
+    - average cycle time
+    - mean settlement days
+- name: open_claims_count
+  expression:
+    sql: SUM(CASE WHEN claim.claim_status = 'open' THEN 1 ELSE 0 END)
+  datatype: Integer
+  description: Count of claims still open.
+  ai_context:
+    synonyms:
+    - open claim volume
+    - pending claims
+- name: sla_breach_rate
+  expression:
+    sql: SUM(CASE WHEN claim.claim_status = 'closed' AND claim.service_level_agreement_breached THEN 1 ELSE 0 END) / NULLIF(SUM(CASE WHEN claim.claim_status = 'closed' THEN 1 ELSE 0 END), 0)
+  datatype: Float
+  description: Fraction of closed claims that breached the 30-day SLA.
+  ai_context:
+    instructions: Ratio in [0, 1]; multiply by 100 only for display as a percent.
+    synonyms:
+    - SLA breach ratio
+    - late settlement rate
