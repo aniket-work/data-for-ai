@@ -238,7 +238,7 @@ Click a thumbnail to watch on YouTube. Durations are approximate.
   </tr>
   <tr>
     <td><a href="https://youtu.be/irQHWy-1yPA"><img src="assets/readme/thumbnails/38-insurance-claims-sla.jpg" alt="Video 38 thumbnail" width="100%"></a></td>
-    <td><b>38 · Insurance Claims SLA KPIs with Saiku and DuckDB</b><br><sub>Track B · Apache OSSIE · Saiku · DuckDB · 3:12</sub><br><br>Build an analytics workflow over synthetic insurance claims. Inspect the OSSIE metric YAML and run the DuckDB checks before comparing the same breach rate in Saiku.<br><br>📁 <a href="38-insurance-claims-sla/">38-insurance-claims-sla</a> · <a href="https://youtu.be/irQHWy-1yPA">Watch on YouTube</a></td>
+    <td><b>38 · Insurance Claims SLA KPIs with Saiku and DuckDB</b><br><sub>Track B · Apache OSSIE · Saiku · DuckDB · 3:12</sub><br><br>Build an analytics workflow over synthetic insurance claims. Inspect the OSSIE metric YAML and run the DuckDB checks before comparing the same breach rate in Saiku.<br><br>📁 <a href="38-insurance-claims-sla/">38-insurance-claims-sla</a> · <a href="38-insurance-claims-sla/ARTICLE.md">Illustrated walkthrough</a> · <a href="https://youtu.be/irQHWy-1yPA">Watch on YouTube</a></td>
   </tr>
 </table>
 

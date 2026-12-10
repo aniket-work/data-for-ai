@@ -1,6 +1,16 @@
 # Lesson 38 · Insurance Claims SLA KPIs with Saiku and DuckDB
 
-[Watch Lesson 38 on YouTube](https://youtu.be/irQHWy-1yPA)
+[Watch Lesson 38 on YouTube](https://youtu.be/irQHWy-1yPA) · [Read the illustrated walkthrough](ARTICLE.md)
+
+## What you will build
+
+![Full Saiku dashboard with 2 open claims, 30.33 mean settlement days, and a 0.5 breach rate](docs/figures/01-dashboard.png)
+
+The opening frame shows the completed dashboard and the three values you can verify with the commands below. [See the dashboard in the video](https://youtu.be/irQHWy-1yPA?t=0)
+
+![Architecture diagram showing the path from the Saiku dashboard through the OSSIE semantic model and Calcite to DuckDB, with ontology text feeding the dashboard separately](docs/figures/architecture.png)
+
+The dashboard requests the metric from Saiku. Calcite executes the query against DuckDB through JDBC. The ontology provides the concept text in its own dashboard tiles. [See the architecture walkthrough](https://youtu.be/irQHWy-1yPA?t=63)
 
 ## Setup
 
