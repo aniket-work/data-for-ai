@@ -1,0 +1,1 @@
+9 fan-out: invoices and lessons are both many rows per enrollments: joining both multiplies rows

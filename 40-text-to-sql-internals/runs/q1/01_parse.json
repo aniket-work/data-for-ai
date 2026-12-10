@@ -1,0 +1,40 @@
+{
+ "question": "Which teacher held the most lessons at Kingsbridge in November 2026?",
+ "tokens": [
+  "teacher",
+  "held",
+  "lessons",
+  "kingsbridge",
+  "november",
+  "2026"
+ ],
+ "intent": [
+  "TOP 1 (ORDER BY ... DESC LIMIT 1)"
+ ],
+ "time": {
+  "text": "november 2026",
+  "start": "2026-11-01",
+  "end": "2026-12-01",
+  "month": "2026-11"
+ },
+ "values": [
+  {
+   "column": "campuses.name",
+   "value": "Kingsbridge"
+  },
+  {
+   "column": "lessons.status",
+   "value": "held"
+  }
+ ],
+ "terms": [
+  {
+   "word": "teacher",
+   "column": "teachers.name"
+  },
+  {
+   "word": "lessons",
+   "column": "lessons.lesson_id"
+  }
+ ]
+}

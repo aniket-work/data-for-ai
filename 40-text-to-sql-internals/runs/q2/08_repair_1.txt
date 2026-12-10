@@ -1,0 +1,27 @@
+Your SQL failed at stage 9 (fan-out): invoices and lessons are both many rows per enrollments: joining both multiplies rows.
+Hint: Never join two one-to-many tables before SUM or COUNT. Aggregate each one separately, to the same key (ca.name), then join the two small results. Pattern:
+WITH a AS (SELECT ca.name AS k, SUM(...) AS x FROM <first table> JOIN ... WHERE ... GROUP BY ca.name),
+     b AS (SELECT ca.name AS k, COUNT(*) AS y FROM <second table> JOIN ... WHERE ... GROUP BY ca.name)
+SELECT a.k, a.x, b.y FROM a JOIN b ON b.k = a.k
+Your SQL was:
+```sql
+SELECT 
+    ca.name AS campus,
+    SUM(invoiced.amount_cents / 100) AS total_tuition_dollars,
+    COUNT(l.lesson_id) AS lessons_held
+FROM 
+    lessons l
+JOIN 
+    enrollments e ON e.enrollment_id = l.enrollment_id
+JOIN 
+    invoices invoiced ON invoiced.enrollment_id = e.enrollment_id
+JOIN 
+    courses co ON co.course_id = e.course_id
+JOIN 
+    campuses ca ON ca.campus_id = co.campus_id
+WHERE 
+    l.status = 'held' AND l.lesson_date >= '2026-11-01' AND l.lesson_date < '2026-12-01'
+GROUP BY 
+    ca.name
+```
+Return only the corrected SQL in a ```sql code block.

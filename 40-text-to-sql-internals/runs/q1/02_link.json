@@ -1,0 +1,90 @@
+{
+ "ranked": [
+  {
+   "table": "lessons",
+   "score": 3.18,
+   "columns": {
+    "lesson_id": 1.7,
+    "lesson_date": 0.5,
+    "status": 1.4
+   },
+   "why": [
+    "table name 'lessons'",
+    "value -> lessons.status",
+    "word -> lessons.lesson_id"
+   ]
+  },
+  {
+   "table": "teachers",
+   "score": 2.38,
+   "columns": {
+    "teacher_id": 0.7,
+    "name": 1.2
+   },
+   "why": [
+    "table name 'teachers'",
+    "word -> teachers.name"
+   ]
+  },
+  {
+   "table": "campuses",
+   "score": 1.4,
+   "columns": {
+    "name": 1.4
+   },
+   "why": [
+    "value -> campuses.name"
+   ]
+  },
+  {
+   "table": "courses",
+   "score": 0.88,
+   "columns": {
+    "teacher_id": 0.7,
+    "fee_per_lesson_cents": 0.7
+   },
+   "why": []
+  },
+  {
+   "table": "students",
+   "score": 0.0,
+   "columns": {},
+   "why": []
+  },
+  {
+   "table": "enrollments",
+   "score": 0.0,
+   "columns": {},
+   "why": []
+  },
+  {
+   "table": "invoices",
+   "score": 0.0,
+   "columns": {},
+   "why": []
+  }
+ ],
+ "picked": [
+  "lessons",
+  "teachers",
+  "campuses"
+ ],
+ "bridges": [
+  "enrollments",
+  "courses"
+ ],
+ "tables": [
+  "lessons",
+  "teachers",
+  "campuses",
+  "enrollments",
+  "courses"
+ ],
+ "joins": [
+  "courses.campus_id = campuses.campus_id",
+  "courses.teacher_id = teachers.teacher_id",
+  "enrollments.course_id = courses.course_id",
+  "lessons.enrollment_id = enrollments.enrollment_id",
+  "teachers.campus_id = campuses.campus_id"
+ ]
+}

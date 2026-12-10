@@ -1,0 +1,84 @@
+Select(
+  expressions=[
+    Alias(
+      this=Sum(
+        this=Div(
+          this=Column(
+            this=Identifier(this=amount_cents, quoted=False),
+            table=Identifier(this=invoices, quoted=False)),
+          expression=Literal(this=100, is_string=False),
+          typed=True,
+          safe=True)),
+      alias=Identifier(this=total_tuition, quoted=False))],
+  from_=From(
+    this=Table(
+      this=Identifier(this=invoices, quoted=False))),
+  joins=[
+    Join(
+      this=Table(
+        this=Identifier(this=enrollments, quoted=False)),
+      on=EQ(
+        this=Column(
+          this=Identifier(this=enrollment_id, quoted=False),
+          table=Identifier(this=invoices, quoted=False)),
+        expression=Column(
+          this=Identifier(this=enrollment_id, quoted=False),
+          table=Identifier(this=enrollments, quoted=False)))),
+    Join(
+      this=Table(
+        this=Identifier(this=courses, quoted=False)),
+      on=EQ(
+        this=Column(
+          this=Identifier(this=course_id, quoted=False),
+          table=Identifier(this=enrollments, quoted=False)),
+        expression=Column(
+          this=Identifier(this=course_id, quoted=False),
+          table=Identifier(this=courses, quoted=False)))),
+    Join(
+      this=Table(
+        this=Identifier(this=students, quoted=False)),
+      on=EQ(
+        this=Column(
+          this=Identifier(this=student_id, quoted=False),
+          table=Identifier(this=enrollments, quoted=False)),
+        expression=Column(
+          this=Identifier(this=student_id, quoted=False),
+          table=Identifier(this=students, quoted=False)))),
+    Join(
+      this=Table(
+        this=Identifier(this=teachers, quoted=False)),
+      on=EQ(
+        this=Column(
+          this=Identifier(this=teacher_id, quoted=False),
+          table=Identifier(this=courses, quoted=False)),
+        expression=Column(
+          this=Identifier(this=teacher_id, quoted=False),
+          table=Identifier(this=teachers, quoted=False)))),
+    Join(
+      this=Table(
+        this=Identifier(this=campuses, quoted=False)),
+      on=EQ(
+        this=Column(
+          this=Identifier(this=campus_id, quoted=False),
+          table=Identifier(this=teachers, quoted=False)),
+        expression=Column(
+          this=Identifier(this=campus_id, quoted=False),
+          table=Identifier(this=campuses, quoted=False))))],
+  where=Where(
+    this=And(
+      this=And(
+        this=EQ(
+          this=Column(
+            this=Identifier(this=instrument, quoted=False),
+            table=Identifier(this=courses, quoted=False)),
+          expression=Literal(this='violin', is_string=True)),
+        expression=GTE(
+          this=Column(
+            this=Identifier(this=billing_month, quoted=False),
+            table=Identifier(this=invoices, quoted=False)),
+          expression=Literal(this='2026-10-01', is_string=True))),
+      expression=LT(
+        this=Column(
+          this=Identifier(this=billing_month, quoted=False),
+          table=Identifier(this=invoices, quoted=False)),
+        expression=Literal(this='2026-11-01', is_string=True)))))

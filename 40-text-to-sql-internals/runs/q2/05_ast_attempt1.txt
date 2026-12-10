@@ -1,0 +1,101 @@
+Select(
+  expressions=[
+    Alias(
+      this=Column(
+        this=Identifier(this=name, quoted=False),
+        table=Identifier(this=ca, quoted=False)),
+      alias=Identifier(this=campus, quoted=False)),
+    Alias(
+      this=Sum(
+        this=Div(
+          this=Column(
+            this=Identifier(this=amount_cents, quoted=False),
+            table=Identifier(this=invoiced, quoted=False)),
+          expression=Literal(this=100, is_string=False),
+          typed=True,
+          safe=True)),
+      alias=Identifier(this=total_tuition_dollars, quoted=False)),
+    Alias(
+      this=Count(
+        this=Column(
+          this=Identifier(this=lesson_id, quoted=False),
+          table=Identifier(this=l, quoted=False)),
+        big_int=True),
+      alias=Identifier(this=lessons_held, quoted=False))],
+  from_=From(
+    this=Table(
+      this=Identifier(this=lessons, quoted=False),
+      alias=TableAlias(
+        this=Identifier(this=l, quoted=False)))),
+  joins=[
+    Join(
+      this=Table(
+        this=Identifier(this=enrollments, quoted=False),
+        alias=TableAlias(
+          this=Identifier(this=e, quoted=False))),
+      on=EQ(
+        this=Column(
+          this=Identifier(this=enrollment_id, quoted=False),
+          table=Identifier(this=e, quoted=False)),
+        expression=Column(
+          this=Identifier(this=enrollment_id, quoted=False),
+          table=Identifier(this=l, quoted=False)))),
+    Join(
+      this=Table(
+        this=Identifier(this=invoices, quoted=False),
+        alias=TableAlias(
+          this=Identifier(this=invoiced, quoted=False))),
+      on=EQ(
+        this=Column(
+          this=Identifier(this=enrollment_id, quoted=False),
+          table=Identifier(this=invoiced, quoted=False)),
+        expression=Column(
+          this=Identifier(this=enrollment_id, quoted=False),
+          table=Identifier(this=e, quoted=False)))),
+    Join(
+      this=Table(
+        this=Identifier(this=courses, quoted=False),
+        alias=TableAlias(
+          this=Identifier(this=co, quoted=False))),
+      on=EQ(
+        this=Column(
+          this=Identifier(this=course_id, quoted=False),
+          table=Identifier(this=co, quoted=False)),
+        expression=Column(
+          this=Identifier(this=course_id, quoted=False),
+          table=Identifier(this=e, quoted=False)))),
+    Join(
+      this=Table(
+        this=Identifier(this=campuses, quoted=False),
+        alias=TableAlias(
+          this=Identifier(this=ca, quoted=False))),
+      on=EQ(
+        this=Column(
+          this=Identifier(this=campus_id, quoted=False),
+          table=Identifier(this=ca, quoted=False)),
+        expression=Column(
+          this=Identifier(this=campus_id, quoted=False),
+          table=Identifier(this=co, quoted=False))))],
+  where=Where(
+    this=And(
+      this=And(
+        this=EQ(
+          this=Column(
+            this=Identifier(this=status, quoted=False),
+            table=Identifier(this=l, quoted=False)),
+          expression=Literal(this='held', is_string=True)),
+        expression=GTE(
+          this=Column(
+            this=Identifier(this=lesson_date, quoted=False),
+            table=Identifier(this=l, quoted=False)),
+          expression=Literal(this='2026-11-01', is_string=True))),
+      expression=LT(
+        this=Column(
+          this=Identifier(this=lesson_date, quoted=False),
+          table=Identifier(this=l, quoted=False)),
+        expression=Literal(this='2026-12-01', is_string=True)))),
+  group=Group(
+    expressions=[
+      Column(
+        this=Identifier(this=name, quoted=False),
+        table=Identifier(this=ca, quoted=False))]))

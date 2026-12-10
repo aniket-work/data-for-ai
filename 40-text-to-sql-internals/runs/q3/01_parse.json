@@ -1,0 +1,37 @@
+{
+ "question": "What was the total tuition invoiced in dollars for violin courses in October 2026?",
+ "tokens": [
+  "tuition",
+  "invoiced",
+  "dollars",
+  "violin",
+  "courses",
+  "october",
+  "2026"
+ ],
+ "intent": [
+  "SUM"
+ ],
+ "time": {
+  "text": "october 2026",
+  "start": "2026-10-01",
+  "end": "2026-11-01",
+  "month": "2026-10"
+ },
+ "values": [
+  {
+   "column": "courses.instrument",
+   "value": "violin"
+  }
+ ],
+ "terms": [
+  {
+   "word": "tuition",
+   "column": "invoices.amount_cents"
+  },
+  {
+   "word": "invoiced",
+   "column": "invoices.amount_cents"
+  }
+ ]
+}

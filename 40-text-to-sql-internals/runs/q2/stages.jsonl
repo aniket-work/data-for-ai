@@ -1,0 +1,16 @@
+{"stage": 1, "note": "", "t": 1796912451.9764643}
+{"stage": 2, "note": "", "t": 1796912457.981677}
+{"stage": 3, "note": "(1/2: rules and schema slice)", "t": 1796912463.9867244}
+{"stage": 3, "note": "(2/2: few-shot examples, picked by similarity)", "t": 1796912469.989505}
+{"stage": 4, "note": "(attempt 1)", "t": 1796912475.9921346}
+{"stage": 5, "note": "(attempt 1)", "t": 1796912505.9997659}
+{"stage": 6, "note": "", "t": 1796912512.0149837}
+{"stage": 7, "note": "", "t": 1796912518.0354915}
+{"stage": 9, "note": "(attempt 1)", "t": 1796912524.0440876}
+{"stage": 8, "note": "(repair 1 of 2)", "t": 1796912530.0467527}
+{"stage": 4, "note": "(attempt 2)", "t": 1796912536.0503557}
+{"stage": 5, "note": "(attempt 2)", "t": 1796912588.4421675}
+{"stage": 6, "note": "", "t": 1796912594.4515707}
+{"stage": 7, "note": "", "t": 1796912600.4623919}
+{"stage": 9, "note": "(attempt 2)", "t": 1796912606.468385}
+{"stage": "end", "t": 1796912606.4729028}

@@ -1,0 +1,7 @@
+5 hallucinated column: 7 problems: invoices has no column 'amount'; enrollments has no column 'id'; courses has no column 'id'; students has no column 'id'; teachers has no column 'id'; campuses has no column 'id'; invoices has no column 'date'
+columns of invoices: invoice_id, enrollment_id, billing_month, amount_cents, paid (did you mean amount_cents?)
+columns of enrollments: enrollment_id, student_id, course_id, start_date, status
+columns of courses: course_id, instrument, level, campus_id, teacher_id, fee_per_lesson_cents
+columns of students: student_id, name, campus_id, birth_year, joined_on
+columns of teachers: teacher_id, name, campus_id, instrument, hired_on (did you mean hired_on?)
+columns of campuses: campus_id, name, city

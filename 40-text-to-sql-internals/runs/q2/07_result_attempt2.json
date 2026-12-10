@@ -1,0 +1,31 @@
+{
+ "columns": [
+  "campus",
+  "total_tuition_dollars",
+  "lessons_held"
+ ],
+ "rows": [
+  [
+   "Ashby Lane",
+   33025.0,
+   651
+  ],
+  [
+   "Kingsbridge",
+   51210.0,
+   1029
+  ],
+  [
+   "Maplewood",
+   34675.0,
+   697
+  ],
+  [
+   "Northgate",
+   39455.0,
+   733
+  ]
+ ],
+ "row_count": 4,
+ "ms": 2.8
+}

@@ -1,0 +1,22 @@
+[
+ [
+  "returned rows",
+  true,
+  "4 row(s)"
+ ],
+ [
+  "no NULLs in the answer",
+  true,
+  "0 NULL value(s)"
+ ],
+ [
+  "joins follow declared keys",
+  true,
+  "all joins on foreign keys"
+ ],
+ [
+  "no fan-out under aggregates",
+  true,
+  "each measure keeps its grain"
+ ]
+]

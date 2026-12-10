@@ -1,0 +1,45 @@
+[system]
+You are a careful SQLite analyst for Thistledown Music Schools.
+Write ONE SQLite SELECT statement that answers the question.
+Rules:
+- Use only the tables and columns listed in the schema. Never invent a column.
+- Give every table an alias and qualify every column (alias.column).
+- Join only on the listed keys.
+- Dates are TEXT 'YYYY-MM-DD'. Filter a month with >= first day and < first day of next month.
+- Return only the SQL, inside a ```sql code block.
+
+[user]
+Schema (only the tables linked to this question):
+  lessons(lesson_id PK, enrollment_id -> enrollments, lesson_date [date YYYY-MM-DD], status [held | cancelled | no_show])
+  teachers(teacher_id PK, name, campus_id -> campuses, instrument, hired_on)
+  campuses(campus_id PK, name, city)
+  enrollments(enrollment_id PK, student_id -> students, course_id -> courses, start_date, status [active | withdrawn])
+  courses(course_id PK, instrument, level [beginner | intermediate | advanced], campus_id -> campuses, teacher_id -> teachers, fee_per_lesson_cents [price of one lesson, in cents])
+Join keys:
+  courses.campus_id = campuses.campus_id
+  courses.teacher_id = teachers.teacher_id
+  enrollments.course_id = courses.course_id
+  lessons.enrollment_id = enrollments.enrollment_id
+  teachers.campus_id = campuses.campus_id
+Values found in the question:
+  campuses.name = 'Kingsbridge'
+  lessons.status = 'held'
+  time: november 2026 = dates >= '2026-11-01' and < '2026-12-01' (billing_month '2026-11')
+Example 1: Which instrument had the most no-show lessons in October 2026?
+```sql
+SELECT co.instrument, COUNT(*) AS no_shows
+FROM lessons l
+JOIN enrollments e ON e.enrollment_id = l.enrollment_id
+JOIN courses co ON co.course_id = e.course_id
+WHERE l.status = 'no_show' AND l.lesson_date >= '2026-10-01' AND l.lesson_date < '2026-11-01'
+GROUP BY co.instrument
+ORDER BY no_shows DESC
+LIMIT 1;
+```
+Example 2: What share of September 2026 invoices are unpaid?
+```sql
+SELECT ROUND(100.0 * SUM(CASE WHEN paid = 0 THEN 1 ELSE 0 END) / COUNT(*), 1) AS unpaid_pct
+FROM invoices
+WHERE billing_month = '2026-09';
+```
+Question: Which teacher held the most lessons at Kingsbridge in November 2026?

@@ -1,0 +1,76 @@
+{
+ "ranked": [
+  {
+   "table": "courses",
+   "score": 2.43,
+   "columns": {
+    "course_id": 0.7,
+    "instrument": 1.2,
+    "campus_id": 0.2,
+    "teacher_id": 0.2
+   },
+   "why": [
+    "table name 'courses'",
+    "value -> courses.instrument"
+   ]
+  },
+  {
+   "table": "invoices",
+   "score": 1.4,
+   "columns": {
+    "amount_cents": 1.4
+   },
+   "why": [
+    "word -> invoices.amount_cents"
+   ]
+  },
+  {
+   "table": "enrollments",
+   "score": 0.7,
+   "columns": {
+    "course_id": 0.7
+   },
+   "why": []
+  },
+  {
+   "table": "campuses",
+   "score": 0.0,
+   "columns": {},
+   "why": []
+  },
+  {
+   "table": "teachers",
+   "score": 0.0,
+   "columns": {},
+   "why": []
+  },
+  {
+   "table": "students",
+   "score": 0.0,
+   "columns": {},
+   "why": []
+  },
+  {
+   "table": "lessons",
+   "score": 0.0,
+   "columns": {},
+   "why": []
+  }
+ ],
+ "picked": [
+  "courses",
+  "invoices"
+ ],
+ "bridges": [
+  "enrollments"
+ ],
+ "tables": [
+  "courses",
+  "invoices",
+  "enrollments"
+ ],
+ "joins": [
+  "enrollments.course_id = courses.course_id",
+  "invoices.enrollment_id = enrollments.enrollment_id"
+ ]
+}

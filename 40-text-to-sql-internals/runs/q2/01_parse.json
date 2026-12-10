@@ -1,0 +1,48 @@
+{
+ "question": "For each campus, what was the total tuition invoiced in dollars and the number of lessons held in November 2026?",
+ "tokens": [
+  "campus",
+  "tuition",
+  "invoiced",
+  "dollars",
+  "lessons",
+  "held",
+  "november",
+  "2026"
+ ],
+ "intent": [
+  "COUNT",
+  "SUM",
+  "GROUP BY"
+ ],
+ "time": {
+  "text": "november 2026",
+  "start": "2026-11-01",
+  "end": "2026-12-01",
+  "month": "2026-11"
+ },
+ "values": [
+  {
+   "column": "lessons.status",
+   "value": "held"
+  }
+ ],
+ "terms": [
+  {
+   "word": "campus",
+   "column": "campuses.name"
+  },
+  {
+   "word": "tuition",
+   "column": "invoices.amount_cents"
+  },
+  {
+   "word": "invoiced",
+   "column": "invoices.amount_cents"
+  },
+  {
+   "word": "lessons",
+   "column": "lessons.lesson_id"
+  }
+ ]
+}
