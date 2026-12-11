@@ -1,0 +1,5 @@
+ontocast[openai,documents,shacl]==0.9.3
+fastapi
+uvicorn
+pyshacl
+httpx

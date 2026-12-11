@@ -1,0 +1,49 @@
+@prefix bakery: <https://ontology.hollowmere.test/bakery#> .
+@prefix cd: <https://growgraph.dev/facts/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+cd:allergen_1 a bakery:Allergen ;
+    rdfs:label "sesame" .
+
+cd:allergen_2 a bakery:Allergen ;
+    rdfs:label "tree nuts" .
+
+cd:change_note_1 bakery:bakedAt cd:bakehouse_1 .
+
+cd:product_1 a bakery:Product ;
+    rdfs:label "Oat Crumble Bar" ;
+    bakery:bakedAt cd:bakehouse_1 ;
+    bakery:hasIngredient cd:ingredient_1 .
+
+cd:product_2 a bakery:Product ;
+    rdfs:label "Winter Seed Loaf" ;
+    bakery:bakedAt cd:bakehouse_1 ;
+    bakery:hasIngredient cd:ingredient_2 .
+
+cd:product_3 a bakery:Product ;
+    rdfs:label "Hazelnut Twist" ;
+    bakery:bakedAt cd:bakehouse_1 ;
+    bakery:hasIngredient cd:ingredient_3 .
+
+cd:supplier_1 a bakery:Supplier ;
+    rdfs:label "Calder Seed Co." .
+
+cd:supplier_2 a bakery:Supplier ;
+    rdfs:label "Brookvale Nut Co." .
+
+bakery:Allergen_1 a bakery:Allergen .
+
+bakery:Allergen_2 a bakery:Allergen .
+
+cd:ingredient_1 a bakery:Ingredient ;
+    rdfs:label "tahini" .
+
+cd:ingredient_2 a bakery:Ingredient ;
+    rdfs:label "seed mix" .
+
+cd:ingredient_3 a bakery:Ingredient ;
+    rdfs:label "hazelnut paste" .
+
+cd:bakehouse_1 a bakery:Bakery ;
+    rdfs:label "Hollowmere Bakehouse" .
+

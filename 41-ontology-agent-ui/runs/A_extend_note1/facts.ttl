@@ -1,0 +1,49 @@
+@prefix bakery: <https://ontology.hollowmere.test/bakery#> .
+@prefix cd: <https://growgraph.dev/facts/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+
+cd:calder_seed_co a bakery:Supplier ;
+    rdfs:label "Calder Seed Co" .
+
+cd:oat_crumble_bar a bakery:Product ;
+    rdfs:label "Oat Crumble Bar" ;
+    bakery:bakedAt cd:riverside_bakery ;
+    bakery:hasIngredient cd:rolled_oats .
+
+cd:rye_flour a bakery:Ingredient ;
+    rdfs:label "rye flour" ;
+    bakery:containsGluten cd:gluten_allergen .
+
+cd:rye_sourdough_loaf a bakery:Product ;
+    rdfs:label "Rye Sourdough loaf" ;
+    bakery:bakedAt cd:elmstead_bakery .
+
+cd:sesame_seeds a bakery:Ingredient ;
+    rdfs:label "sesame seeds" ;
+    bakery:containsSesame cd:sesame_allergen .
+
+cd:supplier_note a schema:ScholarlyArticle ;
+    rdfs:label "supplier note" ;
+    dcterms:issued "2026-11-01" .
+
+cd:elmstead_bakery a bakery:Bakery ;
+    rdfs:label "Elmstead Bakery" .
+
+cd:gluten_allergen a bakery:Allergen ;
+    rdfs:label "gluten" .
+
+cd:riverside_bakery a bakery:Bakery ;
+    rdfs:label "Riverside Bakery" .
+
+cd:rolled_oats a bakery:Ingredient ;
+    rdfs:label "Rolled Oats" ;
+    bakery:suppliedBy cd:thornbury_mills .
+
+cd:sesame_allergen a bakery:Allergen ;
+    rdfs:label "sesame" .
+
+cd:thornbury_mills a bakery:Supplier ;
+    rdfs:label "Thornbury Mills" .
+

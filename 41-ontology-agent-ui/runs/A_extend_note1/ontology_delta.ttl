@@ -1,0 +1,40 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://ontology.hollowmere.test/bakery#ElmsteadBakery> a owl:Class ;
+    rdfs:label "Elmstead Bakery"@en ;
+    rdfs:comment "A Hollowmere production site where the Rye Sourdough loaf is baked."@en ;
+    rdfs:subClassOf <https://ontology.hollowmere.test/bakery#Bakery> .
+
+<https://ontology.hollowmere.test/bakery#OatCrumbleBar> a owl:Class ;
+    rdfs:label "Oat Crumble Bar"@en ;
+    rdfs:comment "A Hollowmere product baked at the Riverside bakery."@en ;
+    rdfs:subClassOf <https://ontology.hollowmere.test/bakery#Product> .
+
+<https://ontology.hollowmere.test/bakery#RiversideBakery> a owl:Class ;
+    rdfs:label "Riverside Bakery"@en ;
+    rdfs:comment "A Hollowmere production site where the Oat Crumble Bar is baked."@en ;
+    rdfs:subClassOf <https://ontology.hollowmere.test/bakery#Bakery> .
+
+<https://ontology.hollowmere.test/bakery#RolledOats> a owl:Class ;
+    rdfs:label "Rolled Oats"@en ;
+    rdfs:comment "An ingredient used in the Oat Crumble Bar."@en ;
+    rdfs:subClassOf <https://ontology.hollowmere.test/bakery#Ingredient> .
+
+<https://ontology.hollowmere.test/bakery#containsGluten> a owl:ObjectProperty ;
+    rdfs:label "contains gluten"@en ;
+    rdfs:domain <https://ontology.hollowmere.test/bakery#Ingredient> ;
+    rdfs:range <https://ontology.hollowmere.test/bakery#Allergen> ;
+    rdfs:subPropertyOf <https://ontology.hollowmere.test/bakery#containsAllergen> .
+
+<https://ontology.hollowmere.test/bakery#containsSesame> a owl:ObjectProperty ;
+    rdfs:label "contains sesame"@en ;
+    rdfs:domain <https://ontology.hollowmere.test/bakery#Ingredient> ;
+    rdfs:range <https://ontology.hollowmere.test/bakery#Allergen> ;
+    rdfs:subPropertyOf <https://ontology.hollowmere.test/bakery#containsAllergen> .
+
+[] sh:namespace "https://ontology.hollowmere.test/bakery#"^^xsd:anyURI ;
+    sh:prefix "bakery" .
+

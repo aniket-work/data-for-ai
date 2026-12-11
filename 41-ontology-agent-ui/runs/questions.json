@@ -1,0 +1,36 @@
+[
+ {
+  "question": "Which products contain sesame?",
+  "sparql": "SELECT DISTINCT ?name WHERE { \n  ?p bakery:hasIngredient ?i . \n  ?i bakery:containsAllergen ?a . \n  ?a rdfs:label ?al . \n  FILTER(CONTAINS(LCASE(STR(?al)), \"sesame\")) \n  ?p rdfs:label ?name . \n}",
+  "rows": [
+   [
+    "Rye Sourdough loaf"
+   ]
+  ],
+  "error": null,
+  "answer": "1 result: Rye Sourdough loaf."
+ },
+ {
+  "question": "Which ingredients have no supplier?",
+  "sparql": "SELECT DISTINCT ?name WHERE { ?i a bakery:Ingredient ; rdfs:label ?name . FILTER NOT EXISTS { ?i bakery:suppliedBy ?s . } }",
+  "rows": [
+   [
+    "rolled oats"
+   ],
+   [
+    "hazelnut paste"
+   ],
+   [
+    "tahini"
+   ],
+   [
+    "sesame seeds"
+   ],
+   [
+    "seed mix"
+   ]
+  ],
+  "error": null,
+  "answer": "5 results: hazelnut paste, rolled oats, seed mix, sesame seeds, tahini."
+ }
+]

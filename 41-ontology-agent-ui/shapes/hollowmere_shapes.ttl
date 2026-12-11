@@ -1,0 +1,15 @@
+@prefix bakery:   <https://ontology.hollowmere.test/bakery#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix hbs:  <https://ontology.hollowmere.test/shapes#> .
+
+hbs:ProductShape a sh:NodeShape ;
+    sh:targetClass bakery:Product ;
+    sh:property [ sh:path bakery:bakedAt ; sh:minCount 1 ; sh:class bakery:Bakery ;
+                  sh:message "Every product must say which bakery bakes it." ] ;
+    sh:property [ sh:path bakery:hasIngredient ; sh:minCount 1 ;
+                  sh:message "Every product must list at least one ingredient." ] .
+
+hbs:IngredientShape a sh:NodeShape ;
+    sh:targetClass bakery:Ingredient ;
+    sh:property [ sh:path bakery:suppliedBy ; sh:minCount 1 ;
+                  sh:message "Every ingredient must have a named supplier." ] .

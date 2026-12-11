@@ -1,0 +1,15 @@
+Validation Report
+Conforms: False
+Results (2):
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:message Literal("Every ingredient must have a named supplier.") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path bakery:suppliedBy ]
+	Focus Node: <https://growgraph.dev/facts/rolled_oats>
+	Result Path: bakery:suppliedBy
+	Message: Every ingredient must have a named supplier.
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:message Literal("Every ingredient must have a named supplier.") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path bakery:suppliedBy ]
+	Focus Node: <https://growgraph.dev/facts/sesame_seeds>
+	Result Path: bakery:suppliedBy
+	Message: Every ingredient must have a named supplier.

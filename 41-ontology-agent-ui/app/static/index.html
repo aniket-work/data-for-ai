@@ -1,0 +1,84 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Hollowmere Ontology Agent</title>
+<script src="/static/cytoscape.min.js"></script>
+<style>
+:root{--bg:#0B1120;--panel:#111a2e;--line:#22304d;--txt:#E2E8F0;--dim:#94A3B8;--a:#C77DFF;--b:#A3B18A}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 Inter,system-ui,sans-serif}
+header{display:flex;align-items:center;gap:16px;padding:12px 22px;border-bottom:1px solid var(--line)}
+header h1{font-size:21px;margin:0}header .by{color:var(--dim);font-size:13px}header .pill{margin-left:auto;border:1px solid var(--b);color:var(--b);padding:3px 12px;border-radius:99px;font-size:12px}
+main{display:grid;grid-template-columns:380px 1fr 1fr;grid-template-rows:auto 1fr;gap:14px;padding:14px 22px;height:calc(100vh - 58px)}
+.p{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;overflow:auto;min-height:0}
+.p h2{margin:0 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.p h2 b{color:var(--a)}
+textarea{width:100%;height:220px;background:#0a1222;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:10px;font:14px/1.5 'IBM Plex Mono',monospace}
+button{background:var(--a);color:#160a24;border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer}
+button.g{background:transparent;color:var(--b);border:1px solid var(--b)}
+.steps{display:flex;gap:8px;grid-column:2/4}.st{flex:1;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--panel)}
+.st .n{font-size:11px;color:var(--dim)}.st .l{font-weight:700}.st.run{border-color:var(--a);box-shadow:0 0 0 2px rgba(199,125,255,.35)}.st.done{border-color:var(--b)}.st.done .l:after{content:" ✓";color:var(--b)}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:2px 10px;margin:3px;font-size:13px}.chip.new{border-color:var(--a);color:var(--a);background:rgba(199,125,255,.08)}
+table{width:100%;border-collapse:collapse;font:13px 'IBM Plex Mono',monospace}td{padding:3px 6px;border-bottom:1px solid #1a2540}tr:nth-child(even){background:#0f1730}td.p2{color:var(--a)}
+.ok{color:var(--b);font-weight:700}.bad{color:var(--a);font-weight:700}
+#log{font:12px 'IBM Plex Mono',monospace;color:var(--dim);white-space:pre-wrap;max-height:150px;overflow:auto}
+#cy{height:100%;min-height:300px}
+pre{white-space:pre-wrap;font:13px 'IBM Plex Mono',monospace;color:var(--b);margin:6px 0}
+input{width:100%;background:#0a1222;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:9px;font-size:14px}
+.col{display:flex;flex-direction:column;gap:14px;min-height:0}
+</style></head><body>
+<header><h1>Hollowmere Ontology Agent</h1><span class="by">UI for the open-source OntoCast agent (Apache-2.0) · local Qwen2.5 7B</span><span class="pill" id="timer">idle</span></header>
+<main>
+<div class="col" style="grid-row:1/3">
+ <div class="p"><h2>1 · Input text</h2>
+  <div style="display:flex;gap:6px;margin-bottom:8px"><button class="g" onclick="load('01_supplier_note')">Note 1</button><button class="g" onclick="load('02_change_note')">Note 2</button><button class="g" onclick="reset()">Reset graph</button></div>
+  <textarea id="txt"></textarea>
+  <div style="display:flex;gap:6px;margin-top:8px;align-items:center"><span style="color:var(--dim);font-size:13px">Mode</span>
+  <button class="g" id="m-ontology_and_facts" onclick="setMode('ontology_and_facts')">Extend + extract</button><button class="g" id="m-facts" onclick="setMode('facts')">Extract only</button></div>
+  <div style="margin-top:8px"><button id="go" onclick="run()">Run ontology agent</button></div></div>
+ <div class="p"><h2>Agent log</h2><div id="log"></div></div>
+ <div class="p" style="flex:1"><h2>6 · <b>Ask</b> the graph</h2><input id="q" placeholder="Which products contain sesame?" onkeydown="if(event.key=='Enter')ask()">
+  <pre id="sparql"></pre><table id="rows"></table><div id="ans" style="margin-top:8px;font-weight:600"></div></div>
+</div>
+<div class="steps" id="steps"></div>
+<div class="col">
+ <div class="p"><h2>2 · Ontology: classes and properties (<b>new</b> = proposed by the agent)</h2><div id="newnote" style="color:var(--a);font-size:13px;margin-bottom:4px"></div><div id="classes"></div><table id="props"></table></div>
+ <div class="p" style="flex:1"><h2>3 · Facts written in the ontology's terms</h2><table id="facts"></table></div>
+</div>
+<div class="col">
+ <div class="p"><h2>4 · Validation (OntoCast checks + SHACL)</h2><div id="check" style="color:var(--dim)">not run yet</div></div>
+ <div class="p" style="flex:1;display:flex;flex-direction:column"><h2>5 · Knowledge graph</h2><div id="cy"></div></div>
+</div>
+</main>
+<script>
+const S=[["catalog","Starter ontology"],["ontology","Extend ontology"],["facts","Extract facts"],["check","Validate"],["graph","Graph"],["ask","Ask"]];
+document.getElementById('steps').innerHTML=S.map((s,i)=>`<div class="st" id="st-${s[0]}"><div class="n">STEP ${i+1}</div><div class="l">${s[1]}</div></div>`).join('');
+const $=id=>document.getElementById(id);let t0,tick;let MODE='ontology_and_facts';
+function setMode(m){MODE=m;['ontology_and_facts','facts'].forEach(x=>{const b=$('m-'+x);b.style.background=x==m?'var(--b)':'transparent';b.style.color=x==m?'#0B1120':'var(--b)'})}
+function mark(s,c){const e=$('st-'+s);if(e){e.classList.remove('run','done');if(c)e.classList.add(c)}}
+async function load(n){$('txt').value=await (await fetch('/static/notes/'+n+'.txt')).text();$('txt').dataset.name=n}
+async function reset(){await fetch('/api/reset',{method:'POST'});$('newnote').textContent='';terms((await (await fetch('/api/catalog')).json()).terms);$('facts').innerHTML='';$('check').textContent='graph cleared';drawGraph({nodes:[],edges:[]});S.forEach(s=>mark(s[0]))}
+function terms(t,nc,np){nc=nc||[];np=(np||[]).map(p=>p.name);$('classes').innerHTML=t.classes.map(c=>`<span class="chip ${nc.includes(c)?'new':''}">${c}</span>`).join('');
+ $('props').innerHTML=t.properties.map(p=>`<tr><td class="${np.includes(p.name)?'p2':''}">${p.name}</td><td>${p.domain||'·'} → ${p.range||'·'}</td></tr>`).join('')}
+async function run(){S.forEach(s=>mark(s[0]));$('log').textContent='';$('go').disabled=true;t0=Date.now();tick=setInterval(()=>$('timer').textContent='running '+Math.round((Date.now()-t0)/1000)+' s',500);
+ const r=await (await fetch('/api/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:$('txt').value,name:$('txt').dataset.name||'note',mode:MODE})})).json();
+ const es=new EventSource('/api/events/'+r.run);es.onmessage=m=>{const e=JSON.parse(m.data);
+  if(e.stage=='mark'){mark(e.done,'done');mark(e.run,'run');return}
+  if(e.stage=='log'){$('log').textContent+=e.text+'\n';$('log').scrollTop=1e9;return}
+  if(e.stage=='catalog'){mark('catalog','done');terms(e.terms);mark('ontology','run')}
+  if(e.stage=='ontology'&&e.status=='done'){mark('ontology','done');terms(e.terms,e.new_classes,e.new_properties);mark('facts','run');
+   $('newnote').textContent=MODE=='facts'?'Extract only: the ontology stays fixed':`${e.new_classes.length} new class(es), ${e.new_properties.length} new propert(ies)`}
+  if(e.stage=='facts'){mark('facts','done');$('facts').innerHTML=e.triples.map(t=>`<tr><td>${t[0]}</td><td class="p2">${t[1]}</td><td>${t[2]}</td></tr>`).join('');mark('check','run')}
+  if(e.stage=='check'){mark('check','done');$('check').innerHTML=`<div>Agent facts loop: ${e.agent_status=='success'?'<span class="ok">success</span>':'<span class="bad">'+e.agent_status+'</span>'} · ${e.agent_findings_total} open finding(s)</div>`+
+   (e.agent_findings.length?'<table>'+e.agent_findings.map(f=>`<tr><td>${f}</td></tr>`).join('')+'</table>':'')+'<div style="margin-top:6px"></div>'+(e.shacl_conforms?'<span class="ok">SHACL: conforms</span>':`<span class="bad">SHACL: ${e.violations.length} violation(s)</span>`)+
+   '<table>'+e.violations.map(v=>`<tr><td>${v[0]}</td><td>${v[1]}</td></tr>`).join('')+'</table>'+`<div style="margin-top:6px">OntoCast checker findings: ${e.ontocast_findings??'n/a'}</div>`}
+  if(e.stage=='graph'){mark('graph','done');drawGraph(e.graph)}
+  if(e.stage=='error'){$('log').textContent+='ERROR '+e.text+'\n'}
+  if(e.stage=='end'){es.close();clearInterval(tick);$('timer').textContent='done in '+e.seconds+' s';$('go').disabled=false}}}
+let cy;function drawGraph(g){cy=cytoscape({container:$('cy'),elements:[...g.nodes.map(n=>({data:{id:n.id,label:n.label,type:n.type}})),...g.edges.map((e,i)=>({data:{id:'e'+i,source:e.source,target:e.target,label:e.label}}))],
+ style:[{selector:'node',style:{'background-color':'#A3B18A','label':'data(label)','color':'#E2E8F0','font-size':11,'text-valign':'bottom','text-margin-y':4,'width':18,'height':18}},
+ {selector:'node[type="Product"]',style:{'background-color':'#C77DFF','width':26,'height':26}},{selector:'node[type="Allergen"]',style:{'shape':'diamond','background-color':'#C77DFF'}},
+ {selector:'edge',style:{'width':1.5,'line-color':'#3b4a6b','target-arrow-color':'#3b4a6b','target-arrow-shape':'triangle','curve-style':'bezier','label':'data(label)','font-size':9,'color':'#94A3B8','text-rotation':'autorotate'}},
+ {selector:'.hi',style:{'line-color':'#C77DFF','target-arrow-color':'#C77DFF','width':3,'border-width':3,'border-color':'#C77DFF'}}],layout:{name:'cose',animate:false,padding:20}})}
+async function ask(){mark('ask','run');$('sparql').textContent='writing SPARQL...';$('rows').innerHTML='';$('ans').textContent='';
+ const r=await (await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:$('q').value})})).json();
+ $('sparql').textContent=r.sparql;$('rows').innerHTML=r.rows.map(x=>'<tr>'+x.map(v=>`<td>${v}</td>`).join('')+'</tr>').join('');$('ans').textContent=r.error?('Query error: '+r.error):r.answer;mark('ask','done');
+ if(cy){const labels=r.rows.flat();cy.nodes().forEach(n=>{if(labels.includes(n.data('label')))n.addClass('hi')})}}
+fetch('/api/catalog').then(r=>r.json()).then(c=>{terms(c.terms);mark('catalog','done')});load('01_supplier_note');setMode('ontology_and_facts');
+</script></body></html>

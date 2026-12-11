@@ -1,0 +1,38 @@
+@prefix bakery: <https://ontology.hollowmere.test/bakery#> .
+@prefix cd: <https://growgraph.dev/facts/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+cd:calder_seed_co a bakery:Supplier ;
+    rdfs:label "Calder Seed Co." .
+
+cd:hollowmere_bakehouse a bakery:Supplier ;
+    rdfs:label "Hollowmere Bakehouse" .
+
+cd:oat_crumble_bar a bakery:Product ;
+    rdfs:label "Oat Crumble Bar" ;
+    bakery:bakedAt cd:riverside_bakery ;
+    bakery:hasIngredient cd:rolled_oats .
+
+cd:rye_sourdough_loaf a bakery:Product ;
+    rdfs:label "Rye Sourdough loaf" ;
+    bakery:bakedAt cd:elmstead_bakery ;
+    bakery:hasIngredient cd:sesame_seeds .
+
+cd:thornbury_mills a bakery:Supplier ;
+    rdfs:label "Thornbury Mills" .
+
+cd:elmstead_bakery a bakery:Bakery ;
+    rdfs:label "Elmstead bakery" .
+
+cd:riverside_bakery a bakery:Bakery ;
+    rdfs:label "Riverside bakery" .
+
+cd:rolled_oats a bakery:Ingredient ;
+    rdfs:label "rolled oats" .
+
+cd:sesame a bakery:Allergen .
+
+cd:sesame_seeds a bakery:Ingredient ;
+    rdfs:label "sesame seeds" ;
+    bakery:containsAllergen cd:sesame .
+

@@ -1,0 +1,44 @@
+@prefix bakery:   <https://ontology.hollowmere.test/bakery#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://ontology.hollowmere.test/bakery> a owl:Ontology ;
+    dcterms:title "Hollowmere Bakehouse starter ontology" ;
+    rdfs:comment "Small starter vocabulary for products, ingredients, allergens, suppliers and bakeries (synthetic demo)." ;
+    owl:versionInfo "0.1.0" .
+
+bakery:Product a owl:Class ;
+    rdfs:label "Product" ;
+    rdfs:comment "Something Hollowmere bakes and sells, such as a loaf or a bar." .
+bakery:Ingredient a owl:Class ;
+    rdfs:label "Ingredient" ;
+    rdfs:comment "A raw material that goes into a product." .
+bakery:Allergen a owl:Class ;
+    rdfs:label "Allergen" ;
+    rdfs:comment "A substance that must be declared on the label, such as sesame or gluten." .
+bakery:Supplier a owl:Class ;
+    rdfs:label "Supplier" ;
+    rdfs:comment "A company that sells ingredients to Hollowmere." .
+bakery:Bakery a owl:Class ;
+    rdfs:label "Bakery" ;
+    rdfs:comment "A Hollowmere production site." .
+
+bakery:hasIngredient a owl:ObjectProperty ;
+    rdfs:label "has ingredient" ;
+    rdfs:domain bakery:Product ;
+    rdfs:range bakery:Ingredient .
+bakery:containsAllergen a owl:ObjectProperty ;
+    rdfs:label "contains allergen" ;
+    rdfs:domain bakery:Ingredient ;
+    rdfs:range bakery:Allergen ;
+    rdfs:comment "The ingredient itself contains the allergen." .
+bakery:suppliedBy a owl:ObjectProperty ;
+    rdfs:label "supplied by" ;
+    rdfs:domain bakery:Ingredient ;
+    rdfs:range bakery:Supplier .
+bakery:bakedAt a owl:ObjectProperty ;
+    rdfs:label "baked at" ;
+    rdfs:domain bakery:Product ;
+    rdfs:range bakery:Bakery .
