@@ -1,6 +1,6 @@
 # Lesson 41 · Open-Source Ontology Agent with Our Own UI (Hands-On)
 
-Video: Coming soon · Part of [Data for AI](../README.md)
+Video: [https://youtu.be/hZet-u_zzCA](https://youtu.be/hZet-u_zzCA) · Part of [Data for AI](../README.md)
 
 An **ontology agent** reads plain text, extends an ontology (classes and properties) and writes the facts in that ontology's terms. In this lesson we take an existing open-source ontology agent, **OntoCast**, run it fully locally with a small open model, and build a clean web UI around it that shows every step live: the starter ontology, the terms the agent proposes, the extracted triples, validation (OntoCast's own checks plus SHACL), the knowledge graph, and questions answered with SPARQL.
 
