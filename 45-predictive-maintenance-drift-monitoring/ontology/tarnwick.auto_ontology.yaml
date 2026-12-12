@@ -1,0 +1,63 @@
+# Domain ontology for Tarnwick Precision Works (fictional), written in the six-element shape NVIDIA Auto Ontology uses:
+# Concept (what does it mean), Mapping (where is it), Relationship (what is connected), Metric (how do I calculate it),
+# Lineage (where does it come from) and Certification (should I use it).
+# Built by hand for this lesson. This file is NOT output of the NVIDIA service; build_graph.py turns it into an RDF/OWL graph that SPARQL can query.
+name: TarnwickPredictiveMaintenance
+version: "1.0"
+base_iri: "https://tarnwick.example/ontology#"
+instance_iri: "https://tarnwick.example/id/"
+certification_default: {status: certified, by: "role:reliability-engineering-lead", at: "2026-10-01"}
+concepts:
+  - {id: Factory, description: "A manufacturing site that owns production lines.", synonyms: [plant, site], mapping: {table: factories, key: factory_id, label: factory_name}}
+  - {id: ProductionLine, description: "A group of machines that make one stage of the product.", synonyms: [line], mapping: {table: production_lines, key: line_id, label: line_name}}
+  - id: Machine
+    description: "An industrial machine. One machine has several components and is watched by several sensors."
+    synonyms: [asset, equipment]
+    mapping: {table: machines, key: machine_id, label: machine_name, attributes: {machine_type: machineType, rated_kw: ratedKw}}
+  - {id: Component, description: "A wear or drive part of a machine, such as a spindle bearing or motor. Failures are caused by components.", synonyms: [part], mapping: {table: components, key: component_id, label: component_name, attributes: {role: componentRole}}}
+  - id: Sensor
+    description: "A device that measures one physical quantity on one component. Subclasses: VibrationSensor (mm/s RMS), TemperatureSensor (degC), PressureSensor (bar)."
+    mapping: {table: sensors, key: sensor_id, label: sensor_id, attributes: {sensor_type: sensorType, unit: unit}, subclass_by: {column: sensor_type, values: {vibration: VibrationSensor, temperature: TemperatureSensor, pressure: PressureSensor}}}
+  - {id: VibrationSensor, subclass_of: Sensor, description: "Measures vibration velocity in mm/s RMS. Rising vibration is the main sign of bearing wear, imbalance and loosening."}
+  - {id: TemperatureSensor, subclass_of: Sensor, description: "Measures temperature in degC. Ambient temperature moves it too."}
+  - {id: PressureSensor, subclass_of: Sensor, description: "Measures line or circuit pressure in bar."}
+  - {id: SensorReading, description: "One hourly value of one sensor. Too large to load into the graph, so it stays in DuckDB and is read through the OSSIE semantic model.", virtual: true, mapping: {table: sensor_readings, key: sensor_id}}
+  - {id: ModelVersion, description: "A deployed failure-prediction model, with the window it was trained on.", synonyms: [model], mapping: {table: model_versions, key: model_version, label: model_version, attributes: {trained_on_start: trainedOnStart, trained_on_end: trainedOnEnd, horizon_days: horizonDays, decision_threshold: decisionThreshold}}}
+  - {id: Prediction, description: "One daily score from a ModelVersion: the probability that a machine fails within the next 7 days, and the flag derived from it.", mapping: {table: predictions, key: prediction_id, label: prediction_id, attributes: {predicted_at: predictedAt, predicted_failure_prob: predictedFailureProb, predicted_failure_flag: predictedFailureFlag}}}
+  - {id: FailureEvent, description: "An actual stop: a breakdown (long unplanned stop) or a micro-stop (short stop that the machine recovers from).", synonyms: [breakdown, micro-stop, outage], mapping: {table: failure_events, key: failure_id, label: failure_id, attributes: {severity: severity, downtime_min: downtimeMin, failure_ts: failureTs}}}
+  - {id: MaintenanceEvent, description: "Work done on a machine or component: preventive, inspection or corrective.", synonyms: [work order], mapping: {table: maintenance_events, key: maintenance_id, label: maintenance_id, attributes: {maintenance_type: maintenanceType, performed_on: performedOn, notes: notes}}}
+  - {id: FailureMode, description: "A known way a component fails, and which sensors show it first. Domain knowledge, not a table.", knowledge: true}
+relationships:
+  - {name: inFactory, from: ProductionLine, to: Factory, via: {table: production_lines, subject_key: line_id, object_key: factory_id}}
+  - {name: partOfLine, from: Machine, to: ProductionLine, via: {table: machines, subject_key: machine_id, object_key: line_id}}
+  - {name: mountedOn, from: Component, to: Machine, via: {table: components, subject_key: component_id, object_key: machine_id}, description: "A component is mounted on a machine."}
+  - {name: monitors, from: Sensor, to: Component, via: {table: sensors, subject_key: sensor_id, object_key: component_id}, description: "A sensor monitors one component."}
+  - {name: predictsFor, from: Prediction, to: Machine, via: {table: predictions, subject_key: prediction_id, object_key: machine_id}, description: "A prediction scores one machine."}
+  - {name: scoredBy, from: Prediction, to: ModelVersion, via: {table: predictions, subject_key: prediction_id, object_key: model_version}}
+  - {name: occursOn, from: FailureEvent, to: Machine, via: {table: failure_events, subject_key: failure_id, object_key: machine_id}}
+  - {name: causedBy, from: FailureEvent, to: Component, via: {table: failure_events, subject_key: failure_id, object_key: component_id}, description: "The component whose failure stopped the machine."}
+  - {name: hasMode, from: FailureEvent, to: FailureMode, via: {table: failure_events, subject_key: failure_id, object_key: failure_mode}}
+  - {name: triggersMaintenance, from: FailureEvent, to: MaintenanceEvent, via: {table: maintenance_events, subject_key: triggered_by_failure_id, object_key: maintenance_id}, description: "Corrective work opened because of a failure."}
+  - {name: performedOn, from: MaintenanceEvent, to: Component, via: {table: maintenance_events, subject_key: maintenance_id, object_key: component_id}}
+  - {name: indicatedBy, from: FailureMode, to: Sensor, description: "Which kind of sensor shows this failure mode first.", knowledge: true}
+failure_modes:   # domain knowledge: what each failure looks like in the sensors (used for root-cause reasoning)
+  - {id: spindle_bearing_wear, label: "Spindle bearing wear", component_role: bearing, first_signs: [vibration], later_signs: [temperature], not_expected: [pressure], hint: "Vibration climbs first as the bearing loosens; friction heat follows. Pressure does not change."}
+  - {id: spindle_overload_trip, label: "Spindle overload trip", component_role: drive, first_signs: [temperature], later_signs: [], not_expected: [], hint: "Short stop from a drive overload."}
+  - {id: hydraulic_pump_seal_leak, label: "Hydraulic pump seal leak", component_role: seal, first_signs: [pressure], later_signs: [temperature], not_expected: [vibration], hint: "Pressure sags first."}
+  - {id: hydraulic_hose_burst, label: "Hydraulic hose burst", component_role: seal, first_signs: [pressure], later_signs: [], not_expected: [vibration], hint: "Sudden pressure loss."}
+  - {id: valve_plate_fracture, label: "Compressor valve plate fracture", component_role: valve, first_signs: [temperature, vibration], later_signs: [], not_expected: [], hint: "Heat and valve noise before it fails."}
+  - {id: impeller_erosion, label: "Pump impeller erosion", component_role: impeller, first_signs: [vibration], later_signs: [pressure], not_expected: [], hint: "Imbalance raises vibration, then pressure falls."}
+metrics:   # Metric element: the Ossie semantic model metrics that belong to each concept (the numbers are computed there, never in the ontology)
+  - {attached_to: Prediction, ossie_metric: prediction_accuracy}
+  - {attached_to: Prediction, ossie_metric: recall}
+  - {attached_to: Prediction, ossie_metric: false_negative_rate}
+  - {attached_to: Prediction, ossie_metric: avg_predicted_failure_prob}
+  - {attached_to: FailureEvent, ossie_metric: failure_event_count}
+  - {attached_to: FailureEvent, ossie_metric: missed_failures}
+  - {attached_to: FailureEvent, ossie_metric: failure_rate}
+  - {attached_to: VibrationSensor, ossie_metric: avg_vibration_mm_s}
+  - {attached_to: VibrationSensor, ossie_metric: vibration_drift_score}
+  - {attached_to: TemperatureSensor, ossie_metric: avg_temperature_c}
+  - {attached_to: TemperatureSensor, ossie_metric: temp_drift_score}
+  - {attached_to: PressureSensor, ossie_metric: avg_pressure_bar}
+  - {attached_to: PressureSensor, ossie_metric: pressure_drift_score}

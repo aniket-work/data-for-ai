@@ -1,0 +1,9 @@
+duckdb
+numpy
+pyyaml
+rdflib
+fastapi
+uvicorn
+httpx
+jsonschema
+sqlglot

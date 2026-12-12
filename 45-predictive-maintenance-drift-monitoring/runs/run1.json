@@ -1,0 +1,2112 @@
+[
+ {
+  "step": "okf",
+  "title": "Read the knowledge",
+  "t": 0.0,
+  "calls": [
+   {
+    "layer": "okf",
+    "tool": "load_bundle",
+    "label": "Load the OKF bundle",
+    "text": "16 concepts, 8 machine-readable rules; semantic model pinned in 5 concepts, 5 still match sha256 14bb2254e3f9"
+   }
+  ],
+  "rules": [
+   {
+    "id": "POL-ALT-04",
+    "title": "POL-ALT-04 Alert priority and response time",
+    "detail": "P1 inspect within 24 hours (vibration critical). P2 inspect within 5 working days (vibration warning). P3 add to the next planned maintenance and watch daily (significant drift below the warning level). A model-blind machine moves up one level."
+   },
+   {
+    "id": "POL-DRF-02",
+    "title": "POL-DRF-02 Drift thresholds",
+    "detail": "PSI under 0.10 is stable, 0.10 to 0.25 is moderate (watch), over 0.25 is significant (investigate)."
+   },
+   {
+    "id": "POL-MDL-03",
+    "title": "POL-MDL-03 Model health rules",
+    "detail": "Accuracy floor 0.95 and recall floor 0.70 over 30 days. A machine is model-blind when a sensor drift score is significant while the model's average predicted risk stays under 0.20."
+   },
+   {
+    "id": "POL-RTR-06",
+    "title": "POL-RTR-06 Retraining rule",
+    "detail": "Retrain when a drift score is significant for 14 days and recall over 30 days is under 0.70. Use the last 120 days including the drift period, hold out the last 14 days, run in shadow for 14 days, promote only if recall is at least 0.80 and accuracy at least 0.95."
+   },
+   {
+    "id": "POL-TMP-05",
+    "title": "POL-TMP-05 Temperature and the seasons",
+    "detail": "A temperature drift on its own is advisory. Do not open a work order for temperature drift unless vibration or pressure also drift on the same machine, or the machine runs hotter than the fleet trend."
+   },
+   {
+    "id": "POL-VIB-01",
+    "title": "POL-VIB-01 Vibration severity thresholds",
+    "detail": "Plant vibration limits in mm/s RMS. Warning at 2.8 (zone B to C), critical at 4.5 (zone C to D). Based on the zone boundaries in ISO 10816-3 and ISO 20816-3 for medium machines (15 to 300 kW) on rigid mountings."
+   }
+  ],
+  "model_link": {
+   "linked": 5,
+   "current": 5,
+   "sha": "14bb2254e3f9"
+  }
+ },
+ {
+  "step": "monitor",
+  "title": "Monitor failure predictions",
+  "t": 0.0,
+  "calls": [
+   {
+    "layer": "ossie",
+    "tool": "query_metrics",
+    "label": "Predicted risk and flags, last 7 days",
+    "args": {
+     "metrics": [
+      "avg_predicted_failure_prob",
+      "flagged_days"
+     ],
+     "dims": [
+      "machine_id",
+      "machine_name"
+     ],
+     "filters": {},
+     "window": [
+      "2026-11-24",
+      "2026-11-30"
+     ]
+    },
+    "sql": "WITH q_prediction_outcomes AS (\nSELECT prediction_outcomes.machine_id AS machine_id, machines.machine_name AS machine_name, AVG(prediction_outcomes.predicted_failure_prob) AS avg_predicted_failure_prob, SUM(prediction_outcomes.predicted_failure_flag) AS flagged_days\nFROM tarnwick.main.v_prediction_outcomes AS prediction_outcomes\nJOIN tarnwick.main.machines AS machines ON prediction_outcomes.machine_id = machines.machine_id\nWHERE prediction_outcomes.day >= DATE '2026-11-24' AND prediction_outcomes.day <= DATE '2026-11-30'\nGROUP BY 1, 2\n)\nSELECT machine_id, machine_name, q_prediction_outcomes.avg_predicted_failure_prob AS avg_predicted_failure_prob, q_prediction_outcomes.flagged_days AS flagged_days\nFROM q_prediction_outcomes\nORDER BY machine_id NULLS LAST",
+    "rows": [
+     {
+      "machine_id": "M-101",
+      "machine_name": "Hydraulic Press A",
+      "avg_predicted_failure_prob": 0.06441428571428572,
+      "flagged_days": 0
+     },
+     {
+      "machine_id": "M-102",
+      "machine_name": "Hydraulic Press B",
+      "avg_predicted_failure_prob": 0.06098571428571429,
+      "flagged_days": 0
+     },
+     {
+      "machine_id": "M-201",
+      "machine_name": "CNC Mill 1",
+      "avg_predicted_failure_prob": 0.061971428571428566,
+      "flagged_days": 0
+     },
+     {
+      "machine_id": "M-202",
+      "machine_name": "CNC Lathe 2",
+      "avg_predicted_failure_prob": 0.11984285714285714,
+      "flagged_days": 0
+     },
+     {
+      "machine_id": "M-203",
+      "machine_name": "CNC Lathe 3",
+      "avg_predicted_failure_prob": 0.06067142857142858,
+      "flagged_days": 0
+     },
+     {
+      "machine_id": "M-301",
+      "machine_name": "Surface Grinder 1",
+      "avg_predicted_failure_prob": 0.07198571428571429,
+      "flagged_days": 0
+     },
+     {
+      "machine_id": "M-302",
+      "machine_name": "Coolant Pump 1",
+      "avg_predicted_failure_prob": 0.0535,
+      "flagged_days": 0
+     },
+     {
+      "machine_id": "M-303",
+      "machine_name": "Air Compressor 1",
+      "avg_predicted_failure_prob": 0.06037142857142857,
+      "flagged_days": 0
+     }
+    ],
+    "n": 8,
+    "secs": 0.01
+   },
+   {
+    "layer": "ossie",
+    "tool": "query_metrics",
+    "label": "Actual failures, last 30 days",
+    "args": {
+     "metrics": [
+      "failure_event_count",
+      "downtime_minutes"
+     ],
+     "dims": [
+      "machine_id"
+     ],
+     "filters": {},
+     "window": [
+      "2026-11-01",
+      "2026-11-30"
+     ]
+    },
+    "sql": "WITH q_failure_events AS (\nSELECT failure_events.machine_id AS machine_id, COUNT(*) AS failure_event_count, SUM(failure_events.downtime_min) AS downtime_minutes\nFROM tarnwick.main.v_failure_events AS failure_events\nWHERE failure_events.day >= DATE '2026-11-01' AND failure_events.day <= DATE '2026-11-30'\nGROUP BY 1\n)\nSELECT machine_id, q_failure_events.failure_event_count AS failure_event_count, q_failure_events.downtime_minutes AS downtime_minutes\nFROM q_failure_events\nORDER BY machine_id",
+    "rows": [
+     {
+      "machine_id": "M-202",
+      "failure_event_count": 4,
+      "downtime_minutes": 170
+     }
+    ],
+    "n": 1,
+    "secs": 0.0
+   }
+  ],
+  "fleet": [
+   {
+    "machine_id": "M-101",
+    "machine_name": "Hydraulic Press A",
+    "risk_7d": 0.06441428571428572,
+    "flagged_days_7d": 0,
+    "failures_30d": 0,
+    "downtime_30d": 0
+   },
+   {
+    "machine_id": "M-102",
+    "machine_name": "Hydraulic Press B",
+    "risk_7d": 0.06098571428571429,
+    "flagged_days_7d": 0,
+    "failures_30d": 0,
+    "downtime_30d": 0
+   },
+   {
+    "machine_id": "M-201",
+    "machine_name": "CNC Mill 1",
+    "risk_7d": 0.061971428571428566,
+    "flagged_days_7d": 0,
+    "failures_30d": 0,
+    "downtime_30d": 0
+   },
+   {
+    "machine_id": "M-202",
+    "machine_name": "CNC Lathe 2",
+    "risk_7d": 0.11984285714285714,
+    "flagged_days_7d": 0,
+    "failures_30d": 4,
+    "downtime_30d": 170
+   },
+   {
+    "machine_id": "M-203",
+    "machine_name": "CNC Lathe 3",
+    "risk_7d": 0.06067142857142858,
+    "flagged_days_7d": 0,
+    "failures_30d": 0,
+    "downtime_30d": 0
+   },
+   {
+    "machine_id": "M-301",
+    "machine_name": "Surface Grinder 1",
+    "risk_7d": 0.07198571428571429,
+    "flagged_days_7d": 0,
+    "failures_30d": 0,
+    "downtime_30d": 0
+   },
+   {
+    "machine_id": "M-302",
+    "machine_name": "Coolant Pump 1",
+    "risk_7d": 0.0535,
+    "flagged_days_7d": 0,
+    "failures_30d": 0,
+    "downtime_30d": 0
+   },
+   {
+    "machine_id": "M-303",
+    "machine_name": "Air Compressor 1",
+    "risk_7d": 0.06037142857142857,
+    "flagged_days_7d": 0,
+    "failures_30d": 0,
+    "downtime_30d": 0
+   }
+  ],
+  "finding": "0 of 8 machines flagged in the last 7 days. Machines that stopped 2 or more times in 30 days with no flag: M-202."
+ },
+ {
+  "step": "sensors",
+  "title": "Detect unusual sensor changes",
+  "t": 27.0,
+  "calls": [
+   {
+    "layer": "ossie",
+    "tool": "query_metrics",
+    "label": "Drift scores and vibration shift, last 7 days",
+    "args": {
+     "metrics": [
+      "vibration_drift_score",
+      "temp_drift_score",
+      "pressure_drift_score",
+      "vibration_shift_pct"
+     ],
+     "dims": [
+      "machine_id"
+     ],
+     "filters": {},
+     "window": [
+      "2026-11-24",
+      "2026-11-30"
+     ]
+    },
+    "sql": "WITH q_sensor_drift AS (\nSELECT sensor_drift.machine_id AS machine_id, AVG(CASE WHEN sensor_drift.sensor_type = 'vibration' THEN sensor_drift.psi END) AS vibration_drift_score, AVG(CASE WHEN sensor_drift.sensor_type = 'temperature' THEN sensor_drift.psi END) AS temp_drift_score, AVG(CASE WHEN sensor_drift.sensor_type = 'pressure' THEN sensor_drift.psi END) AS pressure_drift_score, AVG(CASE WHEN sensor_drift.sensor_type = 'vibration' THEN sensor_drift.shift_pct END) AS vibration_shift_pct\nFROM tarnwick.main.sensor_drift_daily AS sensor_drift\nWHERE sensor_drift.day >= DATE '2026-11-24' AND sensor_drift.day <= DATE '2026-11-30'\nGROUP BY 1\n)\nSELECT machine_id, q_sensor_drift.vibration_drift_score AS vibration_drift_score, q_sensor_drift.temp_drift_score AS temp_drift_score, q_sensor_drift.pressure_drift_score AS pressure_drift_score, q_sensor_drift.vibration_shift_pct AS vibration_shift_pct\nFROM q_sensor_drift\nORDER BY machine_id NULLS LAST",
+    "rows": [
+     {
+      "machine_id": "M-101",
+      "vibration_drift_score": 0.026931685299915797,
+      "temp_drift_score": 0.09051909644605119,
+      "pressure_drift_score": 0.03548668508849143,
+      "vibration_shift_pct": 0.3135752064998324
+     },
+     {
+      "machine_id": "M-102",
+      "vibration_drift_score": 0.02228895395762812,
+      "temp_drift_score": 0.10440414479927437,
+      "pressure_drift_score": 0.02881885670200005,
+      "vibration_shift_pct": 0.11128699360502774
+     },
+     {
+      "machine_id": "M-201",
+      "vibration_drift_score": 0.0715199932262224,
+      "temp_drift_score": 0.12138821307769465,
+      "pressure_drift_score": 0.05806214741733868,
+      "vibration_shift_pct": 0.484273359423664
+     },
+     {
+      "machine_id": "M-202",
+      "vibration_drift_score": 8.283089355027483,
+      "temp_drift_score": 4.04261838774479,
+      "pressure_drift_score": 0.024714739685586483,
+      "vibration_shift_pct": 242.37346639731547
+     },
+     {
+      "machine_id": "M-203",
+      "vibration_drift_score": 0.031908694292282255,
+      "temp_drift_score": 0.17743550152834492,
+      "pressure_drift_score": 0.07493871248709331,
+      "vibration_shift_pct": -0.5030804491645803
+     },
+     {
+      "machine_id": "M-301",
+      "vibration_drift_score": 0.04513020696592563,
+      "temp_drift_score": 0.11558988334641786,
+      "pressure_drift_score": 0.04850359236507373,
+      "vibration_shift_pct": 0.6843152187929588
+     },
+     {
+      "machine_id": "M-302",
+      "vibration_drift_score": 0.020813464366797308,
+      "temp_drift_score": 0.27224618447575627,
+      "pressure_drift_score": 0.04175156822404743,
+      "vibration_shift_pct": -0.14390648075538628
+     },
+     {
+      "machine_id": "M-303",
+      "vibration_drift_score": 0.03167158682059538,
+      "temp_drift_score": 0.8974748566457409,
+      "pressure_drift_score": 0.04549702886266997,
+      "vibration_shift_pct": 1.2769166840659794
+     }
+    ],
+    "n": 8,
+    "secs": 0.0
+   },
+   {
+    "layer": "ossie",
+    "tool": "query_metrics",
+    "label": "Average vibration, last 7 days",
+    "args": {
+     "metrics": [
+      "avg_vibration_mm_s",
+      "max_vibration_mm_s"
+     ],
+     "dims": [
+      "machine_id"
+     ],
+     "filters": {},
+     "window": [
+      "2026-11-24",
+      "2026-11-30"
+     ]
+    },
+    "sql": "WITH q_sensor_daily AS (\nSELECT sensor_daily.machine_id AS machine_id, SUM(CASE WHEN sensor_daily.sensor_type = 'vibration' THEN sensor_daily.sum_value END) / NULLIF(SUM(CASE WHEN sensor_daily.sensor_type = 'vibration' THEN sensor_daily.n_readings END), 0) AS avg_vibration_mm_s, MAX(CASE WHEN sensor_daily.sensor_type = 'vibration' THEN sensor_daily.max_value END) AS max_vibration_mm_s\nFROM tarnwick.main.v_sensor_daily AS sensor_daily\nWHERE sensor_daily.day >= DATE '2026-11-24' AND sensor_daily.day <= DATE '2026-11-30'\nGROUP BY 1\n)\nSELECT machine_id, q_sensor_daily.avg_vibration_mm_s AS avg_vibration_mm_s, q_sensor_daily.max_vibration_mm_s AS max_vibration_mm_s\nFROM q_sensor_daily\nORDER BY machine_id NULLS LAST",
+    "rows": [
+     {
+      "machine_id": "M-101",
+      "avg_vibration_mm_s": 1.7561309523809525,
+      "max_vibration_mm_s": 2.117
+     },
+     {
+      "machine_id": "M-102",
+      "avg_vibration_mm_s": 1.702404761904762,
+      "max_vibration_mm_s": 2.075
+     },
+     {
+      "machine_id": "M-201",
+      "avg_vibration_mm_s": 1.171279761904762,
+      "max_vibration_mm_s": 1.45
+     },
+     {
+      "machine_id": "M-202",
+      "avg_vibration_mm_s": 4.9355119047619045,
+      "max_vibration_mm_s": 6.428
+     },
+     {
+      "machine_id": "M-203",
+      "avg_vibration_mm_s": 1.2589285714285716,
+      "max_vibration_mm_s": 1.582
+     },
+     {
+      "machine_id": "M-301",
+      "avg_vibration_mm_s": 1.4632142857142856,
+      "max_vibration_mm_s": 1.971
+     },
+     {
+      "machine_id": "M-302",
+      "avg_vibration_mm_s": 1.5561607142857143,
+      "max_vibration_mm_s": 1.932
+     },
+     {
+      "machine_id": "M-303",
+      "avg_vibration_mm_s": 1.9471964285714287,
+      "max_vibration_mm_s": 2.601
+     }
+    ],
+    "n": 8,
+    "secs": 0.01
+   },
+   {
+    "layer": "okf",
+    "tool": "read_concept",
+    "label": "Drift thresholds",
+    "concept": "policies/pol-drf-02",
+    "title": "POL-DRF-02 Drift thresholds",
+    "trust": "human-reviewed",
+    "stale": false,
+    "text": "PSI under 0.10 is stable, 0.10 to 0.25 is moderate (watch), over 0.25 is significant (investigate)."
+   },
+   {
+    "layer": "okf",
+    "tool": "read_concept",
+    "label": "Temperature rule",
+    "concept": "policies/pol-tmp-05",
+    "title": "POL-TMP-05 Temperature and the seasons",
+    "trust": "human-reviewed",
+    "stale": false,
+    "text": "A temperature drift on its own is advisory. Do not open a work order for temperature drift unless vibration or pressure also drift on the same machine, or the machine runs hotter than the fleet trend."
+   },
+   {
+    "layer": "okf",
+    "tool": "read_concept",
+    "label": "Vibration thresholds",
+    "concept": "policies/pol-vib-01",
+    "title": "POL-VIB-01 Vibration severity thresholds",
+    "trust": "human-reviewed",
+    "stale": false,
+    "text": "Plant vibration limits in mm/s RMS. Warning at 2.8 (zone B to C), critical at 4.5 (zone C to D). Based on the zone boundaries in ISO 10816-3 and ISO 20816-3 for medium machines (15 to 300 kW) on rigid mountings."
+   },
+   {
+    "layer": "llm",
+    "tool": "triage",
+    "label": "Local model: which machines to investigate",
+    "secs": 26.9,
+    "text": "{\"investigate\": [\"M-202\"], \"watch\": [\"M-101\", \"M-102\", \"M-201\", \"M-203\", \"M-301\", \"M-302\", \"M-303\"], \"reason\": \"M-202 has critical vibration levels (4.94 mm/s) and high temperature PSI (4.04), indicating potential severe issues requiring immediate investigation. Other machines show stable or moderate drifts but no critical thresholds.\"}",
+    "check": "rules say investigate ['M-202'], watch ['M-302', 'M-303']; model says ['M-202'] -> agree"
+   },
+   {
+    "layer": "ossie",
+    "tool": "query_metrics",
+    "label": "M-202 daily vibration (Sep 1 to Nov 30)",
+    "args": {
+     "metrics": [
+      "avg_vibration_mm_s"
+     ],
+     "dims": [
+      "day"
+     ],
+     "filters": {
+      "machine_id": "M-202"
+     },
+     "window": [
+      "2026-09-01",
+      "2026-11-30"
+     ]
+    },
+    "sql": "WITH q_sensor_daily AS (\nSELECT sensor_daily.day AS day, SUM(CASE WHEN sensor_daily.sensor_type = 'vibration' THEN sensor_daily.sum_value END) / NULLIF(SUM(CASE WHEN sensor_daily.sensor_type = 'vibration' THEN sensor_daily.n_readings END), 0) AS avg_vibration_mm_s\nFROM tarnwick.main.v_sensor_daily AS sensor_daily\nWHERE sensor_daily.day >= DATE '2026-09-01' AND sensor_daily.day <= DATE '2026-11-30' AND sensor_daily.machine_id IN ('M-202')\nGROUP BY 1\n)\nSELECT day, q_sensor_daily.avg_vibration_mm_s AS avg_vibration_mm_s\nFROM q_sensor_daily\nORDER BY day",
+    "rows": [
+     {
+      "day": "2026-09-01",
+      "avg_vibration_mm_s": 1.348583333333333
+     },
+     {
+      "day": "2026-09-02",
+      "avg_vibration_mm_s": 1.3834999999999997
+     },
+     {
+      "day": "2026-09-03",
+      "avg_vibration_mm_s": 1.3371249999999997
+     },
+     {
+      "day": "2026-09-04",
+      "avg_vibration_mm_s": 1.3575416666666669
+     },
+     {
+      "day": "2026-09-05",
+      "avg_vibration_mm_s": 1.2393750000000001
+     },
+     {
+      "day": "2026-09-06",
+      "avg_vibration_mm_s": 1.2366249999999999
+     },
+     {
+      "day": "2026-09-07",
+      "avg_vibration_mm_s": 1.4005416666666672
+     },
+     {
+      "day": "2026-09-08",
+      "avg_vibration_mm_s": 1.3857916666666663
+     },
+     {
+      "day": "2026-09-09",
+      "avg_vibration_mm_s": 1.4164999999999999
+     },
+     {
+      "day": "2026-09-10",
+      "avg_vibration_mm_s": 1.4478333333333335
+     },
+     {
+      "day": "2026-09-11",
+      "avg_vibration_mm_s": 1.4846249999999996
+     },
+     {
+      "day": "2026-09-12",
+      "avg_vibration_mm_s": 1.3648333333333333
+     },
+     {
+      "day": "2026-09-13",
+      "avg_vibration_mm_s": 1.351375
+     },
+     {
+      "day": "2026-09-14",
+      "avg_vibration_mm_s": 1.5317499999999997
+     }
+    ],
+    "n": 91,
+    "secs": 0.0
+   },
+   {
+    "layer": "ossie",
+    "tool": "query_metrics",
+    "label": "M-202 daily vibration drift score",
+    "args": {
+     "metrics": [
+      "vibration_drift_score",
+      "temp_drift_score"
+     ],
+     "dims": [
+      "day"
+     ],
+     "filters": {
+      "machine_id": "M-202"
+     },
+     "window": [
+      "2026-09-01",
+      "2026-11-30"
+     ]
+    },
+    "sql": "WITH q_sensor_drift AS (\nSELECT sensor_drift.day AS day, AVG(CASE WHEN sensor_drift.sensor_type = 'vibration' THEN sensor_drift.psi END) AS vibration_drift_score, AVG(CASE WHEN sensor_drift.sensor_type = 'temperature' THEN sensor_drift.psi END) AS temp_drift_score\nFROM tarnwick.main.sensor_drift_daily AS sensor_drift\nWHERE sensor_drift.day >= DATE '2026-09-01' AND sensor_drift.day <= DATE '2026-11-30' AND sensor_drift.machine_id IN ('M-202')\nGROUP BY 1\n)\nSELECT day, q_sensor_drift.vibration_drift_score AS vibration_drift_score, q_sensor_drift.temp_drift_score AS temp_drift_score\nFROM q_sensor_drift\nORDER BY day",
+    "rows": [
+     {
+      "day": "2026-09-01",
+      "vibration_drift_score": 0.05941827720474238,
+      "temp_drift_score": 0.07083356461636792
+     },
+     {
+      "day": "2026-09-02",
+      "vibration_drift_score": 0.05578601355162681,
+      "temp_drift_score": 0.08103438372146075
+     },
+     {
+      "day": "2026-09-03",
+      "vibration_drift_score": 0.05345106525400696,
+      "temp_drift_score": 0.07873389231980225
+     },
+     {
+      "day": "2026-09-04",
+      "vibration_drift_score": 0.04170542649230376,
+      "temp_drift_score": 0.08371774557920882
+     },
+     {
+      "day": "2026-09-05",
+      "vibration_drift_score": 0.04551067481684283,
+      "temp_drift_score": 0.10031233301098158
+     },
+     {
+      "day": "2026-09-06",
+      "vibration_drift_score": 0.05796518252917242,
+      "temp_drift_score": 0.10229290381289283
+     },
+     {
+      "day": "2026-09-07",
+      "vibration_drift_score": 0.061136467606169226,
+      "temp_drift_score": 0.10113301023551405
+     },
+     {
+      "day": "2026-09-08",
+      "vibration_drift_score": 0.04912899656769142,
+      "temp_drift_score": 0.10258010008155945
+     },
+     {
+      "day": "2026-09-09",
+      "vibration_drift_score": 0.06887930000693702,
+      "temp_drift_score": 0.11294349661180925
+     },
+     {
+      "day": "2026-09-10",
+      "vibration_drift_score": 0.08117996978063738,
+      "temp_drift_score": 0.11670044009462038
+     },
+     {
+      "day": "2026-09-11",
+      "vibration_drift_score": 0.10352889430274653,
+      "temp_drift_score": 0.09912634684120325
+     },
+     {
+      "day": "2026-09-12",
+      "vibration_drift_score": 0.13612842183796642,
+      "temp_drift_score": 0.08701369089849059
+     },
+     {
+      "day": "2026-09-13",
+      "vibration_drift_score": 0.17007718389310628,
+      "temp_drift_score": 0.07664408340774305
+     },
+     {
+      "day": "2026-09-14",
+      "vibration_drift_score": 0.23299312774897046,
+      "temp_drift_score": 0.07072966862360987
+     }
+    ],
+    "n": 91,
+    "secs": 0.0
+   }
+  ],
+  "sensors": [
+   {
+    "machine_id": "M-101",
+    "vib_psi": 0.026931685299915797,
+    "temp_psi": 0.09051909644605119,
+    "pres_psi": 0.03548668508849143,
+    "vib_shift_pct": 0.3135752064998324,
+    "avg_vib": 1.7561309523809525,
+    "max_vib": 2.117,
+    "significant": [],
+    "zone": "normal",
+    "verdict": "ok"
+   },
+   {
+    "machine_id": "M-102",
+    "vib_psi": 0.02228895395762812,
+    "temp_psi": 0.10440414479927437,
+    "pres_psi": 0.02881885670200005,
+    "vib_shift_pct": 0.11128699360502774,
+    "avg_vib": 1.702404761904762,
+    "max_vib": 2.075,
+    "significant": [],
+    "zone": "normal",
+    "verdict": "ok"
+   },
+   {
+    "machine_id": "M-201",
+    "vib_psi": 0.0715199932262224,
+    "temp_psi": 0.12138821307769465,
+    "pres_psi": 0.05806214741733868,
+    "vib_shift_pct": 0.484273359423664,
+    "avg_vib": 1.171279761904762,
+    "max_vib": 1.45,
+    "significant": [],
+    "zone": "normal",
+    "verdict": "ok"
+   },
+   {
+    "machine_id": "M-202",
+    "vib_psi": 8.283089355027483,
+    "temp_psi": 4.04261838774479,
+    "pres_psi": 0.024714739685586483,
+    "vib_shift_pct": 242.37346639731547,
+    "avg_vib": 4.9355119047619045,
+    "max_vib": 6.428,
+    "significant": [
+     "vibration",
+     "temperature"
+    ],
+    "zone": "critical",
+    "verdict": "investigate"
+   },
+   {
+    "machine_id": "M-203",
+    "vib_psi": 0.031908694292282255,
+    "temp_psi": 0.17743550152834492,
+    "pres_psi": 0.07493871248709331,
+    "vib_shift_pct": -0.5030804491645803,
+    "avg_vib": 1.2589285714285716,
+    "max_vib": 1.582,
+    "significant": [],
+    "zone": "normal",
+    "verdict": "ok"
+   },
+   {
+    "machine_id": "M-301",
+    "vib_psi": 0.04513020696592563,
+    "temp_psi": 0.11558988334641786,
+    "pres_psi": 0.04850359236507373,
+    "vib_shift_pct": 0.6843152187929588,
+    "avg_vib": 1.4632142857142856,
+    "max_vib": 1.971,
+    "significant": [],
+    "zone": "normal",
+    "verdict": "ok"
+   },
+   {
+    "machine_id": "M-302",
+    "vib_psi": 0.020813464366797308,
+    "temp_psi": 0.27224618447575627,
+    "pres_psi": 0.04175156822404743,
+    "vib_shift_pct": -0.14390648075538628,
+    "avg_vib": 1.5561607142857143,
+    "max_vib": 1.932,
+    "significant": [
+     "temperature"
+    ],
+    "zone": "normal",
+    "verdict": "watch"
+   },
+   {
+    "machine_id": "M-303",
+    "vib_psi": 0.03167158682059538,
+    "temp_psi": 0.8974748566457409,
+    "pres_psi": 0.04549702886266997,
+    "vib_shift_pct": 1.2769166840659794,
+    "avg_vib": 1.9471964285714287,
+    "max_vib": 2.601,
+    "significant": [
+     "temperature"
+    ],
+    "zone": "normal",
+    "verdict": "watch"
+   }
+  ],
+  "series": {
+   "days": [
+    "2026-09-01",
+    "2026-09-02",
+    "2026-09-03",
+    "2026-09-04",
+    "2026-09-05",
+    "2026-09-06",
+    "2026-09-07",
+    "2026-09-08",
+    "2026-09-09",
+    "2026-09-10",
+    "2026-09-11",
+    "2026-09-12",
+    "2026-09-13",
+    "2026-09-14",
+    "2026-09-15",
+    "2026-09-16",
+    "2026-09-17",
+    "2026-09-18",
+    "2026-09-19",
+    "2026-09-20",
+    "2026-09-21",
+    "2026-09-22",
+    "2026-09-23",
+    "2026-09-24",
+    "2026-09-25",
+    "2026-09-26",
+    "2026-09-27",
+    "2026-09-28",
+    "2026-09-29",
+    "2026-09-30",
+    "2026-10-01",
+    "2026-10-02",
+    "2026-10-03",
+    "2026-10-04",
+    "2026-10-05",
+    "2026-10-06",
+    "2026-10-07",
+    "2026-10-08",
+    "2026-10-09",
+    "2026-10-10",
+    "2026-10-11",
+    "2026-10-12",
+    "2026-10-13",
+    "2026-10-14",
+    "2026-10-15",
+    "2026-10-16",
+    "2026-10-17",
+    "2026-10-18",
+    "2026-10-19",
+    "2026-10-20",
+    "2026-10-21",
+    "2026-10-22",
+    "2026-10-23",
+    "2026-10-24",
+    "2026-10-25",
+    "2026-10-26",
+    "2026-10-27",
+    "2026-10-28",
+    "2026-10-29",
+    "2026-10-30",
+    "2026-10-31",
+    "2026-11-01",
+    "2026-11-02",
+    "2026-11-03",
+    "2026-11-04",
+    "2026-11-05",
+    "2026-11-06",
+    "2026-11-07",
+    "2026-11-08",
+    "2026-11-09",
+    "2026-11-10",
+    "2026-11-11",
+    "2026-11-12",
+    "2026-11-13",
+    "2026-11-14",
+    "2026-11-15",
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-21",
+    "2026-11-22",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27",
+    "2026-11-28",
+    "2026-11-29",
+    "2026-11-30"
+   ],
+   "vib": [
+    1.348583333333333,
+    1.3834999999999997,
+    1.3371249999999997,
+    1.3575416666666669,
+    1.2393750000000001,
+    1.2366249999999999,
+    1.4005416666666672,
+    1.3857916666666663,
+    1.4164999999999999,
+    1.4478333333333335,
+    1.4846249999999996,
+    1.3648333333333333,
+    1.351375,
+    1.5317499999999997,
+    1.5270833333333336,
+    1.5554583333333332,
+    1.6050000000000002,
+    1.5927083333333336,
+    1.4789166666666664,
+    1.5021666666666667,
+    1.6971666666666667,
+    1.711083333333333,
+    1.7537500000000001,
+    1.7542916666666668,
+    1.7696249999999998,
+    1.6622916666666672,
+    1.6678749999999998,
+    1.8741666666666668,
+    1.9293333333333333,
+    1.9643750000000004,
+    1.9506666666666668,
+    2.03925,
+    1.8570416666666671,
+    1.8922916666666663,
+    2.123041666666667,
+    2.182458333333334,
+    2.2494583333333327,
+    2.2597916666666666,
+    2.284958333333334,
+    2.1387916666666666,
+    2.132583333333333,
+    2.441,
+    2.473833333333333,
+    2.5307083333333336,
+    2.5574999999999997,
+    2.5835000000000004,
+    2.393583333333334,
+    2.4019166666666667,
+    2.7456250000000004,
+    2.783083333333334,
+    2.8449166666666668,
+    2.8799166666666665,
+    2.9329583333333336,
+    2.7070000000000003,
+    2.6933333333333334,
+    3.122958333333333,
+    3.1773333333333333,
+    3.227208333333334,
+    3.2585,
+    3.308291666666667,
+    3.061166666666667,
+    3.057333333333333,
+    3.4546666666666668,
+    3.516958333333333,
+    3.56425,
+    3.5781666666666663,
+    3.6919583333333335,
+    3.39075,
+    3.457791666666667,
+    3.8592083333333336,
+    3.9554999999999993,
+    3.982291666666667,
+    4.091166666666666,
+    4.12525,
+    3.8143750000000005,
+    3.817833333333333,
+    4.320958333333333,
+    4.396,
+    4.431125,
+    4.5095,
+    4.509541666666666,
+    4.2284999999999995,
+    4.303000000000001,
+    4.811208333333333,
+    4.85925,
+    4.945708333333333,
+    4.942958333333333,
+    5.1351249999999995,
+    4.635708333333333,
+    4.70625,
+    5.323583333333334
+   ],
+   "psi": [
+    0.05941827720474238,
+    0.05578601355162681,
+    0.05345106525400696,
+    0.04170542649230376,
+    0.04551067481684283,
+    0.05796518252917242,
+    0.061136467606169226,
+    0.04912899656769142,
+    0.06887930000693702,
+    0.08117996978063738,
+    0.10352889430274653,
+    0.13612842183796642,
+    0.17007718389310628,
+    0.23299312774897046,
+    0.3170849716383583,
+    0.4077305560601979,
+    0.5693942853594393,
+    0.7271775240353724,
+    0.946560617956878,
+    1.3192574166831115,
+    1.5372211347929299,
+    1.8204490708467687,
+    2.055955373831711,
+    2.3099622366352044,
+    2.5022243504327144,
+    3.342654203857377,
+    4.360041593799886,
+    4.4856546249777765,
+    4.717290492904728,
+    5.227881454789977,
+    5.295310624163519,
+    5.372796771824673,
+    6.223089743843632,
+    7.565861788434635,
+    7.565861788434635,
+    7.924470684113613,
+    7.924470684113613,
+    7.924470684113613,
+    7.924470684113611,
+    7.924470684113613,
+    8.283089355027483,
+    8.283089355027483,
+    8.283089355027482,
+    8.283089355027483,
+    8.283089355027483,
+    8.283089355027482,
+    8.283089355027482,
+    8.283089355027483,
+    8.283089355027482,
+    8.283089355027483,
+    8.283089355027483,
+    8.283089355027483,
+    8.283089355027483,
+    8.283089355027483,
+    8.283089355027483,
+    8.283089355027482,
+    8.283089355027482,
+    8.283089355027483,
+    8.283089355027483,
+    8.283089355027483,
+    8.283089355027483,
+    8.283089355027483,
+    8.283089355027483,
+    8.283089355027483,
+    8.283089355027482,
+    8.283089355027483,
+    8.283089355027483,
+    8.283089355027482,
+    8.283089355027483,
+    8.283089355027482,
+    8.283089355027483,
+    8.283089355027483,
+    8.283089355027483,
+    8.283089355027482,
+    8.283089355027482,
+    8.283089355027483,
+    8.283089355027482,
+    8.283089355027483,
+    8.283089355027483,
+    8.283089355027483,
+    8.283089355027483,
+    8.283089355027482,
+    8.283089355027483,
+    8.283089355027482,
+    8.283089355027483,
+    8.283089355027482,
+    8.283089355027483,
+    8.283089355027483,
+    8.283089355027483,
+    8.283089355027483,
+    8.283089355027482
+   ]
+  },
+  "investigate": [
+   "M-202"
+  ],
+  "watch": [
+   "M-302",
+   "M-303"
+  ],
+  "target": "M-202",
+  "timeline": {
+   "psi_significant": "2026-09-15",
+   "vib_warning": "2026-10-21",
+   "vib_critical": "2026-11-23"
+  },
+  "finding": "M-202: vibration drift 8.28 (significant above 0.25); average vibration 4.94 mm/s (critical). Drift first significant 2026-09-15, warning level 2026-10-21, critical level 2026-11-23."
+ },
+ {
+  "step": "accuracy",
+  "title": "Identify declining accuracy",
+  "t": 27.0,
+  "calls": [
+   {
+    "layer": "ossie",
+    "tool": "query_metrics",
+    "label": "Accuracy, recall and miss rate by month",
+    "args": {
+     "metrics": [
+      "prediction_accuracy",
+      "recall",
+      "false_negative_rate",
+      "observed_failure_window_rate"
+     ],
+     "dims": [
+      "month"
+     ],
+     "filters": {},
+     "window": null
+    },
+    "sql": "WITH q_prediction_outcomes AS (\nSELECT prediction_outcomes.month AS month, SUM(prediction_outcomes.correct) * 1.0 / NULLIF(COUNT(prediction_outcomes.correct), 0) AS prediction_accuracy, SUM(prediction_outcomes.tp) * 1.0 / NULLIF(SUM(prediction_outcomes.tp) + SUM(prediction_outcomes.fn), 0) AS recall, SUM(prediction_outcomes.fn) * 1.0 / NULLIF(SUM(prediction_outcomes.tp) + SUM(prediction_outcomes.fn), 0) AS false_negative_rate, SUM(prediction_outcomes.actual_failure) * 1.0 / NULLIF(COUNT(prediction_outcomes.actual_failure), 0) AS observed_failure_window_rate\nFROM tarnwick.main.v_prediction_outcomes AS prediction_outcomes\nGROUP BY 1\n)\nSELECT month, q_prediction_outcomes.prediction_accuracy AS prediction_accuracy, q_prediction_outcomes.recall AS recall, q_prediction_outcomes.false_negative_rate AS false_negative_rate, q_prediction_outcomes.observed_failure_window_rate AS observed_failure_window_rate\nFROM q_prediction_outcomes\nORDER BY month",
+    "rows": [
+     {
+      "month": "2026-06",
+      "prediction_accuracy": 1.0,
+      "recall": 1.0,
+      "false_negative_rate": 0.0,
+      "observed_failure_window_rate": 0.029166666666666667
+     },
+     {
+      "month": "2026-07",
+      "prediction_accuracy": 0.9758064516129032,
+      "recall": 0.5714285714285714,
+      "false_negative_rate": 0.42857142857142855,
+      "observed_failure_window_rate": 0.056451612903225805
+     },
+     {
+      "month": "2026-08",
+      "prediction_accuracy": 0.9919354838709677,
+      "recall": 1.0,
+      "false_negative_rate": 0.0,
+      "observed_failure_window_rate": 0.028225806451612902
+     },
+     {
+      "month": "2026-09",
+      "prediction_accuracy": 0.9958333333333333,
+      "recall": 1.0,
+      "false_negative_rate": 0.0,
+      "observed_failure_window_rate": 0.029166666666666667
+     },
+     {
+      "month": "2026-10",
+      "prediction_accuracy": 0.9274193548387096,
+      "recall": 0.28,
+      "false_negative_rate": 0.72,
+      "observed_failure_window_rate": 0.10080645161290322
+     },
+     {
+      "month": "2026-11",
+      "prediction_accuracy": 0.875,
+      "recall": 0.0,
+      "false_negative_rate": 1.0,
+      "observed_failure_window_rate": 0.11956521739130435
+     }
+    ],
+    "n": 6,
+    "secs": 0.01
+   },
+   {
+    "layer": "ossie",
+    "tool": "query_metrics",
+    "label": "Same metrics, last 30 days with complete outcomes (Oct 25 to Nov 23)",
+    "args": {
+     "metrics": [
+      "prediction_accuracy",
+      "recall",
+      "false_negative_rate"
+     ],
+     "dims": [],
+     "filters": {},
+     "window": [
+      "2026-10-25",
+      "2026-11-23"
+     ]
+    },
+    "sql": "WITH q_prediction_outcomes AS (\nSELECT SUM(prediction_outcomes.correct) * 1.0 / NULLIF(COUNT(prediction_outcomes.correct), 0) AS prediction_accuracy, SUM(prediction_outcomes.tp) * 1.0 / NULLIF(SUM(prediction_outcomes.tp) + SUM(prediction_outcomes.fn), 0) AS recall, SUM(prediction_outcomes.fn) * 1.0 / NULLIF(SUM(prediction_outcomes.tp) + SUM(prediction_outcomes.fn), 0) AS false_negative_rate\nFROM tarnwick.main.v_prediction_outcomes AS prediction_outcomes\nWHERE prediction_outcomes.day >= DATE '2026-10-25' AND prediction_outcomes.day <= DATE '2026-11-23'\n)\nSELECT q_prediction_outcomes.prediction_accuracy AS prediction_accuracy, q_prediction_outcomes.recall AS recall, q_prediction_outcomes.false_negative_rate AS false_negative_rate\nFROM q_prediction_outcomes",
+    "rows": [
+     {
+      "prediction_accuracy": 0.8875,
+      "recall": 0.0,
+      "false_negative_rate": 1.0
+     }
+    ],
+    "n": 1,
+    "secs": 0.0
+   },
+   {
+    "layer": "ossie",
+    "tool": "query_metrics",
+    "label": "Same metrics by machine, Oct 25 to Nov 23",
+    "args": {
+     "metrics": [
+      "prediction_accuracy",
+      "recall",
+      "false_negative_rate"
+     ],
+     "dims": [
+      "machine_id"
+     ],
+     "filters": {},
+     "window": [
+      "2026-10-25",
+      "2026-11-23"
+     ]
+    },
+    "sql": "WITH q_prediction_outcomes AS (\nSELECT prediction_outcomes.machine_id AS machine_id, SUM(prediction_outcomes.correct) * 1.0 / NULLIF(COUNT(prediction_outcomes.correct), 0) AS prediction_accuracy, SUM(prediction_outcomes.tp) * 1.0 / NULLIF(SUM(prediction_outcomes.tp) + SUM(prediction_outcomes.fn), 0) AS recall, SUM(prediction_outcomes.fn) * 1.0 / NULLIF(SUM(prediction_outcomes.tp) + SUM(prediction_outcomes.fn), 0) AS false_negative_rate\nFROM tarnwick.main.v_prediction_outcomes AS prediction_outcomes\nWHERE prediction_outcomes.day >= DATE '2026-10-25' AND prediction_outcomes.day <= DATE '2026-11-23'\nGROUP BY 1\n)\nSELECT machine_id, q_prediction_outcomes.prediction_accuracy AS prediction_accuracy, q_prediction_outcomes.recall AS recall, q_prediction_outcomes.false_negative_rate AS false_negative_rate\nFROM q_prediction_outcomes\nORDER BY prediction_accuracy NULLS LAST",
+    "rows": [
+     {
+      "machine_id": "M-202",
+      "prediction_accuracy": 0.13333333333333333,
+      "recall": 0.0,
+      "false_negative_rate": 1.0
+     },
+     {
+      "machine_id": "M-203",
+      "prediction_accuracy": 0.9666666666666667,
+      "recall": null,
+      "false_negative_rate": null
+     },
+     {
+      "machine_id": "M-303",
+      "prediction_accuracy": 1.0,
+      "recall": null,
+      "false_negative_rate": null
+     },
+     {
+      "machine_id": "M-101",
+      "prediction_accuracy": 1.0,
+      "recall": null,
+      "false_negative_rate": null
+     },
+     {
+      "machine_id": "M-102",
+      "prediction_accuracy": 1.0,
+      "recall": null,
+      "false_negative_rate": null
+     },
+     {
+      "machine_id": "M-201",
+      "prediction_accuracy": 1.0,
+      "recall": null,
+      "false_negative_rate": null
+     },
+     {
+      "machine_id": "M-301",
+      "prediction_accuracy": 1.0,
+      "recall": null,
+      "false_negative_rate": null
+     },
+     {
+      "machine_id": "M-302",
+      "prediction_accuracy": 1.0,
+      "recall": null,
+      "false_negative_rate": null
+     }
+    ],
+    "n": 8,
+    "secs": 0.0
+   },
+   {
+    "layer": "ossie",
+    "tool": "query_metrics",
+    "label": "Missed failures by machine, Sep 1 to Nov 30",
+    "args": {
+     "metrics": [
+      "failure_event_count",
+      "missed_failures"
+     ],
+     "dims": [
+      "machine_id"
+     ],
+     "filters": {},
+     "window": [
+      "2026-09-01",
+      "2026-11-30"
+     ]
+    },
+    "sql": "WITH q_failure_events AS (\nSELECT failure_events.machine_id AS machine_id, COUNT(*) AS failure_event_count, SUM(CASE WHEN failure_events.was_flagged = 0 THEN 1 ELSE 0 END) AS missed_failures\nFROM tarnwick.main.v_failure_events AS failure_events\nWHERE failure_events.day >= DATE '2026-09-01' AND failure_events.day <= DATE '2026-11-30'\nGROUP BY 1\n)\nSELECT machine_id, q_failure_events.failure_event_count AS failure_event_count, q_failure_events.missed_failures AS missed_failures\nFROM q_failure_events\nORDER BY missed_failures DESC NULLS LAST",
+    "rows": [
+     {
+      "machine_id": "M-202",
+      "failure_event_count": 6,
+      "missed_failures": 6
+     },
+     {
+      "machine_id": "M-102",
+      "failure_event_count": 1,
+      "missed_failures": 0
+     },
+     {
+      "machine_id": "M-203",
+      "failure_event_count": 1,
+      "missed_failures": 0
+     }
+    ],
+    "n": 3,
+    "secs": 0.0
+   },
+   {
+    "layer": "okf",
+    "tool": "read_concept",
+    "label": "Model health rules",
+    "concept": "policies/pol-mdl-03",
+    "title": "POL-MDL-03 Model health rules",
+    "trust": "human-reviewed",
+    "stale": false,
+    "text": "Accuracy floor 0.95 and recall floor 0.70 over 30 days. A machine is model-blind when a sensor drift score is significant while the model's average predicted risk stays under 0.20."
+   },
+   {
+    "layer": "okf",
+    "tool": "read_concept",
+    "label": "Accuracy is not enough",
+    "concept": "metrics/prediction-accuracy",
+    "title": "Prediction accuracy",
+    "trust": "human-reviewed",
+    "stale": false,
+    "text": "Share of daily predictions whose flag matched what happened in the next 7 days. It is computed only for predictions whose 7-day horizon is complete."
+   }
+  ],
+  "monthly": [
+   {
+    "month": "2026-06",
+    "prediction_accuracy": 1.0,
+    "recall": 1.0,
+    "false_negative_rate": 0.0,
+    "observed_failure_window_rate": 0.029166666666666667
+   },
+   {
+    "month": "2026-07",
+    "prediction_accuracy": 0.9758064516129032,
+    "recall": 0.5714285714285714,
+    "false_negative_rate": 0.42857142857142855,
+    "observed_failure_window_rate": 0.056451612903225805
+   },
+   {
+    "month": "2026-08",
+    "prediction_accuracy": 0.9919354838709677,
+    "recall": 1.0,
+    "false_negative_rate": 0.0,
+    "observed_failure_window_rate": 0.028225806451612902
+   },
+   {
+    "month": "2026-09",
+    "prediction_accuracy": 0.9958333333333333,
+    "recall": 1.0,
+    "false_negative_rate": 0.0,
+    "observed_failure_window_rate": 0.029166666666666667
+   },
+   {
+    "month": "2026-10",
+    "prediction_accuracy": 0.9274193548387096,
+    "recall": 0.28,
+    "false_negative_rate": 0.72,
+    "observed_failure_window_rate": 0.10080645161290322
+   },
+   {
+    "month": "2026-11",
+    "prediction_accuracy": 0.875,
+    "recall": 0.0,
+    "false_negative_rate": 1.0,
+    "observed_failure_window_rate": 0.11956521739130435
+   }
+  ],
+  "window30": {
+   "prediction_accuracy": 0.8875,
+   "recall": 0.0,
+   "false_negative_rate": 1.0
+  },
+  "by_machine": [
+   {
+    "machine_id": "M-202",
+    "prediction_accuracy": 0.13333333333333333,
+    "recall": 0.0,
+    "false_negative_rate": 1.0
+   },
+   {
+    "machine_id": "M-203",
+    "prediction_accuracy": 0.9666666666666667,
+    "recall": null,
+    "false_negative_rate": null
+   },
+   {
+    "machine_id": "M-303",
+    "prediction_accuracy": 1.0,
+    "recall": null,
+    "false_negative_rate": null
+   },
+   {
+    "machine_id": "M-101",
+    "prediction_accuracy": 1.0,
+    "recall": null,
+    "false_negative_rate": null
+   },
+   {
+    "machine_id": "M-102",
+    "prediction_accuracy": 1.0,
+    "recall": null,
+    "false_negative_rate": null
+   },
+   {
+    "machine_id": "M-201",
+    "prediction_accuracy": 1.0,
+    "recall": null,
+    "false_negative_rate": null
+   },
+   {
+    "machine_id": "M-301",
+    "prediction_accuracy": 1.0,
+    "recall": null,
+    "false_negative_rate": null
+   },
+   {
+    "machine_id": "M-302",
+    "prediction_accuracy": 1.0,
+    "recall": null,
+    "false_negative_rate": null
+   }
+  ],
+  "missed": [
+   {
+    "machine_id": "M-202",
+    "failure_event_count": 6,
+    "missed_failures": 6
+   }
+  ],
+  "floors": {
+   "accuracy": 0.95,
+   "recall": 0.7
+  },
+  "finding": "Last 30 days with complete outcomes: accuracy 0.887 (floor 0.95), recall 0.00 (floor 0.7). Worst machine: M-202 at accuracy 0.133."
+ },
+ {
+  "step": "investigate",
+  "title": "Investigate the root cause",
+  "t": 42.8,
+  "calls": [
+   {
+    "layer": "ontology",
+    "tool": "sparql",
+    "label": "Ontology: components and sensors of M-202",
+    "sparql": "SELECT ?component ?cname ?sensor ?stype WHERE { ?component ex:mountedOn id:machine_M-202 ; rdfs:label ?cname . ?sensor ex:monitors ?component ; ex:sensorType ?stype } ORDER BY ?component ?stype",
+    "rows": [
+     {
+      "component": "component_C-202-A",
+      "cname": "Spindle bearing (drive end)",
+      "sensor": "sensor_S-202-PRES",
+      "stype": "pressure"
+     },
+     {
+      "component": "component_C-202-A",
+      "cname": "Spindle bearing (drive end)",
+      "sensor": "sensor_S-202-VIBR",
+      "stype": "vibration"
+     },
+     {
+      "component": "component_C-202-B",
+      "cname": "Spindle motor",
+      "sensor": "sensor_S-202-TEMP",
+      "stype": "temperature"
+     }
+    ],
+    "n": 3,
+    "secs": 0.09
+   },
+   {
+    "layer": "ontology",
+    "tool": "sparql",
+    "label": "Ontology: failures of M-202, their cause, failure mode and maintenance",
+    "sparql": "SELECT ?failure ?component ?mode ?maintenance WHERE { ?failure ex:occursOn id:machine_M-202 ; ex:causedBy ?component ; ex:hasMode ?mode . OPTIONAL { ?failure ex:triggersMaintenance ?maintenance } } ORDER BY ?failure",
+    "rows": [
+     {
+      "failure": "failureevent_F-0007",
+      "component": "component_C-202-A",
+      "mode": "mode_spindle_bearing_wear",
+      "maintenance": "maintenanceevent_W-0063"
+     },
+     {
+      "failure": "failureevent_F-0008",
+      "component": "component_C-202-A",
+      "mode": "mode_spindle_bearing_wear",
+      "maintenance": "maintenanceevent_W-0064"
+     },
+     {
+      "failure": "failureevent_F-0009",
+      "component": "component_C-202-A",
+      "mode": "mode_spindle_bearing_wear",
+      "maintenance": "maintenanceevent_W-0065"
+     },
+     {
+      "failure": "failureevent_F-0010",
+      "component": "component_C-202-A",
+      "mode": "mode_spindle_bearing_wear",
+      "maintenance": "maintenanceevent_W-0066"
+     },
+     {
+      "failure": "failureevent_F-0011",
+      "component": "component_C-202-A",
+      "mode": "mode_spindle_bearing_wear",
+      "maintenance": "maintenanceevent_W-0067"
+     },
+     {
+      "failure": "failureevent_F-0012",
+      "component": "component_C-202-A",
+      "mode": "mode_spindle_bearing_wear",
+      "maintenance": "maintenanceevent_W-0068"
+     }
+    ],
+    "n": 6,
+    "secs": 0.01
+   },
+   {
+    "layer": "ontology",
+    "tool": "sparql",
+    "label": "Ontology: failure modes and the sensors that show them",
+    "sparql": "SELECT ?mode ?label ?first ?later ?not ?hint WHERE { ?mode a ex:FailureMode ; rdfs:label ?label ; ex:hint ?hint ; ex:firstSign ?first . OPTIONAL { ?mode ex:laterSign ?later } OPTIONAL { ?mode ex:notExpected ?not } }",
+    "rows": [
+     {
+      "mode": "mode_spindle_bearing_wear",
+      "label": "Spindle bearing wear",
+      "first": "vibration",
+      "later": "temperature",
+      "not": "pressure",
+      "hint": "Vibration climbs first as the bearing loosens; friction heat follows. Pressure does not change."
+     },
+     {
+      "mode": "mode_spindle_overload_trip",
+      "label": "Spindle overload trip",
+      "first": "temperature",
+      "later": null,
+      "not": null,
+      "hint": "Short stop from a drive overload."
+     },
+     {
+      "mode": "mode_hydraulic_pump_seal_leak",
+      "label": "Hydraulic pump seal leak",
+      "first": "pressure",
+      "later": "temperature",
+      "not": "vibration",
+      "hint": "Pressure sags first."
+     },
+     {
+      "mode": "mode_hydraulic_hose_burst",
+      "label": "Hydraulic hose burst",
+      "first": "pressure",
+      "later": null,
+      "not": "vibration",
+      "hint": "Sudden pressure loss."
+     },
+     {
+      "mode": "mode_valve_plate_fracture",
+      "label": "Compressor valve plate fracture",
+      "first": "temperature",
+      "later": null,
+      "not": null,
+      "hint": "Heat and valve noise before it fails."
+     },
+     {
+      "mode": "mode_valve_plate_fracture",
+      "label": "Compressor valve plate fracture",
+      "first": "vibration",
+      "later": null,
+      "not": null,
+      "hint": "Heat and valve noise before it fails."
+     },
+     {
+      "mode": "mode_impeller_erosion",
+      "label": "Pump impeller erosion",
+      "first": "vibration",
+      "later": "pressure",
+      "not": null,
+      "hint": "Imbalance raises vibration, then pressure falls."
+     }
+    ],
+    "n": 7,
+    "secs": 0.01
+   },
+   {
+    "layer": "ontology",
+    "tool": "sparql",
+    "label": "Ontology: which model version scores M-202?",
+    "sparql": "SELECT DISTINCT ?model ?trained_start ?trained_end WHERE { ?p ex:predictsFor id:machine_M-202 ; ex:scoredBy ?model . ?model ex:trainedOnStart ?trained_start ; ex:trainedOnEnd ?trained_end }",
+    "rows": [
+     {
+      "model": "modelversion_pdm-gbt-2.3",
+      "trained_start": "2026-05-01",
+      "trained_end": "2026-05-31"
+     }
+    ],
+    "n": 1,
+    "secs": 0.01
+   },
+   {
+    "layer": "ossie",
+    "tool": "query_metrics",
+    "label": "M-202 monthly sensor levels",
+    "args": {
+     "metrics": [
+      "avg_vibration_mm_s",
+      "avg_temperature_c",
+      "avg_pressure_bar"
+     ],
+     "dims": [
+      "month"
+     ],
+     "filters": {
+      "machine_id": "M-202"
+     },
+     "window": [
+      "2026-08-01",
+      "2026-11-30"
+     ]
+    },
+    "sql": "WITH q_sensor_daily AS (\nSELECT sensor_daily.month AS month, SUM(CASE WHEN sensor_daily.sensor_type = 'vibration' THEN sensor_daily.sum_value END) / NULLIF(SUM(CASE WHEN sensor_daily.sensor_type = 'vibration' THEN sensor_daily.n_readings END), 0) AS avg_vibration_mm_s, SUM(CASE WHEN sensor_daily.sensor_type = 'temperature' THEN sensor_daily.sum_value END) / NULLIF(SUM(CASE WHEN sensor_daily.sensor_type = 'temperature' THEN sensor_daily.n_readings END), 0) AS avg_temperature_c, SUM(CASE WHEN sensor_daily.sensor_type = 'pressure' THEN sensor_daily.sum_value END) / NULLIF(SUM(CASE WHEN sensor_daily.sensor_type = 'pressure' THEN sensor_daily.n_readings END), 0) AS avg_pressure_bar\nFROM tarnwick.main.v_sensor_daily AS sensor_daily\nWHERE sensor_daily.day >= DATE '2026-08-01' AND sensor_daily.day <= DATE '2026-11-30' AND sensor_daily.machine_id IN ('M-202')\nGROUP BY 1\n)\nSELECT month, q_sensor_daily.avg_vibration_mm_s AS avg_vibration_mm_s, q_sensor_daily.avg_temperature_c AS avg_temperature_c, q_sensor_daily.avg_pressure_bar AS avg_pressure_bar\nFROM q_sensor_daily\nORDER BY month",
+    "rows": [
+     {
+      "month": "2026-08",
+      "avg_vibration_mm_s": 1.3057836021505378,
+      "avg_temperature_c": 48.705413978494626,
+      "avg_pressure_bar": 6.186448924731183
+     },
+     {
+      "month": "2026-09",
+      "avg_vibration_mm_s": 1.5443763888888888,
+      "avg_temperature_c": 48.95258472222222,
+      "avg_pressure_bar": 6.185458333333333
+     },
+     {
+      "month": "2026-10",
+      "avg_vibration_mm_s": 2.5559569892473117,
+      "avg_temperature_c": 50.20713575268817,
+      "avg_pressure_bar": 6.194333333333333
+     },
+     {
+      "month": "2026-11",
+      "avg_vibration_mm_s": 4.180530555555555,
+      "avg_temperature_c": 51.92178611111111,
+      "avg_pressure_bar": 6.188375
+     }
+    ],
+    "n": 4,
+    "secs": 0.01
+   },
+   {
+    "layer": "ossie",
+    "tool": "query_metrics",
+    "label": "M-202 predicted risk by month",
+    "args": {
+     "metrics": [
+      "avg_predicted_failure_prob",
+      "flagged_days"
+     ],
+     "dims": [
+      "month"
+     ],
+     "filters": {
+      "machine_id": "M-202"
+     },
+     "window": [
+      "2026-08-01",
+      "2026-11-30"
+     ]
+    },
+    "sql": "WITH q_prediction_outcomes AS (\nSELECT prediction_outcomes.month AS month, AVG(prediction_outcomes.predicted_failure_prob) AS avg_predicted_failure_prob, SUM(prediction_outcomes.predicted_failure_flag) AS flagged_days\nFROM tarnwick.main.v_prediction_outcomes AS prediction_outcomes\nWHERE prediction_outcomes.day >= DATE '2026-08-01' AND prediction_outcomes.day <= DATE '2026-11-30' AND prediction_outcomes.machine_id IN ('M-202')\nGROUP BY 1\n)\nSELECT month, q_prediction_outcomes.avg_predicted_failure_prob AS avg_predicted_failure_prob, q_prediction_outcomes.flagged_days AS flagged_days\nFROM q_prediction_outcomes\nORDER BY month",
+    "rows": [
+     {
+      "month": "2026-08",
+      "avg_predicted_failure_prob": 0.05991290322580647,
+      "flagged_days": 0
+     },
+     {
+      "month": "2026-09",
+      "avg_predicted_failure_prob": 0.06942666666666666,
+      "flagged_days": 0
+     },
+     {
+      "month": "2026-10",
+      "avg_predicted_failure_prob": 0.0853516129032258,
+      "flagged_days": 0
+     },
+     {
+      "month": "2026-11",
+      "avg_predicted_failure_prob": 0.11217666666666666,
+      "flagged_days": 0
+     }
+    ],
+    "n": 4,
+    "secs": 0.0
+   },
+   {
+    "layer": "ossie",
+    "tool": "query_metrics",
+    "label": "M-202 training range of the model",
+    "args": {
+     "metrics": [
+      "training_mean_vibration_mm_s",
+      "training_max_vibration_mm_s"
+     ],
+     "dims": [
+      "machine_id"
+     ],
+     "filters": {
+      "machine_id": "M-202"
+     },
+     "window": null
+    },
+    "sql": "WITH q_model_baselines AS (\nSELECT model_baselines.machine_id AS machine_id, AVG(CASE WHEN model_baselines.sensor_type = 'vibration' THEN model_baselines.baseline_mean END) AS training_mean_vibration_mm_s, MAX(CASE WHEN model_baselines.sensor_type = 'vibration' THEN model_baselines.baseline_max END) AS training_max_vibration_mm_s\nFROM tarnwick.main.model_baselines AS model_baselines\nWHERE model_baselines.machine_id IN ('M-202')\nGROUP BY 1\n)\nSELECT machine_id, q_model_baselines.training_mean_vibration_mm_s AS training_mean_vibration_mm_s, q_model_baselines.training_max_vibration_mm_s AS training_max_vibration_mm_s\nFROM q_model_baselines\nORDER BY machine_id",
+    "rows": [
+     {
+      "machine_id": "M-202",
+      "training_mean_vibration_mm_s": 1.3135268817204304,
+      "training_max_vibration_mm_s": 1.734
+     }
+    ],
+    "n": 1,
+    "secs": 0.0
+   },
+   {
+    "layer": "ossie",
+    "tool": "query_metrics",
+    "label": "M-202 stops and downtime since Sep 1",
+    "args": {
+     "metrics": [
+      "failure_event_count",
+      "downtime_minutes",
+      "missed_failures"
+     ],
+     "dims": [],
+     "filters": {
+      "machine_id": "M-202"
+     },
+     "window": [
+      "2026-09-01",
+      "2026-11-30"
+     ]
+    },
+    "sql": "WITH q_failure_events AS (\nSELECT COUNT(*) AS failure_event_count, SUM(failure_events.downtime_min) AS downtime_minutes, SUM(CASE WHEN failure_events.was_flagged = 0 THEN 1 ELSE 0 END) AS missed_failures\nFROM tarnwick.main.v_failure_events AS failure_events\nWHERE failure_events.day >= DATE '2026-09-01' AND failure_events.day <= DATE '2026-11-30' AND failure_events.machine_id IN ('M-202')\n)\nSELECT q_failure_events.failure_event_count AS failure_event_count, q_failure_events.downtime_minutes AS downtime_minutes, q_failure_events.missed_failures AS missed_failures\nFROM q_failure_events",
+    "rows": [
+     {
+      "failure_event_count": 6,
+      "downtime_minutes": 203,
+      "missed_failures": 6
+     }
+    ],
+    "n": 1,
+    "secs": 0.0
+   },
+   {
+    "layer": "okf",
+    "tool": "read_concept",
+    "label": "Playbook",
+    "concept": "playbooks/rca-rising-vibration",
+    "title": "Investigate rising vibration",
+    "trust": "human-reviewed",
+    "stale": false,
+    "text": "Root-cause steps and the inspection list for a machine whose vibration is rising, using the ontology to find the component and the failure mode."
+   },
+   {
+    "layer": "okf",
+    "tool": "read_concept",
+    "label": "Cost of a lost minute",
+    "concept": "business/tarnwick-context",
+    "title": "How Tarnwick makes money and what a stopped machine costs",
+    "trust": "human-reviewed",
+    "stale": false,
+    "text": "Tarnwick Precision Works machines hydraulic valve bodies and drive-shaft blanks for agricultural equipment makers. Three lines, eight monitored machines, and a cost per lost minute for each line."
+   },
+   {
+    "layer": "okf",
+    "tool": "read_concept",
+    "label": "Asset context",
+    "concept": "machines/m-202-cnc-lathe-2",
+    "title": "M-202 CNC Lathe 2",
+    "trust": "human-reviewed",
+    "stale": false,
+    "text": "CNC lathe on the machining line L2. Only one other lathe (M-203) can take its drive-shaft work, and M-203 has little spare capacity."
+   },
+   {
+    "layer": "llm",
+    "tool": "root_cause",
+    "label": "Local model: most likely failure mode",
+    "secs": 15.7,
+    "text": "{\"root_cause\": \"spindle_bearing_wear\", \"confidence\": \"high\", \"reasons\": [\"Vibration levels are significantly higher than training data (4.94 vs 1.31), indicating wear.\", \"Temperature is rising after vibration, aligning with the progression of bearing wear.\", \"Peers show no drift, ruling out load or schedule issues as the cause.\"]}",
+    "check": "ontology x evidence ranking puts spindle_bearing_wear first; model chose spindle_bearing_wear -> agree"
+   }
+  ],
+  "target": "M-202",
+  "components": [
+   {
+    "component": "component_C-202-A",
+    "cname": "Spindle bearing (drive end)",
+    "sensor": "sensor_S-202-PRES",
+    "stype": "pressure"
+   },
+   {
+    "component": "component_C-202-A",
+    "cname": "Spindle bearing (drive end)",
+    "sensor": "sensor_S-202-VIBR",
+    "stype": "vibration"
+   },
+   {
+    "component": "component_C-202-B",
+    "cname": "Spindle motor",
+    "sensor": "sensor_S-202-TEMP",
+    "stype": "temperature"
+   }
+  ],
+  "failures": [
+   {
+    "failure": "failureevent_F-0007",
+    "component": "component_C-202-A",
+    "mode": "mode_spindle_bearing_wear",
+    "maintenance": "maintenanceevent_W-0063"
+   },
+   {
+    "failure": "failureevent_F-0008",
+    "component": "component_C-202-A",
+    "mode": "mode_spindle_bearing_wear",
+    "maintenance": "maintenanceevent_W-0064"
+   },
+   {
+    "failure": "failureevent_F-0009",
+    "component": "component_C-202-A",
+    "mode": "mode_spindle_bearing_wear",
+    "maintenance": "maintenanceevent_W-0065"
+   },
+   {
+    "failure": "failureevent_F-0010",
+    "component": "component_C-202-A",
+    "mode": "mode_spindle_bearing_wear",
+    "maintenance": "maintenanceevent_W-0066"
+   },
+   {
+    "failure": "failureevent_F-0011",
+    "component": "component_C-202-A",
+    "mode": "mode_spindle_bearing_wear",
+    "maintenance": "maintenanceevent_W-0067"
+   },
+   {
+    "failure": "failureevent_F-0012",
+    "component": "component_C-202-A",
+    "mode": "mode_spindle_bearing_wear",
+    "maintenance": "maintenanceevent_W-0068"
+   }
+  ],
+  "candidates": [
+   {
+    "mode": "spindle_bearing_wear",
+    "label": "Spindle bearing wear",
+    "first": [
+     "vibration"
+    ],
+    "later": [
+     "temperature"
+    ],
+    "not_expected": [
+     "pressure"
+    ],
+    "hint": "Vibration climbs first as the bearing loosens; friction heat follows. Pressure does not change.",
+    "recorded_events": 6,
+    "score": 6
+   },
+   {
+    "mode": "valve_plate_fracture",
+    "label": "Compressor valve plate fracture",
+    "first": [
+     "temperature",
+     "vibration"
+    ],
+    "later": [],
+    "not_expected": [],
+    "hint": "Heat and valve noise before it fails.",
+    "recorded_events": 0,
+    "score": 4
+   },
+   {
+    "mode": "spindle_overload_trip",
+    "label": "Spindle overload trip",
+    "first": [
+     "temperature"
+    ],
+    "later": [],
+    "not_expected": [],
+    "hint": "Short stop from a drive overload.",
+    "recorded_events": 0,
+    "score": 2
+   },
+   {
+    "mode": "impeller_erosion",
+    "label": "Pump impeller erosion",
+    "first": [
+     "vibration"
+    ],
+    "later": [
+     "pressure"
+    ],
+    "not_expected": [],
+    "hint": "Imbalance raises vibration, then pressure falls.",
+    "recorded_events": 0,
+    "score": 2
+   }
+  ],
+  "monthly_levels": [
+   {
+    "month": "2026-08",
+    "avg_vibration_mm_s": 1.3057836021505378,
+    "avg_temperature_c": 48.705413978494626,
+    "avg_pressure_bar": 6.186448924731183
+   },
+   {
+    "month": "2026-09",
+    "avg_vibration_mm_s": 1.5443763888888888,
+    "avg_temperature_c": 48.95258472222222,
+    "avg_pressure_bar": 6.185458333333333
+   },
+   {
+    "month": "2026-10",
+    "avg_vibration_mm_s": 2.5559569892473117,
+    "avg_temperature_c": 50.20713575268817,
+    "avg_pressure_bar": 6.194333333333333
+   },
+   {
+    "month": "2026-11",
+    "avg_vibration_mm_s": 4.180530555555555,
+    "avg_temperature_c": 51.92178611111111,
+    "avg_pressure_bar": 6.188375
+   }
+  ],
+  "monthly_risk": [
+   {
+    "month": "2026-08",
+    "avg_predicted_failure_prob": 0.05991290322580647,
+    "flagged_days": 0
+   },
+   {
+    "month": "2026-09",
+    "avg_predicted_failure_prob": 0.06942666666666666,
+    "flagged_days": 0
+   },
+   {
+    "month": "2026-10",
+    "avg_predicted_failure_prob": 0.0853516129032258,
+    "flagged_days": 0
+   },
+   {
+    "month": "2026-11",
+    "avg_predicted_failure_prob": 0.11217666666666666,
+    "flagged_days": 0
+   }
+  ],
+  "training": {
+   "machine_id": "M-202",
+   "training_mean_vibration_mm_s": 1.3135268817204304,
+   "training_max_vibration_mm_s": 1.734
+  },
+  "peers": [
+   {
+    "machine_id": "M-201",
+    "vib_psi": 0.0715199932262224,
+    "temp_psi": 0.12138821307769465,
+    "pres_psi": 0.05806214741733868,
+    "vib_shift_pct": 0.484273359423664,
+    "avg_vib": 1.171279761904762,
+    "max_vib": 1.45,
+    "significant": [],
+    "zone": "normal",
+    "verdict": "ok"
+   },
+   {
+    "machine_id": "M-203",
+    "vib_psi": 0.031908694292282255,
+    "temp_psi": 0.17743550152834492,
+    "pres_psi": 0.07493871248709331,
+    "vib_shift_pct": -0.5030804491645803,
+    "avg_vib": 1.2589285714285716,
+    "max_vib": 1.582,
+    "significant": [],
+    "zone": "normal",
+    "verdict": "ok"
+   }
+  ],
+  "root_cause": "spindle_bearing_wear",
+  "confidence": "high",
+  "reasons": [
+   "Vibration levels are significantly higher than training data (4.94 vs 1.31), indicating wear.",
+   "Temperature is rising after vibration, aligning with the progression of bearing wear.",
+   "Peers show no drift, ruling out load or schedule issues as the cause."
+  ],
+  "model_blind": true,
+  "model": [
+   {
+    "model": "modelversion_pdm-gbt-2.3",
+    "trained_start": "2026-05-01",
+    "trained_end": "2026-05-31"
+   }
+  ],
+  "stops": {
+   "failure_event_count": 6,
+   "downtime_minutes": 203,
+   "missed_failures": 6
+  },
+  "finding": "Root cause: spindle bearing wear. Model-blind: yes (predicted risk 0.12 over the last 7 days, drift significant)."
+ },
+ {
+  "step": "alert",
+  "title": "Maintenance alert",
+  "t": 42.8,
+  "calls": [
+   {
+    "layer": "okf",
+    "tool": "read_concept",
+    "label": "Investigation playbook",
+    "concept": "playbooks/rca-rising-vibration",
+    "title": "Investigate rising vibration",
+    "trust": "human-reviewed",
+    "stale": false,
+    "text": "Root-cause steps and the inspection list for a machine whose vibration is rising, using the ontology to find the component and the failure mode."
+   },
+   {
+    "layer": "okf",
+    "tool": "read_concept",
+    "label": "Retraining playbook",
+    "concept": "playbooks/model-retraining",
+    "title": "Retrain a drifted failure model",
+    "trust": "human-reviewed",
+    "stale": false,
+    "text": "How to retrain the failure model after a sensor drift - which feature drifted, which window to use, which labels to add, and the gates before promotion."
+   },
+   {
+    "layer": "okf",
+    "tool": "read_concept",
+    "label": "Alert priorities",
+    "concept": "policies/pol-alt-04",
+    "title": "POL-ALT-04 Alert priority and response time",
+    "trust": "human-reviewed",
+    "stale": false,
+    "text": "P1 inspect within 24 hours (vibration critical). P2 inspect within 5 working days (vibration warning). P3 add to the next planned maintenance and watch daily (significant drift below the warning level). A model-blind machine moves up one level."
+   },
+   {
+    "layer": "okf",
+    "tool": "read_concept",
+    "label": "Retraining rule",
+    "concept": "policies/pol-rtr-06",
+    "title": "POL-RTR-06 Retraining rule",
+    "trust": "human-reviewed",
+    "stale": false,
+    "text": "Retrain when a drift score is significant for 14 days and recall over 30 days is under 0.70. Use the last 120 days including the drift period, hold out the last 14 days, run in shadow for 14 days, promote only if recall is at least 0.80 and accuracy at least 0.95."
+   }
+  ],
+  "alert": {
+   "id": "ALR-20261130-M202",
+   "priority": "P1",
+   "machine": "M-202",
+   "machine_name": "CNC Lathe 2",
+   "line": "CNC Machining Line",
+   "component": "Spindle bearing (drive end)",
+   "component_id": "C-202-A",
+   "sensor": "S-202-VIBR",
+   "threshold": "POL-VIB-01 critical 4.5 mm/s RMS",
+   "current": 4.94,
+   "warning_crossed": "2026-10-21",
+   "critical_crossed": "2026-11-23",
+   "respond_within": "24 hours",
+   "why_priority": "vibration is above the critical level and the model is blind to it",
+   "inspection": [
+    "Measure bearing temperature with a handheld probe",
+    "Measure spindle runout",
+    "Check lubrication condition and quantity",
+    "Check mounting bolt torque",
+    "Take a vibration spectrum and look for bearing defect frequencies",
+    "Plan the drive-end bearing swap (about 90 minutes planned versus about 480 unplanned)"
+   ],
+   "stops": 6,
+   "downtime_min": 203,
+   "downtime_cost": 17255,
+   "avoided_cost": 33150,
+   "cost_per_min": 85
+  }
+ },
+ {
+  "step": "retrain",
+  "title": "Model retraining recommendation",
+  "t": 42.9,
+  "calls": [
+   {
+    "layer": "ossie",
+    "tool": "query_metrics",
+    "label": "M-202 failure-window days to re-label (retraining window)",
+    "args": {
+     "metrics": [
+      "failure_window_days",
+      "failure_event_count"
+     ],
+     "dims": [],
+     "filters": {
+      "machine_id": "M-202"
+     },
+     "window": [
+      "2026-08-03",
+      "2026-11-30"
+     ]
+    },
+    "sql": "WITH q_prediction_outcomes AS (\nSELECT SUM(prediction_outcomes.actual_failure) AS failure_window_days\nFROM tarnwick.main.v_prediction_outcomes AS prediction_outcomes\nWHERE prediction_outcomes.day >= DATE '2026-08-03' AND prediction_outcomes.day <= DATE '2026-11-30' AND prediction_outcomes.machine_id IN ('M-202')\n),\nq_failure_events AS (\nSELECT COUNT(*) AS failure_event_count\nFROM tarnwick.main.v_failure_events AS failure_events\nWHERE failure_events.day >= DATE '2026-08-03' AND failure_events.day <= DATE '2026-11-30' AND failure_events.machine_id IN ('M-202')\n)\nSELECT q_prediction_outcomes.failure_window_days AS failure_window_days, q_failure_events.failure_event_count AS failure_event_count\nFROM q_prediction_outcomes CROSS JOIN q_failure_events",
+    "rows": [
+     {
+      "failure_window_days": 40,
+      "failure_event_count": 6
+     }
+    ],
+    "n": 1,
+    "secs": 0.01
+   },
+   {
+    "layer": "ossie",
+    "tool": "query_metrics",
+    "label": "M-202 prediction days with a known outcome in the window",
+    "args": {
+     "metrics": [
+      "failure_window_days"
+     ],
+     "dims": [],
+     "filters": {
+      "machine_id": "M-202"
+     },
+     "window": [
+      "2026-08-03",
+      "2026-11-23"
+     ]
+    },
+    "sql": "WITH q_prediction_outcomes AS (\nSELECT SUM(prediction_outcomes.actual_failure) AS failure_window_days\nFROM tarnwick.main.v_prediction_outcomes AS prediction_outcomes\nWHERE prediction_outcomes.day >= DATE '2026-08-03' AND prediction_outcomes.day <= DATE '2026-11-23' AND prediction_outcomes.machine_id IN ('M-202')\n)\nSELECT q_prediction_outcomes.failure_window_days AS failure_window_days\nFROM q_prediction_outcomes",
+    "rows": [
+     {
+      "failure_window_days": 40
+     }
+    ],
+    "n": 1,
+    "secs": 0.0
+   },
+   {
+    "layer": "ossie",
+    "tool": "query_metrics",
+    "label": "M-202 failure events in the window",
+    "args": {
+     "metrics": [
+      "failure_event_count"
+     ],
+     "dims": [],
+     "filters": {
+      "machine_id": "M-202"
+     },
+     "window": [
+      "2026-08-03",
+      "2026-11-30"
+     ]
+    },
+    "sql": "WITH q_failure_events AS (\nSELECT COUNT(*) AS failure_event_count\nFROM tarnwick.main.v_failure_events AS failure_events\nWHERE failure_events.day >= DATE '2026-08-03' AND failure_events.day <= DATE '2026-11-30' AND failure_events.machine_id IN ('M-202')\n)\nSELECT q_failure_events.failure_event_count AS failure_event_count\nFROM q_failure_events",
+    "rows": [
+     {
+      "failure_event_count": 6
+     }
+    ],
+    "n": 1,
+    "secs": 0.0
+   }
+  ],
+  "retrain": {
+   "model": "pdm-gbt-2.3 (trained May 1 to May 31, never retrained)",
+   "trigger": true,
+   "trigger_text": "vibration drift significant for 77 days (rule: 14) and recall 0.00 over 30 days (floor 0.7)",
+   "feature": "vibration (mm/s RMS) on M-202",
+   "psi": 8.28,
+   "mean_now": 4.94,
+   "mean_train": 1.31,
+   "shift_pct": 242.0,
+   "train_max": 1.73,
+   "window": "2026-08-03 to 2026-11-30 (120 days)",
+   "holdout": "2026-11-17 to 2026-11-30 (14 days, time-ordered)",
+   "relabel_events": 6,
+   "relabel_days": 40,
+   "features": "add vibration relative to the machine's own 30-day baseline and its 7-day slope (trees cannot extrapolate beyond the training range)",
+   "shadow": "14 days next to the live model",
+   "gates": "promote only if recall >= 0.8 and accuracy >= 0.95 on the hold-out"
+  }
+ },
+ {
+  "step": "summary",
+  "title": "Summary",
+  "t": 59.6,
+  "calls": [
+   {
+    "layer": "llm",
+    "tool": "summary",
+    "label": "Local model: note for the maintenance manager",
+    "secs": 16.7,
+    "text": "The M-202 CNC Lathe 2 has vibration at 4.94 mm/s, above the critical 4.50 mm/s. The failure model predicted risk 0.12 over 7 days and 0.00 recall over 30 days, so no flag was raised. Inspect within 24 hours. Alert is P1. Plan a bearing swap to avoid 33,150 dollars in losses. The machine stopped 6 times, losing 203 minutes costing 17,255 dollars.",
+    "check": "every number checked against the layer outputs: failed on [30.0], using the template"
+   }
+  ],
+  "text": "M-202 CNC Lathe 2 vibrates at 4.94 mm/s, above the critical level of 4.50 mm/s, and its drift score is 8.28. The failure model has seen nothing like this (training maximum 1.73 mm/s), so its predicted risk over the last 7 days is only 0.12 and recall over 30 days is 0.00. Inspect the drive-end spindle bearing within 24 hours: the 6 stops so far cost 203 minutes (about 17,255 dollars), and a planned swap avoids about 33,150 dollars.",
+  "from_model": false
+ },
+ {
+  "step": "done",
+  "t": 59.6
+ }
+]

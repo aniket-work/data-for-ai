@@ -264,6 +264,10 @@ Click a thumbnail to watch on YouTube. Durations are approximate.
     <td><a href="https://youtu.be/d7jVE5uMDnI"><img src="assets/readme/thumbnails/44-grid-reliability-datus-agent.jpg" alt="Video 44 thumbnail" width="100%"></a></td>
     <td><b>44 · Get the Outage Number Right: Datus Agent Hands-On with Context, Metrics and a Local LLM</b><br><sub>Track B · Datus Agent · Semantic metrics · DuckDB · FastAPI · Local LLM · 11:22</sub><br><br>What was our SAIDI this year? For the fictional utility Ferncastle Electric, the regulator's outage number depends on rules that are not in any schema: sustained outages only, no planned work, no major event days, divided by every customer served. We give those rules to Datus Agent as context: a semantic model with governed SAIDI and SAIFI metrics, a rules file and two subagents, run with a local Qwen3 8B model. Real Datus runs compare a plain text to SQL baseline (confidently wrong: 4,733,757.1 "minutes") with the governed metrics and the October attribution by region and cause; a companion UI with Datus semantic tools and every figure is checked by an independent verify.py. Includes a verified story (the August 2003 blackout). ▶️ <a href="https://youtu.be/d7jVE5uMDnI">Watch on YouTube</a><br><br>📁 <a href="44-grid-reliability-datus-agent/">44-grid-reliability-datus-agent</a> · 📐 <a href="44-grid-reliability-datus-agent/architecture.png">Architecture diagram</a></td>
   </tr>
+  <tr>
+    <td><img src="assets/readme/thumbnails/45-predictive-maintenance-drift-monitoring.jpg" alt="Video 45 thumbnail" width="100%"></td>
+    <td><b>45 · Catch Silent Model Drift: Predictive Maintenance with Auto Ontology, Apache OSSIE and OKF</b><br><sub>Track B · NVIDIA Auto Ontology shape · Apache OSSIE · OKF · DuckDB · FastAPI · Local LLM · 10:04</sub><br><br>A machine's vibration climbs for months while the failure model stays blind. For the fictional factory Tarnwick Precision Works, a five-step monitoring agent on a local Qwen3 8B model combines a domain ontology (RDF, SPARQL), an Apache OSSIE semantic model with governed accuracy, recall and drift metrics, and an OKF bundle with thresholds, rules and playbooks. It catches the silent drift on M-202, finds the spindle bearing wear, raises a P1 alert and writes a retraining plan; verify.py recomputes 96 numbers. Includes a verified story (Sayano-Shushenskaya, 2009). Video: coming soon<br><br>📁 <a href="45-predictive-maintenance-drift-monitoring/">45-predictive-maintenance-drift-monitoring</a> · 📐 <a href="45-predictive-maintenance-drift-monitoring/architecture.png">Architecture diagram</a></td>
+  </tr>
 </table>
 
 <details>
@@ -314,6 +318,7 @@ Click a thumbnail to watch on YouTube. Durations are approximate.
 | 42 | Customer profitability at a fictional bank: an AI agent that combines an Apache OSSIE semantic model, an Apache OSSIE ontology and an OKF bundle of definitions and reporting policies, with governed answers | [folder](42-bank-customer-profitability/) | [YouTube](https://youtu.be/xlpqzOpjUJo) |
 | 43 | Payment reconciliation with DataSQRL: a streaming SQRL pipeline, generated MCP tools and a local AI agent that finds, explains and prices every settlement break | [folder](43-payment-reconciliation-agent/) | [YouTube](https://youtu.be/a9h0246IjXY) |
 | 44 | Grid reliability with Datus Agent: governed SAIDI and SAIFI metrics, business rules and a local LLM that get the outage number right | [folder](44-grid-reliability-datus-agent/) | [YouTube](https://youtu.be/d7jVE5uMDnI) |
+| 45 | Predictive maintenance drift monitoring: ontology, Apache OSSIE metrics, OKF rules and a local agent that catches silent model drift | [folder](45-predictive-maintenance-drift-monitoring/) | Coming soon |
 </details>
 
 ## 🚀 Getting Started

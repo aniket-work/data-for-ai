@@ -1,0 +1,1081 @@
+[
+ {
+  "@id": "https://tarnwick.example/ontology#partOfLine",
+  "@type": [
+   "http://www.w3.org/2002/07/owl#ObjectProperty"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@value": "partOfLine"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#domain": [
+   {
+    "@id": "https://tarnwick.example/ontology#Machine"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#range": [
+   {
+    "@id": "https://tarnwick.example/ontology#ProductionLine"
+   }
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/ontology",
+  "@type": [
+   "http://www.w3.org/2002/07/owl#Ontology"
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/ontology#scoredBy",
+  "@type": [
+   "http://www.w3.org/2002/07/owl#ObjectProperty"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@value": "scoredBy"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#domain": [
+   {
+    "@id": "https://tarnwick.example/ontology#Prediction"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#range": [
+   {
+    "@id": "https://tarnwick.example/ontology#ModelVersion"
+   }
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/ontology#metric_avg_vibration_mm_s",
+  "@type": [
+   "https://tarnwick.example/ontology#OssieMetric"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@value": "avg_vibration_mm_s"
+   }
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/ontology#metric_temp_drift_score",
+  "@type": [
+   "https://tarnwick.example/ontology#OssieMetric"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@value": "temp_drift_score"
+   }
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/ontology#VibrationSensor",
+  "@type": [
+   "http://www.w3.org/2002/07/owl#Class"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@value": "Measures vibration velocity in mm/s RMS. Rising vibration is the main sign of bearing wear, imbalance and loosening."
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@value": "VibrationSensor"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+   {
+    "@id": "https://tarnwick.example/ontology#Sensor"
+   }
+  ],
+  "https://tarnwick.example/ontology#certificationStatus": [
+   {
+    "@value": "certified"
+   }
+  ],
+  "https://tarnwick.example/ontology#hasMetric": [
+   {
+    "@id": "https://tarnwick.example/ontology#metric_avg_vibration_mm_s"
+   },
+   {
+    "@id": "https://tarnwick.example/ontology#metric_vibration_drift_score"
+   }
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/ontology#Factory",
+  "@type": [
+   "http://www.w3.org/2002/07/owl#Class"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@value": "A manufacturing site that owns production lines."
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@value": "Factory"
+   }
+  ],
+  "https://tarnwick.example/ontology#certificationStatus": [
+   {
+    "@value": "certified"
+   }
+  ],
+  "https://tarnwick.example/ontology#synonym": [
+   {
+    "@value": "site"
+   },
+   {
+    "@value": "plant"
+   }
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/ontology#mountedOn",
+  "@type": [
+   "http://www.w3.org/2002/07/owl#ObjectProperty"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@value": "A component is mounted on a machine."
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#domain": [
+   {
+    "@id": "https://tarnwick.example/ontology#Component"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#range": [
+   {
+    "@id": "https://tarnwick.example/ontology#Machine"
+   }
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/ontology#metric_failure_rate",
+  "@type": [
+   "https://tarnwick.example/ontology#OssieMetric"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@value": "failure_rate"
+   }
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/ontology#causedBy",
+  "@type": [
+   "http://www.w3.org/2002/07/owl#ObjectProperty"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@value": "The component whose failure stopped the machine."
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#domain": [
+   {
+    "@id": "https://tarnwick.example/ontology#FailureEvent"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#range": [
+   {
+    "@id": "https://tarnwick.example/ontology#Component"
+   }
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/ontology#inFactory",
+  "@type": [
+   "http://www.w3.org/2002/07/owl#ObjectProperty"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@value": "inFactory"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#domain": [
+   {
+    "@id": "https://tarnwick.example/ontology#ProductionLine"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#range": [
+   {
+    "@id": "https://tarnwick.example/ontology#Factory"
+   }
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/ontology#metric_false_negative_rate",
+  "@type": [
+   "https://tarnwick.example/ontology#OssieMetric"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@value": "false_negative_rate"
+   }
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/ontology#SensorReading",
+  "@type": [
+   "http://www.w3.org/2002/07/owl#Class"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@value": "One hourly value of one sensor. Too large to load into the graph, so it stays in DuckDB and is read through the OSSIE semantic model."
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@value": "SensorReading"
+   }
+  ],
+  "https://tarnwick.example/ontology#certificationStatus": [
+   {
+    "@value": "certified"
+   }
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/ontology#synonym",
+  "@type": [
+   "http://www.w3.org/2002/07/owl#DatatypeProperty"
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/ontology#TemperatureSensor",
+  "@type": [
+   "http://www.w3.org/2002/07/owl#Class"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@value": "Measures temperature in degC. Ambient temperature moves it too."
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@value": "TemperatureSensor"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+   {
+    "@id": "https://tarnwick.example/ontology#Sensor"
+   }
+  ],
+  "https://tarnwick.example/ontology#certificationStatus": [
+   {
+    "@value": "certified"
+   }
+  ],
+  "https://tarnwick.example/ontology#hasMetric": [
+   {
+    "@id": "https://tarnwick.example/ontology#metric_avg_temperature_c"
+   },
+   {
+    "@id": "https://tarnwick.example/ontology#metric_temp_drift_score"
+   }
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/ontology#predictsFor",
+  "@type": [
+   "http://www.w3.org/2002/07/owl#ObjectProperty"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@value": "A prediction scores one machine."
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#domain": [
+   {
+    "@id": "https://tarnwick.example/ontology#Prediction"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#range": [
+   {
+    "@id": "https://tarnwick.example/ontology#Machine"
+   }
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/id/mode_impeller_erosion",
+  "@type": [
+   "https://tarnwick.example/ontology#FailureMode"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@value": "Pump impeller erosion"
+   }
+  ],
+  "https://tarnwick.example/ontology#componentRole": [
+   {
+    "@value": "impeller"
+   }
+  ],
+  "https://tarnwick.example/ontology#firstSign": [
+   {
+    "@value": "vibration"
+   }
+  ],
+  "https://tarnwick.example/ontology#hint": [
+   {
+    "@value": "Imbalance raises vibration, then pressure falls."
+   }
+  ],
+  "https://tarnwick.example/ontology#indicatedBy": [
+   {
+    "@id": "https://tarnwick.example/ontology#PressureSensor"
+   },
+   {
+    "@id": "https://tarnwick.example/ontology#VibrationSensor"
+   }
+  ],
+  "https://tarnwick.example/ontology#laterSign": [
+   {
+    "@value": "pressure"
+   }
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/ontology#firstSign",
+  "@type": [
+   "http://www.w3.org/2002/07/owl#DatatypeProperty"
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/ontology#triggersMaintenance",
+  "@type": [
+   "http://www.w3.org/2002/07/owl#ObjectProperty"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@value": "Corrective work opened because of a failure."
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#domain": [
+   {
+    "@id": "https://tarnwick.example/ontology#FailureEvent"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#range": [
+   {
+    "@id": "https://tarnwick.example/ontology#MaintenanceEvent"
+   }
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/ontology#metric_recall",
+  "@type": [
+   "https://tarnwick.example/ontology#OssieMetric"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@value": "recall"
+   }
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/ontology#ProductionLine",
+  "@type": [
+   "http://www.w3.org/2002/07/owl#Class"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@value": "A group of machines that make one stage of the product."
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@value": "ProductionLine"
+   }
+  ],
+  "https://tarnwick.example/ontology#certificationStatus": [
+   {
+    "@value": "certified"
+   }
+  ],
+  "https://tarnwick.example/ontology#synonym": [
+   {
+    "@value": "line"
+   }
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/ontology#laterSign",
+  "@type": [
+   "http://www.w3.org/2002/07/owl#DatatypeProperty"
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/ontology#PressureSensor",
+  "@type": [
+   "http://www.w3.org/2002/07/owl#Class"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@value": "Measures line or circuit pressure in bar."
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@value": "PressureSensor"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+   {
+    "@id": "https://tarnwick.example/ontology#Sensor"
+   }
+  ],
+  "https://tarnwick.example/ontology#certificationStatus": [
+   {
+    "@value": "certified"
+   }
+  ],
+  "https://tarnwick.example/ontology#hasMetric": [
+   {
+    "@id": "https://tarnwick.example/ontology#metric_pressure_drift_score"
+   },
+   {
+    "@id": "https://tarnwick.example/ontology#metric_avg_pressure_bar"
+   }
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/ontology#metric_prediction_accuracy",
+  "@type": [
+   "https://tarnwick.example/ontology#OssieMetric"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@value": "prediction_accuracy"
+   }
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/ontology#FailureMode",
+  "@type": [
+   "http://www.w3.org/2002/07/owl#Class"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@value": "A known way a component fails, and which sensors show it first. Domain knowledge, not a table."
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@value": "FailureMode"
+   }
+  ],
+  "https://tarnwick.example/ontology#certificationStatus": [
+   {
+    "@value": "certified"
+   }
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/ontology#MaintenanceEvent",
+  "@type": [
+   "http://www.w3.org/2002/07/owl#Class"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@value": "Work done on a machine or component: preventive, inspection or corrective."
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@value": "MaintenanceEvent"
+   }
+  ],
+  "https://tarnwick.example/ontology#certificationStatus": [
+   {
+    "@value": "certified"
+   }
+  ],
+  "https://tarnwick.example/ontology#synonym": [
+   {
+    "@value": "work order"
+   }
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/id/mode_spindle_bearing_wear",
+  "@type": [
+   "https://tarnwick.example/ontology#FailureMode"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@value": "Spindle bearing wear"
+   }
+  ],
+  "https://tarnwick.example/ontology#componentRole": [
+   {
+    "@value": "bearing"
+   }
+  ],
+  "https://tarnwick.example/ontology#firstSign": [
+   {
+    "@value": "vibration"
+   }
+  ],
+  "https://tarnwick.example/ontology#hint": [
+   {
+    "@value": "Vibration climbs first as the bearing loosens; friction heat follows. Pressure does not change."
+   }
+  ],
+  "https://tarnwick.example/ontology#indicatedBy": [
+   {
+    "@id": "https://tarnwick.example/ontology#VibrationSensor"
+   },
+   {
+    "@id": "https://tarnwick.example/ontology#TemperatureSensor"
+   }
+  ],
+  "https://tarnwick.example/ontology#laterSign": [
+   {
+    "@value": "temperature"
+   }
+  ],
+  "https://tarnwick.example/ontology#notExpected": [
+   {
+    "@value": "pressure"
+   }
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/id/mode_spindle_overload_trip",
+  "@type": [
+   "https://tarnwick.example/ontology#FailureMode"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@value": "Spindle overload trip"
+   }
+  ],
+  "https://tarnwick.example/ontology#componentRole": [
+   {
+    "@value": "drive"
+   }
+  ],
+  "https://tarnwick.example/ontology#firstSign": [
+   {
+    "@value": "temperature"
+   }
+  ],
+  "https://tarnwick.example/ontology#hint": [
+   {
+    "@value": "Short stop from a drive overload."
+   }
+  ],
+  "https://tarnwick.example/ontology#indicatedBy": [
+   {
+    "@id": "https://tarnwick.example/ontology#TemperatureSensor"
+   }
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/ontology#Component",
+  "@type": [
+   "http://www.w3.org/2002/07/owl#Class"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@value": "A wear or drive part of a machine, such as a spindle bearing or motor. Failures are caused by components."
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@value": "Component"
+   }
+  ],
+  "https://tarnwick.example/ontology#certificationStatus": [
+   {
+    "@value": "certified"
+   }
+  ],
+  "https://tarnwick.example/ontology#synonym": [
+   {
+    "@value": "part"
+   }
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/ontology#monitors",
+  "@type": [
+   "http://www.w3.org/2002/07/owl#ObjectProperty"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@value": "A sensor monitors one component."
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#domain": [
+   {
+    "@id": "https://tarnwick.example/ontology#Sensor"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#range": [
+   {
+    "@id": "https://tarnwick.example/ontology#Component"
+   }
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/ontology#metric_avg_predicted_failure_prob",
+  "@type": [
+   "https://tarnwick.example/ontology#OssieMetric"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@value": "avg_predicted_failure_prob"
+   }
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/ontology#metric_avg_temperature_c",
+  "@type": [
+   "https://tarnwick.example/ontology#OssieMetric"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@value": "avg_temperature_c"
+   }
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/ontology#FailureEvent",
+  "@type": [
+   "http://www.w3.org/2002/07/owl#Class"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@value": "An actual stop: a breakdown (long unplanned stop) or a micro-stop (short stop that the machine recovers from)."
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@value": "FailureEvent"
+   }
+  ],
+  "https://tarnwick.example/ontology#certificationStatus": [
+   {
+    "@value": "certified"
+   }
+  ],
+  "https://tarnwick.example/ontology#hasMetric": [
+   {
+    "@id": "https://tarnwick.example/ontology#metric_missed_failures"
+   },
+   {
+    "@id": "https://tarnwick.example/ontology#metric_failure_rate"
+   },
+   {
+    "@id": "https://tarnwick.example/ontology#metric_failure_event_count"
+   }
+  ],
+  "https://tarnwick.example/ontology#synonym": [
+   {
+    "@value": "outage"
+   },
+   {
+    "@value": "breakdown"
+   },
+   {
+    "@value": "micro-stop"
+   }
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/ontology#notExpected",
+  "@type": [
+   "http://www.w3.org/2002/07/owl#DatatypeProperty"
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/ontology#metric_avg_pressure_bar",
+  "@type": [
+   "https://tarnwick.example/ontology#OssieMetric"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@value": "avg_pressure_bar"
+   }
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/ontology#certificationStatus",
+  "@type": [
+   "http://www.w3.org/2002/07/owl#DatatypeProperty"
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/ontology#performedOn",
+  "@type": [
+   "http://www.w3.org/2002/07/owl#ObjectProperty"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@value": "performedOn"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#domain": [
+   {
+    "@id": "https://tarnwick.example/ontology#MaintenanceEvent"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#range": [
+   {
+    "@id": "https://tarnwick.example/ontology#Component"
+   }
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/ontology#metric_missed_failures",
+  "@type": [
+   "https://tarnwick.example/ontology#OssieMetric"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@value": "missed_failures"
+   }
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/ontology#indicatedBy",
+  "@type": [
+   "http://www.w3.org/2002/07/owl#ObjectProperty"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@value": "Which kind of sensor shows this failure mode first."
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#domain": [
+   {
+    "@id": "https://tarnwick.example/ontology#FailureMode"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#range": [
+   {
+    "@id": "https://tarnwick.example/ontology#Sensor"
+   }
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/ontology#metric_failure_event_count",
+  "@type": [
+   "https://tarnwick.example/ontology#OssieMetric"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@value": "failure_event_count"
+   }
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/ontology#Sensor",
+  "@type": [
+   "http://www.w3.org/2002/07/owl#Class"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@value": "A device that measures one physical quantity on one component. Subclasses: VibrationSensor (mm/s RMS), TemperatureSensor (degC), PressureSensor (bar)."
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@value": "Sensor"
+   }
+  ],
+  "https://tarnwick.example/ontology#certificationStatus": [
+   {
+    "@value": "certified"
+   }
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/id/mode_hydraulic_pump_seal_leak",
+  "@type": [
+   "https://tarnwick.example/ontology#FailureMode"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@value": "Hydraulic pump seal leak"
+   }
+  ],
+  "https://tarnwick.example/ontology#componentRole": [
+   {
+    "@value": "seal"
+   }
+  ],
+  "https://tarnwick.example/ontology#firstSign": [
+   {
+    "@value": "pressure"
+   }
+  ],
+  "https://tarnwick.example/ontology#hint": [
+   {
+    "@value": "Pressure sags first."
+   }
+  ],
+  "https://tarnwick.example/ontology#indicatedBy": [
+   {
+    "@id": "https://tarnwick.example/ontology#PressureSensor"
+   },
+   {
+    "@id": "https://tarnwick.example/ontology#TemperatureSensor"
+   }
+  ],
+  "https://tarnwick.example/ontology#laterSign": [
+   {
+    "@value": "temperature"
+   }
+  ],
+  "https://tarnwick.example/ontology#notExpected": [
+   {
+    "@value": "vibration"
+   }
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/ontology#ModelVersion",
+  "@type": [
+   "http://www.w3.org/2002/07/owl#Class"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@value": "A deployed failure-prediction model, with the window it was trained on."
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@value": "ModelVersion"
+   }
+  ],
+  "https://tarnwick.example/ontology#certificationStatus": [
+   {
+    "@value": "certified"
+   }
+  ],
+  "https://tarnwick.example/ontology#synonym": [
+   {
+    "@value": "model"
+   }
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/ontology#metric_pressure_drift_score",
+  "@type": [
+   "https://tarnwick.example/ontology#OssieMetric"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@value": "pressure_drift_score"
+   }
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/ontology#Machine",
+  "@type": [
+   "http://www.w3.org/2002/07/owl#Class"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@value": "An industrial machine. One machine has several components and is watched by several sensors."
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@value": "Machine"
+   }
+  ],
+  "https://tarnwick.example/ontology#certificationStatus": [
+   {
+    "@value": "certified"
+   }
+  ],
+  "https://tarnwick.example/ontology#synonym": [
+   {
+    "@value": "asset"
+   },
+   {
+    "@value": "equipment"
+   }
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/ontology#occursOn",
+  "@type": [
+   "http://www.w3.org/2002/07/owl#ObjectProperty"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@value": "occursOn"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#domain": [
+   {
+    "@id": "https://tarnwick.example/ontology#FailureEvent"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#range": [
+   {
+    "@id": "https://tarnwick.example/ontology#Machine"
+   }
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/id/mode_valve_plate_fracture",
+  "@type": [
+   "https://tarnwick.example/ontology#FailureMode"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@value": "Compressor valve plate fracture"
+   }
+  ],
+  "https://tarnwick.example/ontology#componentRole": [
+   {
+    "@value": "valve"
+   }
+  ],
+  "https://tarnwick.example/ontology#firstSign": [
+   {
+    "@value": "vibration"
+   },
+   {
+    "@value": "temperature"
+   }
+  ],
+  "https://tarnwick.example/ontology#hint": [
+   {
+    "@value": "Heat and valve noise before it fails."
+   }
+  ],
+  "https://tarnwick.example/ontology#indicatedBy": [
+   {
+    "@id": "https://tarnwick.example/ontology#VibrationSensor"
+   },
+   {
+    "@id": "https://tarnwick.example/ontology#TemperatureSensor"
+   }
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/ontology#hasMode",
+  "@type": [
+   "http://www.w3.org/2002/07/owl#ObjectProperty"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@value": "hasMode"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#domain": [
+   {
+    "@id": "https://tarnwick.example/ontology#FailureEvent"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#range": [
+   {
+    "@id": "https://tarnwick.example/ontology#FailureMode"
+   }
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/ontology#componentRole",
+  "@type": [
+   "http://www.w3.org/2002/07/owl#DatatypeProperty"
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/ontology#hint",
+  "@type": [
+   "http://www.w3.org/2002/07/owl#DatatypeProperty"
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/ontology#metric_vibration_drift_score",
+  "@type": [
+   "https://tarnwick.example/ontology#OssieMetric"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@value": "vibration_drift_score"
+   }
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/ontology#Prediction",
+  "@type": [
+   "http://www.w3.org/2002/07/owl#Class"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@value": "One daily score from a ModelVersion: the probability that a machine fails within the next 7 days, and the flag derived from it."
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@value": "Prediction"
+   }
+  ],
+  "https://tarnwick.example/ontology#certificationStatus": [
+   {
+    "@value": "certified"
+   }
+  ],
+  "https://tarnwick.example/ontology#hasMetric": [
+   {
+    "@id": "https://tarnwick.example/ontology#metric_false_negative_rate"
+   },
+   {
+    "@id": "https://tarnwick.example/ontology#metric_recall"
+   },
+   {
+    "@id": "https://tarnwick.example/ontology#metric_prediction_accuracy"
+   },
+   {
+    "@id": "https://tarnwick.example/ontology#metric_avg_predicted_failure_prob"
+   }
+  ]
+ },
+ {
+  "@id": "https://tarnwick.example/id/mode_hydraulic_hose_burst",
+  "@type": [
+   "https://tarnwick.example/ontology#FailureMode"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@value": "Hydraulic hose burst"
+   }
+  ],
+  "https://tarnwick.example/ontology#componentRole": [
+   {
+    "@value": "seal"
+   }
+  ],
+  "https://tarnwick.example/ontology#firstSign": [
+   {
+    "@value": "pressure"
+   }
+  ],
+  "https://tarnwick.example/ontology#hint": [
+   {
+    "@value": "Sudden pressure loss."
+   }
+  ],
+  "https://tarnwick.example/ontology#indicatedBy": [
+   {
+    "@id": "https://tarnwick.example/ontology#PressureSensor"
+   }
+  ],
+  "https://tarnwick.example/ontology#notExpected": [
+   {
+    "@value": "vibration"
+   }
+  ]
+ }
+]

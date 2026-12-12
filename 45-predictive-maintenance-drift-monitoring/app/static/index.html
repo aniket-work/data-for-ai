@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Tarnwick Predictive Maintenance Monitor</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/static/style.css">
+</head><body>
+<header>
+  <div class="brand"><svg viewBox="0 0 32 32" width="30" height="30"><rect x="1" y="1" width="30" height="30" rx="8" fill="none" stroke="#2BD9A5" stroke-width="2"/><path d="M5 18 L10 18 L13 8 L18 24 L21 14 L27 14" fill="none" stroke="#FF3D81" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div><div class="t1">Tarnwick Precision Works</div><div class="t2">Predictive maintenance monitor</div></div></div>
+  <div class="hdr-right"><span class="chip">Data as of Nov 30, 2026</span><span class="chip">Fictional factory, synthetic data</span>
+    <button id="btnReplay" class="btn ghost">Replay last run</button><button id="btnRun" class="btn primary">Run monitoring cycle</button></div>
+</header>
+<section class="kpis" id="kpis"></section>
+<main>
+  <section class="left">
+    <div class="panel"><div class="ph"><h2>Machine health</h2><span class="hint">Click a machine to chart it. Last 7 days.</span></div><div id="mtable"></div></div>
+    <div class="panel chartp"><div class="ph"><h2 id="chartTitle">M-202 CNC Lathe 2</h2><span class="hint">What the sensor says versus what the model says</span></div>
+      <div class="two"><div><h3>Sensor versus model <span class="hint">vibration against predicted failure risk</span></h3><div class="legend"><span class="lg b">Vibration (mm/s RMS)</span><span class="lg a">Model failure risk (0 to 1)</span><span class="lg r">Actual stop</span></div><canvas id="cA"></canvas></div>
+      <div><h3>Drift and accuracy <span class="hint">drift score and 14-day accuracy</span></h3><div class="legend"><span class="lg b">Vibration drift score</span><span class="lg a">Prediction accuracy</span></div><canvas id="cB"></canvas></div></div><div id="tip" class="tip"></div></div>
+  </section>
+  <aside class="right">
+    <div class="tabs"><button class="tab on" data-p="agent">Agent</button><button class="tab" data-p="onto">Ontology</button><button class="tab" data-p="actions">Alert and retraining</button></div>
+    <div class="pane on" id="pane-agent"><div class="tracker" id="tracker"></div><div id="trace"><div class="empty">Press <b>Run monitoring cycle</b>. A local model plans, and every number comes from the OSSIE metrics, the ontology graph and the OKF bundle.</div></div></div>
+    <div class="pane" id="pane-onto"><div class="ph"><h2>Domain ontology</h2><span class="hint" id="ontoStats"></span></div><div id="cy"></div><div class="legend2"><span><i class="dot a"></i>used in this step</span><span><i class="dot dash"></i>virtual or knowledge-only</span></div></div>
+    <div class="pane" id="pane-actions"><div class="empty">The maintenance alert and the retraining recommendation appear here after the run.</div></div>
+  </aside>
+</main>
+<footer>Synthetic data for a fictional factory. Metrics: Apache OSSIE (incubating) semantic model on DuckDB. Knowledge: OKF v0.3 bundle. Ontology: RDF graph queried with SPARQL, written in the six-element shape of NVIDIA Auto Ontology. Local model: Qwen3 8B on llama.cpp.</footer>
+<script src="/static/cytoscape.min.js"></script>
+<script src="/static/app.js"></script>
+</body></html>

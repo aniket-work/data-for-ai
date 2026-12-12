@@ -1,0 +1,123 @@
+version: "0.3.0.dev0"
+name: tarnwick_predictive_maintenance
+description: Predictive-maintenance monitoring for Tarnwick Precision Works (fictional). Prediction quality, sensor readings and drift scores per machine, line and day.
+ai_context:
+  instructions: "Prediction quality (accuracy, recall, false negative rate) is measured on predictions whose 7-day horizon is complete (up to 2026-11-23). Drift scores are population stability index (PSI) of the last 14 days of readings against the model's training window (May 2026); read the OKF bundle for what each score means and what to do about it. Never answer a reliability question from raw sensor tables when a metric exists here."
+datasets:
+  - name: machines
+    source: tarnwick.main.machines
+    primary_key: [machine_id]
+    description: One row per industrial machine.
+    fields:
+      - {name: machine_id, expression: {sql: machine_id}, datatype: String, dimension: {is_time: false}, ai_context: {synonyms: ["machine", "asset", "equipment"]}}
+      - {name: machine_name, expression: {sql: machine_name}, datatype: String, dimension: {is_time: false}}
+      - {name: line_id, expression: {sql: line_id}, datatype: String, dimension: {is_time: false}}
+      - {name: machine_type, expression: {sql: machine_type}, datatype: String, dimension: {is_time: false}}
+  - name: production_lines
+    source: tarnwick.main.production_lines
+    primary_key: [line_id]
+    fields:
+      - {name: line_id, expression: {sql: line_id}, datatype: String, dimension: {is_time: false}}
+      - {name: line_name, expression: {sql: line_name}, datatype: String, dimension: {is_time: false}, ai_context: {synonyms: ["line", "production line"]}}
+  - name: sensor_daily
+    source: tarnwick.main.v_sensor_daily
+    description: One row per machine, sensor type and day, from the hourly readings. Vibration is mm/s RMS, temperature degC, pressure bar.
+    fields:
+      - {name: machine_id, expression: {sql: machine_id}, datatype: String, dimension: {is_time: false}}
+      - {name: sensor_type, expression: {sql: sensor_type}, datatype: String, dimension: {is_time: false}}
+      - {name: day, expression: {sql: day}, datatype: Date, dimension: {is_time: true}}
+      - {name: month, expression: {sql: month}, datatype: String, dimension: {is_time: false}}
+      - {name: n_readings, expression: {sql: n_readings}, datatype: Integer}
+      - {name: sum_value, expression: {sql: sum_value}, datatype: Decimal}
+      - {name: max_value, expression: {sql: max_value}, datatype: Decimal}
+    metrics:
+      - {name: avg_vibration_mm_s, expression: {sql: "SUM(CASE WHEN sensor_type = 'vibration' THEN sum_value END) / NULLIF(SUM(CASE WHEN sensor_type = 'vibration' THEN n_readings END), 0)"}, description: "Average vibration velocity, mm/s RMS", ai_context: {synonyms: ["vibration", "vibration level"]}}
+      - {name: max_vibration_mm_s, expression: {sql: "MAX(CASE WHEN sensor_type = 'vibration' THEN max_value END)"}, description: "Highest hourly vibration reading, mm/s RMS"}
+      - {name: avg_temperature_c, expression: {sql: "SUM(CASE WHEN sensor_type = 'temperature' THEN sum_value END) / NULLIF(SUM(CASE WHEN sensor_type = 'temperature' THEN n_readings END), 0)"}, description: "Average temperature, degC", ai_context: {synonyms: ["temperature"]}}
+      - {name: avg_pressure_bar, expression: {sql: "SUM(CASE WHEN sensor_type = 'pressure' THEN sum_value END) / NULLIF(SUM(CASE WHEN sensor_type = 'pressure' THEN n_readings END), 0)"}, description: "Average pressure, bar", ai_context: {synonyms: ["pressure"]}}
+      - {name: machine_days, expression: {sql: "SUM(CASE WHEN sensor_type = 'vibration' THEN 1 ELSE 0 END)"}, description: "Machine-days observed (one vibration row per machine and day)"}
+  - name: sensor_drift
+    source: tarnwick.main.sensor_drift_daily
+    description: One row per machine, sensor type and day. psi compares the last 14 days of readings with the model's training window (May 2026). shift_pct is the 14-day mean versus the training mean.
+    fields:
+      - {name: machine_id, expression: {sql: machine_id}, datatype: String, dimension: {is_time: false}}
+      - {name: sensor_type, expression: {sql: sensor_type}, datatype: String, dimension: {is_time: false}}
+      - {name: day, expression: {sql: day}, datatype: Date, dimension: {is_time: true}}
+      - {name: month, expression: {sql: month}, datatype: String, dimension: {is_time: false}}
+      - {name: psi, expression: {sql: psi}, datatype: Decimal}
+      - {name: shift_pct, expression: {sql: shift_pct}, datatype: Decimal}
+    metrics:
+      - {name: vibration_drift_score, expression: {sql: "AVG(CASE WHEN sensor_type = 'vibration' THEN psi END)"}, description: "PSI of vibration versus the training window. Under 0.10 stable, 0.10 to 0.25 moderate, over 0.25 significant.", ai_context: {synonyms: ["vibration drift", "vibration PSI"]}}
+      - {name: temp_drift_score, expression: {sql: "AVG(CASE WHEN sensor_type = 'temperature' THEN psi END)"}, description: "PSI of temperature versus the training window", ai_context: {synonyms: ["temperature drift"]}}
+      - {name: pressure_drift_score, expression: {sql: "AVG(CASE WHEN sensor_type = 'pressure' THEN psi END)"}, description: "PSI of pressure versus the training window", ai_context: {synonyms: ["pressure drift"]}}
+      - {name: vibration_shift_pct, expression: {sql: "AVG(CASE WHEN sensor_type = 'vibration' THEN shift_pct END)"}, description: "14-day mean vibration versus the training mean, in percent"}
+  - name: prediction_outcomes
+    source: tarnwick.main.v_prediction_outcomes
+    primary_key: [prediction_id]
+    description: One row per daily prediction. actual_failure says whether the machine failed in the next 7 days (empty until that horizon has passed).
+    fields:
+      - {name: prediction_id, expression: {sql: prediction_id}, datatype: Integer}
+      - {name: machine_id, expression: {sql: machine_id}, datatype: String, dimension: {is_time: false}}
+      - {name: day, expression: {sql: day}, datatype: Date, dimension: {is_time: true}}
+      - {name: month, expression: {sql: month}, datatype: String, dimension: {is_time: false}}
+      - {name: model_version, expression: {sql: model_version}, datatype: String, dimension: {is_time: false}}
+      - {name: predicted_failure_prob, expression: {sql: predicted_failure_prob}, datatype: Decimal}
+      - {name: predicted_failure_flag, expression: {sql: predicted_failure_flag}, datatype: Integer}
+      - {name: actual_failure, expression: {sql: actual_failure}, datatype: Integer}
+      - {name: correct, expression: {sql: correct}, datatype: Integer}
+      - {name: tp, expression: {sql: tp}, datatype: Integer}
+      - {name: fp, expression: {sql: fp}, datatype: Integer}
+      - {name: fn, expression: {sql: fn}, datatype: Integer}
+    metrics:
+      - {name: prediction_accuracy, expression: {sql: "SUM(correct) * 1.0 / NULLIF(COUNT(correct), 0)"}, description: "Share of daily predictions whose flag matched what happened in the next 7 days", ai_context: {synonyms: ["accuracy", "model accuracy"]}}
+      - {name: recall, expression: {sql: "SUM(tp) * 1.0 / NULLIF(SUM(tp) + SUM(fn), 0)"}, description: "Of the days that ended in a failure within 7 days, the share the model flagged", ai_context: {synonyms: ["sensitivity", "detection rate"]}}
+      - {name: false_negative_rate, expression: {sql: "SUM(fn) * 1.0 / NULLIF(SUM(tp) + SUM(fn), 0)"}, description: "1 minus recall: failures the model did not flag", ai_context: {synonyms: ["miss rate", "missed failures rate"]}}
+      - {name: observed_failure_window_rate, expression: {sql: "SUM(actual_failure) * 1.0 / NULLIF(COUNT(actual_failure), 0)"}, description: "Share of predictions followed by a failure within 7 days"}
+      - {name: failure_window_days, expression: {sql: "SUM(actual_failure)"}, description: "Prediction days that were followed by a failure within 7 days"}
+      - {name: avg_predicted_failure_prob, expression: {sql: "AVG(predicted_failure_prob)"}, description: "Average failure probability the model assigned", ai_context: {synonyms: ["predicted risk", "model risk"]}}
+      - {name: flagged_days, expression: {sql: "SUM(predicted_failure_flag)"}, description: "Days the model raised a failure flag"}
+  - name: failure_events
+    source: tarnwick.main.v_failure_events
+    primary_key: [failure_id]
+    description: Actual failures (breakdowns and micro-stops). was_flagged is 1 when the model flagged the machine in the 7 days before it.
+    fields:
+      - {name: failure_id, expression: {sql: failure_id}, datatype: String}
+      - {name: machine_id, expression: {sql: machine_id}, datatype: String, dimension: {is_time: false}}
+      - {name: component_id, expression: {sql: component_id}, datatype: String, dimension: {is_time: false}}
+      - {name: day, expression: {sql: day}, datatype: Date, dimension: {is_time: true}}
+      - {name: month, expression: {sql: month}, datatype: String, dimension: {is_time: false}}
+      - {name: severity, expression: {sql: severity}, datatype: String, dimension: {is_time: false}}
+      - {name: failure_mode, expression: {sql: failure_mode}, datatype: String, dimension: {is_time: false}}
+      - {name: downtime_min, expression: {sql: downtime_min}, datatype: Integer}
+      - {name: was_flagged, expression: {sql: was_flagged}, datatype: Integer}
+    metrics:
+      - {name: failure_event_count, expression: {sql: "COUNT(*)"}, description: "Failure events (breakdowns and micro-stops)"}
+      - {name: missed_failures, expression: {sql: "SUM(CASE WHEN was_flagged = 0 THEN 1 ELSE 0 END)"}, description: "Failures the model had not flagged in the 7 days before", ai_context: {synonyms: ["missed failures", "unpredicted failures"]}}
+      - {name: downtime_minutes, expression: {sql: "SUM(downtime_min)"}, description: "Minutes of lost production"}
+  - name: model_baselines
+    source: tarnwick.main.model_baselines
+    primary_key: [machine_id, sensor_type]
+    description: What the deployed model saw in training (May 2026), per machine and sensor type. Readings outside this range are outside anything the model has learned.
+    fields:
+      - {name: machine_id, expression: {sql: machine_id}, datatype: String, dimension: {is_time: false}}
+      - {name: sensor_type, expression: {sql: sensor_type}, datatype: String, dimension: {is_time: false}}
+      - {name: baseline_mean, expression: {sql: baseline_mean}, datatype: Decimal}
+      - {name: baseline_std, expression: {sql: baseline_std}, datatype: Decimal}
+      - {name: baseline_max, expression: {sql: baseline_max}, datatype: Decimal}
+    metrics:
+      - {name: training_mean_vibration_mm_s, expression: {sql: "AVG(CASE WHEN sensor_type = 'vibration' THEN baseline_mean END)"}, description: "Mean vibration in the training window, mm/s RMS"}
+      - {name: training_max_vibration_mm_s, expression: {sql: "MAX(CASE WHEN sensor_type = 'vibration' THEN baseline_max END)"}, description: "Highest hourly vibration in the training window, mm/s RMS"}
+      - {name: training_mean_temperature_c, expression: {sql: "AVG(CASE WHEN sensor_type = 'temperature' THEN baseline_mean END)"}, description: "Mean temperature in the training window, degC"}
+relationships:
+  - {name: machine_line, from: machines, to: production_lines, from_columns: [line_id], to_columns: [line_id]}
+  - {name: sensor_daily_machine, from: sensor_daily, to: machines, from_columns: [machine_id], to_columns: [machine_id]}
+  - {name: sensor_drift_machine, from: sensor_drift, to: machines, from_columns: [machine_id], to_columns: [machine_id]}
+  - {name: outcome_machine, from: prediction_outcomes, to: machines, from_columns: [machine_id], to_columns: [machine_id]}
+  - {name: failure_machine, from: failure_events, to: machines, from_columns: [machine_id], to_columns: [machine_id]}
+  - {name: baseline_machine, from: model_baselines, to: machines, from_columns: [machine_id], to_columns: [machine_id]}
+metrics:
+  - name: failure_rate
+    description: Failure events per 1,000 machine-days (breakdowns plus micro-stops).
+    expression: {sql: 1000.0 * AGG(failure_events.failure_event_count) / AGG(sensor_daily.machine_days)}
+    datatype: Decimal
+    ai_context: {synonyms: ["failures per 1000 machine days", "failure frequency"]}
