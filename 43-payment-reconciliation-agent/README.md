@@ -1,6 +1,6 @@
 # Lesson 43: Let's Build Data Engineering AI Agent for Payment Reconciliation
 
-Video: coming soon
+Video: https://youtu.be/a9h0246IjXY
 
 A hands-on payment reconciliation pipeline for **Quaymark**, a fictional online marketplace, built with [DataSQRL](https://github.com/DataSQRL/sqrl), plus a local AI agent and a web UI on top of the MCP tools that DataSQRL generates.
 
