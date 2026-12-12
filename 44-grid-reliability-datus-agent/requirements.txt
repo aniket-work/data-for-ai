@@ -1,0 +1,5 @@
+datus-agent==0.4.7
+duckdb
+fastapi
+uvicorn
+openai

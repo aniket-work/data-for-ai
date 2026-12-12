@@ -1,0 +1,83 @@
+version: "0.3.0.dev0"
+name: ferncastle_reliability
+description: Ferncastle Electric distribution reliability (IEEE 1366 style). System customers served = 370300.
+datasets:
+  - name: outage_events
+    source: main.outage_events
+    description: One row per customer interruption. Sustained = duration_min >= 5. Planned outages and major event days are reported separately.
+    primary_key: [outage_id]
+    fields:
+      - name: outage_id
+        expression:
+          dialects:
+            - dialect: ANSI_SQL
+              expression: outage_id
+      - name: outage_date
+        expression:
+          dialects:
+            - dialect: ANSI_SQL
+              expression: outage_date
+        dimension:
+          is_time: true
+      - name: region_name
+        expression:
+          dialects:
+            - dialect: ANSI_SQL
+              expression: region_name
+      - name: feeder_id
+        expression:
+          dialects:
+            - dialect: ANSI_SQL
+              expression: feeder_id
+      - name: cause
+        expression:
+          dialects:
+            - dialect: ANSI_SQL
+              expression: cause
+      - name: duration_min
+        expression:
+          dialects:
+            - dialect: ANSI_SQL
+              expression: duration_min
+      - name: customers_interrupted
+        expression:
+          dialects:
+            - dialect: ANSI_SQL
+              expression: customers_interrupted
+      - name: customer_minutes
+        expression:
+          dialects:
+            - dialect: ANSI_SQL
+              expression: customer_minutes
+      - name: is_planned
+        expression:
+          dialects:
+            - dialect: ANSI_SQL
+              expression: is_planned
+      - name: on_major_event_day
+        expression:
+          dialects:
+            - dialect: ANSI_SQL
+              expression: on_major_event_day
+
+metrics:
+  - name: saidi
+    description: "SAIDI, System Average Interruption Duration Index, in minutes per customer served. Regulator definition: sustained (5 minutes or more), unplanned interruptions, excluding major event days, divided by all 370,300 customers served. Additive by region, cause and month (contribution to system SAIDI)."
+    expression:
+      sql: SUM(CASE WHEN outage_events.duration_min >= 5 AND NOT outage_events.is_planned AND NOT outage_events.on_major_event_day THEN outage_events.customer_minutes ELSE 0 END) / 370300.0
+  - name: saifi
+    description: "SAIFI, System Average Interruption Frequency Index, interruptions per customer served. Same exclusions as SAIDI: sustained only, unplanned, no major event days, denominator 370,300 customers."
+    expression:
+      sql: SUM(CASE WHEN outage_events.duration_min >= 5 AND NOT outage_events.is_planned AND NOT outage_events.on_major_event_day THEN outage_events.customers_interrupted ELSE 0 END) / 370300.0
+  - name: customer_minutes_interrupted
+    description: Customer minutes interrupted that count toward SAIDI (same exclusions).
+    expression:
+      dialects:
+        - dialect: ANSI_SQL
+          expression: SUM(CASE WHEN outage_events.duration_min >= 5 AND NOT outage_events.is_planned AND NOT outage_events.on_major_event_day THEN outage_events.customer_minutes ELSE 0 END)
+  - name: major_event_customer_minutes
+    description: Sustained, unplanned customer minutes on major event days (the August 2026 derecho). Reported separately, never inside SAIDI.
+    expression:
+      dialects:
+        - dialect: ANSI_SQL
+          expression: SUM(CASE WHEN outage_events.on_major_event_day AND outage_events.duration_min >= 5 AND NOT outage_events.is_planned THEN outage_events.customer_minutes ELSE 0 END)

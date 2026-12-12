@@ -1,0 +1,49 @@
+# Datus config for Lesson 44. Copy to ~/.datus/conf/agent.yml (or merge). Set FERNCASTLE_DB to the absolute path of data/ferncastle.duckdb.
+agent:
+  compact:
+    major:
+      enabled: false
+    minor:
+      mid_turn_enabled: false
+  models:
+    local:
+      type: openai
+      base_url: http://127.0.0.1:8841/v1
+      api_key: local
+      model: qwen3-8b
+      context_length: 131072
+      max_tokens: 1500
+  target: local
+  services:
+    datasources:
+      ferncastle:
+        type: duckdb
+        name: ferncastle
+        uri: ${FERNCASTLE_DB}
+        read_only: true
+        enable_external_access: false
+        default: true
+  agentic_nodes:
+    grid_baseline:
+      node_class: gen_sql
+      agent_description: Plain text to SQL, database tools only, no business context
+      tools: db_tools.describe_table, db_tools.execute_sql, db_tools.list_tables
+      subagents: ""
+      max_turns: 6
+      rules:
+        - The DuckDB datasource is ferncastle. Use database ferncastle and schema main in every tool call. Tables are outages, feeders, regions, major_event_days and the view outage_events.
+    grid_reliability:
+      node_class: ask_metrics
+      agent_description: Ferncastle reliability analyst grounded in governed metrics and business rules
+      tools: semantic_tools.get_metric, semantic_tools.query_metrics, semantic_tools.attribute_dimensions, filesystem_tools.read_file
+      subagents: ""
+      max_turns: 6
+      rules:
+        - The DuckDB datasource is ferncastle. Use database ferncastle and schema main in every tool call. Tables are outages, feeders, regions, major_event_days and the view outage_events.
+        - Answer regulator reliability questions with the governed metrics saidi and saifi via query_metrics. Never write your own SAIDI SQL.
+        - Read reliability_rules.md for definitions before answering.
+        - To explain a change between two periods, use attribute_dimensions.
+        - Time ranges are end exclusive. A period ending November 30, 2026 uses time_end 2026-12-01; September is 2026-09-01 to 2026-10-01; October is 2026-10-01 to 2026-11-01.
+        - Group or explain by outage_events.region_name and outage_events.cause.
+        - For one total over a date range, call query_metrics with no dimensions and no time_granularity.
+        - Never use dry_run. Always report the metric values in the answer.

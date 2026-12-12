@@ -1,0 +1,7 @@
+customers served 370,300
+GOLD SAIDI Jan-Nov 2026 = 167.62 min, SAIFI = 1.656, CAIDI = 101.2 min
+TRAPS: all interruptions incl. storm/planned/momentary SAIDI = 767.01; plain average outage duration = 146.2 min
+month 9: 11.82
+month 10: 29.14
+Oct minus Sep by region: [('Millbrook', 14.52), ('Lakeport', 2.38), ('Northshore', 1.6), ('Cedar Valley', -1.19)]
+Oct minus Sep by cause: [('EQUIPMENT', 15.57), ('TREE', 3.3), ('UNKNOWN', 0.44), ('ANIMAL', -0.1), ('LIGHTNING', -0.91), ('VEHICLE', -0.98)]
