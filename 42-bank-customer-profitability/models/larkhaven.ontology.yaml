@@ -1,0 +1,96 @@
+version: "0.3.0.dev0"
+name: LarkhavenBanking
+description: Business concepts behind customer profitability at Larkhaven Bank (fictional).
+ontology:
+- {concept: CustomerId, type: ValueType, extends: [ String ]}
+- {concept: AccountId, type: ValueType, extends: [ String ]}
+- {concept: ProductCode, type: ValueType, extends: [ String ]}
+- {concept: SegmentCode, type: ValueType, extends: [ String ]}
+- {concept: StreamName, type: ValueType, extends: [ String ], requires: [ "StreamName == 'interest_income' OR StreamName == 'fee_income'" ]}
+- {concept: ComponentName, type: ValueType, extends: [ String ], requires: [ "ComponentName == 'funding_cost' OR ComponentName == 'servicing_cost' OR ComponentName == 'credit_provision'" ]}
+- {concept: PolicyId, type: ValueType, extends: [ String ]}
+- {concept: Money, type: ValueType, extends: [ Decimal ]}
+- concept: CustomerSegment
+  description: "A group of customers served the same way (Retail, Private Banking, Small Business, Commercial)."
+  type: EntityType
+  identify_by: [ code ]
+  relationships:
+  - name: code
+    roles: [ { concept: SegmentCode } ]
+    verbalizes: [ '{CustomerSegment} is identified by {SegmentCode}' ]
+    multiplicity: OneToOne
+- concept: Customer
+  description: "A person or business that holds one or more accounts. A customer is not an account."
+  type: EntityType
+  identify_by: [ id ]
+  relationships:
+  - name: id
+    roles: [ { concept: CustomerId } ]
+    verbalizes: [ '{Customer} is identified by {CustomerId}' ]
+    multiplicity: OneToOne
+  - name: segment
+    roles: [ { concept: CustomerSegment } ]
+    verbalizes: [ '{Customer} belongs to {CustomerSegment}' ]
+    multiplicity: ManyToOne
+  - name: governed_by
+    roles: [ { concept: GovernancePolicy } ]
+    verbalizes: [ '{Customer} is governed by {GovernancePolicy}' ]
+- concept: BankingProduct
+  description: "Something the bank sells: chequing, savings, mortgage, card, business loan, treasury, wealth advisory."
+  type: EntityType
+  identify_by: [ code ]
+  relationships:
+  - name: code
+    roles: [ { concept: ProductCode } ]
+    verbalizes: [ '{BankingProduct} is identified by {ProductCode}' ]
+    multiplicity: OneToOne
+- concept: Account
+  description: "One contract between the bank and a customer for one product."
+  type: EntityType
+  identify_by: [ id ]
+  relationships:
+  - name: id
+    roles: [ { concept: AccountId } ]
+    verbalizes: [ '{Account} is identified by {AccountId}' ]
+    multiplicity: OneToOne
+  - name: holder
+    roles: [ { concept: Customer } ]
+    verbalizes: [ '{Account} is held by {Customer}' ]
+    multiplicity: ManyToOne
+  - name: product
+    roles: [ { concept: BankingProduct } ]
+    verbalizes: [ '{Account} is an instance of {BankingProduct}' ]
+    multiplicity: ManyToOne
+- concept: RevenueStream
+  description: "Income the bank earns on an account: interest income or fee income."
+  type: EntityType
+  identify_by: [ name ]
+  relationships:
+  - name: name
+    roles: [ { concept: StreamName } ]
+    verbalizes: [ '{RevenueStream} is identified by {StreamName}' ]
+    multiplicity: OneToOne
+  - name: earned_on
+    roles: [ { concept: Account } ]
+    verbalizes: [ '{RevenueStream} is earned on {Account}' ]
+- concept: CostComponent
+  description: "Cost the bank carries for an account: funding cost, servicing cost or credit provision."
+  type: EntityType
+  identify_by: [ name ]
+  relationships:
+  - name: name
+    roles: [ { concept: ComponentName } ]
+    verbalizes: [ '{CostComponent} is identified by {ComponentName}' ]
+    multiplicity: OneToOne
+  - name: incurred_on
+    roles: [ { concept: Account } ]
+    verbalizes: [ '{CostComponent} is incurred on {Account}' ]
+- concept: GovernancePolicy
+  description: "A reporting rule from the OKF bundle that limits what may be shown about customers."
+  type: EntityType
+  identify_by: [ id ]
+  relationships:
+  - name: id
+    roles: [ { concept: PolicyId } ]
+    verbalizes: [ '{GovernancePolicy} is identified by {PolicyId}' ]
+    multiplicity: OneToOne

@@ -1,0 +1,89 @@
+version: "0.3.0.dev0"
+name: larkhaven_profitability
+description: Customer profitability for Larkhaven Bank (fictional). Net profit = total revenue minus total cost, per customer, segment, product and month.
+ai_context:
+  instructions: "Customer profitability is net_profit = total_revenue - total_cost. Revenue and cost are separate fact datasets; aggregate each one on its own before combining, never join both to accounts in one query. Read the OKF bundle for reporting rules before answering."
+datasets:
+  - name: customers
+    source: larkhaven.main.customers
+    primary_key: [customer_id]
+    description: One row per customer. display_name, email and phone are personal data for individual customers.
+    fields:
+      - {name: customer_id, expression: {sql: customer_id}, datatype: String, dimension: {is_time: false}}
+      - {name: display_name, expression: {sql: display_name}, datatype: String, dimension: {is_time: false}, ai_context: {synonyms: ["customer name", "client"]}}
+      - {name: email, expression: {sql: email}, datatype: String, dimension: {is_time: false}}
+      - {name: phone, expression: {sql: phone}, datatype: String, dimension: {is_time: false}}
+      - {name: segment_code, expression: {sql: segment_code}, datatype: String, dimension: {is_time: false}}
+      - {name: region, expression: {sql: region}, datatype: String, dimension: {is_time: false}}
+      - {name: is_pep, expression: {sql: is_pep}, datatype: Integer, dimension: {is_time: false}, description: "1 = politically exposed person"}
+      - {name: is_restricted, expression: {sql: is_restricted}, datatype: Integer, dimension: {is_time: false}, description: "1 = restricted relationship (legal or compliance hold)"}
+  - name: segments
+    source: larkhaven.main.segments
+    primary_key: [segment_code]
+    fields:
+      - {name: segment_code, expression: {sql: segment_code}, datatype: String, dimension: {is_time: false}}
+      - {name: segment_name, expression: {sql: segment_name}, datatype: String, dimension: {is_time: false}, ai_context: {synonyms: ["segment", "line of business"]}}
+      - {name: customer_type, expression: {sql: customer_type}, datatype: String, dimension: {is_time: false}}
+  - name: accounts
+    source: larkhaven.main.accounts
+    primary_key: [account_id]
+    fields:
+      - {name: account_id, expression: {sql: account_id}, datatype: String, dimension: {is_time: false}}
+      - {name: customer_id, expression: {sql: customer_id}, datatype: String, dimension: {is_time: false}}
+      - {name: product_code, expression: {sql: product_code}, datatype: String, dimension: {is_time: false}}
+      - {name: avg_balance, expression: {sql: avg_balance}, datatype: Decimal}
+  - name: products
+    source: larkhaven.main.products
+    primary_key: [product_code]
+    fields:
+      - {name: product_code, expression: {sql: product_code}, datatype: String, dimension: {is_time: false}}
+      - {name: product_name, expression: {sql: product_name}, datatype: String, dimension: {is_time: false}, ai_context: {synonyms: ["product"]}}
+      - {name: product_family, expression: {sql: product_family}, datatype: String, dimension: {is_time: false}}
+  - name: revenue_lines
+    source: larkhaven.main.revenue_lines
+    primary_key: [line_id]
+    description: Monthly revenue per account, split by stream (interest_income, fee_income).
+    fields:
+      - {name: line_id, expression: {sql: line_id}, datatype: Integer}
+      - {name: account_id, expression: {sql: account_id}, datatype: String, dimension: {is_time: false}}
+      - {name: period, expression: {sql: period}, datatype: String, dimension: {is_time: true}}
+      - {name: stream, expression: {sql: stream}, datatype: String, dimension: {is_time: false}}
+      - {name: amount, expression: {sql: amount}, datatype: Decimal}
+    metrics:
+      - {name: total_revenue, expression: {sql: SUM(amount)}, description: Interest income plus fee income}
+      - {name: interest_income, expression: {sql: "SUM(CASE WHEN stream = 'interest_income' THEN amount ELSE 0 END)"}}
+      - {name: fee_income, expression: {sql: "SUM(CASE WHEN stream = 'fee_income' THEN amount ELSE 0 END)"}}
+  - name: cost_lines
+    source: larkhaven.main.cost_lines
+    primary_key: [line_id]
+    description: Monthly cost per account, split by component (funding_cost, servicing_cost, credit_provision).
+    fields:
+      - {name: line_id, expression: {sql: line_id}, datatype: Integer}
+      - {name: account_id, expression: {sql: account_id}, datatype: String, dimension: {is_time: false}}
+      - {name: period, expression: {sql: period}, datatype: String, dimension: {is_time: true}}
+      - {name: component, expression: {sql: component}, datatype: String, dimension: {is_time: false}}
+      - {name: amount, expression: {sql: amount}, datatype: Decimal}
+    metrics:
+      - {name: total_cost, expression: {sql: SUM(amount)}, description: Funding cost plus servicing cost plus credit provision}
+      - {name: funding_cost, expression: {sql: "SUM(CASE WHEN component = 'funding_cost' THEN amount ELSE 0 END)"}, description: Funds transfer pricing charge (cost of funds)}
+      - {name: servicing_cost, expression: {sql: "SUM(CASE WHEN component = 'servicing_cost' THEN amount ELSE 0 END)"}}
+      - {name: credit_provision, expression: {sql: "SUM(CASE WHEN component = 'credit_provision' THEN amount ELSE 0 END)"}}
+relationships:
+  - {name: customer_segment, from: customers, to: segments, from_columns: [segment_code], to_columns: [segment_code]}
+  - {name: account_customer, from: accounts, to: customers, from_columns: [customer_id], to_columns: [customer_id]}
+  - {name: account_product, from: accounts, to: products, from_columns: [product_code], to_columns: [product_code]}
+  - {name: revenue_account, from: revenue_lines, to: accounts, from_columns: [account_id], to_columns: [account_id]}
+  - {name: cost_account, from: cost_lines, to: accounts, from_columns: [account_id], to_columns: [account_id]}
+metrics:
+  - name: net_profit
+    description: Approved customer profitability formula. Total revenue minus total cost.
+    expression: {sql: AGG(revenue_lines.total_revenue) - AGG(cost_lines.total_cost)}
+    datatype: Decimal
+    ai_context: {synonyms: ["profit", "profitability", "net contribution"]}
+  - name: net_margin_pct
+    description: Net profit as a percentage of total revenue.
+    expression: {sql: 100.0 * (AGG(revenue_lines.total_revenue) - AGG(cost_lines.total_cost)) / AGG(revenue_lines.total_revenue)}
+    datatype: Decimal
+  - name: customer_count
+    expression: {sql: COUNT(DISTINCT customers.customer_id)}
+    datatype: Integer

@@ -1,0 +1,44 @@
+version: "0.3.0.dev0"
+name: larkhaven_mapping
+description: Maps the LarkhavenBanking ontology onto the larkhaven_profitability semantic model
+ontology_ref: {name: LarkhavenBanking, iri: ./larkhaven.ontology.yaml}
+semantic_model_ref: {name: larkhaven_profitability, iri: ./larkhaven_profitability.semantic_model.yaml}
+concept_mappings:
+- concept: CustomerSegment
+  object_mappings:
+  - referent_mappings: [ {relationship: code, expression: segments.segment_code} ]
+- concept: Customer
+  object_mappings:
+  - referent_mappings: [ {relationship: id, expression: customers.customer_id} ]
+  link_mappings:
+  - object_mapping:
+      referent_mappings: [ {relationship: id, expression: customers.customer_id} ]
+    children:
+    - object_mapping:
+        concept: CustomerSegment
+        referent_mappings: [ {relationship: code, expression: customers.segment_code} ]
+      relationship: segment
+- concept: BankingProduct
+  object_mappings:
+  - referent_mappings: [ {relationship: code, expression: products.product_code} ]
+- concept: Account
+  object_mappings:
+  - referent_mappings: [ {relationship: id, expression: accounts.account_id} ]
+  link_mappings:
+  - object_mapping:
+      referent_mappings: [ {relationship: id, expression: accounts.account_id} ]
+    children:
+    - object_mapping:
+        concept: Customer
+        referent_mappings: [ {relationship: id, expression: accounts.customer_id} ]
+      relationship: holder
+    - object_mapping:
+        concept: BankingProduct
+        referent_mappings: [ {relationship: code, expression: accounts.product_code} ]
+      relationship: product
+- concept: RevenueStream
+  object_mappings:
+  - referent_mappings: [ {relationship: name, expression: revenue_lines.stream} ]
+- concept: CostComponent
+  object_mappings:
+  - referent_mappings: [ {relationship: name, expression: cost_lines.component} ]

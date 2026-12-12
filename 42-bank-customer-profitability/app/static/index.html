@@ -1,0 +1,74 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Larkhaven Profitability Agent</title>
+<script src="/static/cytoscape.min.js"></script>
+<style>
+:root{--bg:#0B1120;--card:#111a2e;--line:#1f2b45;--tx:#e6edf7;--mut:#8a97b0;--a:#5BB5A2;--b:#E0A93B}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px Inter,system-ui,sans-serif}
+header{display:flex;align-items:center;gap:16px;padding:14px 24px;border-bottom:1px solid var(--line)}
+header h1{font-size:22px;margin:0}header .tag{color:var(--mut);font-size:14px}
+.ask{display:flex;gap:10px;padding:14px 24px}.ask input{flex:1;background:var(--card);border:1px solid var(--line);color:var(--tx);font-size:18px;padding:12px 14px;border-radius:10px}
+.ask button{background:var(--a);color:#06221c;border:0;font-weight:700;font-size:16px;padding:0 22px;border-radius:10px}
+.chips{padding:0 24px 8px;display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--line);color:var(--mut);padding:5px 10px;border-radius:99px;font-size:13px;cursor:pointer}
+.track{display:flex;gap:6px;padding:4px 24px 12px}.st{flex:1;text-align:center;font-size:13px;padding:7px;border-radius:8px;background:var(--card);color:var(--mut);border:1px solid var(--line)}
+.st.on{border-color:var(--a);color:var(--a)}.st.done{background:#123a33;color:#cfeee7;border-color:#123a33}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;padding:0 24px}
+.p{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;min-height:300px;overflow:hidden}
+.p h2{margin:0 0 10px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}.p h2 b{color:var(--a)}.p.okf h2 b{color:var(--b)}
+.rule{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.res{font-weight:700;font-size:12px;padding:2px 8px;border-radius:6px;border:1px solid var(--line);white-space:nowrap}
+.res.pass{color:var(--a);border-color:var(--a)}.res.block,.res.withheld,.res.mask,.res.suppressed,.res.caveat{color:var(--b);border-color:var(--b)}
+.why{color:var(--mut);font-size:12px}
+pre{background:#0a1222;border:1px solid var(--line);border-radius:8px;padding:10px;font:12px "JetBrains Mono",monospace;white-space:pre-wrap;max-height:230px;overflow:auto;margin:6px 0}
+#cy{height:260px}.path{font-size:13px;color:var(--mut);margin-top:6px}.path b{color:var(--a);font-weight:600}
+.ans{grid-column:1/4;min-height:180px;max-height:600px;overflow:hidden}.ans .txt{font-size:18px;line-height:1.5}.cav{margin-top:10px;color:var(--b);font-size:14px}
+table{border-collapse:collapse;width:100%;margin-top:10px;font-size:15px}td,th{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child,td:nth-child(2),th:nth-child(2){text-align:left}th{color:var(--mut);font-weight:600}
+td.np{color:var(--a);font-weight:700}
+</style></head><body>
+<header><h1>Larkhaven Bank · Profitability Agent</h1><span class="tag">Apache Ossie semantic model · Apache Ossie ontology · OKF · local Qwen2.5 7B</span></header>
+<div class="ask"><input id="q" placeholder="Ask a profitability question"><button id="go">Ask</button></div>
+<div class="chips" id="chips"></div>
+<div class="track" id="track"></div>
+<div class="grid">
+ <div class="p okf"><h2><b>OKF</b> · context and policies</h2><div id="okf"></div></div>
+ <div class="p"><h2><b>Ontology</b> · concepts traversed</h2><div id="cy"></div><div id="paths"></div></div>
+ <div class="p"><h2><b>Semantic model</b> · plan and query</h2><div id="sem"></div></div>
+ <div class="p ans"><h2><b>Answer</b></h2><div id="ans"></div></div>
+</div>
+<script>
+const STEPS=[["okf","1 Read OKF"],["plan","2 Plan (LLM)"],["ontology","3 Ontology"],["precheck","4 Policy check"],["semantic","5 Ossie query"],["postcheck","6 Policy on rows"],["answer","7 Answer"]];
+const CH=["Which customer segments are most profitable?","Who are our 5 most profitable customers, and why?","Show me the email and phone of our most profitable Private Banking customers","What is the net profit of Private Banking customers by region?"];
+const $=id=>document.getElementById(id);let cy,rules={};
+$("track").innerHTML=STEPS.map(s=>'<div class="st" id="st-'+s[0]+'">'+s[1]+'</div>').join("");
+$("chips").innerHTML=CH.map(c=>'<span class="chip">'+c+'</span>').join("");
+document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{$("q").value=c.textContent});
+fetch("/api/layers").then(r=>r.json()).then(L=>{
+ L.okf.policies.forEach(p=>rules[p.id]=p);
+ $("okf").innerHTML='<div class="why">'+L.okf.meta.title+' · OKF '+L.okf.meta.okf_version+'</div>'+L.okf.policies.map(p=>'<div class="rule" id="r-'+p.id+'"><span>'+p.title+'</span><span class="res">ready</span></div>').join("");
+ cy=cytoscape({container:$("cy"),elements:[...L.ontology.nodes.map(n=>({data:{id:n}})),...L.ontology.edges.map((e,i)=>({data:{id:"e"+i,source:e.source,target:e.target,label:e.label}}))],
+  style:[{selector:"node",style:{label:"data(id)","color":"#e6edf7","font-size":11,"background-color":"#24324f","width":16,"height":16,"text-valign":"bottom"}},
+  {selector:"edge",style:{"line-color":"#2b3a5c","width":2,label:"data(label)","font-size":8,color:"#8a97b0","curve-style":"bezier","target-arrow-shape":"triangle","target-arrow-color":"#2b3a5c"}},
+  {selector:".hot",style:{"background-color":"#5BB5A2","line-color":"#5BB5A2","target-arrow-color":"#5BB5A2","width":4}},
+  {selector:".gov",style:{"background-color":"#E0A93B"}}],layout:{name:"preset",positions:{CustomerSegment:{x:60,y:40},Customer:{x:200,y:40},GovernancePolicy:{x:340,y:40},Account:{x:200,y:140},BankingProduct:{x:340,y:140},RevenueStream:{x:90,y:230},CostComponent:{x:310,y:230}},padding:24}});
+});
+function mark(id,res,why){const el=$("r-"+id);if(!el)return;el.innerHTML='<span>'+rules[id].title+(why?'<div class="why">'+why+'</div>':'')+'</span><span class="res '+res+'">'+res+'</span>'}
+function fmt(n){return n.toLocaleString("en-US")}
+$("go").onclick=()=>{
+ STEPS.forEach(s=>$("st-"+s[0]).className="st");$("sem").innerHTML="";$("ans").innerHTML="";$("paths").innerHTML="";cy.elements().removeClass("hot gov");
+ Object.keys(rules).forEach(k=>mark(k,"ready",""));$("st-okf").className="st on";
+ const es=new EventSource("/api/ask?q="+encodeURIComponent($("q").value));
+ es.onmessage=m=>{const e=JSON.parse(m.data);const i=STEPS.findIndex(s=>s[0]==e.step);
+  STEPS.forEach((s,j)=>{if(j<=i)$("st-"+s[0]).className="st done"});if(i+1<STEPS.length&&e.step!="answer")$("st-"+STEPS[i+1][0]).className="st on";
+  if(e.step=="okf"){e.policies.forEach(p=>mark(p.id,"ready",p.trust))}
+  if(e.step=="plan"){$("sem").innerHTML='<div class="why">Plan from '+e.model+'</div><pre>'+JSON.stringify(e.plan,null,1)+'</pre>'}
+  if(e.step=="ontology"){e.nodes.forEach(n=>cy.$id(n).addClass("hot"));cy.edges().forEach(ed=>{if(e.nodes.includes(ed.source().id())&&e.nodes.includes(ed.target().id()))ed.addClass("hot")});
+   $("paths").innerHTML=e.paths.map(p=>'<div class="path">'+p.map(v=>v.replace(/\{(\w+)\}/g,"<b>$1</b>")).join(" · ")+'</div>').join("")}
+  if(e.step=="precheck"){e.checks.forEach(c=>mark(c.id,c.result,c.why));if(e.blocked)cy.$id("GovernancePolicy").addClass("gov")}
+  if(e.step=="semantic"){$("sem").innerHTML+='<div class="why">Ossie metric '+e.metric+' = '+e.definition+'</div><pre>'+e.sql+'</pre>'}
+  if(e.step=="postcheck"){e.checks.forEach(c=>mark(c.id,c.result,c.why));if(e.checks.some(c=>c.result!="pass"))cy.$id("GovernancePolicy").addClass("gov")}
+  if(e.step=="answer"){let h='<div class="txt">'+e.text+'</div>';
+   if(e.rows.length)h+='<table><tr><th>Id</th><th>Name</th><th>Revenue</th><th>Cost</th><th>Net profit</th><th>Margin</th></tr>'+e.rows.map(r=>'<tr><td>'+r.id+'</td><td>'+r.name+'</td><td>'+fmt(r.revenue)+'</td><td>'+fmt(r.cost)+'</td><td class="np">'+fmt(r.net_profit)+'</td><td>'+r.margin+'%</td></tr>').join("")+'</table>';
+   if(e.breakdown&&e.breakdown.length){const b=e.breakdown[0];h+='<div class="why" style="margin-top:12px;font-size:14px">Why '+b.customer+' is profitable: Account, BankingProduct, RevenueStream, CostComponent</div><table><tr><th>Product</th><th></th><th>Interest</th><th>Fees</th><th>Funding</th><th>Servicing</th><th>Provision</th><th>Profit</th></tr>'+b.products.map(p=>'<tr><td>'+p.product+'</td><td></td><td>'+fmt(p.interest)+'</td><td>'+fmt(p.fees)+'</td><td>'+fmt(p.funding)+'</td><td>'+fmt(p.servicing)+'</td><td>'+fmt(p.provision)+'</td><td class="np">'+fmt(p.profit)+'</td></tr>').join("")+'</table>'}
+   if(e.caveat)h+='<div class="cav">POL-COF-04: '+e.caveat+'</div>';$("ans").innerHTML=h;$("st-answer").className="st done";es.close()}
+  if(e.step=="error"){$("ans").innerHTML='<div class="txt">'+e.text+'</div>';es.close()}
+ };
+};
+</script></body></html>
