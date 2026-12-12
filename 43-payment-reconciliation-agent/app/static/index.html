@@ -1,0 +1,59 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Quaymark Reconciliation Agent</title>
+<style>
+:root{--bg:#0B1120;--panel:#111a2e;--line:#22304d;--txt:#E5E9F2;--mut:#8b97b0;--a:#4C6EF5;--b:#FF9F1C}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 Inter,Segoe UI,system-ui,sans-serif}
+header{display:flex;align-items:center;gap:14px;padding:14px 22px;border-bottom:1px solid var(--line)}
+header h1{font-size:20px;margin:0;font-weight:700}header h1 span{color:var(--a)}
+.pill{border:1px solid var(--a);color:#c9d3ff;border-radius:999px;padding:3px 12px;font-size:12px}
+.pill.b{border-color:var(--b);color:#ffd9a3}
+main{display:grid;grid-template-columns:330px 1fr 1.35fr;gap:14px;padding:14px 22px;height:calc(100vh - 150px)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto}
+.card h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 10px}
+textarea{width:100%;height:78px;background:#0d1526;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit;resize:none}
+button{background:var(--a);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer;margin-top:8px}
+.chip{display:block;width:100%;text-align:left;background:#0d1526;border:1px solid var(--line);color:var(--txt);font-weight:500;margin-top:6px}
+.steps{list-style:none;padding:0;margin:14px 0 0}.steps li{padding:7px 10px;border-left:3px solid var(--line);color:var(--mut);margin:4px 0}
+.steps li.on{border-color:var(--b);color:#ffd9a3}.steps li.done{border-color:var(--a);color:var(--txt)}
+.call{border:1px solid var(--line);border-radius:8px;padding:9px 11px;margin-bottom:8px;font-family:JetBrains Mono,monospace;font-size:13px}
+.call b{color:#c9d3ff}.call .r{color:var(--b);float:right}
+pre{white-space:pre-wrap;font:12px JetBrains Mono,monospace;color:#c9d3ff;margin:0}
+.ans{font-size:17px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}th{color:var(--mut);text-align:left;font-weight:600;border-bottom:1px solid var(--line);padding:6px}
+td{padding:6px;border-bottom:1px solid #1a2540}td:first-child{color:#c9d3ff}
+.fix{margin-top:12px;border-left:3px solid var(--b);padding:8px 12px;background:#1a1a14;border-radius:0 8px 8px 0}
+.flow{display:flex;gap:8px;align-items:center;padding:8px 22px;font-size:12px;color:var(--mut)}
+.flow span{border:1px solid var(--line);border-radius:6px;padding:4px 9px}.flow span.k{border-color:var(--a);color:#c9d3ff}.flow span.m{border-color:var(--b);color:#ffd9a3}
+.timer{color:var(--mut);font-size:12px;margin-left:auto}
+</style></head><body>
+<header><h1>Quaymark <span>Payment Reconciliation Agent</span></h1><span class="pill">DataSQRL pipeline + MCP tools</span><span class="pill b">Local Qwen 2.5 7B plans</span><span id="timer" class="timer">ready</span></header>
+<div class="flow"><span>Orders</span><span>Gateway captures</span><span>Bank settlements</span><span>Refunds</span><span>Fee contracts</span><span>FX rates</span>&rarr;<span class="k">EnrichedCapture</span>&rarr;<span class="k">CaptureRecon</span>&rarr;<span class="k">BreakSummary</span>&rarr;<span class="m">MCP /v1/mcp</span>&rarr;<span class="m">Agent</span></div>
+<main>
+<section class="card"><h2>Ask</h2><textarea id="q">Which reconciliation breaks do we have and how much money is at risk?</textarea><button id="go">Ask agent</button>
+<button class="chip" data-q="Which reconciliation breaks do we have and how much money is at risk?">Breaks and money at risk</button>
+<button class="chip" data-q="List the missing settlements and tell me what to do">Missing settlements</button>
+<button class="chip" data-q="Why is order QM-10310 off?">Why is order QM-10310 off?</button>
+<button class="chip" data-q="Did we charge any customer twice?">Charged twice?</button>
+<button class="chip" data-q="Which payment provider is causing the fee mismatches?">Fee mismatches by provider</button>
+<ul class="steps" id="steps"><li data-s="tools">1. Discover MCP tools</li><li data-s="plan">2. Plan tool calls (local model)</li><li data-s="call">3. Call DataSQRL tools</li><li data-s="answer">4. Root cause and fix</li></ul></section>
+<section class="card"><h2>DataSQRL MCP tool calls</h2><div id="calls"></div><h2 style="margin-top:14px">Model plan</h2><pre id="plan"></pre></section>
+<section class="card"><h2>Answer</h2><div class="ans" id="ans"></div><table id="tbl"></table><div id="fix"></div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function mark(s){let seen=false;document.querySelectorAll('#steps li').forEach(li=>{const k=li.dataset.s;li.className='';});
+ const order=['tools','plan','call','answer'];const i=order.indexOf(s);document.querySelectorAll('#steps li').forEach((li,j)=>{li.className=j<i?'done':(j==i?'on':'')});}
+async function ask(q){$('calls').innerHTML='';$('plan').textContent='';$('ans').textContent='';$('tbl').innerHTML='';$('fix').innerHTML='';
+ $('timer').textContent='thinking';const t0=performance.now();mark('tools');
+ const res=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q})});
+ const rd=res.body.getReader();const dec=new TextDecoder();let buf='';
+ while(true){const {value,done}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let p;
+  while((p=buf.indexOf('\n\n'))>=0){const line=buf.slice(0,p);buf=buf.slice(p+2);if(!line.startsWith('data: '))continue;const ev=JSON.parse(line.slice(6));
+   if(ev.step=='tools'){$('calls').innerHTML='<div class="call">tools/list <span class="r">'+ev.count+' tools</span></div>';mark('plan');}
+   if(ev.step=='plan'){$('plan').textContent=JSON.stringify(ev.calls,null,1);mark('call');}
+   if(ev.step=='call'){$('calls').innerHTML+='<div class="call"><b>'+ev.tool+'</b> '+JSON.stringify(ev.args)+'<span class="r">'+ev.rows+' rows &middot; '+ev.ms+' ms</span></div>';}
+   if(ev.step=='answer'){$('ans').textContent=ev.text;$('tbl').innerHTML='<tr>'+ev.columns.map(c=>'<th>'+c+'</th>').join('')+'</tr>'+ev.table.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('');
+     $('fix').innerHTML=ev.fix.map(f=>'<div class="fix">Fix: '+f+'</div>').join('');mark('done');document.querySelectorAll('#steps li').forEach(li=>li.className='done');$('timer').textContent='done in '+((performance.now()-t0)/1000).toFixed(1)+' s';}
+   if(ev.step=='error'){$('ans').textContent='Error: '+ev.text;$('timer').textContent='error';}
+ }}}
+$('go').onclick=()=>ask($('q').value);document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{$('q').value=b.dataset.q;ask(b.dataset.q)});
+</script></body></html>

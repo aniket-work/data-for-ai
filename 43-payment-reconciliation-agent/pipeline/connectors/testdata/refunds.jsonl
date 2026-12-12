@@ -1,0 +1,12 @@
+{"refundId": "RF-90001", "captureId": "CAP-50040", "kind": "REFUND", "amount": 44.71, "refundTime": "2026-11-03T03:30:40.000Z"}
+{"refundId": "RF-90002", "captureId": "CAP-50041", "kind": "CHARGEBACK", "amount": 144.71, "refundTime": "2026-11-03T09:56:40.000Z"}
+{"refundId": "RF-90003", "captureId": "CAP-50056", "kind": "CHARGEBACK", "amount": 160.02, "refundTime": "2026-11-03T17:46:40.000Z"}
+{"refundId": "RF-90004", "captureId": "CAP-50087", "kind": "CHARGEBACK", "amount": 225.67, "refundTime": "2026-11-04T04:54:40.000Z"}
+{"refundId": "RF-90005", "captureId": "CAP-50138", "kind": "CHARGEBACK", "amount": 355.24, "refundTime": "2026-11-04T22:11:40.000Z"}
+{"refundId": "RF-90006", "captureId": "CAP-50180", "kind": "REFUND", "amount": 20.3, "refundTime": "2026-11-05T12:49:40.000Z"}
+{"refundId": "RF-90007", "captureId": "CAP-50216", "kind": "REFUND", "amount": 359.88, "refundTime": "2026-11-06T03:30:40.000Z"}
+{"refundId": "RF-90008", "captureId": "CAP-50262", "kind": "REFUND", "amount": 266.14, "refundTime": "2026-11-07T01:43:40.000Z"}
+{"refundId": "RF-90009", "captureId": "CAP-50288", "kind": "REFUND", "amount": 137.18, "refundTime": "2026-11-07T13:32:40.000Z"}
+{"refundId": "RF-90010", "captureId": "CAP-50298", "kind": "CHARGEBACK", "amount": 207.84, "refundTime": "2026-11-07T17:00:40.000Z"}
+{"refundId": "RF-90011", "captureId": "CAP-50347", "kind": "CHARGEBACK", "amount": 53.82, "refundTime": "2026-11-08T16:06:40.000Z"}
+{"refundId": "RF-90012", "captureId": "CAP-50364", "kind": "CHARGEBACK", "amount": 313.86, "refundTime": "2026-11-08T16:26:40.000Z"}

@@ -1,0 +1,82 @@
+IMPORT connectors.sources-{{source-type}}.*;
+
+/* Latest PSP fee contract and USD reference rate (deduplicated change streams) */
+_Contract := DISTINCT PspContract ON psp ORDER BY updatedTime DESC;
+_Fx       := DISTINCT FxRate ON currency ORDER BY rateTime DESC;
+
+/** Gateway captures enriched with the fee contract and the USD reference rate in force at capture time */
+EnrichedCapture := SELECT c.captureId, c.orderId, c.psp, c.currency, c.amount, c.fee, c.captureTime,
+                          ROUND(c.amount * k.pctFee / 100 + k.fixedFee, 2) AS expectedFee,
+                          f.usdRate
+                   FROM GatewayCapture c
+                     JOIN _Contract FOR SYSTEM_TIME AS OF c.captureTime k ON c.psp = k.psp
+                     JOIN _Fx FOR SYSTEM_TIME AS OF c.captureTime f ON c.currency = f.currency;
+
+_CapturesPerOrder := SELECT orderId, COUNT(*) AS captureCount FROM GatewayCapture GROUP BY orderId;
+
+/** Bank settlement lines matched to their capture (interval join): how many hours the payout took */
+_SettlementTiming := SELECT b.settlementId, b.captureId, b.payoutBatch, b.amountSettled, b.feeDeducted,
+                            b.fxRateApplied, b.netPayoutUsd, b.settledTime,
+                            TIMESTAMPDIFF(HOUR, c.captureTime, b.settledTime) AS payoutHours
+                     FROM BankSettlement b JOIN GatewayCapture c ON b.captureId = c.captureId
+                       AND b.settledTime BETWEEN c.captureTime AND c.captureTime + INTERVAL '30' DAY;
+
+_SettledPerCapture := SELECT captureId, COUNT(*) AS settlementLines, SUM(amountSettled) AS amountSettled,
+                             SUM(feeDeducted) AS feeDeducted, MAX(fxRateApplied) AS fxRateApplied,
+                             SUM(netPayoutUsd) AS netPayoutUsd, MAX(payoutHours) AS payoutHours,
+                             MAX(payoutBatch) AS payoutBatch
+                      FROM _SettlementTiming GROUP BY captureId;
+
+_RefundedPerCapture := SELECT captureId, SUM(amount) AS refunded, MAX(kind) AS refundKind
+                       FROM Refund GROUP BY captureId;
+
+/** One row per gateway capture: what the gateway captured, what the bank settled, and the break type */
+CaptureRecon := SELECT e.captureId, e.orderId, e.psp, e.currency, e.amount, e.fee, e.expectedFee, e.usdRate,
+                       e.captureTime, o.captureCount,
+                       COALESCE(r.refunded, 0E0) AS refunded, r.refundKind,
+                       s.amountSettled, s.feeDeducted, s.fxRateApplied, s.netPayoutUsd, s.payoutHours, s.payoutBatch,
+                       CASE
+                         WHEN o.captureCount > 1 THEN 'DUPLICATE_CAPTURE'
+                         WHEN s.captureId IS NULL THEN 'MISSING_SETTLEMENT'
+                         WHEN s.amountSettled < e.amount - COALESCE(r.refunded, 0E0) - 1E-2 THEN 'PARTIAL_SETTLEMENT'
+                         WHEN ABS(s.feeDeducted - e.expectedFee) > 2E-2 THEN 'FEE_MISMATCH'
+                         WHEN ABS(s.fxRateApplied - e.usdRate) > e.usdRate * 5E-3 THEN 'FX_MISMATCH'
+                         WHEN s.payoutHours > 48 THEN 'DELAYED_PAYOUT'
+                         ELSE 'MATCHED'
+                       END AS breakType,
+                       (e.amount - COALESCE(r.refunded, 0E0) - e.expectedFee) * e.usdRate
+                         - COALESCE(s.netPayoutUsd, 0E0) AS varianceUsd
+                FROM EnrichedCapture e
+                  JOIN _CapturesPerOrder o ON o.orderId = e.orderId
+                  LEFT JOIN _SettledPerCapture s ON s.captureId = e.captureId
+                  LEFT JOIN _RefundedPerCapture r ON r.captureId = e.captureId;
+
+/** Count and USD variance of reconciliation breaks per break type */
+BreakSummary := SELECT breakType, COUNT(*) AS captures, SUM(varianceUsd) AS varianceUsd
+                FROM CaptureRecon GROUP BY breakType;
+
+/** Breaks per payment service provider and break type */
+PspBreakSummary := SELECT psp, breakType, COUNT(*) AS captures, SUM(varianceUsd) AS varianceUsd
+                   FROM CaptureRecon WHERE breakType <> 'MATCHED' GROUP BY psp, breakType;
+
+/* ==== QUERY ENDPOINTS (GraphQL, REST and MCP tools) ==== */
+
+/** Reconciliation breaks of one break type, largest absolute USD variance first */
+ReconBreaks(breakType STRING NOT NULL) :=
+    SELECT * FROM CaptureRecon WHERE breakType = :breakType ORDER BY ABS(varianceUsd) DESC LIMIT 50;
+
+/** Trace one order across streams: every gateway capture with its settlement and refund totals */
+OrderTrace(orderId STRING NOT NULL) :=
+    SELECT * FROM CaptureRecon WHERE orderId = :orderId ORDER BY captureTime ASC;
+
+/** Raw bank settlement lines for one capture */
+SettlementLines(captureId STRING NOT NULL) :=
+    SELECT * FROM BankSettlement WHERE captureId = :captureId ORDER BY settledTime ASC;
+
+/** Refunds and chargebacks for one capture */
+RefundLines(captureId STRING NOT NULL) :=
+    SELECT * FROM Refund WHERE captureId = :captureId ORDER BY refundTime ASC;
+
+/* ==== TESTS (snapshots) ==== */
+/*+test */
+BreakSummaryTest := SELECT breakType, captures, varianceUsd FROM BreakSummary ORDER BY breakType ASC;

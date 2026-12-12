@@ -1,0 +1,30 @@
+/* File sources for local runs and tests: the schema is inferred from the data */
+CREATE TABLE Orders (
+    PRIMARY KEY (orderId, orderTime) NOT ENFORCED,
+    WATERMARK FOR orderTime AS orderTime - INTERVAL '1' SECOND
+) WITH ('source.monitor-interval' = '10 min') LIKE `testdata/orders.jsonl`;
+
+CREATE TABLE GatewayCapture (
+    PRIMARY KEY (captureId, captureTime) NOT ENFORCED,
+    WATERMARK FOR captureTime AS captureTime
+) WITH ('source.monitor-interval' = '10 min') LIKE `testdata/captures.jsonl`;
+
+CREATE TABLE BankSettlement (
+    PRIMARY KEY (settlementId, settledTime) NOT ENFORCED,
+    WATERMARK FOR settledTime AS settledTime - INTERVAL '1' SECOND
+) WITH ('source.monitor-interval' = '10 min') LIKE `testdata/settlements.jsonl`;
+
+CREATE TABLE Refund (
+    PRIMARY KEY (refundId, refundTime) NOT ENFORCED,
+    WATERMARK FOR refundTime AS refundTime - INTERVAL '1' SECOND
+) WITH ('source.monitor-interval' = '10 min') LIKE `testdata/refunds.jsonl`;
+
+CREATE TABLE PspContract (
+    PRIMARY KEY (psp, updatedTime) NOT ENFORCED,
+    WATERMARK FOR updatedTime AS updatedTime - INTERVAL '1' SECOND
+) WITH ('source.monitor-interval' = '10 min') LIKE `testdata/psp_contracts.jsonl`;
+
+CREATE TABLE FxRate (
+    PRIMARY KEY (currency, rateTime) NOT ENFORCED,
+    WATERMARK FOR rateTime AS rateTime - INTERVAL '1' SECOND
+) WITH ('source.monitor-interval' = '10 min') LIKE `testdata/fx_rates.jsonl`;

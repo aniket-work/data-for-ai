@@ -1,0 +1,33 @@
+{
+  "data" : {
+    "BreakSummaryTest" : [ {
+      "breakType" : "DELAYED_PAYOUT",
+      "captures" : 10,
+      "varianceUsd" : -0.01065
+    }, {
+      "breakType" : "DUPLICATE_CAPTURE",
+      "captures" : 10,
+      "varianceUsd" : 0.00122
+    }, {
+      "breakType" : "FEE_MISMATCH",
+      "captures" : 8,
+      "varianceUsd" : 13.89945
+    }, {
+      "breakType" : "FX_MISMATCH",
+      "captures" : 6,
+      "varianceUsd" : 35.40163
+    }, {
+      "breakType" : "MATCHED",
+      "captures" : 342,
+      "varianceUsd" : -0.02661
+    }, {
+      "breakType" : "MISSING_SETTLEMENT",
+      "captures" : 9,
+      "varianceUsd" : 3485.23173
+    }, {
+      "breakType" : "PARTIAL_SETTLEMENT",
+      "captures" : 7,
+      "varianceUsd" : 1109.6473
+    } ]
+  }
+}
