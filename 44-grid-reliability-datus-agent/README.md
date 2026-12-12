@@ -2,6 +2,8 @@
 
 Hands-on companion for the Data for AI video **"Get the Outage Number Right: Datus Agent Hands-On with Context, Metrics and a Local LLM"**.
 
+Video: https://youtu.be/d7jVE5uMDnI
+
 A power utility asks: *What was our SAIDI this year?* The regulator's answer depends on rules that are not in any schema:
 
 | Rule | Meaning |
