@@ -1,0 +1,6 @@
+.models/
+__pycache__/
+*.pyc
+rag_index.npz
+memory/new_sessions.jsonl
+data/kettlewick.db

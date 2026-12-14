@@ -1,0 +1,82 @@
+{
+ "skill": {
+  "accuracy": 25,
+  "by_kind": {
+   "live": 0,
+   "docs": 20,
+   "procedure": 100,
+   "memory": 0,
+   "combined": 0
+  },
+  "freshness": 0,
+  "tokens": 335,
+  "seconds": 3.1,
+  "wrong": 2,
+  "abstain": 28,
+  "n": 40
+ },
+ "mcp": {
+  "accuracy": 22,
+  "by_kind": {
+   "live": 80,
+   "docs": 0,
+   "procedure": 0,
+   "memory": 0,
+   "combined": 17
+  },
+  "freshness": 50,
+  "tokens": 964,
+  "seconds": 5.8,
+  "wrong": 4,
+  "abstain": 27,
+  "n": 40
+ },
+ "rag": {
+  "accuracy": 50,
+  "by_kind": {
+   "live": 100,
+   "docs": 100,
+   "procedure": 0,
+   "memory": 0,
+   "combined": 0
+  },
+  "freshness": 0,
+  "tokens": 317,
+  "seconds": 2.6,
+  "wrong": 0,
+  "abstain": 20,
+  "n": 40
+ },
+ "memory": {
+  "accuracy": 35,
+  "by_kind": {
+   "live": 80,
+   "docs": 0,
+   "procedure": 0,
+   "memory": 100,
+   "combined": 0
+  },
+  "freshness": 0,
+  "tokens": 272,
+  "seconds": 2.2,
+  "wrong": 0,
+  "abstain": 26,
+  "n": 40
+ },
+ "combined": {
+  "accuracy": 82,
+  "by_kind": {
+   "live": 80,
+   "docs": 100,
+   "procedure": 100,
+   "memory": 100,
+   "combined": 17
+  },
+  "freshness": 60,
+  "tokens": 1127,
+  "seconds": 8.4,
+  "wrong": 4,
+  "abstain": 3,
+  "n": 40
+ }
+}
