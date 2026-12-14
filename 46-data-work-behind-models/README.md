@@ -1,6 +1,8 @@
 # 46 · The Data Work Behind AI Models: Labeling, Fine-Tuning Data and Synthetic Data (Hands-On)
 
-Video: coming soon · Part of [Data for AI](../README.md)
+> **Video:** [https://youtu.be/m_puvAQantg](https://youtu.be/m_puvAQantg) on [Data for AI](https://www.youtube.com/@data-4-ai)
+
+Part of [Data for AI](../README.md)
 
 Model quality is mostly data work. This lesson does that work end to end, fully local on a CPU, for **Juniper Ridge Pet Supply**, a fictional online pet store. Its support lead wants to route tickets into five labels: refund request, shipping delay, damaged item, subscription (autoship) change and product question. Every ticket is synthetic.
 
