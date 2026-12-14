@@ -1,0 +1,633 @@
+ticket_id,customer_id,text,legacy_tag,clean_label,reviewed
+T0001,C0362,"Hello, How many calories are in a cup of the wet food variety pack? Please help.",product_question,product_question,0
+T0002,C0208,"the promo code didnt apply on JR-76397, i want the difference back thx",refund_request,refund_request,0
+T0003,C0293,the courier says delivered but nothing is at my door. order jr-58349. if it doesn't come by friday i want a refund. Cheers,refund_request,shipping_delay,0
+T0004,C0194,"Hi team, the salmon kibble smells off and the seal was broken when it got here Can I get my money back? thx",damaged_item,damaged_item,0
+T0005,C0030,hi My dental chews still hasn't shown up and we're almost out. Any update on JR-36107?,shipping_delay,shipping_delay,0
+T0006,C0032,hi Order JR-53028 says 'label created' since the 3rd. Is it actually shipped? thx,shipping_delay,shipping_delay,0
+T0007,C0062,"Good morning, Tracking for JR-48724 hasn't moved in five days. Appreciate it.",shipping_delay,shipping_delay,0
+T0008,C0169,"Hello, I received the wrong item, a scratching post instead of the salmon kibble. Cheers",damaged_item,damaged_item,0
+T0009,C0093,hi Can you change my fish oil supplement autoship from every 4 weeks to every 6 weeks? Please help.,subscription_change,subscription_change,0
+T0010,C0067,hi the wet food variety pack smells off and the seal was broken when it got here Thanks!,damaged_item,damaged_item,0
+T0011,C0126,My card shows a charge for JR-53353 that I already cancelled before it shipped. Refund please. Thanks!,refund_request,refund_request,0
+T0012,C0062,"Good morning, What size cat tree would fit a 30 kilo dog?",damaged_item,product_question,0
+T0013,C0200,"Hi team, Order JR-52912 says 'label created' since teh 3rd. Is it actually shipped?",shipping_delay,shipping_delay,0
+T0014,C0263,The wet food variety pack arrived with the bag ripped open and spilled everywhere. Please help.,damaged_item,damaged_item,0
+T0015,C0162,"Good morning, Order JR-23714 says 'label created' since last Tuesday. Is it actually shipped? If it doesn't come by Friday I want a refund. Thanks!",shipping_delay,shipping_delay,0
+T0016,C0375,"I returned the scratching post two weeks ago and still have not seen the refund. The box arrived fine, I just don't need it. Please help.",refund_request,refund_request,0
+T0017,C0252,"Hi, Mochi is allergic so we can't use the training treats. How do I get a refund? Please help.",refund_request,refund_request,1
+T0018,C0119,"Hello, Does the bird seed mix contain chicken? Pickles has a sensitive stomach. Cheers",product_question,product_question,0
+T0019,C0230,"Hi team, Please pause my autoship until next month. Cheers",subscription_change,subscription_change,0
+T0020,C0147,"Hello, Half the cans in the wet food variety pack are dented and one was open. Thanks in advance",damaged_item,damaged_item,0
+T0021,C0393,"Hey there, My fish oil supplement still hasn't shown up and we're almost out. Any update on JR-13490? Cheers",shipping_delay,shipping_delay,0
+T0022,C0407,"Hi team, the bird seed mix smells off and the seal was broken when it got here Thank you.",damaged_item,damaged_item,0
+T0023,C0263,"Is the cat tree made in Canada? If not, I'll return it.",refund_request,product_question,0
+T0024,C0216,"Hello Juniper Ridge, How many calories are in a cup of the bird seed mix? If not, I'll return it. Appreciate it.",product_question,product_question,0
+T0025,C0367,"Good morning, Please refund order JR-71681, I ordered the wrong size wet food variety pack by mistake. The box arrived fine, I just don't need it.",subscription_change,refund_request,1
+T0026,C0252,"Can I return the unopened grain-free dog food? My rabbit won't eat it and I'd like a refund. The box arrived fine, I just don't need it. Cheers",refund_request,refund_request,0
+T0027,C0041,"Hey there, Half the cans in the wet food variety pack are dented and one was open. Appreciate it.",damaged_item,damaged_item,0
+T0028,C0362,"Hi, the timothy hay arrived with the bag ripped open and spilled everywhere. can i get my money back?",refund_request,damaged_item,0
+T0029,C0219,"Hello, My salmon kibble came split open and spilled all over the box. Order JR-99362. thx",damaged_item,damaged_item,0
+T0030,C0300,is JR-26309 lost? its been ages Thank you.,shipping_delay,shipping_delay,0
+T0031,C0149,"Hey there, My training treats still hasn't shown up and we're almost out. Any update on JR-85835? Should I just cancel? Cheers",damaged_item,shipping_delay,0
+T0032,C0110,"Hello, The courier says delivered but nothing is at my door. Order JR-55171. Should I just cancel?",shipping_delay,shipping_delay,0
+T0033,C0323,"Hello Juniper Ridge, is the flea collar machine washable? if not, i'll return it. Cheers",product_question,product_question,0
+T0034,C0387,"Hi team, My grain-free dog food still hasn't shown up and we're almost out. Any update on JR-28049? thx",shipping_delay,shipping_delay,0
+T0035,C0016,"Hello, Box for JR-28005 was crushed and the water fountain is broken. Please send a replacement or refund me. Cheers",refund_request,damaged_item,0
+T0036,C0198,hi I was charged twice for order JR-51886. Please refund teh extra charge. Please help.,refund_request,refund_request,0
+T0037,C0409,hi My dental chews came split open and spilled all over the box. Order JR-71110. Please help.,damaged_item,damaged_item,0
+T0038,C0395,"Hello, Order JR-83901 says 'label created' since May 12. Is it actually shipped? Please help.",shipping_delay,shipping_delay,0
+T0039,C0352,"Hi, I returned the harness two weeks ago and still have not seen the refund. Nothing wrong with it. thx",refund_request,refund_request,0
+T0040,C0061,"Hello Juniper Ridge, i received the wrong item, a fish oil supplement instead of the wet food variety pack. can i get my money back?",damaged_item,damaged_item,0
+T0041,C0269,"Hey there, Where is my order JR-11235? It was supposed to arrive the 3rd. Cheers",shipping_delay,shipping_delay,0
+T0042,C0079,"Hello Juniper Ridge, Tracking for JR-58330 hasn't moved in five days. Should I just cancel?",shipping_delay,shipping_delay,0
+T0043,C0366,"Good morning, Can I return the unopened bird seed mix? My kitten won't eat it and I'd like a refund.",refund_request,refund_request,1
+T0044,C0253,"Hi team, Still waiting on JR-10825, Biscuit has run out of food If it doesn't come by Friday I want a refund. thx",shipping_delay,shipping_delay,0
+T0045,C0228,"Hello, Can I return the unopened training treats? My two cats won't eat it and I'd like a refund. The box arrived fine, I just don't need it. Thanks in advance",refund_request,refund_request,0
+T0046,C0345,"Hello Juniper Ridge, Pepper is allergic so we can't use the timothy hay. How do I get a refund?",refund_request,refund_request,1
+T0047,C0252,"Hey there, the promo code didnt apply on JR-11869, i want the difference back Nothing wrong with it. thx",refund_request,refund_request,0
+T0048,C0222,"Good morning, I want to skip the next autoship delivery of timothy hay.",subscription_change,subscription_change,0
+T0049,C0281,I was charged twice for order JR-89846. Please refund the extra charge. Thanks in advance,refund_request,refund_request,0
+T0050,C0316,"Can I return the unopened timothy hay? My cat won't eat it and I'd like a refund. The box arrived fine, I just don't need it. Please help.",refund_request,refund_request,0
+T0051,C0086,"Hello, i changed my mind about the fish oil supplement and want my money back. Thanks in advance",refund_request,refund_request,0
+T0052,C0185,"Hi team, Half the cans in the wet food variety pack are dented and one was open. Please help.",damaged_item,damaged_item,0
+T0053,C0194,"Hello Juniper Ridge, Please cancel my autoship subscription, we're moving.",refund_request,subscription_change,0
+T0054,C0410,"Hi, Can I return the unopened dental chews? My senior dog won't eat it and I'd like a refund. thx",refund_request,refund_request,0
+T0055,C0196,hi Half the cans in the wet food variety pack are dented and one was open. Cheers,damaged_item,damaged_item,0
+T0056,C0222,"hi Stop the repeat delivery for Otis's bird seed mix, we switched brands.",subscription_change,subscription_change,0
+T0057,C0169,"Hi team, Box for JR-67195 was crushed and the flea collar is broken. Thanks!",damaged_item,damaged_item,0
+T0058,C0027,"Hello Juniper Ridge, I was charged twice for order JR-78453. Please refund the extra charge.",refund_request,refund_request,0
+T0059,C0053,"Hi, Is the pet carrier made in Canada? If not, I'll return it. Thanks!",shipping_delay,product_question,0
+T0060,C0060,Please pause my autoship until next month. Please help.,subscription_change,subscription_change,0
+T0061,C0149,"Hello, Got the harness today but it is torn and coming apart. Thank you.",damaged_item,damaged_item,0
+T0062,C0081,"Hello Juniper Ridge, I changed my mind about the flea collar and want my money back. Cheers",refund_request,refund_request,0
+T0063,C0047,the grain-free dog food smells off and the seal was broken when it got here Please help.,damaged_item,damaged_item,0
+T0064,C0407,Can I return the unopened fish oil supplement? My guinea pig won't eat it and I'd like a refund. Thanks in advance,refund_request,refund_request,1
+T0065,C0166,can i return the unopened fish oil supplement? my rabbit won't eat it and i'd like a refund.,refund_request,refund_request,1
+T0066,C0035,"Hi, when will the wet food variety pack ship? i ordered it yesterday. Thank you.",shipping_delay,shipping_delay,0
+T0067,C0011,"Hey there, please cancel my autoship subscription, we're moving. Please help.",subscription_change,subscription_change,0
+T0068,C0103,"hi the promo code didnt apply on JR-78939, i want the difference back Nothing wrong with it. Appreciate it.",refund_request,refund_request,0
+T0069,C0349,"Hello Juniper Ridge, I was charged twice for order JR-55108. Please refund the extra charge. Nothing wrong with it. thx",refund_request,refund_request,0
+T0070,C0399,"Hey there, Is the orthopedic dog bed made in Canada? Cheers",product_question,product_question,0
+T0071,C0393,hi Where is my order JR-53731? It was supposed to arrive yesterday. Appreciate it.,shipping_delay,shipping_delay,0
+T0072,C0071,"Hello, how long does an opened bag of grain-free dog food stay fresh Thanks!",product_question,product_question,0
+T0073,C0236,"Hello, how long does an opened bag of wet food variety pack stay fresh Thanks in advance",product_question,product_question,0
+T0074,C0126,"Hi team, My grain-free dog food came split open and spilled all over the box. Order JR-39341.",damaged_item,damaged_item,0
+T0075,C0405,"Good morning, I received the wrong item, a cat tree instead of the pet carrier. I'd like a refund for it. Thanks!",damaged_item,damaged_item,0
+T0076,C0348,"Hello, How many calories are in a cup of the wet food variety pack? Thinking of adding it to my autoship. Thanks in advance",product_question,product_question,0
+T0077,C0263,"still waiting on jr-86472, miso has run out of food should i just cancel? Thanks!",shipping_delay,shipping_delay,1
+T0078,C0024,I was charged twice for order JR-33317. Please refund the extra charge. Appreciate it.,refund_request,refund_request,0
+T0079,C0080,"Hi, Still waiting on JR-69809, Hazel has run out of food If it doesn't come by Friday I want a refund. Thanks in advance",shipping_delay,shipping_delay,0
+T0080,C0095,"Hi, Rocket the dog says hi. Please refund order JR-40450, I ordered the wrong size water fountain by mistake. The box arrived fine, I just don't need it. Thank you.",refund_request,refund_request,0
+T0081,C0151,"How many calories are in a cup of the salmon kibble? If not, I'll return it. Thank you.",product_question,product_question,0
+T0082,C0211,"Please pause my autoship until next month. Also, will I get refunded for the last box? Thank you.",subscription_change,subscription_change,0
+T0083,C0391,Where is my order JR-51987? It was supposed to arrive yesterday. Cheers,shipping_delay,shipping_delay,0
+T0084,C0036,"I received the wrong item, a training treats instead of the chew toys. Please send a replacement or refund me.",damaged_item,damaged_item,0
+T0085,C0123,"Hello Juniper Ridge, still waiting on jr-15992, hazel has run out of food Cheers",shipping_delay,shipping_delay,0
+T0086,C0275,Got the pet carrier today but it is torn and coming apart. Thank you.,damaged_item,damaged_item,0
+T0087,C0208,Waffles the dog says hi. is JR-90127 lost? its been ages Thanks!,shipping_delay,shipping_delay,0
+T0088,C0417,hi i returned the flea collar two weeks ago and still have not seen the refund. Thank you.,refund_request,refund_request,0
+T0089,C0169,Can a cat use the salmon kibble or is it only for adults? Appreciate it.,product_question,product_question,0
+T0090,C0173,I returned the orthopedic dog bed two weeks ago and still have not seen the refund. Thank you.,refund_request,refund_request,0
+T0091,C0364,"Hi, the fish oil supplement smells off and the seal was broken when it got here Thank you.",damaged_item,damaged_item,0
+T0092,C0290,"Hello, Please refund order JR-38404, I ordered the wrong size dental chews by mistake. Nothing wrong with it. thx",refund_request,refund_request,0
+T0093,C0177,"Good morning, is JR-33118 lost? its been ages Should I just cancel?",shipping_delay,shipping_delay,0
+T0094,C0306,"Hey there, When will teh cat tree ship? I ordered it last Tuesday. If it doesn't come by Friday I want a refund. Appreciate it.",shipping_delay,shipping_delay,0
+T0095,C0387,The chew toys arrived broken. A piece snapped right off. thx,damaged_item,damaged_item,0
+T0096,C0059,Box for JR-25838 was crushed and the pet carrier is broken. I'd like a refund for it. Thanks!,damaged_item,damaged_item,0
+T0097,C0194,"Good morning, Move my next autoship date to last Tuesday please. Cheers",subscription_change,subscription_change,0
+T0098,C0009,"hi the promo code didnt apply on JR-50613, i want the difference back",refund_request,refund_request,0
+T0099,C0361,"Hi team, I was charged twice for order JR-31455. Please refund the extra charge. Thank you.",refund_request,refund_request,0
+T0100,C0413,"Hey there, Got the pet carrier today but it is torn and coming apart. Thanks!",damaged_item,damaged_item,0
+T0101,C0378,My timothy hay still hasn't shown up and we're almost out. Any update on JR-49203? thx,shipping_delay,shipping_delay,0
+T0102,C0052,"Hi, Half the cans in the wet food variety pack are dented and one was open. thx",damaged_item,damaged_item,0
+T0103,C0105,"Hi, I changed my mind about the water fountain and want my money back. The box arrived fine, I just don't need it. Please help.",refund_request,refund_request,0
+T0104,C0271,"Hey there, Got the chew toys today but it is torn and coming apart. I'd like a refund for it. Thanks!",damaged_item,damaged_item,0
+T0105,C0402,"Hello, Please refund order JR-56133, I ordered the wrong size scratching post by mistake. Nothing wrong with it.",refund_request,refund_request,0
+T0106,C0207,hi i returned the bird seed mix two weeks ago and still have not seen the refund. Thank you.,refund_request,refund_request,0
+T0107,C0355,"hi the promo code didnt apply on JR-51384, i want the difference back The box arrived fine, I just don't need it.",refund_request,refund_request,0
+T0108,C0297,"Good morning, Please pause my autoship until next month. Also, will I get refunded for the last box? Thanks in advance",subscription_change,subscription_change,0
+T0109,C0284,"Hello, I returned the chew toys two weeks ago and still have not seen the refund. The box arrived fine, I just don't need it. Thanks in advance",refund_request,refund_request,0
+T0110,C0236,"Good morning, my card shows a charge for jr-13752 that i already cancelled before it shipped. refund please. nothing wrong with it. Appreciate it.",refund_request,refund_request,0
+T0111,C0099,Tracking for JR-57507 hasn't moved in five days. Appreciate it.,shipping_delay,shipping_delay,0
+T0112,C0233,"Hi, Order JR-20331 says 'label created' since the 3rd. Is it actually shipped? Should I just cancel? Thanks!",shipping_delay,shipping_delay,1
+T0113,C0133,"Hi team, My card shows a charge for JR-90196 that I already cancelled before it shipped. Refund please.",refund_request,refund_request,0
+T0114,C0202,"Good morning, My grain-free dog food still hasn't shown up and we're almost out. Any update on JR-21113? Thanks!",product_question,shipping_delay,0
+T0115,C0410,Got the cat tree today but it is torn and coming apart. I'd like a refund for it. Thank you.,refund_request,damaged_item,1
+T0116,C0334,"Hey there, Move my next autoship date to on Monday pls. Thanks in advance",subscription_change,subscription_change,0
+T0117,C0401,"Hello Juniper Ridge, Where is my order JR-43968? It was supposed to arrive May 12. Should I just cancel?",shipping_delay,shipping_delay,0
+T0118,C0142,"Hi team, I returned the wet food variety pack two weeks ago and still have not seen the refund. Thanks in advance",refund_request,refund_request,0
+T0119,C0127,"Good morning, How do I swap the chew toys in my autoship for the grain-free dog food?",subscription_change,subscription_change,0
+T0120,C0227,"Hi, How many calories are in a cup of the salmon kibble? If not, I'll return it.",product_question,product_question,0
+T0121,C0058,"Hi, Where is my order JR-61169? It was supposed to arrive last Tuesday. Should I just cancel? Thanks in advance",shipping_delay,shipping_delay,0
+T0122,C0004,"Hey there, Box for JR-57403 was crushed and the cat tree is broken. Thank you.",damaged_item,damaged_item,0
+T0123,C0073,Is the flea collar machine washable?,product_question,product_question,0
+T0124,C0193,"Hi team, The salmon kibble arrived with the bag ripped open and spilled everywhere. Thanks in advance",damaged_item,damaged_item,0
+T0125,C0115,"Hi, When will the cat tree ship? I ordred it yesterday. Cheers",shipping_delay,shipping_delay,0
+T0126,C0085,"Hello Juniper Ridge, the promo code didnt apply on JR-25183, i want the difference back",refund_request,refund_request,0
+T0127,C0127,"Hello Juniper Ridge, Where is my order JR-14956? It was supposed to arrive last Tuesday. Should I just cancel? Please help.",shipping_delay,shipping_delay,0
+T0128,C0192,"hi Still waiting on JR-76107, Luna has run out of food Should I just cancel? Thanks!",shipping_delay,shipping_delay,1
+T0129,C0314,hi Order JR-21625 says 'label created' since last Tuesday. Is it actually shipped? If it doesn't come by Friday I want a refund. Appreciate it.,shipping_delay,shipping_delay,0
+T0130,C0023,"Hi team, the promo code didnt apply on JR-60021, i want the difference back Thank you.",refund_request,refund_request,0
+T0131,C0094,The wet food variety pack arrived with the bag ripped open and spilled everywhere. I'd like a refund for it. Thanks in advance,refund_request,damaged_item,0
+T0132,C0179,"hi pickles the senior dog says hi. please refund order jr-73620, i ordered the wrong size fish oil supplement by mistake. Thanks in advance",refund_request,refund_request,0
+T0133,C0148,"Hello, Can you change my training treats autoship from every 4 weeks to every 6 weeks? Please help.",subscription_change,subscription_change,0
+T0134,C0295,"Hi team, Mochi is allergic so we can't use the wet food variety pack. How do I get a refund? thx",refund_request,refund_request,1
+T0135,C0382,"Hi team, Is the cat tree safe for a rabbit? Thank you.",product_question,product_question,0
+T0136,C0412,"Hello Juniper Ridge, Where is my order JR-44020? It was supposed to arrive last Tuesday. thx",shipping_delay,shipping_delay,0
+T0137,C0204,hi Order JR-39311 says 'label created' since May 12. Is it actually shipped? Cheers,shipping_delay,shipping_delay,0
+T0138,C0190,"Hey there, box for jr-14865 was crushed and the harness is broken. Thanks!",damaged_item,damaged_item,0
+T0139,C0076,"Hi, When will the chew toys ship? I ordered it on Monday. Thank you.",shipping_delay,shipping_delay,1
+T0140,C0315,"Hello, Box for JR-18611 was crushed and the water fountain is broken. Please send a replacement or refund me. Please help.",refund_request,damaged_item,0
+T0141,C0060,"Good morning, My fish oil supplement still hasn't shown up and we're almost out. Any update on JR-78742? thx",shipping_delay,shipping_delay,0
+T0142,C0379,"Hello Juniper Ridge, I was charged twice for order JR-38963. Please refund the extra charge. Nothing wrong with it. Thanks in advance",refund_request,refund_request,0
+T0143,C0353,"Good morning, my salmon kibble still hasn't shown up and we're almost out. any update on jr-77527? should i just cancel? Thanks in advance",shipping_delay,shipping_delay,0
+T0144,C0167,"Hello Juniper Ridge, how long does an opened bag of dental chews stay fresh",product_question,product_question,0
+T0145,C0082,"Hello Juniper Ridge, Box for JR-85934 was crushed and the water fountain is broken. Thanks in advance",damaged_item,damaged_item,0
+T0146,C0081,Box for JR-39468 was crushed and the scratching post is broken. I'd like a refund for it. Thank you.,refund_request,damaged_item,0
+T0147,C0258,hi The dental chews arrived with the bag ripped open and spilled everywhere. Appreciate it.,damaged_item,damaged_item,0
+T0148,C0025,"Hello, the wet food variety pack smells off and the seal was broken when it got here Thanks!",damaged_item,damaged_item,0
+T0149,C0390,Box for JR-15713 was crushed and the scratching post is broken. thx,damaged_item,damaged_item,0
+T0150,C0326,"Hi, i changed my mind about the scratching post and want my money back. thx",refund_request,refund_request,0
+T0151,C0389,"Hello, the promo code didnt apply on JR-29274, i want the difference back",refund_request,refund_request,0
+T0152,C0228,hi Half the cans in the wet food variety pack are dented and one was open. Please help.,damaged_item,damaged_item,0
+T0153,C0400,"Hello, the fish oil supplement smells off and the seal was broken when it got here Cheers",damaged_item,damaged_item,0
+T0154,C0242,"Hi, The courier says delivered but nothing is at my door. Order JR-61678. Please help.",damaged_item,shipping_delay,0
+T0155,C0096,"Hi, What size harness would fit a 30 kilo dog? Thank you.",product_question,product_question,0
+T0156,C0401,"Hello Juniper Ridge, The courier says delivered but nothing is at my door. Order JR-24582. thx",shipping_delay,shipping_delay,0
+T0157,C0006,hi how long does an opened bag of grain-free dog food stay fresh thx,product_question,product_question,0
+T0158,C0053,"Hey there, Still waiting on JR-92831, Juniper has run out of food Appreciate it.",refund_request,shipping_delay,0
+T0159,C0317,"Hello Juniper Ridge, the grain-free dog food smells off and the seal was broken when it got here I'd like a refund for it. thx",damaged_item,damaged_item,0
+T0160,C0214,"I received the wrong item, a wet food variety pack instead of the water fountain. Thank you.",damaged_item,damaged_item,0
+T0161,C0406,Can you change my dental chews autoship from every 4 weeks to every 6 weeks? Cheers,subscription_change,subscription_change,0
+T0162,C0135,"Hey there, My card shows a charge for JR-68356 that I already cancelled before it shipped. Refund please. The box arrived fine, I just don't need it. Cheers",refund_request,refund_request,0
+T0163,C0325,"Good morning, Is the water fountain machine washable? If not, I'll return it. Thank you.",product_question,product_question,0
+T0164,C0363,"Hi, Where is my order JR-44786? It was supposed to arrive May 12. Should I just cancel? Cheers",shipping_delay,shipping_delay,0
+T0165,C0173,"Hello Juniper Ridge, the promo code didnt apply on jr-51097, i want the difference back the box arrived fine, i just don't need it. Appreciate it.",refund_request,refund_request,0
+T0166,C0149,hi The courier says delivered but nothing is at my door. Order JR-92496. Thanks in advance,shipping_delay,shipping_delay,0
+T0167,C0248,"Hello Juniper Ridge, Still waiting on JR-20408, Otis has run out of food Thanks in advance",shipping_delay,shipping_delay,0
+T0168,C0201,"Good morning, Is the scratching post safe for a guinea pig? If not, I'll return it. Thanks in advance",product_question,product_question,0
+T0169,C0135,"Hi team, I want to skip the next autoship delivery of grain-free dog food. Thanks!",subscription_change,subscription_change,0
+T0170,C0117,"Good morning, My card shows a charge for JR-25433 that I already cancelled before it shipped. Refund please. Nothing wrong with it. Thanks in advance",refund_request,refund_request,0
+T0171,C0259,"Good morning, Box for JR-85300 was crushed and the chew toys is broken.",damaged_item,damaged_item,0
+T0172,C0171,Got the scratching post today but it is torn and coming apart.,damaged_item,damaged_item,0
+T0173,C0230,hi How do I swap the scratching post in my autoship for the cat tree?,subscription_change,subscription_change,0
+T0174,C0112,"hi please refund order jr-28228, i ordered the wrong size water fountain by mistake.",refund_request,refund_request,0
+T0175,C0330,"Hey there, I was charged twice for order JR-30058. Please refund the extra charge.",refund_request,refund_request,0
+T0176,C0019,Tracking for JR-38137 hasn't moved in five days. thx,shipping_delay,shipping_delay,0
+T0177,C0037,"Hey there, Half teh cans in the wet food variety pack are dented and one was open. Can I get my money back? Cheers",refund_request,damaged_item,1
+T0178,C0379,"Hi, My grain-free dog food still hasn't shown up and we're almost out. Any update on JR-37551? Thank you.",shipping_delay,shipping_delay,0
+T0179,C0141,"Hi, my timothy hay came split open and spilled all over the box. order jr-16198. Please help.",damaged_item,damaged_item,0
+T0180,C0093,"Good morning, i returned the bird seed mix two weeks ago and still have not seen the refund. thx",refund_request,refund_request,0
+T0181,C0350,Does the fish oil supplement contain chicken? Miso has a sensitive stomach. Please help.,shipping_delay,product_question,0
+T0182,C0165,Got the pet carrier today but it is torn and coming apart. Can I get my money back? Please help.,refund_request,damaged_item,1
+T0183,C0336,I returned the chew toys two weeks ago and still have not seen the refund.,refund_request,refund_request,0
+T0184,C0311,"Hi, How many calories are in a cup of the training treats? If not, I'll return it.",product_question,product_question,0
+T0185,C0389,"Hi, The fish oil supplement arrived with the bag ripped open and spilled everywhere. Cheers",subscription_change,damaged_item,0
+T0186,C0367,hi How many calories are in a cup of the timothy hay? Appreciate it.,product_question,product_question,0
+T0187,C0166,"Hey there, where is my order jr-39321? it was supposed to arrive on monday. should i just cancel? Please help.",shipping_delay,shipping_delay,0
+T0188,C0162,"Hey there, My grain-free dog food still hasn't shown up and we're almost out. Any update on JR-91253?",damaged_item,shipping_delay,0
+T0189,C0299,Got the flea collar today but it is torn and coming apart. I'd like a refund for it. Appreciate it.,damaged_item,damaged_item,0
+T0190,C0327,"Hello, my card shows a charge for jr-68130 that i already cancelled before it shipped. refund please. nothing wrong with it. Appreciate it.",subscription_change,refund_request,0
+T0191,C0241,hi Does the wet food variety pack contain chicken? Clover has a sensitive stomach. thx,product_question,product_question,0
+T0192,C0291,"Hello Juniper Ridge, My salmon kibble came split open and spilled all over the box. Order JR-41865.",subscription_change,damaged_item,1
+T0193,C0147,"Good morning, What size scratching post would fit a 30 kilo dog?",product_question,product_question,0
+T0194,C0384,Order JR-70200 says 'label created' since last Tuesday. Is it actually shipped? If it doesn't come by Friday I want a refund. Appreciate it.,refund_request,shipping_delay,1
+T0195,C0067,"Hello, When will the scratching post ship? I ordered it yesterday. Thanks in advance",shipping_delay,shipping_delay,1
+T0196,C0189,the bird seed mix smells off and the seal was broken when it got here Cheers,damaged_item,damaged_item,0
+T0197,C0402,"Hi team, When will the wet food variety pack ship? I ordered it May 12. Thanks in advance",subscription_change,shipping_delay,1
+T0198,C0162,Otis the two cats says hi. The courier says delivered but nothing is at my door. Order JR-19240. Thanks in advance,shipping_delay,shipping_delay,0
+T0199,C0048,my card shows a charge for jr-30079 that i already cancelled before it shipped. refund please. Cheers,refund_request,refund_request,0
+T0200,C0328,"Hello Juniper Ridge, Is the cat tree machine washable? If not, I'll return it. Thanks in advance",product_question,product_question,0
+T0201,C0104,"Hi, I changed my mind about the orthopedic dog bed and want my money back. The box arrived fine, I just don't need it. Please help.",refund_request,refund_request,0
+T0202,C0057,"Hi team, Please pause my autoship until next month. Thanks!",subscription_change,subscription_change,0
+T0203,C0279,hi is JR-47457 lost? its been ages If it doesn't come by Friday I want a refund. Appreciate it.,shipping_delay,shipping_delay,0
+T0204,C0030,"Hey there, is JR-98028 lost? its been ages If it doesn't come by Friday I want a refund. Cheers",shipping_delay,shipping_delay,0
+T0205,C0280,"Hi, What size orthopedic dog bed would fit a 30 kilo dog? Thank you.",product_question,product_question,0
+T0206,C0197,"Hey there, Clover the hamster says hi. Tracking for JR-50112 hasn't moved in five days. If it doesn't come by Friday I want a refund.",shipping_delay,shipping_delay,0
+T0207,C0130,Can I return the unopened bird seed mix? My two cats won't eat it and I'd like a refund. Nothing wrong with it.,refund_request,refund_request,0
+T0208,C0196,hi Rocket the hamster says hi. Can a senior dog use the scratching post or is it only for adults? Thinking of adding it to my autoship. Cheers,product_question,product_question,0
+T0209,C0271,"Hi team, miso the dog says hi. please pause my autoship until next month.",subscription_change,subscription_change,0
+T0210,C0125,The courier says delivered but nothing is at my door. Order JR-74552. Thanks in advance,shipping_delay,shipping_delay,0
+T0211,C0169,"Hi, I want to skip the next autoship delivry of wet food variety pack. Thanks in advance",subscription_change,subscription_change,0
+T0212,C0146,"Hi, The courier says delivered but nothing is at my door. Order JR-65046. Cheers",shipping_delay,shipping_delay,0
+T0213,C0279,"Good morning, Got the orthopedic dog bed today but it is torn and coming apart. Appreciate it.",damaged_item,damaged_item,0
+T0214,C0309,"Hello Juniper Ridge, Please refund order JR-46721, I ordered the wrong size wet food variety pack by mistake. Nothing wrong with it. thx",refund_request,refund_request,0
+T0215,C0098,"I received the wrong item, a flea collar instead of the scratching post. Thank you.",damaged_item,damaged_item,0
+T0216,C0066,Can a hamster use the flea collar or is it only for adults? thx,product_question,product_question,0
+T0217,C0241,"Hello, the promo code didnt apply on JR-25610, i want the difference back Nothing wrong with it. Thanks!",shipping_delay,refund_request,1
+T0218,C0214,is JR-55560 lost? its been ages Thanks!,shipping_delay,shipping_delay,0
+T0219,C0231,"Hello, Hazel is allergic so we can't use the wet food variety pack. How do I get a refund? Nothing wrong with it.",refund_request,refund_request,0
+T0220,C0375,hi My card shows a charge for JR-10289 that I already cancelled before it shipped. Refund please. Nothing wrong with it. Appreciate it.,refund_request,refund_request,0
+T0221,C0180,"Hi team, Miso the puppy says hi. The courier says delivered but nothing is at my door. Order JR-61246. Please help.",shipping_delay,shipping_delay,0
+T0222,C0307,hi box for jr-39010 was crushed and the flea collar is broken. Please help.,shipping_delay,damaged_item,0
+T0223,C0392,"Hello Juniper Ridge, Order JR-76101 says 'label created' since two weeks ago. Is it actually shipped? Appreciate it.",shipping_delay,shipping_delay,0
+T0224,C0138,"Hello Juniper Ridge, does the wet food variety pack contain chicken? waffles has a sensitive stomach.",product_question,product_question,0
+T0225,C0076,"Hello, I was charged twice for order JR-49611. Please refund the extra charge. The box arrived fine, I just don't need it. Appreciate it.",refund_request,refund_request,0
+T0226,C0029,"Good morning, how many calories are in a cup of the training treats? thinking of adding it to my autoship. Please help.",product_question,product_question,0
+T0227,C0181,"Hi, My bird seed mix still hasn't shown up and we're almost out. Any update on JR-67021? Please help.",shipping_delay,shipping_delay,0
+T0228,C0354,"Hey there, Can a puppy use the harness or is it only for adults? If not, I'll return it. Cheers",product_question,product_question,0
+T0229,C0358,"Hello Juniper Ridge, Does the wet food variety pack contain chicken? Miso has a sensitive stomach. Please help.",product_question,product_question,0
+T0230,C0297,"Hello Juniper Ridge, My salmon kibble came split open and spilled all over the box. Order JR-89080. Appreciate it.",damaged_item,damaged_item,0
+T0231,C0069,miso the two cats says hi. i changed my mind about the scratching post and want my money back. Thanks in advance,refund_request,refund_request,0
+T0232,C0219,Pepper is allergic so we can't use the dental chews. How do I get a refund?,shipping_delay,refund_request,1
+T0233,C0201,"Hi, Order JR-85717 says 'label created' since last Tuesday. Is it actually shipped? Appreciate it.",shipping_delay,shipping_delay,0
+T0234,C0383,is the timothy hay safe for a rabbit? Thanks!,product_question,product_question,0
+T0235,C0087,"Good morning, Please refund order JR-76743, I ordered the wrong size pet carrier by mistake. Nothing wrong with it. thx",refund_request,refund_request,0
+T0236,C0147,"What size cat tree would fit a 30 kilo dog? If not, I'll return it. thx",product_question,product_question,0
+T0237,C0287,"Good morning, I changed my mind about the wet food variety pack and want my money back. Cheers",refund_request,refund_request,0
+T0238,C0376,Is the chew toys safe for a kitten?,refund_request,product_question,0
+T0239,C0312,"Good morning, is jr-85716 lost? its been ages if it doesn't come by friday i want a refund. Thank you.",refund_request,shipping_delay,1
+T0240,C0271,"Hi team, mochi the guinea pig says hi. is the salmon kibble made in canada? thinking of adding it to my autoship. Thank you.",product_question,product_question,0
+T0241,C0240,"Hi, Please refund order JR-75658, I ordered the wrong size orthopedic dog bed by mistake. Nothing wrong with it. Thank you.",refund_request,refund_request,0
+T0242,C0410,"Hello, The cat tree arrived broken. A piece snapped right off. I'd like a refund for it. Please help.",damaged_item,damaged_item,0
+T0243,C0178,"Hello Juniper Ridge, Is teh salmon kibble made in Canada?",product_question,product_question,0
+T0244,C0312,"I received the wrong item, a harness instead of the fish oil supplement. Thank you.",shipping_delay,damaged_item,0
+T0245,C0108,"Hello Juniper Ridge, still waiting on jr-56870, otis has run out of food Please help.",shipping_delay,shipping_delay,0
+T0246,C0231,Order JR-41320 says 'label created' since last Tuesday. Is it actually shipped? If it doesn't come by Friday I want a refund. thx,shipping_delay,shipping_delay,0
+T0247,C0276,"Still waiting on JR-96739, Pickles has run out of food Thank you.",shipping_delay,shipping_delay,1
+T0248,C0170,"Hi team, When will the flea collar ship? I ordered it yesterday.",shipping_delay,shipping_delay,0
+T0249,C0182,"Hello, Is the training treats made in Canada? Appreciate it.",product_question,product_question,0
+T0250,C0025,"Hey there, What size chew toys would fit a 30 kilo dog? Thanks!",product_question,product_question,0
+T0251,C0243,"Hey there, Is the salmon kibble safe for a puppy?",product_question,product_question,0
+T0252,C0203,Clover the cat says hi. When will the cat tree ship? I ordered it on Monday.,shipping_delay,shipping_delay,1
+T0253,C0077,"Hello, Luna the kitten says hi. When will the training treats ship? I ordered it yesterday. Thanks!",product_question,product_question,0
+T0254,C0378,"Hi, I was charged twice for order JR-57228. Please refund teh extra charge. Please help.",refund_request,refund_request,0
+T0255,C0371,The courier says delivered but nothing is at my door. Order JR-25245. Should I just cancel? thx,shipping_delay,shipping_delay,0
+T0256,C0057,"Hi team, Can I return the unopened fish oil supplement? My two cats won't eat it and I'd like a refund. Thanks!",refund_request,refund_request,0
+T0257,C0274,"Hi team, Half the cans in the wet food variety pack are dented and one was open. I'd like a refund for it. Thank you.",refund_request,damaged_item,1
+T0258,C0193,"Hi team, Got the water fountain today but it is torn and coming apart. Can I get my money back? Thank you.",refund_request,damaged_item,1
+T0259,C0236,"Hi team, Waffles the parrot says hi. Please pause my autoship until next month. thx",subscription_change,subscription_change,0
+T0260,C0116,"Good morning, Order JR-98451 says 'label created' since yesterday. Is it actually shipped? If it doesn't come by Friday I want a refund.",subscription_change,shipping_delay,1
+T0261,C0153,"Hi, Can I return the unopened salmon kibble? My dog won't eat it and I'd like a refund. Nothing wrong with it. Thanks in advance",refund_request,refund_request,0
+T0262,C0005,"Hey there, i changed my mind about the dental chews and want my money back. Appreciate it.",refund_request,refund_request,0
+T0263,C0124,"Hello Juniper Ridge, Is the timothy hay made in Canada? Thinking of adding it to my autoship. Cheers",product_question,product_question,0
+T0264,C0302,"Good morning, the bird seed mix smells off and the seal was broken when it got here Thanks in advance",damaged_item,damaged_item,0
+T0265,C0343,"Hi, Box for JR-74452 was crushed and teh chew toys is broken.",damaged_item,damaged_item,0
+T0266,C0366,"Good morning, Still waiting on JR-26140, Mochi has run out of food Should I just cancel? Please help.",shipping_delay,shipping_delay,1
+T0267,C0189,"Hi, Still waiting on JR-77314, Clover has run out of food If it doesn't come by Friday I want a refund. Appreciate it.",refund_request,shipping_delay,0
+T0268,C0381,"Hello Juniper Ridge, I changed my mind about the fish oil supplement and want my money back.",shipping_delay,refund_request,0
+T0269,C0352,"Good morning, Order JR-80241 says 'label created' since May 12. Is it actually shipped?",shipping_delay,shipping_delay,0
+T0270,C0350,"Good morning, We have too much grain-free dog food piling up, can you space out my deliveries Please help.",subscription_change,subscription_change,0
+T0271,C0044,"Good morning, I changed my mind about the clumping cat litter and want my money back. Nothing wrong with it. Cheers",refund_request,refund_request,0
+T0272,C0136,"Hi team, my card shows a charge for jr-98722 that i already cancelled before it shipped. refund please. the box arrived fine, i just don't need it. Cheers",refund_request,refund_request,0
+T0273,C0316,"Hi team, the timothy hay smells off and the seal was broken when it got here Appreciate it.",damaged_item,damaged_item,0
+T0274,C0120,"Good morning, Where is my order JR-52847? It was supposed to arrive last Tuesday. If it doesn't come by Friday I want a refund. Thanks in advance",shipping_delay,shipping_delay,0
+T0275,C0206,"Hello Juniper Ridge, My card shows a charge for JR-37170 that I already cancelled before it shipped. Refund please. Thank you.",refund_request,refund_request,0
+T0276,C0172,"Good morning, I returned the pet carrier two weeks ago and still have not seen the refund.",subscription_change,refund_request,0
+T0277,C0068,"Hello Juniper Ridge, Box for JR-68801 was crushed and the orthopedic dog bed is broken. Please help.",damaged_item,damaged_item,0
+T0278,C0370,"Hello Juniper Ridge, The courier says delivered but nothing is at my door. Order JR-66097. If it doesn't come by Friday I want a refund. Cheers",shipping_delay,shipping_delay,0
+T0279,C0018,"Hey there, Biscuit is allergic so we can't use the grain-free dog food. How do I get a refund?",refund_request,refund_request,1
+T0280,C0359,hi when will the clumping cat litter ship? i ordered it last tuesday. Thanks!,refund_request,shipping_delay,1
+T0281,C0073,"Hello, the timothy hay arrived with the bag ripped open and spilled everywhere. Appreciate it.",damaged_item,damaged_item,0
+T0282,C0263,"Hello, I changed my mind about the wet food variety pack and want my money back. Nothing wrong with it.",refund_request,refund_request,0
+T0283,C0352,"Hey there, Order JR-77000 says 'label created' since yesterday. Is it actually shipped? Should I just cancel?",shipping_delay,shipping_delay,0
+T0284,C0149,When will the water fountain ship? I ordered it yesterday. Thanks in advance,subscription_change,shipping_delay,1
+T0285,C0255,"Hey there, Is the cat tree safe for a rabbit? Thank you.",product_question,product_question,0
+T0286,C0209,Can a rabbit use the grain-free dog food or is it only for adults? Thinking of adding it to my autoship. thx,product_question,product_question,0
+T0287,C0353,"Hi team, Tracking for JR-11596 hasn't moved in five days.",shipping_delay,shipping_delay,0
+T0288,C0231,"Hello Juniper Ridge, Where is my order JR-28793? It was supposed to arrive May 12. Cheers",shipping_delay,shipping_delay,0
+T0289,C0284,"Hey there, what size pet carrier would fit a 30 kilo dog? Thanks!",subscription_change,product_question,0
+T0290,C0179,"Hello, Tracking for JR-86670 hasn't moved in five days. Cheers",shipping_delay,shipping_delay,0
+T0291,C0209,"Hey there, Biscuit is allergic so we can't use the training treats. How do I get a refund? The box arrived fine, I just don't need it. Please help.",refund_request,refund_request,0
+T0292,C0068,"Good morning, is JR-59404 lost? its been ages thx",shipping_delay,shipping_delay,0
+T0293,C0052,"Hey there, Got the scratching post today but it is torn and coming apart.",damaged_item,damaged_item,0
+T0294,C0012,"Hey there, Where is my order JR-31791? It was supposed to arrive yesterday. Thank you.",shipping_delay,shipping_delay,0
+T0295,C0158,"Hello Juniper Ridge, Otis is allergic so we can't use the training treats. How do I get a refund? The box arrived fine, I just don't need it. Thanks in advance",refund_request,refund_request,0
+T0296,C0409,Can a puppy use the bird seed mix or is it only for adults? Appreciate it.,product_question,product_question,0
+T0297,C0154,"Hi, the dental chews smells off and the seal was broken when it got here Appreciate it.",damaged_item,damaged_item,0
+T0298,C0408,My bird seed mix came split open and spilled all over the box. Order JR-12297. Cheers,damaged_item,damaged_item,0
+T0299,C0335,"Hi, I received the wrong item, a cat tree instead of the flea collar.",damaged_item,damaged_item,0
+T0300,C0354,Clover the guinea pig says hi. My salmon kibble came split open and spilled all over the box. Order JR-71564. Cheers,damaged_item,damaged_item,0
+T0301,C0078,"Hello Juniper Ridge, I was charged twice for order JR-81124. Please refund teh extra charge. Thanks!",refund_request,refund_request,0
+T0302,C0356,Clover is allergic so we can't use the fish oil supplement. How do I get a refund? Nothing wrong with it.,refund_request,refund_request,1
+T0303,C0384,"Hi, Tracking for JR-22929 hasn't moved in five days. If it doesn't come by Friday I want a refund. Cheers",refund_request,shipping_delay,0
+T0304,C0237,I returned the timothy hay two weeks ago and still have not seen the refund. Nothing wrong with it. Thank you.,refund_request,refund_request,0
+T0305,C0331,"Good morning, Can I return teh unopened fish oil supplement? My cat won't eat it and I'd like a refund. The box arrived fine, I just don't need it. Thank you.",refund_request,refund_request,0
+T0306,C0030,Mochi the hamster says hi. My grain-free dog food still hasn't shown up and we're almost out. Any update on JR-48332?,shipping_delay,shipping_delay,0
+T0307,C0123,hi I changed my mind about the scratching post and want my money back.,refund_request,refund_request,0
+T0308,C0104,can a parrot use the chew toys or is it only for adults?,product_question,product_question,0
+T0309,C0176,"Good morning, where is my order jr-34314? it was supposed to arrive may 12. if it doesn't come by friday i want a refund. Thank you.",shipping_delay,shipping_delay,0
+T0310,C0413,"Good morning, Can I return the unopened training treats? My parrot won't eat it and I'd like a refund. Cheers",refund_request,refund_request,0
+T0311,C0018,"Hey there, my grain-free dog food came split open and spilled all over the box. order jr-51409.",damaged_item,damaged_item,0
+T0312,C0405,"Hey there, the promo code didnt apply on jr-60310, i want the difference back",refund_request,refund_request,0
+T0313,C0091,"Hello, Juniper the two cats says hi. Please refund order JR-88978, I ordered the wrong size flea collar by mistake. The box arrived fine, I just don't need it. Appreciate it.",refund_request,refund_request,0
+T0314,C0081,"Good morning, i was charged twice for order jr-11940. please refund the extra charge.",subscription_change,refund_request,0
+T0315,C0258,"Hello Juniper Ridge, Please refund order JR-45925, I ordered the wrong size clumping cat litter by mistake. Appreciate it.",refund_request,refund_request,0
+T0316,C0068,"Can a guinea pig use the cat tree or is it only for adults? If not, I'll return it. Thank you.",product_question,product_question,0
+T0317,C0200,Order JR-14483 says 'label created' since yesterday. Is it actually shipped? If it doesn't come by Friday I want a refund. Please help.,shipping_delay,shipping_delay,0
+T0318,C0155,Move my next autoship date to the 3rd please. thx,subscription_change,subscription_change,0
+T0319,C0103,Is the wet food variety pack made in Canada? Thanks in advance,product_question,product_question,0
+T0320,C0163,"Good morning, Got the pet carrier today but it is torn and coming apart. Please send a replacement or refund me.",refund_request,damaged_item,1
+T0321,C0385,"Hello, the promo code didnt apply on jr-52189, i want the difference back",refund_request,refund_request,0
+T0322,C0267,Is teh flea collar made in Canada? Cheers,product_question,product_question,0
+T0323,C0336,"Good morning, Does the training treats contain chicken? Biscuit has a sensitive stomach. Thanks in advance",product_question,product_question,0
+T0324,C0181,Box for JR-88966 was crushed and the pet carrier is broken. Thank you.,subscription_change,damaged_item,0
+T0325,C0128,"Hi team, I received the wrong item, a training treats instead of the wet food variety pack.",refund_request,damaged_item,0
+T0326,C0366,"Is the training treats made in Canada? If not, I'll return it.",product_question,product_question,0
+T0327,C0154,"Good morning, Is the dental chews made in Canada? If not, I'll return it.",product_question,product_question,0
+T0328,C0376,"Hey there, how long does an opened bag of timothy hay stay fresh Please help.",product_question,product_question,0
+T0329,C0200,"I received the wrong item, a salmon kibble instead of the cat tree. Appreciate it.",damaged_item,damaged_item,0
+T0330,C0184,My card shows a charge for JR-74130 that I already cancelled before it shipped. Refund please.,refund_request,refund_request,0
+T0331,C0103,tracking for jr-74288 hasn't moved in five days. if it doesn't come by friday i want a refund. Please help.,refund_request,shipping_delay,0
+T0332,C0323,"Hello Juniper Ridge, Can you change my training treats autoship from every 4 weeks to every 6 weeks? Cheers",subscription_change,subscription_change,0
+T0333,C0227,I was charged twice for order JR-88608. Please refund the extra charge. Please help.,refund_request,refund_request,0
+T0334,C0402,Is the pet carrier machine washable? Cheers,product_question,product_question,0
+T0335,C0049,"Hey there, Is the orthopedic dog bed machine washable? Cheers",product_question,product_question,0
+T0336,C0073,"Hey there, the grain-free dog food smells off and the seal was broken when it got here thx",damaged_item,damaged_item,0
+T0337,C0093,"Hi, tracking for jr-78180 hasn't moved in five days.",shipping_delay,shipping_delay,0
+T0338,C0173,"Good morning, My card shows a charge for JR-90772 that I already cancelled before it shipped. Refund please. Thanks in advance",refund_request,refund_request,0
+T0339,C0116,Miso is allergic so we can't use the dental chews. How do I get a refund? Thank you.,refund_request,refund_request,1
+T0340,C0004,"Hi team, Waffles the senior dog says hi. Can I return the unopened training treats? My two cats won't eat it and I'd like a refund. Nothing wrong with it. Appreciate it.",damaged_item,refund_request,1
+T0341,C0297,Biscuit the kitten says hi. Is the pet carrier machine washable? Please help.,product_question,product_question,0
+T0342,C0070,"Hello Juniper Ridge, Box for JR-11445 was crushed and the cat tree is broken. Thanks!",damaged_item,damaged_item,0
+T0343,C0394,"Good morning, When will the clumping cat litter ship? I ordered it the 3rd. If it doesn't come by Friday I want a refund. Thank you.",product_question,shipping_delay,1
+T0344,C0141,Does the grain-free dog food contain chicken? Rocket has a sensitive stomach. Thanks!,product_question,product_question,0
+T0345,C0374,"Please refund order JR-54946, I ordered the wrong size pet carrier by mistake. Please help.",refund_request,refund_request,0
+T0346,C0016,"Hello Juniper Ridge, When will the flea collar ship? I ordered it May 12. Thank you.",shipping_delay,shipping_delay,0
+T0347,C0178,"Hi team, Tracking for JR-48230 hasn't moved in five days. Should I just cancel? Thank you.",shipping_delay,shipping_delay,0
+T0348,C0175,"Hello, My card shows a charge for JR-57583 that I already cancelled before it shipped. Refund please. Appreciate it.",refund_request,refund_request,0
+T0349,C0338,"Good morning, The courier says delivered but nothing is at my door. Order JR-10240. If it doesn't come by Friday I want a refund. Cheers",shipping_delay,shipping_delay,0
+T0350,C0119,"Hello, I was charged twice for order JR-47799. Please refund the extra charge. Cheers",refund_request,refund_request,0
+T0351,C0274,"Hello, When will the flea collar ship? I ordered it two weeks ago. Should I just cancel? Thanks!",shipping_delay,shipping_delay,0
+T0352,C0064,is JR-24152 lost? its been ages,shipping_delay,shipping_delay,0
+T0353,C0151,"Hello Juniper Ridge, Tracking for JR-88020 hasn't moved in five days. Thanks in advance",shipping_delay,shipping_delay,0
+T0354,C0188,"still waiting on jr-14674, luna has run out of food Thank you.",shipping_delay,shipping_delay,1
+T0355,C0347,"Good morning, Biscuit the cat says hi. Where is my order JR-25664? It was supposed to arrive on Monday.",shipping_delay,shipping_delay,0
+T0356,C0312,hi Got the harness today but it is torn and coming apart. Cheers,damaged_item,damaged_item,0
+T0357,C0017,the dental chews smells off and the seal was broken when it got here Appreciate it.,damaged_item,damaged_item,0
+T0358,C0045,hi The scratching post arrived broken. A piece snapped right off. Cheers,damaged_item,damaged_item,0
+T0359,C0338,My card shows a charge for JR-85988 that I already cancelled before it shipped. Refund please. Nothing wrong with it. Cheers,subscription_change,refund_request,0
+T0360,C0062,I returned the flea collar two weeks ago and still have not seen the refund. Thank you.,refund_request,refund_request,0
+T0361,C0370,The courier says delivered but nothing is at my door. Order JR-45464. Appreciate it.,shipping_delay,shipping_delay,0
+T0362,C0098,"Hi, half the cans in the wet food variety pack are dented and one was open. Thanks in advance",damaged_item,damaged_item,0
+T0363,C0275,"Hello Juniper Ridge, biscuit the rabbit says hi. the dental chews arrived with the bag ripped open and spilled everywhere. thx",damaged_item,damaged_item,0
+T0364,C0264,"Hello, how long does an opened bag of dental chews stay fresh Cheers",refund_request,product_question,0
+T0365,C0282,"hi please refund order jr-31791, i ordered the wrong size orthopedic dog bed by mistake. nothing wrong with it. Cheers",refund_request,refund_request,0
+T0366,C0246,"Good morning, Is the training treats safe for a puppy? thx",refund_request,product_question,0
+T0367,C0259,"Good morning, I want to skip the next autoship delivery of grain-free dog food. Also, will I get refunded for the last box? Thanks!",refund_request,subscription_change,0
+T0368,C0052,hi Tracking for JR-89551 hasn't moved in five days. Thank you.,shipping_delay,shipping_delay,0
+T0369,C0271,"hi the promo code didnt apply on JR-78879, i want the difference back Nothing wrong with it. Appreciate it.",refund_request,refund_request,0
+T0370,C0195,"Hi team, Luna the dog says hi. How do I swap the water fountain in my autoship for the orthopedic dog bed? I don't need the next delivery. Cheers",subscription_change,subscription_change,0
+T0371,C0371,How do I swap the grain-free dog food in my autoship for the timothy hay? Please help.,subscription_change,subscription_change,0
+T0372,C0184,hi Is the harness safe for a senior dog? Thanks!,product_question,product_question,0
+T0373,C0127,"Hello, What size harness would fit a 30 kilo dog? Thanks in advance",product_question,product_question,0
+T0374,C0144,is JR-29486 lost? its been ages If it doesn't come by Friday I want a refund. Thanks in advance,shipping_delay,shipping_delay,0
+T0375,C0103,hi Is the fish oil supplement safe for a kitten? Please help.,product_question,product_question,0
+T0376,C0061,"Good morning, Is teh harness machine washable? If not, I'll return it.",product_question,product_question,0
+T0377,C0172,"Good morning, My bird seed mix still hasn't shown up and we're almost out. Any update on JR-22872? Thanks in advance",shipping_delay,shipping_delay,0
+T0378,C0310,"Hi, the promo code didnt apply on JR-43723, i want the difference back",refund_request,refund_request,0
+T0379,C0215,"Good morning, Is the cat tree machine washable? Thanks in advance",product_question,product_question,0
+T0380,C0263,"Hello, Pepper the rabbit says hi. The pet carrier arrived broken. A piece snapped right off. Please send a replacement or refund me. Please help.",damaged_item,damaged_item,0
+T0381,C0350,"Hello, I returned teh salmon kibble two weeks ago and still have not seen the refund. Nothing wrong with it. Thank you.",refund_request,refund_request,0
+T0382,C0176,rocket is allergic so we can't use the bird seed mix. how do i get a refund? thx,refund_request,refund_request,1
+T0383,C0352,hi I returned the clumping cat litter two weeks ago and still have not seen the refund. Thank you.,damaged_item,refund_request,0
+T0384,C0051,"Hi team, Pickles is allergic so we can't use the dental chews. How do I get a refund? Nothing wrong with it. Cheers",refund_request,refund_request,1
+T0385,C0385,How do I swap the fish oil supplement in my autoship for the wet food variety pack? Cheers,subscription_change,subscription_change,0
+T0386,C0306,"Hi team, Order JR-40054 says 'label created' since on Monday. Is it actually shipped? Appreciate it.",shipping_delay,shipping_delay,0
+T0387,C0344,"Good morning, Can I return the unopened grain-free dog food? My two cats won't eat it and I'd like a refund. Please help.",refund_request,refund_request,1
+T0388,C0362,"Hey there, Does the dental chews contain chicken? Pickles has a sensitive stomach. Thank you.",product_question,product_question,0
+T0389,C0367,"Good morning, I received the wrong item, a flea collar instead of the pet carrier. Please send a replacement or refund me. thx",damaged_item,damaged_item,0
+T0390,C0156,"Hello Juniper Ridge, Juniper is allergic so we can't use the wet food variety pack. How do I get a refund? The box arrived fine, I just don't need it.",refund_request,refund_request,0
+T0391,C0160,Can I return the unopened fish oil supplement? My parrot won't eat it and I'd like a refund. Thank you.,refund_request,refund_request,1
+T0392,C0027,hi I want to skip the next autoship delivry of grain-free dog food. Thanks!,subscription_change,subscription_change,0
+T0393,C0252,"Hey there, When will the clumping cat litter ship? I ordered it May 12. thx",shipping_delay,shipping_delay,0
+T0394,C0309,hi Box for JR-75716 was crushed and the flea collar is broken. Can I get my money back? Thanks!,refund_request,damaged_item,0
+T0395,C0230,"Hello, How many calories are in a cup of the timothy hay? Thanks in advance",product_question,product_question,0
+T0396,C0195,"Hello Juniper Ridge, The courier says delivered but nothing is at my door. Order JR-35785. Please help.",refund_request,shipping_delay,0
+T0397,C0224,"Hello, the promo code didnt apply on jr-61040, i want the difference back the box arrived fine, i just don't need it. Please help.",refund_request,refund_request,0
+T0398,C0340,"Good morning, Is the bird seed mix made in Canada? Thinking of adding it to my autoship. thx",product_question,product_question,0
+T0399,C0158,The salmon kibble arrived with the bag ripped open and spilled everywhere. Thank you.,damaged_item,damaged_item,0
+T0400,C0404,"Hello Juniper Ridge, Rocket is allergic so we can't use the training treats. How do I get a refund? Nothing wrong with it. Cheers",damaged_item,refund_request,1
+T0401,C0349,"Hello, does the bird seed mix contain chicken? rocket has a sensitive stomach. thx",product_question,product_question,0
+T0402,C0161,Got the flea collar today but it is torn and coming apart. Please send a replacement or refund me. Thank you.,refund_request,damaged_item,1
+T0403,C0198,"Hello, The salmon kibble arrived with the bag ripped open and spilled everywhere. Cheers",damaged_item,damaged_item,0
+T0404,C0044,"Hi team, Still waiting on JR-63084, Mochi has run out of food",shipping_delay,shipping_delay,0
+T0405,C0107,"Still waiting on JR-48422, Rocket has run out of food Cheers",shipping_delay,shipping_delay,0
+T0406,C0211,"Hello, I received the wrong item, a salmon kibble instead of the chew toys. thx",damaged_item,damaged_item,0
+T0407,C0074,hi I changed my mind about the grain-free dog food and want my money back. Thanks!,refund_request,refund_request,0
+T0408,C0387,"Hello, Where is my order JR-41195? It was supposed to arrive May 12. If it doesn't come by Friday I want a refund.",shipping_delay,shipping_delay,0
+T0409,C0198,Where is my order JR-15611? It was supposed to arrive two weeks ago. Thanks!,shipping_delay,shipping_delay,0
+T0410,C0043,"Hey there, what size scratching post would fit a 30 kilo dog? Thanks!",shipping_delay,product_question,0
+T0411,C0289,"Hello Juniper Ridge, Please refund order JR-59585, I ordered the wrong size orthopedic dog bed by mistake. Cheers",shipping_delay,refund_request,1
+T0412,C0118,"hi the promo code didnt apply on JR-69121, i want the difference back Cheers",refund_request,refund_request,0
+T0413,C0338,"Good morning, Box for JR-54772 was crushed and the water fountain is broken. Can I get my money back? Thank you.",damaged_item,damaged_item,0
+T0414,C0069,"Good morning, the bird seed mix smells off and the seal was broken when it got here Thank you.",damaged_item,damaged_item,0
+T0415,C0085,"Good morning, My card shows a charge for JR-57024 that I already cancelled before it shipped. Refund please. Thank you.",refund_request,refund_request,0
+T0416,C0071,"waffles the puppy says hi. i was charged twice for order jr-26668. please refund the extra charge. the box arrived fine, i just don't need it.",refund_request,refund_request,0
+T0417,C0293,Can you change my grain-free dog food autoship from every 4 weeks to every 6 weeks? Thanks!,subscription_change,subscription_change,0
+T0418,C0024,"Hi, the promo code didnt apply on JR-40707, i want the difference back Nothing wrong with it. Thanks in advance",shipping_delay,refund_request,1
+T0419,C0097,"Good morning, Order JR-33867 says 'label created' since on Monday. Is it actually shipped? Thanks!",product_question,product_question,0
+T0420,C0313,"Hello Juniper Ridge, the wet food variety pack smells off and the seal was broken when it got here I'd like a refund for it. Cheers",damaged_item,damaged_item,0
+T0421,C0086,"Hi team, is JR-72790 lost? its been ages",product_question,shipping_delay,1
+T0422,C0088,"Hi team, How many calories are in a cup of the wet food variety pack? Thanks!",product_question,product_question,0
+T0423,C0398,"Hi, can you change my salmon kibble autoship from every 4 weeks to every 6 weeks? Thanks!",subscription_change,subscription_change,0
+T0424,C0118,"Hi team, Hazel the cat says hi. I returned the cat tree two weeks ago and still have not seen the refund. Please help.",refund_request,refund_request,0
+T0425,C0110,"Hey there, I changed my mind about the wet food variety pack and want my money back. The box arrived fine, I just don't need it.",refund_request,refund_request,0
+T0426,C0326,"Hey there, Is the flea collar machine washable? Cheers",refund_request,product_question,1
+T0427,C0226,"Good morning, Where is my order JR-17636? It was supposed to arrive yesterday.",subscription_change,shipping_delay,0
+T0428,C0244,"Hello, the promo code didnt apply on JR-19397, i want the difference back Thanks in advance",refund_request,refund_request,0
+T0429,C0200,"Hey there, I returned the cat tree two weeks ago and still have not seen the refund. The box arrived fine, I just don't need it. thx",product_question,refund_request,0
+T0430,C0024,Tracking for JR-86862 hasn't moved in five days. Should I just cancel? Cheers,shipping_delay,shipping_delay,0
+T0431,C0386,"Good morning, Box for JR-49409 was crushed and the orthopedic dog bed is broken.",damaged_item,damaged_item,0
+T0432,C0322,"Hello, Order JR-88307 says 'label created' since on Monday. Is it actually shipped? Thank you.",shipping_delay,shipping_delay,0
+T0433,C0288,"Hello, Order JR-39883 says 'label created' since on Monday. Is it actually shipped? Thanks!",shipping_delay,shipping_delay,1
+T0434,C0373,"Hey there, The courier says delivered but nothing is at my door. Order JR-38156.",shipping_delay,shipping_delay,0
+T0435,C0126,"Hey there, Can you change my fish oil supplement autoship from every 4 weeks to every 6 weeks?",subscription_change,subscription_change,0
+T0436,C0182,"Hi team, the courier says delivered but nothing is at my door. order jr-16592. should i just cancel?",damaged_item,shipping_delay,0
+T0437,C0402,"Good morning, the promo code didnt apply on JR-12823, i want the difference back",refund_request,refund_request,0
+T0438,C0294,I was charged twice for order JR-66164. Please refund the extra charge. Cheers,refund_request,refund_request,0
+T0439,C0357,"Hello Juniper Ridge, Half the cans in the wet food variety pack are dented and one was open. Cheers",damaged_item,damaged_item,0
+T0440,C0377,"Hello Juniper Ridge, Still waiting on JR-27307, Biscuit has run out of food Should I just cancel? Thanks in advance",refund_request,shipping_delay,0
+T0441,C0110,"Hi, I changed my mind about the dental chews and want my money back. Nothing wrong with it. Appreciate it.",damaged_item,refund_request,0
+T0442,C0131,my timothy hay still hasn't shown up and we're almost out. any update on jr-73015? Thank you.,subscription_change,shipping_delay,0
+T0443,C0239,can i return the unopened salmon kibble? my rabbit won't eat it and i'd like a refund.,refund_request,refund_request,1
+T0444,C0420,"Hi, the training treats smells off and the seal was broken when it got here Can I get my money back? Thanks!",refund_request,damaged_item,0
+T0445,C0351,"Hi, Please pause my autoship until next month. Thanks in advance",subscription_change,subscription_change,0
+T0446,C0267,"Hello Juniper Ridge, The water fountain arrived broken. A piece snapped right off.",refund_request,damaged_item,0
+T0447,C0317,"Hey there, is JR-62462 lost? its been ages Thank you.",shipping_delay,shipping_delay,0
+T0448,C0024,"Hi, How do I swap the orthopedic dog bed in my autoship for the fish oil supplement? Thank you.",subscription_change,subscription_change,0
+T0449,C0184,"Good morning, The courier says delivered but nothing is at my door. Order JR-67873.",shipping_delay,shipping_delay,0
+T0450,C0191,"Hello, Box for JR-53536 was crushed and the chew toys is broken. Thanks in advance",damaged_item,damaged_item,0
+T0451,C0276,"Hey there, is JR-57946 lost? its been ages",shipping_delay,shipping_delay,0
+T0452,C0352,hi My bird seed mix still hasn't shown up and we're almost out. Any update on JR-83130?,shipping_delay,shipping_delay,0
+T0453,C0301,Tracking for JR-52619 hasn't moved in five days.,shipping_delay,shipping_delay,0
+T0454,C0251,"Hey there, how many calories are in a cup of the bird seed mix? Thanks!",product_question,product_question,0
+T0455,C0039,"Hi team, My card shows a charge for JR-11061 that I already cancelled before it shipped. Refund please. Nothing wrong with it. Thank you.",refund_request,refund_request,0
+T0456,C0376,"Hey there, I was charged twice for order JR-51657. Please refund the extra charge. Thanks!",shipping_delay,refund_request,0
+T0457,C0202,hi does teh bird seed mix contain chicken? juniper has a sensitive stomach. Thank you.,subscription_change,product_question,0
+T0458,C0091,"Good morning, Is teh pet carrier made in Canada? Thinking of adding it to my autoship. Please help.",product_question,product_question,0
+T0459,C0288,"Hi, What size cat tree would fit a 30 kilo dog? Thinking of adding it to my autoship.",product_question,product_question,0
+T0460,C0024,The courier says delivered but nothing is at my door. Order JR-54674. Thank you.,shipping_delay,shipping_delay,0
+T0461,C0304,"Hello Juniper Ridge, Got the scratching post today but it is torn and coming apart. Appreciate it.",damaged_item,damaged_item,0
+T0462,C0019,"I received the wrong item, a pet carrier instead of the salmon kibble. Thanks in advance",damaged_item,damaged_item,0
+T0463,C0159,"Good morning, Can I return the unopened grain-free dog food? My cat won't eat it and I'd like a refund.",refund_request,refund_request,0
+T0464,C0209,Is the flea collar machine washable? Thanks!,product_question,product_question,0
+T0465,C0322,"Good morning, Luna the dog says hi. I received the wrong item, a fish oil supplement instead of the wet food variety pack. Cheers",damaged_item,damaged_item,0
+T0466,C0291,Where is my order JR-32184? It was supposed to arrive yesterday. Cheers,product_question,shipping_delay,0
+T0467,C0072,"Hi team, Is the water fountain safe for a dog? Thanks!",product_question,product_question,0
+T0468,C0403,"Good morning, Half the cans in the wet food variety pack are dented and one was open. Thanks in advance",damaged_item,damaged_item,0
+T0469,C0182,"Hey there, Is the orthopedic dog bed machine washable? Thanks!",product_question,product_question,0
+T0470,C0349,"Hi team, The wet food variety pack arrived with the bag ripped open and spilled everywhere. I'd like a refund for it. Thank you.",refund_request,damaged_item,0
+T0471,C0047,hi My grain-free dog food came split open and spilled all over the box. Order JR-69006. Can I get my money back? Cheers,refund_request,damaged_item,1
+T0472,C0259,"Hi, my dental chews still hasn't shown up and we're almost out. any update on jr-32434? Thank you.",shipping_delay,shipping_delay,0
+T0473,C0348,"Hi, How many calories are in a cup of the bird seed mix? Cheers",product_question,product_question,0
+T0474,C0311,"still waiting on jr-80736, rocket has run out of food Thank you.",shipping_delay,shipping_delay,0
+T0475,C0411,"Hi team, My card shows a charge for JR-83542 that I already cancelled before it shipped. Refund please. Cheers",refund_request,refund_request,0
+T0476,C0052,"Hi, I received the wrong item, a fish oil supplement instead of the salmon kibble. Can I get my money back?",refund_request,damaged_item,0
+T0477,C0282,"hi I received the wrong item, a chew toys instead of the clumping cat litter. Please send a replacement or refund me. thx",refund_request,damaged_item,0
+T0478,C0266,"Hello, my fish oil supplement came split open and spilled all over the box. order jr-29237. can i get my money back? Thanks in advance",damaged_item,damaged_item,0
+T0479,C0180,"Hey there, When will the harness ship? I ordered it the 3rd.",shipping_delay,shipping_delay,1
+T0480,C0046,"Hey there, the courier says delivered but nothing is at my door. order jr-76602. Thank you.",shipping_delay,shipping_delay,0
+T0481,C0351,"Hello, can a two cats use the clumping cat litter or is it only for adults? if not, i'll return it. Cheers",product_question,product_question,0
+T0482,C0048,"Hello Juniper Ridge, Is the water fountain machine washable? Cheers",product_question,product_question,0
+T0483,C0371,The fish oil supplement arrived with the bag ripped open and spilled everywhere. Cheers,damaged_item,damaged_item,0
+T0484,C0219,the timothy hay smells off and the seal was broken when it got here,damaged_item,damaged_item,0
+T0485,C0071,"Hello Juniper Ridge, Pickles the puppy says hi. The fish oil supplement arrived with the bag ripped open and spilled everywhere. I'd like a refund for it.",damaged_item,damaged_item,0
+T0486,C0066,"Hi, can i return the unopened fish oil supplement? my parrot won't eat it and i'd like a refund. thx",refund_request,refund_request,1
+T0487,C0095,"Hi, The courier says delivered but nothing is at my door. Order JR-78369. If it doesn't come by Friday I want a refund. Cheers",refund_request,shipping_delay,0
+T0488,C0386,"Hello Juniper Ridge, Waffles is allergic so we can't use the salmon kibble. How do I get a refund? Thank you.",refund_request,refund_request,1
+T0489,C0044,"Hello, Can I return the unopened training treats? My two cats won't eat it and I'd like a refund. Please help.",refund_request,refund_request,1
+T0490,C0331,"Hello, Luna the rabbit says hi. Please cancel my autoship subscription, we're moving. I don't need the next delivery. Cheers",subscription_change,subscription_change,0
+T0491,C0094,"Hi team, Otis the dog says hi. Is the pet carrier machine washable? Please help.",product_question,product_question,0
+T0492,C0149,tracking for jr-48453 hasn't moved in five days. Please help.,shipping_delay,shipping_delay,0
+T0493,C0391,"Hello, How many calories are in a cup of the fish oil supplement? Please help.",product_question,product_question,0
+T0494,C0229,When will the salmon kibble ship? I ordered it two weeks ago. Should I just cancel?,shipping_delay,shipping_delay,1
+T0495,C0278,"Hi, the grain-free dog food smells off and the seal was broken when it got here Thanks in advance",damaged_item,damaged_item,0
+T0496,C0180,"Hi, Can a parrot use the scratching post or is it only for adults? Thank you.",product_question,product_question,0
+T0497,C0351,"Good morning, Got the scratching post today but it is torn and coming apart. I'd like a refund for it. Thanks!",refund_request,damaged_item,1
+T0498,C0395,I returned the orthopedic dog bed two weeks ago and still have not seen the refund. Nothing wrong with it. Thanks in advance,refund_request,refund_request,0
+T0499,C0019,"Hello, The salmon kibble arrived with the bag ripped open and spilled everywhere. Can I get my money back?",damaged_item,damaged_item,0
+T0500,C0237,"Good morning, Half the cans in the wet food variety pack are dented and one was open. Thank you.",damaged_item,damaged_item,0
+T0501,C0412,Is teh chew toys machine washable? Thank you.,product_question,product_question,0
+T0502,C0107,"Hi team, I changed my mind about the harness and want my money back. Thanks in advance",refund_request,refund_request,0
+T0503,C0179,"Hi, Miso is allergic so we can't use the wet food variety pack. How do I get a refund? Nothing wrong with it.",refund_request,refund_request,0
+T0504,C0180,hi Juniper the puppy says hi. the wet food variety pack smells off and the seal was broken when it got here Thanks!,damaged_item,damaged_item,0
+T0505,C0256,"Hi, Tracking for JR-50078 hasn't moved in five days. If it doesn't come by Friday I want a refund. Thanks in advance",product_question,shipping_delay,0
+T0506,C0270,"Hey there, I received the wrong item, a grain-free dog food instead of the chew toys. Can I get my money back? Thanks!",refund_request,damaged_item,0
+T0507,C0115,"Hi team, Pepper the two cats says hi. is JR-67745 lost? its been ages Thanks!",shipping_delay,shipping_delay,0
+T0508,C0346,Luna is allergic so we can't use the training treats. How do I get a refund? Appreciate it.,refund_request,refund_request,1
+T0509,C0322,"Good morning, is jr-35921 lost? its been ages Thank you.",shipping_delay,shipping_delay,0
+T0510,C0248,"juniper the guinea pig says hi. i received the wrong item, a wet food variety pack instead of the scratching post. i'd like a refund for it. Please help.",refund_request,damaged_item,0
+T0511,C0225,hi Box for JR-94999 was crushed and the harness is broken. Please send a replacement or refund me. Please help.,damaged_item,damaged_item,0
+T0512,C0066,Got the orthopedic dog bed today but it is torn and coming apart. Thank you.,damaged_item,damaged_item,0
+T0513,C0200,"Hey there, can i return the unopened timothy hay? my cat won't eat it and i'd like a refund. nothing wrong with it. thx",refund_request,refund_request,0
+T0514,C0394,"Good morning, The courier says delivered but nothing is at my door. Order JR-68026. Thanks!",shipping_delay,shipping_delay,0
+T0515,C0307,"Hey there, the promo code didnt apply on JR-47263, i want the difference back",refund_request,refund_request,0
+T0516,C0152,"Hello Juniper Ridge, The courier says delivered but nothing is at my door. Order JR-53486. If it doesn't come by Friday I want a refund. Cheers",refund_request,shipping_delay,0
+T0517,C0287,"Hello, What size harness would fit a 30 kilo dog? If not, I'll return it. Please help.",product_question,product_question,0
+T0518,C0228,"Please refund ordr JR-80467, I ordered the wrong size salmon kibble by mistake. Cheers",refund_request,refund_request,0
+T0519,C0283,"Hi team, the promo code didnt apply on JR-24631, i want the difference back thx",refund_request,refund_request,0
+T0520,C0239,"Hello Juniper Ridge, When will the harness ship? I ordered it the 3rd.",shipping_delay,shipping_delay,1
+T0521,C0352,"Hey there, Biscuit teh hamster says hi. My fish oil supplement still hasn't shown up and we're almost out. Any update on JR-79619? If it doesn't come by Friday I want a refund. Cheers",shipping_delay,shipping_delay,0
+T0522,C0190,"Hello, Tracking for JR-67527 hasn't moved in five days. If it doesn't come by Friday I want a refund.",shipping_delay,shipping_delay,0
+T0523,C0129,"Good morning, the bird seed mix smells off and the seal was broken when it got here Can I get my money back?",damaged_item,damaged_item,0
+T0524,C0228,"Hello Juniper Ridge, got the chew toys today but it is torn and coming apart.",damaged_item,damaged_item,0
+T0525,C0035,"Hi, Juniper the two cats says hi. Stop the repeat delivery for Waffles's dental chews, we switched brands. thx",subscription_change,subscription_change,0
+T0526,C0191,"How do I swap the dental chews in my autoship for the bird seed mix? Also, will I get refunded for the last box? thx",refund_request,subscription_change,0
+T0527,C0407,Order JR-89486 says 'label created' since on Monday. Is it actually shipped? Please help.,shipping_delay,shipping_delay,0
+T0528,C0044,"I received the wrong item, a pet carrier instead of the flea collar. Please help.",shipping_delay,damaged_item,0
+T0529,C0124,"Hi team, Is the water fountain made in Canada? Thinking of adding it to my autoship. Thanks in advance",product_question,product_question,0
+T0530,C0225,"I was charged twice for order JR-43361. Please refund the extra charge. The box arrived fine, I just don't need it. Thanks!",refund_request,refund_request,0
+T0531,C0029,Half the cans in the wet food variety pack are dented and one was open. Can I get my money back? Thanks in advance,refund_request,damaged_item,1
+T0532,C0373,"Hi team, My wet food variety pack came split open and spilled all over the box. Order JR-56796. I'd like a refund for it. Thanks!",damaged_item,damaged_item,0
+T0533,C0129,"hi I returned the dental chews two weeks ago and still have not seen the refund. The box arrived fine, I just don't need it. Please help.",refund_request,refund_request,0
+T0534,C0386,"Hey there, Can a senior dog use the orthopedic dog bed or is it only for adults? Appreciate it.",product_question,product_question,0
+T0535,C0071,my grain-free dog food still hasn't shown up and we're almost out. any update on jr-67575? thx,shipping_delay,shipping_delay,0
+T0536,C0028,"Hi team, how many calories are in a cup of the fish oil supplement? Thanks in advance",product_question,product_question,0
+T0537,C0367,"Good morning, The pet carrier arrived broken. A piece snapped right off. Please send a replacement or refund me. Thank you.",damaged_item,damaged_item,0
+T0538,C0383,"Hello Juniper Ridge, Still waiting on JR-74330, Hazel has run out of food Should I just cancel?",shipping_delay,shipping_delay,1
+T0539,C0255,"Good morning, What size scratching post would fit a 30 kilo dog? If not, I'll return it. Thanks in advance",product_question,product_question,0
+T0540,C0183,"Hi team, Luna is allergic so we can't use the fish oil supplement. How do I get a refund? Thanks!",refund_request,refund_request,1
+T0541,C0255,The courier says delivered but nothing is at my door. Order JR-84962. Please help.,shipping_delay,shipping_delay,0
+T0542,C0090,"Hello Juniper Ridge, The water fountain arrived broken. A piece snapped right off. Please send a replacement or refund me. Thank you.",refund_request,damaged_item,0
+T0543,C0373,hi I changed my mind about the orthopedic dog bed and want my money back. Thanks!,refund_request,refund_request,0
+T0544,C0356,The flea collar arrived broken. A piece snapped right off.,damaged_item,damaged_item,0
+T0545,C0253,"Hi, Does the wet food variety pack contain chicken? Hazel has a sensitive stomach. Thank you.",product_question,product_question,0
+T0546,C0129,"Good morning, Order JR-30186 says 'label created' since two weeks ago. Is it actually shipped? If it doesn't come by Friday I want a refund. Please help.",refund_request,shipping_delay,1
+T0547,C0361,"Hello, Please refund order JR-69190, I ordered the wrong size training treats by mistake. The box arrived fine, I just don't need it. Please help.",refund_request,refund_request,0
+T0548,C0140,"Good morning, My bird seed mix still hasn't shown up and we're almost out. Any update on JR-76003? Should I just cancel?",shipping_delay,shipping_delay,0
+T0549,C0231,"Hello Juniper Ridge, what size cat tree would fit a 30 kilo dog? thinking of adding it to my autoship. Thanks!",product_question,product_question,0
+T0550,C0201,hi My timothy hay came split open and spilled all over the box. Order JR-10435. Appreciate it.,damaged_item,damaged_item,0
+T0551,C0359,"Hey there, My card shows a charge for JR-95400 that I already cancelled before it shipped. Refund please.",refund_request,refund_request,0
+T0552,C0174,Got the pet carrier today but it is torn and coming apart. Thanks in advance,damaged_item,damaged_item,0
+T0553,C0124,"Hi team, the promo code didnt apply on JR-64695, i want the difference back Thanks!",refund_request,refund_request,0
+T0554,C0260,hi is JR-11193 lost? its been ages,shipping_delay,shipping_delay,0
+T0555,C0301,Mochi is allergic so we can't use the wet food variety pack. How do I get a refund? thx,refund_request,refund_request,1
+T0556,C0019,"Hey there, Box for JR-71701 was crushed and the chew toys is broken. I'd like a refund for it. Please help.",refund_request,damaged_item,0
+T0557,C0038,"Hi team, Move my next autoship date to last Tuesday please. Appreciate it.",subscription_change,subscription_change,0
+T0558,C0394,"Hey there, We have too much dental chews piling up, can you space out my deliveries Appreciate it.",subscription_change,subscription_change,0
+T0559,C0075,"Hey there, Clover is allergic so we can't use the salmon kibble. How do I get a refund? Thanks in advance",refund_request,refund_request,1
+T0560,C0286,hi Half the cans in the wet food variety pack are dented and one was open. Can I get my money back? Appreciate it.,refund_request,damaged_item,1
+T0561,C0374,"Is teh bird seed mix made in Canada? If not, I'll return it. Thank you.",product_question,product_question,0
+T0562,C0224,"Hello, How many calories are in a cup of the wet food variety pack?",product_question,product_question,0
+T0563,C0138,hi My training treats still hasn't shown up and we're almost out. Any update on JR-90521? thx,refund_request,shipping_delay,0
+T0564,C0321,"hi the promo code didnt apply on JR-38058, i want the difference back",refund_request,refund_request,0
+T0565,C0316,"Good morning, Where is my order JR-16869? It was supposed to arrive last Tuesday. If it doesn't come by Friday I want a refund.",refund_request,shipping_delay,0
+T0566,C0233,"Hi, Please refund order JR-93222, I ordered the wrong size grain-free dog food by mistake. Thanks in advance",refund_request,refund_request,0
+T0567,C0198,"Hi team, the promo code didnt apply on JR-90885, i want the difference back Please help.",refund_request,refund_request,0
+T0568,C0277,"Hi, i changed my mind about the flea collar and want my money back. nothing wrong with it.",damaged_item,refund_request,0
+T0569,C0002,"Hello, when will the flea collar ship? i ordered it yesterday.",shipping_delay,shipping_delay,0
+T0570,C0132,"Hello, please cancel my autoship subscription, we're moving. Please help.",refund_request,subscription_change,0
+T0571,C0157,"Hi team, Still waiting on JR-22208, Miso has run out of food Cheers",damaged_item,shipping_delay,0
+T0572,C0065,"Good morning, My card shows a charge for JR-34878 that I already cancelled before it shipped. Refund please. Thanks!",refund_request,refund_request,0
+T0573,C0356,hi I was charged twice for order JR-41018. Please refund the extra charge. Nothing wrong with it. thx,refund_request,refund_request,0
+T0574,C0117,"Hello Juniper Ridge, Still waiting on JR-97780, Hazel has run out of food Thanks!",shipping_delay,shipping_delay,0
+T0575,C0392,"Good morning, My card shows a charge for JR-52998 that I already cancelled before it shipped. Refund pls. Thanks in advance",damaged_item,refund_request,0
+T0576,C0040,Hazel the two cats says hi. I returned the grain-free dog food two weeks ago and still have not seen the refund. Appreciate it.,refund_request,refund_request,0
+T0577,C0046,tracking for jr-96112 hasn't moved in five days. Thanks in advance,shipping_delay,shipping_delay,0
+T0578,C0122,"Hello, the pet carrier arrived broken. a piece snapped right off. Cheers",damaged_item,damaged_item,0
+T0579,C0296,My timothy hay still hasn't shown up and we're almost out. Any update on JR-88481? If it doesn't come by Friday I want a refund. Thank you.,refund_request,shipping_delay,0
+T0580,C0315,"Hello Juniper Ridge, I received the wrong item, a fish oil supplement instead of the orthopedic dog bed. Please send a replacement or refund me. Cheers",damaged_item,damaged_item,0
+T0581,C0362,"Hi team, Waffles is allergic so we can't use the bird seed mix. How do I get a refund? Please help.",refund_request,refund_request,1
+T0582,C0007,Can a dog use the training treats or is it only for adults? Thinking of adding it to my autoship.,product_question,product_question,0
+T0583,C0311,"Good morning, Stop the repeat delivery for Waffles's fish oil supplement, we switched brands. I don't need the next delivery.",subscription_change,subscription_change,0
+T0584,C0229,hi is JR-50947 lost? its been ages,shipping_delay,shipping_delay,0
+T0585,C0369,"Hi, Mochi the cat says hi. We have too much wet food variety pack piling up, can you space out my deliveries",subscription_change,subscription_change,0
+T0586,C0109,is jr-64859 lost? its been ages if it doesn't come by friday i want a refund. Please help.,refund_request,shipping_delay,1
+T0587,C0410,"Hello Juniper Ridge, My card shows a charge for JR-95032 that I already cancelled before it shipped. Refund please.",refund_request,refund_request,0
+T0588,C0013,"I received the wrong item, a scratching post instead of the grain-free dog food. Appreciate it.",damaged_item,damaged_item,0
+T0589,C0113,"Hi, My timothy hay came split open and spilled all over the box. Order JR-81863. Thanks!",damaged_item,damaged_item,0
+T0590,C0083,"hi How many calories are in a cup of the wet food variety pack? If not, I'll return it. Thanks in advance",product_question,product_question,0
+T0591,C0012,"Hi, The cat tree arrived broken. A piece snapped right off. I'd like a refund for it. Appreciate it.",refund_request,damaged_item,0
+T0592,C0184,Does the wet food variety pack contain chicken? Waffles has a sensitive stomach. Thinking of adding it to my autoship.,product_question,product_question,0
+T0593,C0364,teh dental chews smells off and the seal was broken when it got here Can I get my money back? Thanks!,refund_request,damaged_item,0
+T0594,C0340,"Hey there, Miso is allergic so we can't use the salmon kibble. How do I get a refund? The box arrived fine, I just don't need it. thx",refund_request,refund_request,0
+T0595,C0359,"Hello Juniper Ridge, My training treats came split open and spilled all over the box. Order JR-68635. Thanks in advance",damaged_item,damaged_item,0
+T0596,C0256,"Hello Juniper Ridge, I want to skip the next autoship delivery of dental chews. I don't need the next delivery.",subscription_change,subscription_change,0
+T0597,C0092,Can a two cats use the pet carrier or is it only for adults? Thanks!,product_question,product_question,0
+T0598,C0127,"Good morning, Please refund order JR-21034, I ordered the wrong size timothy hay by mistake. The box arrived fine, I just don't need it. Appreciate it.",subscription_change,refund_request,1
+T0599,C0134,"Hi team, My wet food variety pack still hasn't shown up and we're almost out. Any update on JR-15186? thx",shipping_delay,shipping_delay,0
+T0600,C0082,"Hi team, I changed my mind about teh flea collar and want my money back. Thank you.",refund_request,refund_request,0
+T0601,C0317,"Hey there, is JR-62462 lost? its been ages Thank you.",shipping_delay,shipping_delay,0
+T0602,C0194,"Good morning, Move my next autoship date to last Tuesday please. Cheers",subscription_change,subscription_change,0
+T0603,C0191,"How do I swap the dental chews in my autoship for the bird seed mix? Also, will I get refunded for the last box? thx",refund_request,subscription_change,0
+T0604,C0157,"Hi team, Still waiting on JR-22208, Miso has run out of food Cheers",damaged_item,shipping_delay,0
+T0605,C0128,"Hi team, I received the wrong item, a training treats instead of the wet food variety pack.",refund_request,damaged_item,0
+T0606,C0167,"Hello Juniper Ridge, how long does an opened bag of dental chews stay fresh",product_question,product_question,0
+T0607,C0007,Can a dog use the training treats or is it only for adults? Thinking of adding it to my autoship.,product_question,product_question,0
+T0608,C0393,"Hey there, My fish oil supplement still hasn't shown up and we're almost out. Any update on JR-13490? Cheers",shipping_delay,shipping_delay,0
+T0609,C0062,I returned the flea collar two weeks ago and still have not seen the refund. Thank you.,refund_request,refund_request,0
+T0610,C0135,"Hi team, I want to skip the next autoship delivery of grain-free dog food. Thanks!",subscription_change,subscription_change,0
+T0611,C0029,Half the cans in the wet food variety pack are dented and one was open. Can I get my money back? Thanks in advance,refund_request,damaged_item,1
+T0612,C0348,"Hi, How many calories are in a cup of the bird seed mix? Cheers",product_question,product_question,0
+T0613,C0343,"Hi, Box for JR-74452 was crushed and teh chew toys is broken.",damaged_item,damaged_item,0
+T0614,C0284,"Hello, I returned the chew toys two weeks ago and still have not seen the refund. The box arrived fine, I just don't need it. Thanks in advance",refund_request,refund_request,0
+T0615,C0098,"Hi, half the cans in the wet food variety pack are dented and one was open. Thanks in advance",damaged_item,damaged_item,0
+T0616,C0322,"Hello, Order JR-88307 says 'label created' since on Monday. Is it actually shipped? Thank you.",shipping_delay,shipping_delay,0
+T0617,C0231,"Hello Juniper Ridge, Where is my order JR-28793? It was supposed to arrive May 12. Cheers",shipping_delay,shipping_delay,0
+T0618,C0118,"Hi team, Hazel the cat says hi. I returned the cat tree two weeks ago and still have not seen the refund. Please help.",refund_request,refund_request,0
+T0619,C0359,"Hello Juniper Ridge, My training treats came split open and spilled all over the box. Order JR-68635. Thanks in advance",damaged_item,damaged_item,0
+T0620,C0116,Miso is allergic so we can't use the dental chews. How do I get a refund? Thank you.,refund_request,refund_request,1
+T0621,C0046,tracking for jr-96112 hasn't moved in five days. Thanks in advance,shipping_delay,shipping_delay,0
+T0622,C0129,"Good morning, Order JR-30186 says 'label created' since two weeks ago. Is it actually shipped? If it doesn't come by Friday I want a refund. Please help.",refund_request,shipping_delay,1
+T0623,C0275,Got the pet carrier today but it is torn and coming apart. Thank you.,damaged_item,damaged_item,0
+T0624,C0350,"Hello, I returned teh salmon kibble two weeks ago and still have not seen the refund. Nothing wrong with it. Thank you.",refund_request,refund_request,0
+T0625,C0400,"Hello Juniper Ridge, Box for JR-85701 was crushed and the orthopedic dog bed is broken. Please send a replacement or refund me. thx",damaged_item,damaged_item,0
+T0626,C0044,"Hey there, Found the cat tree cheaper and I'd like to cancel and get refunded for JR-84387.",refund_request,refund_request,0
+T0627,C0311,Please pause my autoship until next month. I don't need the next delivery. Thank you.,subscription_change,subscription_change,0
+T0628,C0102,"Hi, please cancel my autoship subscription, we're moving. i don't need the next delivery. Thanks!",subscription_change,subscription_change,0
+T0629,C0096,"Hello Juniper Ridge, Expected delivery was May 12 and still nothing. Please check JR-23965. If it doesn't come by Friday I want a refund. Cheers",shipping_delay,shipping_delay,0
+T0630,C0059,"Hi team, the wet food variety pack arrived with the bag ripped open and spilled everywhere.",damaged_item,damaged_item,0
+T0631,C0047,Got the pet carrier today but it is torn and coming apart.,damaged_item,damaged_item,0
+T0632,C0169,Is the fish oil supplement made in Canada?,product_question,product_question,0

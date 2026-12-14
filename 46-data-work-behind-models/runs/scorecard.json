@@ -1,0 +1,44 @@
+{
+ "A legacy dropdown tags": {
+  "n": 498,
+  "accuracy": 0.87,
+  "macro_f1": 0.8702535339893679,
+  "f1_subscription": 0.88
+ },
+ "B keyword rules only": {
+  "n": 409,
+  "accuracy": 0.75,
+  "macro_f1": 0.7499283154121863,
+  "f1_subscription": 0.775
+ },
+ "C local model labels": {
+  "n": 498,
+  "accuracy": 0.87,
+  "macro_f1": 0.8679579269458786,
+  "f1_subscription": 0.9066666666666666
+ },
+ "D cleaned labels": {
+  "n": 498,
+  "accuracy": 0.925,
+  "macro_f1": 0.9246561427336177,
+  "f1_subscription": 0.918918918918919
+ },
+ "E cleaned + filtered synthetic": {
+  "n": 659,
+  "accuracy": 0.975,
+  "macro_f1": 0.9749563556369729,
+  "f1_subscription": 1.0
+ },
+ "F synthetic only, unfiltered": {
+  "n": 176,
+  "accuracy": 0.65,
+  "macro_f1": 0.6434628620950212,
+  "f1_subscription": 0.6956521739130435
+ },
+ "G local model as classifier, zero-shot": {
+  "n": 0,
+  "accuracy": 0.94,
+  "macro_f1": 0.9407687230099967,
+  "f1_subscription": 1.0
+ }
+}

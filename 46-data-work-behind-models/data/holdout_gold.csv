@@ -1,0 +1,201 @@
+ticket_id,text,gold_label
+H0045,"Hello Juniper Ridge, when will the orthopedic dog bed ship? i ordered it on monday. if it doesn't come by friday i want a refund. Thank you.",shipping_delay
+H0049,"Hi team, Where is my order JR-19786? It was supposed to arrive the 3rd.",shipping_delay
+H0067,hi Where is my ordr JR-78633? It was supposed to arrive yesterday. Thanks!,shipping_delay
+H0132,"Good morning, Please pause my autoship until next month. Also, will I get refunded for the last box? Cheers",subscription_change
+H0151,"We have too much wet food variety pack piling up, can you space out my deliveries Thanks!",subscription_change
+H0116,"Hey there, Waffles the cat says hi. Box for JR-93928 was crushed and the orthopedic dog bed is broken. thx",damaged_item
+H0035,I returned the training treats two weeks ago and still have not seen the refund. Thank you.,refund_request
+H0137,How do I swap the orthopedic dog bed in my autoship for the water fountain? I don't need the next delivery. Thanks in advance,subscription_change
+H0111,"Hi, half the cans in the wet food variety pack are dented and one was open. please send a replacement or refund me. Please help.",damaged_item
+H0120,"Hello Juniper Ridge, The bird seed mix arrived with the bag ripped open and spilled everywhere. Thanks!",damaged_item
+H0002,"Hi team, I changed my mind about the orthopedic dog bed and want my money back. Nothing wrong with it. Thanks in advance",refund_request
+H0123,"Hello Juniper Ridge, add a fish oil supplement to my recurring order going forward Thanks in advance",subscription_change
+H0031,My card shows a charge for JR-13334 that I already cancelled before it shipped. Refund please. thx,refund_request
+H0154,"Hi, please cancel my autoship subscription, we're moving. i don't need the next delivery. Thanks!",subscription_change
+H0090,Got the pet carrier today but it is torn and coming apart.,damaged_item
+H0122,"Hi, Can you change my training treats autoship from every 4 weeks to every 6 weeks? I don't need the next delivery. Please help.",subscription_change
+H0124,hi Move my next autoship date to May 12 please. I don't need the next delivery. Thanks in advance,subscription_change
+H0191,"Hello, how long does an opened bag of training treats stay fresh If not, I'll return it. Thanks!",product_question
+H0107,"Hi, Box for JR-90701 was crushed and the scratching post is broken. Thank you.",damaged_item
+H0175,Does the timothy hay contain chicken? Biscuit has a sensitive stomach. Thinking of adding it to my autoship. Please help.,product_question
+H0098,"Hi, I received the wrong item, a scratching post instead of the training treats. Please send a replacement or refund me. Thanks!",damaged_item
+H0005,"Hey there, Found the cat tree cheaper and I'd like to cancel and get refunded for JR-84387.",refund_request
+H0076,Where is my order JR-45267? It was supposed to arrive May 12. thx,shipping_delay
+H0106,"Hi team, My bird seed mix came split open and spilled all over the box. Order JR-10374. Thank you.",damaged_item
+H0128,"hi Please cancel my autoship subscription, we're moving. Cheers",subscription_change
+H0105,"Hello Juniper Ridge, My dental chews came split open and spilled all over the box. Order JR-91592. Thanks!",damaged_item
+H0113,"Hello Juniper Ridge, Half the cans in the wet food variety pack are dented and one was open. Please help.",damaged_item
+H0032,"Hi, Waffles is allergic so we can't use the timothy hay. How do I get a refund?",refund_request
+H0057,Where is my order JR-28876? It was supposed to arrive May 12. If it doesn't come by Friday I want a refund. Cheers,shipping_delay
+H0167,"Hey there, Is the orthopedic dog bed machine washable? Thinking of adding it to my autoship. Thanks!",product_question
+H0047,"Hey there, where is my ordr jr-16766? it was supposed to arrive the 3rd.",shipping_delay
+H0094,Mochi the puppy says hi. My salmon kibble came split open and spilled all over the box. Order JR-88136. Thanks in advance,damaged_item
+H0074,"Hello Juniper Ridge, Expected delivery was May 12 and still nothing. Please check JR-23965. If it doesn't come by Friday I want a refund. Cheers",shipping_delay
+H0007,"Hello, Found the wet food variety pack cheaper and I'd like to cancel and get refunded for JR-62131. Thanks in advance",refund_request
+H0046,hi Expected delivery was on Monday and still nothing. Please check JR-62432. Should I just cancel? Thanks!,shipping_delay
+H0058,Order JR-47722 says 'label created' since on Monday. Is it actually shipped? Cheers,shipping_delay
+H0184,hi what size harness would fit a 30 kilo dog? thinking of adding it to my autoship. Thank you.,product_question
+H0036,"Hi, My card shows a charge for JR-33327 that I already cancelled before it shipped. Refund please. The box arrived fine, I just don't need it.",refund_request
+H0131,"Hello, Please cancel my autoship subscription, we're moving. I don't need the next delivery. Appreciate it.",subscription_change
+H0193,"Hey there, How many calories are in a cup of the fish oil supplement? If not, I'll return it. Appreciate it.",product_question
+H0188,"Hey there, does the salmon kibble contain chicken? miso has a sensitive stomach. Appreciate it.",product_question
+H0141,"Hello, add a fish oil supplement to my recurring order going forward Thank you.",subscription_change
+H0073,"Hello, The courier says delivered but nothing is at my door. Order JR-85734. Thanks!",shipping_delay
+H0042,"Hello, The courier says delivered but nothing is at my door. Order JR-24874. If it doesn't come by Friday I want a refund. Thanks in advance",shipping_delay
+H0056,hi Order JR-88039 says 'label created' since May 12. Is it actually shipped? Should I just cancel? Thanks in advance,shipping_delay
+H0086,Half the cans in the wet food variety pack are dented and one was open. Thank you.,damaged_item
+H0153,I want to skip the next autoship delivery of dental chews. Thank you.,subscription_change
+H0038,"Hey there, I was charged twice for order JR-31610. Please refund the extra charge. Cheers",refund_request
+H0104,Box for JR-82788 was crushed and the scratching post is broken. Cheers,damaged_item
+H0181,"can a two cats use the timothy hay or is it only for adults? if not, i'll return it. Thanks!",product_question
+H0048,"Hi team, my training treats still hasn't shown up and we're almost out. any update on jr-66468? if it doesn't come by friday i want a refund. Thanks!",shipping_delay
+H0050,"Hello, Order JR-79790 says 'label created' since yesterday. Is it actually shipped?",shipping_delay
+H0195,"Hello, Is the chew toys safe for a rabbit? Appreciate it.",product_question
+H0009,Hazel is allergic so we can't use teh timothy hay. How do I get a refund? Thanks!,refund_request
+H0129,"Hi team, We have too much fish oil supplement piling up, can you space out my deliveries",subscription_change
+H0163,"Hey there, is the bird seed mix safe for a cat? thinking of adding it to my autoship. Thanks in advance",product_question
+H0053,"Hey there, When will the grain-free dog food ship? I ordered it May 12.",shipping_delay
+H0017,"Hi, My card shows a charge for JR-10270 that I already cancelled before it shipped. Refund please. Nothing wrong with it. Thanks in advance",refund_request
+H0177,"Hello Juniper Ridge, Does the training treats contain chicken? Hazel has a sensitive stomach. Please help.",product_question
+H0092,"hi order jr-49249 came with a water fountain, not what i ordered. Appreciate it.",damaged_item
+H0096,Half the cans in the wet food variety pack are dented and one was open. Thanks!,damaged_item
+H0145,"Good morning, please cancel my autoship subscription, we're moving. i don't need teh next delivery. thx",subscription_change
+H0162,"Hi team, Is the harness made in Canada? thx",product_question
+H0187,"Hello Juniper Ridge, Is the chew toys safe for a puppy? Thank you.",product_question
+H0103,hi Half the cans in the wet food variety pack are dented and one was open. I'd like a refund for it. Thanks in advance,damaged_item
+H0018,"Hi, i changed my mind about the scratching post and want my money back.",refund_request
+H0199,"Good morning, how long does an opened bag of salmon kibble stay fresh Thinking of adding it to my autoship. Please help.",product_question
+H0192,"Hello Juniper Ridge, How many calories are in a cup of the salmon kibble? Thanks!",product_question
+H0194,Juniper the kitten says hi. Is the harness made in Canada?,product_question
+H0102,"Hi team, the wet food variety pack arrived with the bag ripped open and spilled everywhere.",damaged_item
+H0182,"Hi team, What size water fountain would fit a 30 kilo dog? Thanks!",product_question
+H0186,"Hey there, What size orthopedic dog bed would fit a 30 kilo dog? Thinking of adding it to my autoship. Please help.",product_question
+H0063,"Hello Juniper Ridge, Where is my order JR-58141? It was supposed to arrive yesterday. If it doesn't come by Friday I want a refund. Thanks!",shipping_delay
+H0159,"Hi, Move my next autoship date to last Tuesday please. thx",subscription_change
+H0125,"Hey there, I want to skip the next autoship delivery of bird seed mix. Also, will I get refunded for the last box? Thanks!",subscription_change
+H0108,hi the orthopedic dog bed arrived broken. a piece snapped right off. can i get my money back? Thanks!,damaged_item
+H0030,hi Rocket is allergic so we can't use the dental chews. How do I get a refund? Nothing wrong with it. Cheers,refund_request
+H0097,"I received the wrong item, a clumping cat litter instead of the dental chews.",damaged_item
+H0190,"Hi, Is the orthopedic dog bed machine washable? Thinking of adding it to my autoship. Appreciate it.",product_question
+H0138,Please pause my autoship until next month.,subscription_change
+H0118,"Hi team, the timothy hay smells off and the seal was broken when it got here",damaged_item
+H0142,"Hey there, Please cancel my autoship subscription, we're moving. Also, will I get refunded for the last box? Appreciate it.",subscription_change
+H0028,"Hey there, Can I return the unopened bird seed mix? My senior dog won't eat it and I'd like a refund. Cheers",refund_request
+H0080,"Hi team, My timothy hay still hasn't shown up and we're almost out. Any update on JR-42903? thx",shipping_delay
+H0084,Half the cans in the wet food variety pack are dented and one was open. I'd like a refund for it. Thanks in advance,damaged_item
+H0085,"Good morning, the training treats smells off and the seal was broken when it got here",damaged_item
+H0095,"I received teh wrong item, a orthopedic dog bed instead of the scratching post. I'd like a refund for it. thx",damaged_item
+H0001,"hi the promo code didnt apply on JR-27474, i want the difference back Cheers",refund_request
+H0055,"Hello Juniper Ridge, Tracking for JR-70465 hasn't moved in five days. If it doesn't come by Friday I want a refund. Thanks!",shipping_delay
+H0172,Is the training treats made in Canada? Cheers,product_question
+H0148,"Hi, We have too much grain-free dog food piling up, can you space out my deliveries Appreciate it.",subscription_change
+H0130,"Good morning, Can you change my timothy hay autoship from every 4 weeks to every 6 weeks? Thanks!",subscription_change
+H0173,"Hello, Is the chew toys safe for a hamster? Please help.",product_question
+H0033,"Hello Juniper Ridge, Found the fish oil supplement cheaper and I'd like to cancel and get refunded for JR-62080. Cheers",refund_request
+H0135,"Hi team, Move my next autoship date to two weeks ago pls. Thanks in advance",subscription_change
+H0200,"Good morning, Is the cat tree safe for a dog?",product_question
+H0114,"Good morning, I received the wrong item, a orthopedic dog bed instead of the scratching post. Can I get my money back? Please help.",damaged_item
+H0110,hi Half the cans in the wet food variety pack are dented and one was open. thx,damaged_item
+H0061,hi Order JR-30009 says 'label created' since the 3rd. Is it actually shipped? Appreciate it.,shipping_delay
+H0079,hi My fish oil supplement still hasn't shown up and we're almost out. Any update on JR-48638?,shipping_delay
+H0087,"Good morning, My salmon kibble came split open and spilled all over the box. Order JR-99230. I'd like a refund for it.",damaged_item
+H0013,"Hey there, waffles is allergic so we can't use the bird seed mix. how do i get a refund? nothing wrong with it.",refund_request
+H0068,"Hi, When will the chew toys ship? I ordered it two weeks ago. If it doesn't come by Friday I want a refund. thx",shipping_delay
+H0043,"Hello Juniper Ridge, My wet food variety pack still hasn't shown up and we're almost out. Any update on JR-46908? Should I just cancel?",shipping_delay
+H0109,"Hi, The water fountain arrived broken. A piece snapped right off. I'd like a refund for it. Thanks!",damaged_item
+H0183,hi Is the fish oil supplement made in Canada? Thanks!,product_question
+H0197,"Hi team, how long does an opened bag of training treats stay fresh Please help.",product_question
+H0112,"Hello Juniper Ridge, Order JR-88246 came with a harness, not what I ordered. Can I get my money back? Cheers",damaged_item
+H0059,"Hi team, Tracking for JR-39416 hasn't moved in five days. Appreciate it.",shipping_delay
+H0165,Does the fish oil supplement contain chicken? Hazel has a sensitive stomach. Thanks in advance,product_question
+H0196,"Is the bird seed mix safe for a dog? If not, I'll return it. thx",product_question
+H0189,"Hello, How many calories are in a cup of the bird seed mix? Thanks in advance",product_question
+H0171,"Good morning, is the scratching post safe for a guinea pig?",product_question
+H0160,"Hey there, Move my next autoship date to the 3rd please. Thanks in advance",subscription_change
+H0117,"Hey there, My training treats came split open and spilled all over the box. Order JR-27546. Please send a replacement or refund me. Thanks in advance",damaged_item
+H0069,"Good morning, Order JR-31130 says 'label created' since on Monday. Is it actually shipped? Cheers",shipping_delay
+H0119,"Hi team, Got the flea collar today but it is torn and coming apart. I'd like a refund for it. Cheers",damaged_item
+H0143,i want to skip teh next autoship delivery of training treats. Cheers,subscription_change
+H0014,can i return the unopened grain-free dog food? my rabbit won't eat it and i'd like a refund.,refund_request
+H0133,"Hey there, We have too much dental chews piling up, can you space out my deliveries",subscription_change
+H0004,hi i changed my mind about the training treats and want my money back.,refund_request
+H0072,"Hi, Tracking for JR-55444 hasn't moved in five days. Thanks in advance",shipping_delay
+H0168,hi What's teh difference between the water fountain and the dental chews?,product_question
+H0022,"Hi, the promo code didnt apply on JR-18405, i want the difference back Nothing wrong with it. Thanks in advance",refund_request
+H0006,"Hi team, Biscuit the puppy says hi. I returned the orthopedic dog bed two weeks ago and still have not seen the refund. Nothing wrong with it. Please help.",refund_request
+H0019,Pepper is allergic so we can't use the bird seed mix. How do I get a refund? Thanks in advance,refund_request
+H0024,"Hello, Biscuit the senior dog says hi. Can I return the unopened dental chews? My rabbit won't eat it and I'd like a refund. thx",refund_request
+H0144,Please pause my autoship until next month. I don't need the next delivery. Thank you.,subscription_change
+H0091,"Hi team, Order JR-47234 came with a timothy hay, not what I ordered. Please send a replacement or refund me. Thanks in advance",damaged_item
+H0170,Is the fish oil supplement made in Canada?,product_question
+H0147,"Good morning, I want to skip the next autoship delivery of timothy hay. I don't need the next delivery. Cheers",subscription_change
+H0065,hi When will the wet food variety pack ship? I ordered it two weeks ago. Thanks!,shipping_delay
+H0166,"Hi, What size chew toys would fit a 30 kilo dog? If not, I'll return it. Appreciate it.",product_question
+H0041,Tracking for JR-95443 hasn't moved in five days. thx,shipping_delay
+H0010,i returned the dental chews two weeks ago and still have not seen the refund. Appreciate it.,refund_request
+H0026,"Hello, my card shows a charge for jr-93168 that i already cancelled before it shipped. refund pls. Appreciate it.",refund_request
+H0178,"Good morning, Juniper the puppy says hi. how long does an opened bag of dental chews stay fresh Thinking of adding it to my autoship. Thanks!",product_question
+H0101,hi the bird seed mix smells off and the seal was broken when it got here Please help.,damaged_item
+H0008,"Hello Juniper Ridge, the promo code didnt apply on JR-31344, i want the difference back The box arrived fine, I just don't need it. thx",refund_request
+H0082,"Hey there, Box for JR-74644 was crushed and the cat tree is broken. Please send a replacement or refund me. Please help.",damaged_item
+H0161,"Hi, what's the difference between the chew toys and the pet carrier? if not, i'll return it. Cheers",product_question
+H0174,"Hi team, What size orthopedic dog bed would fit a 30 kilo dog?",product_question
+H0139,"Hello Juniper Ridge, How do I swap the orthopedic dog bed in my autoship for the fish oil supplement? I don't need the next delivery. Thank you.",subscription_change
+H0027,"Hello, I changed my mind about the clumping cat litter and want my money back. Thanks in advance",refund_request
+H0185,"Hi, how long does an opened bag of dental chews stay fresh Appreciate it.",product_question
+H0060,Where is my order JR-53526? It was supposed to arrive two weeks ago.,shipping_delay
+H0021,"Hello, Can I return the unopened bird seed mix? My dog won't eat it and I'd like a refund. The box arrived fine, I just don't need it. thx",refund_request
+H0016,"Hi, hazel is allergic so we can't use the salmon kibble. how do i get a refund? Thank you.",refund_request
+H0169,"Hey there, how long does an opened bag of wet food variety pack stay fresh Thank you.",product_question
+H0044,"Hello, Pepper the puppy says hi. Where is my order JR-13726? It was supposed to arrive yesterday. Should I just cancel? Thanks!",shipping_delay
+H0064,"Hey there, The courier says delivered but nothing is at my door. Order JR-12134. Should I just cancel? Cheers",shipping_delay
+H0077,"Hey there, Tracking for JR-66576 hasn't moved in five days. Should I just cancel?",shipping_delay
+H0051,"Hi team, Expected delivery was on Monday and still nothing. Please check JR-64729.",shipping_delay
+H0146,"hi Please cancel my autoship subscription, we're moving.",subscription_change
+H0176,hi What's the difference between the salmon kibble and the flea collar? Thinking of adding it to my autoship. Cheers,product_question
+H0011,"Hi, Can I return the unopened wet food variety pack? My hamster won't eat it and I'd like a refund. The box arrived fine, I just don't need it. Thank you.",refund_request
+H0158,"Hi team, Please pause my autoship until next month.",subscription_change
+H0164,"Hey there, How many calories are in a cup of the wet food variety pack? If not, I'll return it. thx",product_question
+H0083,"Hello Juniper Ridge, Box for JR-85701 was crushed and the orthopedic dog bed is broken. Please send a replacement or refund me. thx",damaged_item
+H0052,"Hello, Expected delivery was on Monday and still nothing. Please check JR-99713. Thanks!",shipping_delay
+H0134,"Hi, Stop the repeat delivery for Miso's timothy hay, we switched brands. Also, will I get refunded for the last box? Thank you.",subscription_change
+H0155,"Hi team, Please pause my autoship until next month. Thanks in advance",subscription_change
+H0037,"Hey there, the promo code didnt apply on JR-92968, i want the difference back Nothing wrong with it. Thank you.",refund_request
+H0078,"Hey there, Still waiting on JR-10830, Pickles has run out of food Thanks!",shipping_delay
+H0126,hi add a flea collar to my recurring order going forward Thanks!,subscription_change
+H0040,"the promo code didnt apply on JR-17391, i want the difference back Thanks in advance",refund_request
+H0012,"Please refund order JR-49799, I ordered the wrong size orthopedic dog bed by mistake. Thanks!",refund_request
+H0015,"Hey there, Found the water fountain cheaper and I'd like to cancel and get refunded for JR-38448.",refund_request
+H0039,"Hello Juniper Ridge, Waffles the senior dog says hi. the promo code didnt apply on JR-79998, i want the difference back Thank you.",refund_request
+H0157,"hi stop the repeat delivery for otis's wet food variety pack, we switched brands. i don't need the next delivery. Appreciate it.",subscription_change
+H0020,hi My card shows a charge for JR-49941 that I already cancelled before it shipped. Refund please. Nothing wrong with it. Please help.,refund_request
+H0121,"Hi team, Can you change my salmon kibble autoship from every 4 weeks to every 6 weeks? Please help.",subscription_change
+H0088,"Hey there, the wet food variety pack smells off and the seal was broken when it got here Can I get my money back? Thank you.",damaged_item
+H0075,hi The courier says delivered but nothing is at my door. Order JR-78638. If it doesn't come by Friday I want a refund. Thanks in advance,shipping_delay
+H0136,"Hello, Please pause my autoship until next month. Cheers",subscription_change
+H0180,"hi Is the chew toys made in Canada? If not, I'll return it. Appreciate it.",product_question
+H0149,"Hey there, Please cancel my autoship subscription, we're moving. Thanks!",subscription_change
+H0025,"Hello, the promo code didnt apply on JR-31053, i want the difference back Nothing wrong with it. Thanks!",refund_request
+H0198,"Good morning, Is the bird seed mix safe for a hamster? Thinking of adding it to my autoship. Appreciate it.",product_question
+H0062,hi is JR-69935 lost? its been ages,shipping_delay
+H0150,"Hi team, add a orthopedic dog bed to my recurring order going forward I don't need the next delivery.",subscription_change
+H0029,"Hey there, the promo code didnt apply on JR-70474, i want the difference back Thanks!",refund_request
+H0070,"Hello Juniper Ridge, Tracking for JR-97525 hasn't moved in five days. Should I just cancel?",shipping_delay
+H0054,is JR-44585 lost? its been ages If it doesn't come by Friday I want a refund. Thanks!,shipping_delay
+H0156,"Hello, Move my next autoship date to last Tuesday please. Appreciate it.",subscription_change
+H0140,Please pause my autoship until next month. I don't need the next delivery. Cheers,subscription_change
+H0003,"Hey there, I changed my mind about the grain-free dog food and want my money back.",refund_request
+H0100,"Hello Juniper Ridge, the bird seed mix smells off and the seal was broken when it got here thx",damaged_item
+H0127,"Hi, Stop the repeat delivery for Luna's salmon kibble, we switched brands. Appreciate it.",subscription_change
+H0179,how long does an opened bag of salmon kibble stay fresh Please help.,product_question
+H0093,"Hello Juniper Ridge, Box for JR-13647 was crushed and the harness is broken.",damaged_item
+H0066,hi Pickles the hamster says hi. My wet food variety pack still hasn't shown up and we're almost out. Any update on JR-69745? Please help.,shipping_delay
+H0023,"Good morning, I returned the water fountain two weeks ago and still have not seen the refund.",refund_request
+H0081,"Hello, I received the wrong item, a pet carrier instead of the grain-free dog food. Appreciate it.",damaged_item
+H0034,"Good morning, Juniper is allergic so we can't use the dental chews. How do I get a refund? Please help.",refund_request
+H0071,"Good morning, When will the wet food variety pack ship? I ordered it two weeks ago. Thanks!",shipping_delay
+H0089,"Hello Juniper Ridge, I received teh wrong item, a orthopedic dog bed instead of the fish oil supplement. Please help.",damaged_item
+H0115,"order jr-72244 came with a flea collar, not what i ordered. thx",damaged_item
+H0152,"Good morning, Can you change my timothy hay autoship from every 4 weeks to every 6 weeks?",subscription_change
+H0099,"Hello, Half the cans in the wet food variety pack are dented and one was open. thx",damaged_item

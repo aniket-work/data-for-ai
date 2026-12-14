@@ -268,6 +268,10 @@ Click a thumbnail to watch on YouTube. Durations are approximate.
     <td><img src="assets/readme/thumbnails/45-predictive-maintenance-drift-monitoring.jpg" alt="Video 45 thumbnail" width="100%"></td>
     <td><b>45 · Catch Silent Model Drift: Predictive Maintenance with Auto Ontology, Apache OSSIE and OKF</b><br><sub>Track B · NVIDIA Auto Ontology shape · Apache OSSIE · OKF · DuckDB · FastAPI · Local LLM · 10:04</sub><br><br>A machine's vibration climbs for months while the failure model stays blind. For the fictional factory Tarnwick Precision Works, a five-step monitoring agent on a local Qwen3 8B model combines a domain ontology (RDF, SPARQL), an Apache OSSIE semantic model with governed accuracy, recall and drift metrics, and an OKF bundle with thresholds, rules and playbooks. It catches the silent drift on M-202, finds the spindle bearing wear, raises a P1 alert and writes a retraining plan; verify.py recomputes 96 numbers. Includes a verified story (Sayano-Shushenskaya, 2009). Video: coming soon<br><br>📁 <a href="45-predictive-maintenance-drift-monitoring/">45-predictive-maintenance-drift-monitoring</a> · 📐 <a href="45-predictive-maintenance-drift-monitoring/architecture.png">Architecture diagram</a></td>
   </tr>
+  <tr>
+    <td><img src="assets/readme/thumbnails/46-data-work-behind-models.jpg" alt="Video 46 thumbnail" width="100%"></td>
+    <td><b>46 · The Data Work Behind AI Models: Labeling, Fine-Tuning Data and Synthetic Data (Hands-On)</b><br><sub>Track B · Data labeling · Cohen's kappa · Weak supervision · Confident learning · Fine-tuning data · Synthetic data · Local LLM · scikit-learn · 13:04</sub><br><br>Model quality is mostly data work. For the fictional pet store Juniper Ridge Pet Supply, 632 support tickets carry noisy helpdesk tags. We write labeling guidelines, add weak keyword rules and a local Qwen3 4B labeler, measure agreement with Cohen's kappa, and clean the labels by accepting agreement and reviewing only the disagreements (70 tickets, 11%). The cleaned labels become instruction and preference JSONL files after deduplication, a contamination check and a split by customer, and the same local model writes synthetic tickets that go through a filter funnel. On 200 real holdout tickets the same tiny classifier scores 87.0% with the old tags, 92.5% with cleaned labels and 97.5% with cleaned plus synthetic data, while synthetic data alone gets 65.0%. Includes a verified story (label errors in popular test sets, 2021). Video: coming soon<br><br>📁 <a href="46-data-work-behind-models/">46-data-work-behind-models</a> · 📐 <a href="46-data-work-behind-models/architecture.png">Architecture diagram</a></td>
+  </tr>
 </table>
 
 <details>
@@ -319,6 +323,7 @@ Click a thumbnail to watch on YouTube. Durations are approximate.
 | 43 | Payment reconciliation with DataSQRL: a streaming SQRL pipeline, generated MCP tools and a local AI agent that finds, explains and prices every settlement break | [folder](43-payment-reconciliation-agent/) | [YouTube](https://youtu.be/a9h0246IjXY) |
 | 44 | Grid reliability with Datus Agent: governed SAIDI and SAIFI metrics, business rules and a local LLM that get the outage number right | [folder](44-grid-reliability-datus-agent/) | [YouTube](https://youtu.be/d7jVE5uMDnI) |
 | 45 | Predictive maintenance drift monitoring: ontology, Apache OSSIE metrics, OKF rules and a local agent that catches silent model drift | [folder](45-predictive-maintenance-drift-monitoring/) | Coming soon |
+| 46 | The data work behind AI models: labeling guidelines, agreement and label cleaning, fine-tuning data files and filtered synthetic data, scored on a real holdout | [folder](46-data-work-behind-models/) | Coming soon |
 </details>
 
 ## 🚀 Getting Started
