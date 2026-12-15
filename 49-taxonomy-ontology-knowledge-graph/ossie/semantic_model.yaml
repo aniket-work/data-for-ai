@@ -1,0 +1,121 @@
+version: 0.3.0.dev0
+name: larchmere_rentals
+description: 'Gear rental semantic model for Larchmere Outfitters (fictional): rentals, gear days and rental revenue by gear
+  category, subcategory and type (the catalogue taxonomy), trip zone and month, July to September 2026, plus rentals that
+  broke a rental rule. Members are ids only; no personal data.'
+ai_context:
+  instructions: Gear category, gear subcategory and gear type follow the catalogue taxonomy from broad to specific. Revenue
+    is quantity x days x daily price in CAD. Rule flags were set upstream by a rule validator over the knowledge graph; this
+    model only counts them.
+datasets:
+- name: rental_lines
+  source: larchmere.serving.rental_lines
+  description: One row per rental line (one gear type and its quantity in one rental), July to September 2026.
+  primary_key:
+  - line_id
+  fields:
+  - name: line_id
+    expression:
+      sql: line_id
+    datatype: String
+    description: 'Rental id plus line number.'
+  - name: rental_id
+    expression:
+      sql: rental_id
+    datatype: String
+    description: 'Rental id, for example R-2007.'
+  - name: member_id
+    expression:
+      sql: member_id
+    datatype: String
+    description: 'Member id, for example M-108 (no personal data).'
+  - name: start_date
+    expression:
+      sql: start_date
+    datatype: Date
+    dimension:
+      is_time: true
+    description: 'Day the rental starts.'
+  - name: start_month
+    expression:
+      sql: start_month
+    datatype: String
+    description: 'Month the rental starts, YYYY-MM.'
+  - name: zone
+    expression:
+      sql: zone
+    datatype: String
+    description: 'Trip zone: Larch Bay, Heron Narrows, Ridge Lakes or Cold Spring Basin.'
+  - name: zone_type
+    expression:
+      sql: zone_type
+    datatype: String
+    description: 'Backcountry or Frontcountry.'
+  - name: gear_category
+    expression:
+      sql: gear_category
+    datatype: String
+    description: 'Top of the taxonomy: Watercraft, Shelter, Camp Kitchen, Safety Gear or Winter Travel.'
+  - name: gear_subcategory
+    expression:
+      sql: gear_subcategory
+    datatype: String
+    description: 'Middle level, for example Touring Watercraft or Stove; equals the category when there is none.'
+  - name: gear_type
+    expression:
+      sql: gear_type
+    datatype: String
+    description: 'Leaf of the taxonomy, for example Sea Kayak.'
+  - name: quantity
+    expression:
+      sql: quantity
+    datatype: Integer
+    description: 'Units of this gear type on the rental.'
+  - name: days
+    expression:
+      sql: days
+    datatype: Integer
+    description: 'Rental length in days.'
+  - name: gear_days
+    expression:
+      sql: gear_days
+    datatype: Integer
+    description: 'quantity x days.'
+  - name: revenue_cad
+    expression:
+      sql: revenue_cad
+    datatype: Float
+    description: 'quantity x days x daily price, CAD.'
+  - name: rule_broken
+    expression:
+      sql: rule_broken
+    datatype: String
+    description: 'Rule the whole rental broke (PFD rule, Certificate rule, Bear rule) or none. Set by the validator.'
+metrics:
+- name: rentals
+  expression:
+    sql: COUNT(DISTINCT rental_lines.rental_id)
+  datatype: Integer
+  description: Number of rentals.
+- name: gear_days
+  expression:
+    sql: SUM(rental_lines.gear_days)
+  datatype: Integer
+  description: Units rented x days.
+  ai_context:
+    synonyms:
+    - unit days
+- name: revenue_cad
+  expression:
+    sql: ROUND(SUM(rental_lines.revenue_cad), 2)
+  datatype: Float
+  description: Rental revenue in CAD.
+  ai_context:
+    synonyms:
+    - revenue
+    - sales
+- name: rule_breaking_rentals
+  expression:
+    sql: COUNT(DISTINCT CASE WHEN rental_lines.rule_broken <> 'none' THEN rental_lines.rental_id END)
+  datatype: Integer
+  description: Rentals the rule validator flagged (PFD, Certificate or Bear rule).

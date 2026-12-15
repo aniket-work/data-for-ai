@@ -1,0 +1,35 @@
+# Larchmere Outfitters (fictional) rental catalogue as a TAXONOMY:
+# one is-a hierarchy and nothing else (SKOS broader / narrower).
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix lmt:  <https://example.com/larchmere/taxonomy#> .
+
+lmt:Gear a skos:ConceptScheme ; skos:prefLabel "Larchmere rental gear" ; skos:hasTopConcept lmt:Watercraft, lmt:Shelter, lmt:CampKitchen, lmt:SafetyGear, lmt:WinterTravel .
+
+lmt:Watercraft            a skos:Concept ; skos:prefLabel "Watercraft" ; skos:topConceptOf lmt:Gear .
+lmt:TouringWatercraft     a skos:Concept ; skos:prefLabel "Touring Watercraft" ; skos:broader lmt:Watercraft .
+lmt:RecreationalWatercraft a skos:Concept ; skos:prefLabel "Recreational Watercraft" ; skos:broader lmt:Watercraft .
+lmt:SeaKayak              a skos:Concept ; skos:prefLabel "Sea Kayak" ; skos:broader lmt:TouringWatercraft .
+lmt:ExpeditionCanoe       a skos:Concept ; skos:prefLabel "Expedition Canoe" ; skos:broader lmt:TouringWatercraft .
+lmt:SitOnTopKayak         a skos:Concept ; skos:prefLabel "Sit On Top Kayak" ; skos:broader lmt:RecreationalWatercraft .
+lmt:DayCanoe              a skos:Concept ; skos:prefLabel "Day Canoe" ; skos:broader lmt:RecreationalWatercraft .
+lmt:Paddleboard           a skos:Concept ; skos:prefLabel "Paddleboard" ; skos:broader lmt:RecreationalWatercraft .
+lmt:Packraft              a skos:Concept ; skos:prefLabel "Packraft" ; skos:broader lmt:RecreationalWatercraft .
+
+lmt:Shelter      a skos:Concept ; skos:prefLabel "Shelter" ; skos:topConceptOf lmt:Gear .
+lmt:DomeTent     a skos:Concept ; skos:prefLabel "Dome Tent" ; skos:broader lmt:Shelter .
+lmt:BivySack     a skos:Concept ; skos:prefLabel "Bivy Sack" ; skos:broader lmt:Shelter .
+lmt:HammockTarp  a skos:Concept ; skos:prefLabel "Hammock Tarp" ; skos:broader lmt:Shelter .
+
+lmt:CampKitchen     a skos:Concept ; skos:prefLabel "Camp Kitchen" ; skos:topConceptOf lmt:Gear .
+lmt:CanisterStove   a skos:Concept ; skos:prefLabel "Canister Stove" ; skos:broader lmt:CampKitchen .
+lmt:LiquidFuelStove a skos:Concept ; skos:prefLabel "Liquid Fuel Stove" ; skos:broader lmt:CampKitchen .
+lmt:CookSet         a skos:Concept ; skos:prefLabel "Cook Set" ; skos:broader lmt:CampKitchen .
+
+lmt:SafetyGear         a skos:Concept ; skos:prefLabel "Safety Gear" ; skos:topConceptOf lmt:Gear .
+lmt:PFD                a skos:Concept ; skos:prefLabel "PFD" ; skos:altLabel "life jacket" ; skos:broader lmt:SafetyGear .
+lmt:BearCanister       a skos:Concept ; skos:prefLabel "Bear Canister" ; skos:broader lmt:SafetyGear .
+lmt:SatelliteMessenger a skos:Concept ; skos:prefLabel "Satellite Messenger" ; skos:broader lmt:SafetyGear .
+
+lmt:WinterTravel a skos:Concept ; skos:prefLabel "Winter Travel" ; skos:topConceptOf lmt:Gear .
+lmt:Snowshoes    a skos:Concept ; skos:prefLabel "Snowshoes" ; skos:broader lmt:WinterTravel .
+lmt:IceCleats    a skos:Concept ; skos:prefLabel "Ice Cleats" ; skos:broader lmt:WinterTravel .

@@ -1,0 +1,46 @@
+# The ontology's rules as SHACL shapes: a validator runs them against the knowledge graph.
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix lmo:  <https://example.com/larchmere/ontology#> .
+
+lmo: sh:declare [ sh:prefix "lmo" ; sh:namespace "https://example.com/larchmere/ontology#"^^xsd:anyURI ] ,
+                [ sh:prefix "rdfs" ; sh:namespace "http://www.w3.org/2000/01/rdf-schema#"^^xsd:anyURI ] .
+
+lmo:RentalShape a sh:NodeShape ;
+  sh:targetClass lmo:Rental ;
+  sh:property [ sh:path lmo:rentedBy ; sh:minCount 1 ; sh:maxCount 1 ; sh:class lmo:Member ] ;
+  sh:property [ sh:path lmo:tripZone ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:sparql [
+    sh:message "PFD rule: fewer PFDs than watercraft seats" ;
+    sh:prefixes lmo: ;
+    sh:select """
+      SELECT $this WHERE {
+        { SELECT $this (SUM(?q * ?s) AS ?seats) WHERE {
+            $this lmo:hasLine ?l . ?l lmo:gearType ?t ; lmo:quantity ?q .
+            ?t rdfs:subClassOf* lmo:Watercraft .
+            OPTIONAL { ?t lmo:seats ?own }
+            BIND(COALESCE(?own, 1) AS ?s)
+          } GROUP BY $this }
+        OPTIONAL { SELECT $this (SUM(?pq) AS ?pfds) WHERE {
+            $this lmo:hasLine ?pl . ?pl lmo:gearType lmo:PFD ; lmo:quantity ?pq .
+          } GROUP BY $this }
+        FILTER (COALESCE(?pfds, 0) < ?seats)
+      }""" ] ;
+  sh:sparql [
+    sh:message "Certificate rule: touring watercraft without the Open Water certificate" ;
+    sh:prefixes lmo: ;
+    sh:select """
+      SELECT $this WHERE {
+        $this lmo:hasLine ?l ; lmo:rentedBy ?m . ?l lmo:gearType ?t .
+        ?t rdfs:subClassOf* ?c . ?c lmo:requiresCertificate ?cert .
+        FILTER NOT EXISTS { ?m lmo:holds ?cert }
+      }""" ] ;
+  sh:sparql [
+    sh:message "Bear rule: backcountry trip without a bear canister" ;
+    sh:prefixes lmo: ;
+    sh:select """
+      SELECT $this WHERE {
+        $this lmo:tripZone ?z . ?z a lmo:BackcountryZone .
+        FILTER NOT EXISTS { $this lmo:hasLine ?l . ?l lmo:gearType lmo:BearCanister }
+      }""" ] .

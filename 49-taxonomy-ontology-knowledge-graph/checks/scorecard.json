@@ -1,0 +1,97 @@
+{
+  "llm": {
+    "none": {
+      "taxonomy": [
+        0,
+        12
+      ],
+      "ontology": [
+        0,
+        12
+      ],
+      "kg": [
+        0,
+        12
+      ],
+      "all": [
+        0,
+        36
+      ],
+      "prompt_tokens": 134
+    },
+    "taxonomy": {
+      "taxonomy": [
+        9,
+        12
+      ],
+      "ontology": [
+        0,
+        12
+      ],
+      "kg": [
+        0,
+        12
+      ],
+      "all": [
+        9,
+        36
+      ],
+      "prompt_tokens": 1116
+    },
+    "ontology": {
+      "taxonomy": [
+        9,
+        12
+      ],
+      "ontology": [
+        6,
+        12
+      ],
+      "kg": [
+        0,
+        12
+      ],
+      "all": [
+        15,
+        36
+      ],
+      "prompt_tokens": 2980
+    },
+    "kg": {
+      "taxonomy": [
+        9,
+        12
+      ],
+      "ontology": [
+        9,
+        12
+      ],
+      "kg": [
+        0,
+        12
+      ],
+      "all": [
+        18,
+        36
+      ],
+      "prompt_tokens": 7363
+    }
+  },
+  "queries": {
+    "taxonomy": {
+      "taxonomy": "4/4",
+      "ontology": "cannot answer",
+      "kg": "cannot answer"
+    },
+    "ontology": {
+      "taxonomy": "4/4",
+      "ontology": "4/4",
+      "kg": "cannot answer"
+    },
+    "kg": {
+      "taxonomy": "4/4",
+      "ontology": "4/4",
+      "kg": "4/4"
+    }
+  }
+}

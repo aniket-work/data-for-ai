@@ -1,0 +1,144 @@
+{"level": "none", "qid": "T1", "qlevel": "taxonomy", "run": 1, "answer": ["unknown"], "correct": false, "seconds": 1.26, "prompt_tokens": 139, "completion_tokens": 7}
+{"level": "none", "qid": "T2", "qlevel": "taxonomy", "run": 1, "answer": ["unknown"], "correct": false, "seconds": 0.75, "prompt_tokens": 135, "completion_tokens": 7}
+{"level": "none", "qid": "T3", "qlevel": "taxonomy", "run": 1, "answer": ["unknown"], "correct": false, "seconds": 0.8, "prompt_tokens": 127, "completion_tokens": 7}
+{"level": "none", "qid": "T4", "qlevel": "taxonomy", "run": 1, "answer": ["unknown"], "correct": false, "seconds": 0.8, "prompt_tokens": 130, "completion_tokens": 7}
+{"level": "none", "qid": "O1", "qlevel": "ontology", "run": 1, "answer": ["unknown"], "correct": false, "seconds": 0.98, "prompt_tokens": 145, "completion_tokens": 7}
+{"level": "none", "qid": "O2", "qlevel": "ontology", "run": 1, "answer": ["unknown"], "correct": false, "seconds": 0.79, "prompt_tokens": 133, "completion_tokens": 7}
+{"level": "none", "qid": "O3", "qlevel": "ontology", "run": 1, "answer": ["unknown"], "correct": false, "seconds": 0.67, "prompt_tokens": 125, "completion_tokens": 7}
+{"level": "none", "qid": "O4", "qlevel": "ontology", "run": 1, "answer": ["unknown"], "correct": false, "seconds": 0.66, "prompt_tokens": 127, "completion_tokens": 7}
+{"level": "none", "qid": "K1", "qlevel": "kg", "run": 1, "answer": ["unknown"], "correct": false, "seconds": 0.81, "prompt_tokens": 139, "completion_tokens": 7}
+{"level": "none", "qid": "K2", "qlevel": "kg", "run": 1, "answer": ["unknown"], "correct": false, "seconds": 0.75, "prompt_tokens": 135, "completion_tokens": 7}
+{"level": "none", "qid": "K3", "qlevel": "kg", "run": 1, "answer": ["unknown"], "correct": false, "seconds": 0.73, "prompt_tokens": 136, "completion_tokens": 7}
+{"level": "none", "qid": "K4", "qlevel": "kg", "run": 1, "answer": ["unknown"], "correct": false, "seconds": 0.73, "prompt_tokens": 135, "completion_tokens": 7}
+{"level": "none", "qid": "T1", "qlevel": "taxonomy", "run": 2, "answer": ["unknown"], "correct": false, "seconds": 0.74, "prompt_tokens": 139, "completion_tokens": 7}
+{"level": "none", "qid": "T2", "qlevel": "taxonomy", "run": 2, "answer": ["unknown"], "correct": false, "seconds": 0.74, "prompt_tokens": 135, "completion_tokens": 7}
+{"level": "none", "qid": "T3", "qlevel": "taxonomy", "run": 2, "answer": ["unknown"], "correct": false, "seconds": 0.65, "prompt_tokens": 127, "completion_tokens": 7}
+{"level": "none", "qid": "T4", "qlevel": "taxonomy", "run": 2, "answer": ["unknown"], "correct": false, "seconds": 0.69, "prompt_tokens": 130, "completion_tokens": 7}
+{"level": "none", "qid": "O1", "qlevel": "ontology", "run": 2, "answer": ["unknown"], "correct": false, "seconds": 0.93, "prompt_tokens": 145, "completion_tokens": 7}
+{"level": "none", "qid": "O2", "qlevel": "ontology", "run": 2, "answer": ["unknown"], "correct": false, "seconds": 0.72, "prompt_tokens": 133, "completion_tokens": 7}
+{"level": "none", "qid": "O3", "qlevel": "ontology", "run": 2, "answer": ["unknown"], "correct": false, "seconds": 0.7, "prompt_tokens": 125, "completion_tokens": 7}
+{"level": "none", "qid": "O4", "qlevel": "ontology", "run": 2, "answer": ["unknown"], "correct": false, "seconds": 0.72, "prompt_tokens": 127, "completion_tokens": 7}
+{"level": "none", "qid": "K1", "qlevel": "kg", "run": 2, "answer": ["unknown"], "correct": false, "seconds": 0.75, "prompt_tokens": 139, "completion_tokens": 7}
+{"level": "none", "qid": "K2", "qlevel": "kg", "run": 2, "answer": ["unknown"], "correct": false, "seconds": 0.72, "prompt_tokens": 135, "completion_tokens": 7}
+{"level": "none", "qid": "K3", "qlevel": "kg", "run": 2, "answer": ["unknown"], "correct": false, "seconds": 0.73, "prompt_tokens": 136, "completion_tokens": 7}
+{"level": "none", "qid": "K4", "qlevel": "kg", "run": 2, "answer": ["unknown"], "correct": false, "seconds": 0.75, "prompt_tokens": 135, "completion_tokens": 7}
+{"level": "none", "qid": "T1", "qlevel": "taxonomy", "run": 3, "answer": ["unknown"], "correct": false, "seconds": 0.73, "prompt_tokens": 139, "completion_tokens": 7}
+{"level": "none", "qid": "T2", "qlevel": "taxonomy", "run": 3, "answer": ["unknown"], "correct": false, "seconds": 0.81, "prompt_tokens": 135, "completion_tokens": 7}
+{"level": "none", "qid": "T3", "qlevel": "taxonomy", "run": 3, "answer": ["unknown"], "correct": false, "seconds": 0.72, "prompt_tokens": 127, "completion_tokens": 7}
+{"level": "none", "qid": "T4", "qlevel": "taxonomy", "run": 3, "answer": ["unknown"], "correct": false, "seconds": 0.69, "prompt_tokens": 130, "completion_tokens": 7}
+{"level": "none", "qid": "O1", "qlevel": "ontology", "run": 3, "answer": ["unknown"], "correct": false, "seconds": 0.94, "prompt_tokens": 145, "completion_tokens": 7}
+{"level": "none", "qid": "O2", "qlevel": "ontology", "run": 3, "answer": ["unknown"], "correct": false, "seconds": 0.78, "prompt_tokens": 133, "completion_tokens": 7}
+{"level": "none", "qid": "O3", "qlevel": "ontology", "run": 3, "answer": ["unknown"], "correct": false, "seconds": 0.66, "prompt_tokens": 125, "completion_tokens": 7}
+{"level": "none", "qid": "O4", "qlevel": "ontology", "run": 3, "answer": ["unknown"], "correct": false, "seconds": 0.66, "prompt_tokens": 127, "completion_tokens": 7}
+{"level": "none", "qid": "K1", "qlevel": "kg", "run": 3, "answer": ["unknown"], "correct": false, "seconds": 0.78, "prompt_tokens": 139, "completion_tokens": 7}
+{"level": "none", "qid": "K2", "qlevel": "kg", "run": 3, "answer": ["unknown"], "correct": false, "seconds": 0.76, "prompt_tokens": 135, "completion_tokens": 7}
+{"level": "none", "qid": "K3", "qlevel": "kg", "run": 3, "answer": ["unknown"], "correct": false, "seconds": 0.74, "prompt_tokens": 136, "completion_tokens": 7}
+{"level": "none", "qid": "K4", "qlevel": "kg", "run": 3, "answer": ["unknown"], "correct": false, "seconds": 0.74, "prompt_tokens": 135, "completion_tokens": 7}
+{"level": "taxonomy", "qid": "T1", "qlevel": "taxonomy", "run": 1, "answer": ["Sea Kayak", "Expedition Canoe", "Sit On Top Kayak", "Day Canoe", "Paddleboard", "Packraft"], "correct": true, "seconds": 4.34, "prompt_tokens": 1121, "completion_tokens": 40}
+{"level": "taxonomy", "qid": "T2", "qlevel": "taxonomy", "run": 1, "answer": ["no"], "correct": true, "seconds": 1.04, "prompt_tokens": 1117, "completion_tokens": 7}
+{"level": "taxonomy", "qid": "T3", "qlevel": "taxonomy", "run": 1, "answer": ["SafetyGear"], "correct": true, "seconds": 1.37, "prompt_tokens": 1109, "completion_tokens": 11}
+{"level": "taxonomy", "qid": "T4", "qlevel": "taxonomy", "run": 1, "answer": ["Dome Tent", "Bivy Sack", "Hammock Tarp", "Canister Stove", "Liquid Fuel Stove", "Cook Set"], "correct": false, "seconds": 3.92, "prompt_tokens": 1112, "completion_tokens": 38}
+{"level": "taxonomy", "qid": "O1", "qlevel": "ontology", "run": 1, "answer": ["PFD", "at least one"], "correct": false, "seconds": 2.32, "prompt_tokens": 1127, "completion_tokens": 16}
+{"level": "taxonomy", "qid": "O2", "qlevel": "ontology", "run": 1, "answer": ["unknown"], "correct": false, "seconds": 0.99, "prompt_tokens": 1115, "completion_tokens": 7}
+{"level": "taxonomy", "qid": "O3", "qlevel": "ontology", "run": 1, "answer": ["unknown"], "correct": false, "seconds": 0.89, "prompt_tokens": 1107, "completion_tokens": 7}
+{"level": "taxonomy", "qid": "O4", "qlevel": "ontology", "run": 1, "answer": ["unknown"], "correct": false, "seconds": 0.85, "prompt_tokens": 1109, "completion_tokens": 7}
+{"level": "taxonomy", "qid": "K1", "qlevel": "kg", "run": 1, "answer": ["unknown"], "correct": false, "seconds": 1.08, "prompt_tokens": 1121, "completion_tokens": 7}
+{"level": "taxonomy", "qid": "K2", "qlevel": "kg", "run": 1, "answer": ["unknown"], "correct": false, "seconds": 1.03, "prompt_tokens": 1117, "completion_tokens": 7}
+{"level": "taxonomy", "qid": "K3", "qlevel": "kg", "run": 1, "answer": ["unknown"], "correct": false, "seconds": 1.09, "prompt_tokens": 1118, "completion_tokens": 7}
+{"level": "taxonomy", "qid": "K4", "qlevel": "kg", "run": 1, "answer": ["unknown"], "correct": false, "seconds": 1.03, "prompt_tokens": 1117, "completion_tokens": 7}
+{"level": "taxonomy", "qid": "T1", "qlevel": "taxonomy", "run": 2, "answer": ["Sea Kayak", "Expedition Canoe", "Sit On Top Kayak", "Day Canoe", "Paddleboard", "Packraft"], "correct": true, "seconds": 4.1, "prompt_tokens": 1121, "completion_tokens": 40}
+{"level": "taxonomy", "qid": "T2", "qlevel": "taxonomy", "run": 2, "answer": ["no"], "correct": true, "seconds": 1.09, "prompt_tokens": 1117, "completion_tokens": 7}
+{"level": "taxonomy", "qid": "T3", "qlevel": "taxonomy", "run": 2, "answer": ["SafetyGear"], "correct": true, "seconds": 1.39, "prompt_tokens": 1109, "completion_tokens": 11}
+{"level": "taxonomy", "qid": "T4", "qlevel": "taxonomy", "run": 2, "answer": ["Dome Tent", "Bivy Sack", "Hammock Tarp", "Canister Stove", "Liquid Fuel Stove", "Cook Set"], "correct": false, "seconds": 4.17, "prompt_tokens": 1112, "completion_tokens": 41}
+{"level": "taxonomy", "qid": "O1", "qlevel": "ontology", "run": 2, "answer": ["PFD", "at least one"], "correct": false, "seconds": 1.9, "prompt_tokens": 1127, "completion_tokens": 13}
+{"level": "taxonomy", "qid": "O2", "qlevel": "ontology", "run": 2, "answer": ["unknown"], "correct": false, "seconds": 1.02, "prompt_tokens": 1115, "completion_tokens": 7}
+{"level": "taxonomy", "qid": "O3", "qlevel": "ontology", "run": 2, "answer": ["unknown"], "correct": false, "seconds": 0.86, "prompt_tokens": 1107, "completion_tokens": 7}
+{"level": "taxonomy", "qid": "O4", "qlevel": "ontology", "run": 2, "answer": ["unknown"], "correct": false, "seconds": 0.87, "prompt_tokens": 1109, "completion_tokens": 7}
+{"level": "taxonomy", "qid": "K1", "qlevel": "kg", "run": 2, "answer": ["unknown"], "correct": false, "seconds": 1.11, "prompt_tokens": 1121, "completion_tokens": 7}
+{"level": "taxonomy", "qid": "K2", "qlevel": "kg", "run": 2, "answer": ["unknown"], "correct": false, "seconds": 1.14, "prompt_tokens": 1117, "completion_tokens": 7}
+{"level": "taxonomy", "qid": "K3", "qlevel": "kg", "run": 2, "answer": ["unknown"], "correct": false, "seconds": 1.21, "prompt_tokens": 1118, "completion_tokens": 7}
+{"level": "taxonomy", "qid": "K4", "qlevel": "kg", "run": 2, "answer": ["unknown"], "correct": false, "seconds": 1.06, "prompt_tokens": 1117, "completion_tokens": 7}
+{"level": "taxonomy", "qid": "T1", "qlevel": "taxonomy", "run": 3, "answer": ["Sea Kayak", "Expedition Canoe", "Sit On Top Kayak", "Day Canoe", "Paddleboard", "Packraft"], "correct": true, "seconds": 4.15, "prompt_tokens": 1121, "completion_tokens": 40}
+{"level": "taxonomy", "qid": "T2", "qlevel": "taxonomy", "run": 3, "answer": ["no"], "correct": true, "seconds": 1.13, "prompt_tokens": 1117, "completion_tokens": 7}
+{"level": "taxonomy", "qid": "T3", "qlevel": "taxonomy", "run": 3, "answer": ["SafetyGear"], "correct": true, "seconds": 1.36, "prompt_tokens": 1109, "completion_tokens": 11}
+{"level": "taxonomy", "qid": "T4", "qlevel": "taxonomy", "run": 3, "answer": ["Dome Tent", "Bivy Sack", "Hammock Tarp", "Canister Stove", "Liquid Fuel Stove", "Cook Set"], "correct": false, "seconds": 4.2, "prompt_tokens": 1112, "completion_tokens": 41}
+{"level": "taxonomy", "qid": "O1", "qlevel": "ontology", "run": 3, "answer": ["PFD", "at least one"], "correct": false, "seconds": 1.9, "prompt_tokens": 1127, "completion_tokens": 13}
+{"level": "taxonomy", "qid": "O2", "qlevel": "ontology", "run": 3, "answer": ["unknown"], "correct": false, "seconds": 0.97, "prompt_tokens": 1115, "completion_tokens": 7}
+{"level": "taxonomy", "qid": "O3", "qlevel": "ontology", "run": 3, "answer": ["unknown"], "correct": false, "seconds": 0.87, "prompt_tokens": 1107, "completion_tokens": 7}
+{"level": "taxonomy", "qid": "O4", "qlevel": "ontology", "run": 3, "answer": ["unknown"], "correct": false, "seconds": 0.89, "prompt_tokens": 1109, "completion_tokens": 7}
+{"level": "taxonomy", "qid": "K1", "qlevel": "kg", "run": 3, "answer": ["unknown"], "correct": false, "seconds": 1.12, "prompt_tokens": 1121, "completion_tokens": 7}
+{"level": "taxonomy", "qid": "K2", "qlevel": "kg", "run": 3, "answer": ["unknown"], "correct": false, "seconds": 1.1, "prompt_tokens": 1117, "completion_tokens": 7}
+{"level": "taxonomy", "qid": "K3", "qlevel": "kg", "run": 3, "answer": ["unknown"], "correct": false, "seconds": 1.2, "prompt_tokens": 1118, "completion_tokens": 7}
+{"level": "taxonomy", "qid": "K4", "qlevel": "kg", "run": 3, "answer": ["unknown"], "correct": false, "seconds": 1.08, "prompt_tokens": 1117, "completion_tokens": 7}
+{"level": "ontology", "qid": "T1", "qlevel": "taxonomy", "run": 1, "answer": ["Sea Kayak", "Expedition Canoe", "Sit On Top Kayak", "Day Canoe", "Paddleboard", "Packraft"], "correct": true, "seconds": 25.5, "prompt_tokens": 2985, "completion_tokens": 42}
+{"level": "ontology", "qid": "T2", "qlevel": "taxonomy", "run": 1, "answer": ["no"], "correct": true, "seconds": 2.29, "prompt_tokens": 2981, "completion_tokens": 10}
+{"level": "ontology", "qid": "T3", "qlevel": "taxonomy", "run": 1, "answer": ["Safety Gear"], "correct": true, "seconds": 2.23, "prompt_tokens": 2973, "completion_tokens": 13}
+{"level": "ontology", "qid": "T4", "qlevel": "taxonomy", "run": 1, "answer": ["Dome Tent", "Bivy Sack", "Hammock Tarp", "Canister Stove", "Liquid Fuel Stove", "Cook Set"], "correct": false, "seconds": 6.19, "prompt_tokens": 2976, "completion_tokens": 43}
+{"level": "ontology", "qid": "O1", "qlevel": "ontology", "run": 1, "answer": ["Bear Canister", "1"], "correct": false, "seconds": 4.09, "prompt_tokens": 2991, "completion_tokens": 20}
+{"level": "ontology", "qid": "O2", "qlevel": "ontology", "run": 1, "answer": ["no"], "correct": true, "seconds": 1.78, "prompt_tokens": 2979, "completion_tokens": 7}
+{"level": "ontology", "qid": "O3", "qlevel": "ontology", "run": 1, "answer": ["every fifth return"], "correct": false, "seconds": 1.64, "prompt_tokens": 2971, "completion_tokens": 9}
+{"level": "ontology", "qid": "O4", "qlevel": "ontology", "run": 1, "answer": ["after every return"], "correct": true, "seconds": 2.04, "prompt_tokens": 2973, "completion_tokens": 12}
+{"level": "ontology", "qid": "K1", "qlevel": "kg", "run": 1, "answer": ["unknown"], "correct": false, "seconds": 2.04, "prompt_tokens": 2985, "completion_tokens": 7}
+{"level": "ontology", "qid": "K2", "qlevel": "kg", "run": 1, "answer": ["unknown"], "correct": false, "seconds": 1.77, "prompt_tokens": 2981, "completion_tokens": 7}
+{"level": "ontology", "qid": "K3", "qlevel": "kg", "run": 1, "answer": ["unknown"], "correct": false, "seconds": 1.79, "prompt_tokens": 2982, "completion_tokens": 7}
+{"level": "ontology", "qid": "K4", "qlevel": "kg", "run": 1, "answer": ["unknown"], "correct": false, "seconds": 1.76, "prompt_tokens": 2981, "completion_tokens": 7}
+{"level": "ontology", "qid": "T1", "qlevel": "taxonomy", "run": 2, "answer": ["Sea Kayak", "Expedition Canoe", "Sit On Top Kayak", "Day Canoe", "Paddleboard", "Packraft"], "correct": true, "seconds": 7.87, "prompt_tokens": 2985, "completion_tokens": 54}
+{"level": "ontology", "qid": "T2", "qlevel": "taxonomy", "run": 2, "answer": ["no"], "correct": true, "seconds": 1.71, "prompt_tokens": 2981, "completion_tokens": 7}
+{"level": "ontology", "qid": "T3", "qlevel": "taxonomy", "run": 2, "answer": ["Safety Gear"], "correct": true, "seconds": 2.28, "prompt_tokens": 2973, "completion_tokens": 13}
+{"level": "ontology", "qid": "T4", "qlevel": "taxonomy", "run": 2, "answer": ["Dome Tent", "Bivy Sack", "Hammock Tarp", "Canister Stove", "Liquid Fuel Stove", "Cook Set"], "correct": false, "seconds": 7.8, "prompt_tokens": 2976, "completion_tokens": 55}
+{"level": "ontology", "qid": "O1", "qlevel": "ontology", "run": 2, "answer": ["Bear Canister", "1"], "correct": false, "seconds": 3.62, "prompt_tokens": 2991, "completion_tokens": 17}
+{"level": "ontology", "qid": "O2", "qlevel": "ontology", "run": 2, "answer": ["no"], "correct": true, "seconds": 1.64, "prompt_tokens": 2979, "completion_tokens": 7}
+{"level": "ontology", "qid": "O3", "qlevel": "ontology", "run": 2, "answer": ["every fifth return"], "correct": false, "seconds": 2.32, "prompt_tokens": 2971, "completion_tokens": 12}
+{"level": "ontology", "qid": "O4", "qlevel": "ontology", "run": 2, "answer": ["after every return"], "correct": true, "seconds": 1.52, "prompt_tokens": 2973, "completion_tokens": 9}
+{"level": "ontology", "qid": "K1", "qlevel": "kg", "run": 2, "answer": ["unknown"], "correct": false, "seconds": 1.84, "prompt_tokens": 2985, "completion_tokens": 7}
+{"level": "ontology", "qid": "K2", "qlevel": "kg", "run": 2, "answer": ["unknown"], "correct": false, "seconds": 1.64, "prompt_tokens": 2981, "completion_tokens": 7}
+{"level": "ontology", "qid": "K3", "qlevel": "kg", "run": 2, "answer": ["unknown"], "correct": false, "seconds": 1.78, "prompt_tokens": 2982, "completion_tokens": 7}
+{"level": "ontology", "qid": "K4", "qlevel": "kg", "run": 2, "answer": ["unknown"], "correct": false, "seconds": 1.82, "prompt_tokens": 2981, "completion_tokens": 7}
+{"level": "ontology", "qid": "T1", "qlevel": "taxonomy", "run": 3, "answer": ["Sea Kayak", "Expedition Canoe", "Sit On Top Kayak", "Day Canoe", "Paddleboard", "Packraft"], "correct": true, "seconds": 8.18, "prompt_tokens": 2985, "completion_tokens": 54}
+{"level": "ontology", "qid": "T2", "qlevel": "taxonomy", "run": 3, "answer": ["no"], "correct": true, "seconds": 1.67, "prompt_tokens": 2981, "completion_tokens": 7}
+{"level": "ontology", "qid": "T3", "qlevel": "taxonomy", "run": 3, "answer": ["Safety Gear"], "correct": true, "seconds": 2.24, "prompt_tokens": 2973, "completion_tokens": 13}
+{"level": "ontology", "qid": "T4", "qlevel": "taxonomy", "run": 3, "answer": ["Dome Tent", "Bivy Sack", "Hammock Tarp", "Canister Stove", "Liquid Fuel Stove", "Cook Set"], "correct": false, "seconds": 7.31, "prompt_tokens": 2976, "completion_tokens": 55}
+{"level": "ontology", "qid": "O1", "qlevel": "ontology", "run": 3, "answer": ["Bear Canister", "1"], "correct": false, "seconds": 2.77, "prompt_tokens": 2991, "completion_tokens": 12}
+{"level": "ontology", "qid": "O2", "qlevel": "ontology", "run": 3, "answer": ["no"], "correct": true, "seconds": 1.65, "prompt_tokens": 2979, "completion_tokens": 7}
+{"level": "ontology", "qid": "O3", "qlevel": "ontology", "run": 3, "answer": ["every fifth return"], "correct": false, "seconds": 2.11, "prompt_tokens": 2971, "completion_tokens": 12}
+{"level": "ontology", "qid": "O4", "qlevel": "ontology", "run": 3, "answer": ["after every return"], "correct": true, "seconds": 1.6, "prompt_tokens": 2973, "completion_tokens": 9}
+{"level": "ontology", "qid": "K1", "qlevel": "kg", "run": 3, "answer": ["unknown"], "correct": false, "seconds": 1.93, "prompt_tokens": 2985, "completion_tokens": 7}
+{"level": "ontology", "qid": "K2", "qlevel": "kg", "run": 3, "answer": ["unknown"], "correct": false, "seconds": 1.88, "prompt_tokens": 2981, "completion_tokens": 7}
+{"level": "ontology", "qid": "K3", "qlevel": "kg", "run": 3, "answer": ["unknown"], "correct": false, "seconds": 1.78, "prompt_tokens": 2982, "completion_tokens": 7}
+{"level": "ontology", "qid": "K4", "qlevel": "kg", "run": 3, "answer": ["unknown"], "correct": false, "seconds": 1.75, "prompt_tokens": 2981, "completion_tokens": 7}
+{"level": "kg", "qid": "T1", "qlevel": "taxonomy", "run": 1, "answer": ["Sea Kayak", "Expedition Canoe", "Sit On Top Kayak", "Day Canoe", "Paddleboard", "Packraft"], "correct": true, "seconds": 89.05, "prompt_tokens": 7368, "completion_tokens": 42}
+{"level": "kg", "qid": "T2", "qlevel": "taxonomy", "run": 1, "answer": ["no"], "correct": true, "seconds": 4.04, "prompt_tokens": 7364, "completion_tokens": 10}
+{"level": "kg", "qid": "T3", "qlevel": "taxonomy", "run": 1, "answer": ["Safety Gear"], "correct": true, "seconds": 3.89, "prompt_tokens": 7356, "completion_tokens": 13}
+{"level": "kg", "qid": "T4", "qlevel": "taxonomy", "run": 1, "answer": ["Dome Tent", "Bivy Sack", "Hammock Tarp", "Canister Stove", "Liquid Fuel Stove", "Cook Set"], "correct": false, "seconds": 13.22, "prompt_tokens": 7359, "completion_tokens": 55}
+{"level": "kg", "qid": "O1", "qlevel": "ontology", "run": 1, "answer": ["PFD", "2"], "correct": true, "seconds": 6.27, "prompt_tokens": 7374, "completion_tokens": 16}
+{"level": "kg", "qid": "O2", "qlevel": "ontology", "run": 1, "answer": ["no"], "correct": true, "seconds": 3.29, "prompt_tokens": 7362, "completion_tokens": 7}
+{"level": "kg", "qid": "O3", "qlevel": "ontology", "run": 1, "answer": ["every fifth return"], "correct": false, "seconds": 3.92, "prompt_tokens": 7354, "completion_tokens": 12}
+{"level": "kg", "qid": "O4", "qlevel": "ontology", "run": 1, "answer": ["after every return"], "correct": true, "seconds": 7.04, "prompt_tokens": 7356, "completion_tokens": 12}
+{"level": "kg", "qid": "K1", "qlevel": "kg", "run": 1, "answer": ["R-2001", "R-2003", "R-2005", "R-2006", "R-2008", "R-2009", "R-2010", "R-2011", "R-2012", "R-2013", "R-2014", "R-2015"], "correct": false, "seconds": 24.73, "prompt_tokens": 7368, "completion_tokens": 106}
+{"level": "kg", "qid": "K2", "qlevel": "kg", "run": 1, "answer": ["M-104", "M-105", "M-110", "M-111", "M-112", "M-113", "M-114", "M-115", "M-121", "M-124", "M-125", "M-126"], "correct": false, "seconds": 23.63, "prompt_tokens": 7364, "completion_tokens": 106}
+{"level": "kg", "qid": "K3", "qlevel": "kg", "run": 1, "answer": ["R-2001", "R-2004", "R-2006", "R-2008", "R-2009", "R-2011", "R-2012", "R-2015", "R-2016", "R-2022", "R-2025", "R-2029"], "correct": false, "seconds": 26.44, "prompt_tokens": 7365, "completion_tokens": 123}
+{"level": "kg", "qid": "K4", "qlevel": "kg", "run": 1, "answer": ["R-2002", "R-2007", "R-2013", "R-2018", "R-2020", "R-2021", "R-2023", "R-2024", "R-2025", "R-2026", "R-2028", "R-2030"], "correct": false, "seconds": 25.96, "prompt_tokens": 7364, "completion_tokens": 123}
+{"level": "kg", "qid": "T1", "qlevel": "taxonomy", "run": 2, "answer": ["Sea Kayak", "Expedition Canoe", "Sit On Top Kayak", "Day Canoe", "Paddleboard", "Packraft"], "correct": true, "seconds": 10.47, "prompt_tokens": 7368, "completion_tokens": 42}
+{"level": "kg", "qid": "T2", "qlevel": "taxonomy", "run": 2, "answer": ["no"], "correct": true, "seconds": 4.08, "prompt_tokens": 7364, "completion_tokens": 10}
+{"level": "kg", "qid": "T3", "qlevel": "taxonomy", "run": 2, "answer": ["Safety Gear"], "correct": true, "seconds": 3.41, "prompt_tokens": 7356, "completion_tokens": 10}
+{"level": "kg", "qid": "T4", "qlevel": "taxonomy", "run": 2, "answer": ["Dome Tent", "Bivy Sack", "Hammock Tarp", "Canister Stove", "Liquid Fuel Stove", "Cook Set"], "correct": false, "seconds": 10.02, "prompt_tokens": 7359, "completion_tokens": 43}
+{"level": "kg", "qid": "O1", "qlevel": "ontology", "run": 2, "answer": ["PFD", "2"], "correct": true, "seconds": 7.89, "prompt_tokens": 7374, "completion_tokens": 24}
+{"level": "kg", "qid": "O2", "qlevel": "ontology", "run": 2, "answer": ["no"], "correct": true, "seconds": 3.29, "prompt_tokens": 7362, "completion_tokens": 7}
+{"level": "kg", "qid": "O3", "qlevel": "ontology", "run": 2, "answer": ["every fifth return"], "correct": false, "seconds": 3.58, "prompt_tokens": 7354, "completion_tokens": 12}
+{"level": "kg", "qid": "O4", "qlevel": "ontology", "run": 2, "answer": ["after every return"], "correct": true, "seconds": 3.01, "prompt_tokens": 7356, "completion_tokens": 9}
+{"level": "kg", "qid": "K1", "qlevel": "kg", "run": 2, "answer": ["R-2001", "R-2003", "R-2005", "R-2006", "R-2008", "R-2009", "R-2010", "R-2011", "R-2012", "R-2013", "R-2014", "R-2015"], "correct": false, "seconds": 28.96, "prompt_tokens": 7368, "completion_tokens": 123}
+{"level": "kg", "qid": "K2", "qlevel": "kg", "run": 2, "answer": ["unknown"], "correct": false, "seconds": 4.7, "prompt_tokens": 7364, "completion_tokens": 12}
+{"level": "kg", "qid": "K3", "qlevel": "kg", "run": 2, "answer": ["R-2001", "R-2004", "R-2006", "R-2008", "R-2009", "R-2011", "R-2012", "R-2015", "R-2016", "R-2022", "R-2025", "R-2029"], "correct": false, "seconds": 29.93, "prompt_tokens": 7365, "completion_tokens": 123}
+{"level": "kg", "qid": "K4", "qlevel": "kg", "run": 2, "answer": ["R-2002", "R-2007", "R-2013", "R-2018", "R-2020", "R-2021", "R-2023", "R-2024", "R-2025", "R-2026", "R-2028", "R-2030"], "correct": false, "seconds": 23.99, "prompt_tokens": 7364, "completion_tokens": 105}
+{"level": "kg", "qid": "T1", "qlevel": "taxonomy", "run": 3, "answer": ["Sea Kayak", "Expedition Canoe", "Sit On Top Kayak", "Day Canoe", "Paddleboard", "Packraft"], "correct": true, "seconds": 10.83, "prompt_tokens": 7368, "completion_tokens": 42}
+{"level": "kg", "qid": "T2", "qlevel": "taxonomy", "run": 3, "answer": ["no"], "correct": true, "seconds": 4.79, "prompt_tokens": 7364, "completion_tokens": 10}
+{"level": "kg", "qid": "T3", "qlevel": "taxonomy", "run": 3, "answer": ["Safety Gear"], "correct": true, "seconds": 4.15, "prompt_tokens": 7356, "completion_tokens": 13}
+{"level": "kg", "qid": "T4", "qlevel": "taxonomy", "run": 3, "answer": ["Dome Tent", "Bivy Sack", "Hammock Tarp", "Canister Stove", "Liquid Fuel Stove", "Cook Set"], "correct": false, "seconds": 13.25, "prompt_tokens": 7359, "completion_tokens": 55}
+{"level": "kg", "qid": "O1", "qlevel": "ontology", "run": 3, "answer": ["PFD", "2"], "correct": true, "seconds": 5.36, "prompt_tokens": 7374, "completion_tokens": 11}
+{"level": "kg", "qid": "O2", "qlevel": "ontology", "run": 3, "answer": ["no"], "correct": true, "seconds": 3.26, "prompt_tokens": 7362, "completion_tokens": 7}
+{"level": "kg", "qid": "O3", "qlevel": "ontology", "run": 3, "answer": ["every fifth return"], "correct": false, "seconds": 3.64, "prompt_tokens": 7354, "completion_tokens": 12}
+{"level": "kg", "qid": "O4", "qlevel": "ontology", "run": 3, "answer": ["after every return"], "correct": true, "seconds": 2.92, "prompt_tokens": 7356, "completion_tokens": 9}
+{"level": "kg", "qid": "K1", "qlevel": "kg", "run": 3, "answer": ["R-2001", "R-2003", "R-2005", "R-2006", "R-2008", "R-2009", "R-2010", "R-2011", "R-2012", "R-2013", "R-2014", "R-2015"], "correct": false, "seconds": 27.73, "prompt_tokens": 7368, "completion_tokens": 123}
+{"level": "kg", "qid": "K2", "qlevel": "kg", "run": 3, "answer": ["M-104", "M-105", "M-110", "M-111", "M-112", "M-113", "M-114", "M-115", "M-121", "M-124", "M-125", "M-126"], "correct": false, "seconds": 22.78, "prompt_tokens": 7364, "completion_tokens": 106}
+{"level": "kg", "qid": "K3", "qlevel": "kg", "run": 3, "answer": ["R-2001", "R-2004", "R-2006", "R-2008", "R-2009", "R-2011", "R-2012", "R-2015", "R-2016", "R-2022", "R-2025", "R-2029"], "correct": false, "seconds": 27.07, "prompt_tokens": 7365, "completion_tokens": 123}
+{"level": "kg", "qid": "K4", "qlevel": "kg", "run": 3, "answer": ["R-2002", "R-2007", "R-2013", "R-2018", "R-2020", "R-2023", "R-2024", "R-2025", "R-2026", "R-2028", "R-2030", "R-2033"], "correct": false, "seconds": 23.81, "prompt_tokens": 7364, "completion_tokens": 105}

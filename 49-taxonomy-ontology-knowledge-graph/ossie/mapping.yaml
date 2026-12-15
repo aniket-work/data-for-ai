@@ -1,0 +1,25 @@
+version: 0.3.0.dev0
+name: larchmere_rentals_mapping
+description: Maps the larchmere_rentals datasets onto larchmere_gear_ontology
+ontology_ref:
+  name: larchmere_gear_ontology
+  iri: ./ontology.yaml
+semantic_model_ref:
+  name: larchmere_rentals
+  iri: ./semantic_model.yaml
+concept_mappings:
+- concept: RentalLine
+  object_mappings:
+  - expression: rental_lines.line_id
+- concept: Rental
+  object_mappings:
+  - expression: rental_lines.rental_id
+- concept: Member
+  object_mappings:
+  - expression: rental_lines.member_id
+- concept: Zone
+  object_mappings:
+  - expression: rental_lines.zone
+- concept: Gear
+  object_mappings:
+  - expression: rental_lines.gear_type

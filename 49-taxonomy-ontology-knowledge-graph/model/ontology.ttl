@@ -1,0 +1,72 @@
+# Larchmere Outfitters (fictional) ONTOLOGY: classes (the same is-a tree, now as OWL classes),
+# relations between things, and the business rules written down as data.
+# Rules are also machine-checkable in rules.shacl.ttl. Still no instances here.
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix lmo:  <https://example.com/larchmere/ontology#> .
+
+# ---- classes: the taxonomy becomes rdfs:subClassOf ----
+lmo:Gear a owl:Class ; rdfs:label "Gear" .
+lmo:Watercraft a owl:Class ; rdfs:subClassOf lmo:Gear ; rdfs:label "Watercraft" ;
+  lmo:inspectionPolicy "after every return" ; lmo:seats 1 .
+lmo:TouringWatercraft a owl:Class ; rdfs:subClassOf lmo:Watercraft ; rdfs:label "Touring Watercraft" ;
+  lmo:requiresCertificate lmo:OpenWaterCertificate .
+lmo:RecreationalWatercraft a owl:Class ; rdfs:subClassOf lmo:Watercraft ; rdfs:label "Recreational Watercraft" .
+lmo:SeaKayak a owl:Class ; rdfs:subClassOf lmo:TouringWatercraft ; rdfs:label "Sea Kayak" .
+lmo:ExpeditionCanoe a owl:Class ; rdfs:subClassOf lmo:TouringWatercraft ; rdfs:label "Expedition Canoe" ; lmo:seats 2 .
+lmo:SitOnTopKayak a owl:Class ; rdfs:subClassOf lmo:RecreationalWatercraft ; rdfs:label "Sit On Top Kayak" .
+lmo:DayCanoe a owl:Class ; rdfs:subClassOf lmo:RecreationalWatercraft ; rdfs:label "Day Canoe" ; lmo:seats 2 .
+lmo:Paddleboard a owl:Class ; rdfs:subClassOf lmo:RecreationalWatercraft ; rdfs:label "Paddleboard" .
+lmo:Packraft a owl:Class ; rdfs:subClassOf lmo:RecreationalWatercraft ; rdfs:label "Packraft" .
+lmo:Shelter a owl:Class ; rdfs:subClassOf lmo:Gear ; rdfs:label "Shelter" ; lmo:inspectionPolicy "every fifth return" .
+lmo:DomeTent a owl:Class ; rdfs:subClassOf lmo:Shelter ; rdfs:label "Dome Tent" .
+lmo:BivySack a owl:Class ; rdfs:subClassOf lmo:Shelter ; rdfs:label "Bivy Sack" .
+lmo:HammockTarp a owl:Class ; rdfs:subClassOf lmo:Shelter ; rdfs:label "Hammock Tarp" .
+lmo:CampKitchen a owl:Class ; rdfs:subClassOf lmo:Gear ; rdfs:label "Camp Kitchen" ; lmo:inspectionPolicy "every fifth return" .
+lmo:Stove a owl:Class ; rdfs:subClassOf lmo:CampKitchen ; rdfs:label "Stove" ; lmo:inspectionPolicy "after every return" .
+lmo:CanisterStove a owl:Class ; rdfs:subClassOf lmo:Stove ; rdfs:label "Canister Stove" .
+lmo:LiquidFuelStove a owl:Class ; rdfs:subClassOf lmo:Stove ; rdfs:label "Liquid Fuel Stove" .
+lmo:CookSet a owl:Class ; rdfs:subClassOf lmo:CampKitchen ; rdfs:label "Cook Set" .
+lmo:SafetyGear a owl:Class ; rdfs:subClassOf lmo:Gear ; rdfs:label "Safety Gear" ; lmo:inspectionPolicy "every fifth return" .
+lmo:PFD a owl:Class ; rdfs:subClassOf lmo:SafetyGear ; rdfs:label "PFD" ; rdfs:comment "Personal flotation device (life jacket)." .
+lmo:BearCanister a owl:Class ; rdfs:subClassOf lmo:SafetyGear ; rdfs:label "Bear Canister" .
+lmo:SatelliteMessenger a owl:Class ; rdfs:subClassOf lmo:SafetyGear ; rdfs:label "Satellite Messenger" .
+lmo:WinterTravel a owl:Class ; rdfs:subClassOf lmo:Gear ; rdfs:label "Winter Travel" ; lmo:inspectionPolicy "every fifth return" .
+lmo:Snowshoes a owl:Class ; rdfs:subClassOf lmo:WinterTravel ; rdfs:label "Snowshoes" .
+lmo:IceCleats a owl:Class ; rdfs:subClassOf lmo:WinterTravel ; rdfs:label "Ice Cleats" .
+
+# ---- the things around the gear ----
+lmo:Member a owl:Class ; rdfs:label "Member" ; rdfs:comment "A rental club member, known by a member id only." .
+lmo:Certificate a owl:Class ; rdfs:label "Certificate" .
+lmo:OpenWaterCertificate a lmo:Certificate ; rdfs:label "Open Water certificate" .
+lmo:Rental a owl:Class ; rdfs:label "Rental" ; rdfs:comment "One checkout by one member for one trip." .
+lmo:RentalLine a owl:Class ; rdfs:label "Rental line" ; rdfs:comment "A quantity of one gear type in a rental." .
+lmo:Zone a owl:Class ; rdfs:label "Zone" ; rdfs:comment "Where the trip goes." .
+lmo:BackcountryZone a owl:Class ; rdfs:subClassOf lmo:Zone ; rdfs:label "Backcountry zone" .
+lmo:FrontcountryZone a owl:Class ; rdfs:subClassOf lmo:Zone ; rdfs:label "Frontcountry zone" .
+lmo:BackcountryZone owl:disjointWith lmo:FrontcountryZone .
+
+# ---- relations (domain and range) ----
+lmo:rentedBy a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain lmo:Rental ; rdfs:range lmo:Member .
+lmo:hasLine a owl:ObjectProperty ; rdfs:domain lmo:Rental ; rdfs:range lmo:RentalLine .
+lmo:gearType a owl:ObjectProperty ; rdfs:domain lmo:RentalLine ; rdfs:comment "The gear class rented on this line." .
+lmo:quantity a owl:DatatypeProperty ; rdfs:domain lmo:RentalLine ; rdfs:range xsd:integer .
+lmo:tripZone a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain lmo:Rental ; rdfs:range lmo:Zone .
+lmo:startDate a owl:DatatypeProperty ; rdfs:domain lmo:Rental ; rdfs:range xsd:date .
+lmo:days a owl:DatatypeProperty ; rdfs:domain lmo:Rental ; rdfs:range xsd:integer .
+lmo:holds a owl:ObjectProperty ; rdfs:domain lmo:Member ; rdfs:range lmo:Certificate .
+lmo:requiresCertificate a owl:AnnotationProperty .
+lmo:inspectionPolicy a owl:AnnotationProperty .
+lmo:seats a owl:AnnotationProperty .
+
+# ---- business rules, in words (checked by rules.shacl.ttl) ----
+lmo:RulePFD a lmo:Rule ; rdfs:label "PFD rule" ;
+  rdfs:comment "A rental that includes Watercraft must also include at least one PFD for every seat: one per kayak, paddleboard or packraft, two per canoe." .
+lmo:RuleCertificate a lmo:Rule ; rdfs:label "Certificate rule" ;
+  rdfs:comment "Touring Watercraft (Sea Kayak, Expedition Canoe) may only be rented by a member who holds the Open Water certificate." .
+lmo:RuleBear a lmo:Rule ; rdfs:label "Bear rule" ;
+  rdfs:comment "A rental whose trip goes to a Backcountry zone must include at least one Bear Canister." .
+lmo:RuleInspection a lmo:Rule ; rdfs:label "Inspection rule" ;
+  rdfs:comment "Every gear type follows the inspectionPolicy of its nearest class that states one: Watercraft and Stoves after every return, everything else every fifth return." .

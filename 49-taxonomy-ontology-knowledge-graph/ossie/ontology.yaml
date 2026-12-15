@@ -1,0 +1,340 @@
+version: 0.3.0.dev0
+name: larchmere_gear_ontology
+description: 'Business ontology for Larchmere Outfitters (fictional outdoor gear rental club): the gear classes (the catalogue taxonomy
+  as an is-a tree), members, certificates, rentals, rental lines, trip zones, and the rental rules.'
+ai_context:
+  instructions: 'Gear classes form an is-a tree; a gear type inherits every rule of its parent classes. Rules: (1) a Rental that
+    includes Watercraft must include at least one PFD per seat (canoes have two seats, every other watercraft one); (2) Touring
+    Watercraft (Sea Kayak, Expedition Canoe) may only be rented by a Member who holds the Open Water certificate; (3) a Rental
+    whose trip goes to a Backcountry zone must include a Bear Canister; (4) Watercraft and Stoves are inspected after every
+    return, all other gear every fifth return. This ontology gives agents the business vocabulary and rules. It is not a
+    reasoning engine: checks run in the data pipeline, not in Saiku.'
+prefixes:
+  lmo: https://example.com/larchmere/ontology#
+ontology:
+- concept: Gear
+  type: EntityType
+  description: 'Anything Larchmere rents out. The root of the catalogue taxonomy.'
+  iri: lmo:Gear
+  relationships:
+  - name: inspection_every_fifth_return
+    description: 'Rule 4 default: every fifth return, unless a parent class says after every return.'
+    roles:
+    - concept: Inspection
+    verbalizes:
+    - '{Gear} must pass an {Inspection} every fifth return, unless a class it extends says after every return'
+    iri: lmo:inspection_every_fifth_return
+- concept: Watercraft
+  type: EntityType
+  description: 'Boats and boards. Inspected after every return. Every seat needs one PFD on the same rental.'
+  iri: lmo:Watercraft
+  extends:
+  - Gear
+  relationships:
+  - name: needs_pfd_per_seat
+    description: 'Rule 1: at least one PFD per seat; canoes have two seats.'
+    roles:
+    - concept: PFD
+    verbalizes:
+    - '{Watercraft} needs one {PFD} per seat on the same rental'
+    iri: lmo:needs_pfd_per_seat
+  - name: inspection_after_every_return
+    description: 'Rule 4.'
+    roles:
+    - concept: Inspection
+    verbalizes:
+    - '{Watercraft} must pass an {Inspection} after every return'
+    iri: lmo:inspected_after_every_return
+- concept: TouringWatercraft
+  type: EntityType
+  description: 'Watercraft for multi-day trips: Sea Kayak and Expedition Canoe.'
+  iri: lmo:TouringWatercraft
+  extends:
+  - Watercraft
+  relationships:
+  - name: requires_certificate
+    description: 'Rule 2.'
+    roles:
+    - concept: OpenWaterCertificate
+    verbalizes:
+    - '{TouringWatercraft} may only be rented by a Member who holds {OpenWaterCertificate}'
+    iri: lmo:requires_certificate
+    multiplicity: ManyToOne
+- concept: RecreationalWatercraft
+  type: EntityType
+  description: 'Watercraft for calm day use.'
+  iri: lmo:RecreationalWatercraft
+  extends:
+  - Watercraft
+  relationships: []
+- concept: Shelter
+  type: EntityType
+  description: 'Tents, bivy sacks and hammocks.'
+  iri: lmo:Shelter
+  extends:
+  - Gear
+  relationships: []
+- concept: CampKitchen
+  type: EntityType
+  description: 'Stoves and cook sets.'
+  iri: lmo:CampKitchen
+  extends:
+  - Gear
+  relationships: []
+- concept: Stove
+  type: EntityType
+  description: 'Canister and liquid fuel stoves. Inspected after every return.'
+  iri: lmo:Stove
+  extends:
+  - CampKitchen
+  relationships:
+  - name: inspection_after_every_return
+    description: 'Rule 4.'
+    roles:
+    - concept: Inspection
+    verbalizes:
+    - '{Stove} must pass an {Inspection} after every return'
+    iri: lmo:inspected_after_every_return
+- concept: SafetyGear
+  type: EntityType
+  description: 'PFDs, bear canisters, satellite messengers.'
+  iri: lmo:SafetyGear
+  extends:
+  - Gear
+  relationships: []
+- concept: WinterTravel
+  type: EntityType
+  description: 'Snowshoes and ice cleats.'
+  iri: lmo:WinterTravel
+  extends:
+  - Gear
+  relationships: []
+- concept: SeaKayak
+  type: EntityType
+  description: 'Sea kayak for multi-day lake and coastal touring; one seat.'
+  iri: lmo:SeaKayak
+  extends:
+  - TouringWatercraft
+  relationships: []
+- concept: ExpeditionCanoe
+  type: EntityType
+  description: 'Two-seat canoe for multi-day trips.'
+  iri: lmo:ExpeditionCanoe
+  extends:
+  - TouringWatercraft
+  relationships:
+  - name: two_seats
+    description: 'Canoes have two seats.'
+    roles:
+    - concept: PFD
+    verbalizes:
+    - '{ExpeditionCanoe} has two seats, so a rental with one needs two {PFD}'
+    iri: lmo:two_seats
+- concept: SitOnTopKayak
+  type: EntityType
+  description: 'One-seat open kayak for calm water.'
+  iri: lmo:SitOnTopKayak
+  extends:
+  - RecreationalWatercraft
+  relationships: []
+- concept: DayCanoe
+  type: EntityType
+  description: 'Two-seat canoe for day paddles.'
+  iri: lmo:DayCanoe
+  extends:
+  - RecreationalWatercraft
+  relationships:
+  - name: two_seats
+    description: 'Canoes have two seats.'
+    roles:
+    - concept: PFD
+    verbalizes:
+    - '{DayCanoe} has two seats, so a rental with one needs two {PFD}'
+    iri: lmo:two_seats
+- concept: Paddleboard
+  type: EntityType
+  description: 'Stand-up paddleboard; one seat.'
+  iri: lmo:Paddleboard
+  extends:
+  - RecreationalWatercraft
+  relationships: []
+- concept: Packraft
+  type: EntityType
+  description: 'Light inflatable boat; one seat.'
+  iri: lmo:Packraft
+  extends:
+  - RecreationalWatercraft
+  relationships: []
+- concept: DomeTent
+  type: EntityType
+  description: 'Freestanding tent.'
+  iri: lmo:DomeTent
+  extends:
+  - Shelter
+  relationships: []
+- concept: BivySack
+  type: EntityType
+  description: 'One-person bivy sack.'
+  iri: lmo:BivySack
+  extends:
+  - Shelter
+  relationships: []
+- concept: HammockTarp
+  type: EntityType
+  description: 'Hammock with tarp.'
+  iri: lmo:HammockTarp
+  extends:
+  - Shelter
+  relationships: []
+- concept: CanisterStove
+  type: EntityType
+  description: 'Gas canister stove.'
+  iri: lmo:CanisterStove
+  extends:
+  - Stove
+  relationships: []
+- concept: LiquidFuelStove
+  type: EntityType
+  description: 'Liquid fuel stove.'
+  iri: lmo:LiquidFuelStove
+  extends:
+  - Stove
+  relationships: []
+- concept: CookSet
+  type: EntityType
+  description: 'Pots and pans.'
+  iri: lmo:CookSet
+  extends:
+  - CampKitchen
+  relationships: []
+- concept: PFD
+  type: EntityType
+  description: 'Personal flotation device (life jacket).'
+  iri: lmo:PFD
+  extends:
+  - SafetyGear
+  relationships: []
+- concept: BearCanister
+  type: EntityType
+  description: 'Hard food container for bear country.'
+  iri: lmo:BearCanister
+  extends:
+  - SafetyGear
+  relationships: []
+- concept: SatelliteMessenger
+  type: EntityType
+  description: 'Two-way satellite messenger.'
+  iri: lmo:SatelliteMessenger
+  extends:
+  - SafetyGear
+  relationships: []
+- concept: Snowshoes
+  type: EntityType
+  description: 'Snowshoes.'
+  iri: lmo:Snowshoes
+  extends:
+  - WinterTravel
+  relationships: []
+- concept: IceCleats
+  type: EntityType
+  description: 'Traction cleats for ice.'
+  iri: lmo:IceCleats
+  extends:
+  - WinterTravel
+  relationships: []
+- concept: Inspection
+  type: EntityType
+  description: 'A safety check of a returned item.'
+  iri: lmo:Inspection
+  relationships: []
+- concept: Member
+  type: EntityType
+  description: 'A rental club member, known by a member id only (no personal data).'
+  iri: lmo:Member
+  relationships:
+  - name: holds
+    description: 'Certificates a member has earned.'
+    roles:
+    - concept: Certificate
+    verbalizes:
+    - '{Member} holds {Certificate}'
+    iri: lmo:holds
+- concept: Certificate
+  type: EntityType
+  description: 'A skills certificate.'
+  iri: lmo:Certificate
+  relationships: []
+- concept: OpenWaterCertificate
+  type: EntityType
+  description: 'The certificate needed for Touring Watercraft.'
+  iri: lmo:OpenWaterCertificate
+  extends:
+  - Certificate
+  relationships: []
+- concept: Rental
+  type: EntityType
+  description: 'One checkout by one member for one trip.'
+  iri: lmo:Rental
+  relationships:
+  - name: rented_by
+    description: ''
+    roles:
+    - concept: Member
+    verbalizes:
+    - '{Rental} is rented by {Member}'
+    iri: lmo:rented_by
+    multiplicity: ManyToOne
+  - name: has_line
+    description: 'A quantity of one gear type.'
+    roles:
+    - concept: RentalLine
+    verbalizes:
+    - '{Rental} has {RentalLine}'
+    iri: lmo:has_line
+  - name: trip_zone
+    description: ''
+    roles:
+    - concept: Zone
+    verbalizes:
+    - '{Rental} goes to {Zone}'
+    iri: lmo:trip_zone
+    multiplicity: ManyToOne
+  - name: backcountry_needs_bear_canister
+    description: 'Rule 3.'
+    roles:
+    - concept: BearCanister
+    verbalizes:
+    - '{Rental} to a BackcountryZone must include {BearCanister}'
+    iri: lmo:backcountry_needs_bear_canister
+- concept: RentalLine
+  type: EntityType
+  description: 'A quantity of one gear type in a rental.'
+  iri: lmo:RentalLine
+  relationships:
+  - name: gear_type
+    description: ''
+    roles:
+    - concept: Gear
+    verbalizes:
+    - '{RentalLine} rents {Gear}'
+    iri: lmo:gear_type
+    multiplicity: ManyToOne
+- concept: Zone
+  type: EntityType
+  description: 'Where the trip goes.'
+  iri: lmo:Zone
+  relationships: []
+- concept: BackcountryZone
+  type: EntityType
+  description: 'Remote zone (Ridge Lakes, Cold Spring Basin). Bear canister required.'
+  iri: lmo:BackcountryZone
+  extends:
+  - Zone
+  relationships: []
+- concept: FrontcountryZone
+  type: EntityType
+  description: 'Zone near the base (Larch Bay, Heron Narrows).'
+  iri: lmo:FrontcountryZone
+  extends:
+  - Zone
+  relationships: []
