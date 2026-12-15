@@ -1,0 +1,21 @@
+{
+ "tin": 252,
+ "tout": 192,
+ "best": {
+  "users": 8,
+  "requests": 8,
+  "wall_s": 53.2,
+  "agg_out_tok_s": 29.0,
+  "per_user_tok_s": 6.0,
+  "ttft_s": 12.44,
+  "latency_s": 36.3,
+  "avg_in_tokens": 253,
+  "avg_out_tokens": 193
+ },
+ "cpu_per_1k": 0.656,
+ "cpu_per_m_out": 3.42,
+ "api_per_1k": 0.447,
+ "need_cpu_tok_s": 43,
+ "need_gpu_tok_s": 96,
+ "month": 261
+}

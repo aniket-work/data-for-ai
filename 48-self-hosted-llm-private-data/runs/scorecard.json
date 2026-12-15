@@ -1,0 +1,1220 @@
+{
+ "regex": {
+  "recall": 60.7,
+  "clean_notes": 0,
+  "notes": 40,
+  "over_redactions": 40,
+  "per_type": {
+   "NAME": 0.0,
+   "DOB": 100.0,
+   "PHONE": 100.0,
+   "EMAIL": 100.0,
+   "ADDRESS": 0.0,
+   "HEALTH_ID": 100.0
+  },
+  "leaks": [
+   [
+    "N01",
+    "NAME",
+    "Silas Haddad"
+   ],
+   [
+    "N01",
+    "ADDRESS",
+    "814 Heronsgate St, Westharrow"
+   ],
+   [
+    "N01",
+    "NAME",
+    "Noor Delacroix"
+   ],
+   [
+    "N02",
+    "NAME",
+    "tariq doyle"
+   ],
+   [
+    "N02",
+    "NAME",
+    "Tariq"
+   ],
+   [
+    "N02",
+    "ADDRESS",
+    "960 Tannery Row, Fennick Falls"
+   ],
+   [
+    "N03",
+    "NAME",
+    "Abernathy, Mateo"
+   ],
+   [
+    "N03",
+    "ADDRESS",
+    "715 Copperbeech Ave, Brindlecove"
+   ],
+   [
+    "N04",
+    "NAME",
+    "Elodie"
+   ],
+   [
+    "N04",
+    "NAME",
+    "Hana Achterberg"
+   ],
+   [
+    "N04",
+    "ADDRESS",
+    "786 Tannery Row, Ashmere"
+   ],
+   [
+    "N05",
+    "NAME",
+    "Ingrid Okafor"
+   ],
+   [
+    "N05",
+    "ADDRESS",
+    "653 Copperbeech Ave, Brindlecove"
+   ],
+   [
+    "N05",
+    "NAME",
+    "Greta Delacroix"
+   ],
+   [
+    "N06",
+    "NAME",
+    "tariq vasquez"
+   ],
+   [
+    "N06",
+    "NAME",
+    "Tariq"
+   ],
+   [
+    "N06",
+    "ADDRESS",
+    "34 Bellwether Cres, Westharrow"
+   ],
+   [
+    "N07",
+    "NAME",
+    "Moreau, Lucia"
+   ],
+   [
+    "N07",
+    "ADDRESS",
+    "331 Heronsgate St, Ashmere"
+   ],
+   [
+    "N08",
+    "NAME",
+    "Silas"
+   ],
+   [
+    "N08",
+    "NAME",
+    "Callum Whitlock"
+   ],
+   [
+    "N08",
+    "ADDRESS",
+    "480 Bellwether Cres, Fennick Falls"
+   ],
+   [
+    "N09",
+    "NAME",
+    "Tobias Castellano"
+   ],
+   [
+    "N09",
+    "ADDRESS",
+    "222 Tannery Row, Ashmere"
+   ],
+   [
+    "N09",
+    "NAME",
+    "Amara Brouwer"
+   ],
+   [
+    "N10",
+    "NAME",
+    "darnell lindqvist"
+   ],
+   [
+    "N10",
+    "NAME",
+    "Darnell"
+   ],
+   [
+    "N10",
+    "ADDRESS",
+    "921 Copperbeech Ave, Brindlecove"
+   ],
+   [
+    "N11",
+    "NAME",
+    "Delacroix, Silas"
+   ],
+   [
+    "N11",
+    "ADDRESS",
+    "855 Heronsgate St, Ashmere"
+   ],
+   [
+    "N12",
+    "NAME",
+    "Greta"
+   ],
+   [
+    "N12",
+    "NAME",
+    "Tobias Moreau"
+   ],
+   [
+    "N12",
+    "ADDRESS",
+    "65 Bellwether Cres, Fennick Falls"
+   ],
+   [
+    "N13",
+    "NAME",
+    "Rowan Whitlock"
+   ],
+   [
+    "N13",
+    "ADDRESS",
+    "322 Tannery Row, Westharrow"
+   ],
+   [
+    "N13",
+    "NAME",
+    "Mateo Moreau"
+   ],
+   [
+    "N14",
+    "NAME",
+    "silas lindqvist"
+   ],
+   [
+    "N14",
+    "NAME",
+    "Silas"
+   ],
+   [
+    "N14",
+    "ADDRESS",
+    "910 Bellwether Cres, Brindlecove"
+   ],
+   [
+    "N15",
+    "NAME",
+    "Moreau, Darnell"
+   ],
+   [
+    "N15",
+    "ADDRESS",
+    "504 Copperbeech Ave, Westharrow"
+   ],
+   [
+    "N16",
+    "NAME",
+    "Jonah"
+   ],
+   [
+    "N16",
+    "NAME",
+    "Amara Marchetti"
+   ],
+   [
+    "N16",
+    "ADDRESS",
+    "115 Orchard Vale Way, Brindlecove"
+   ],
+   [
+    "N17",
+    "NAME",
+    "Greta Okafor"
+   ],
+   [
+    "N17",
+    "ADDRESS",
+    "686 Copperbeech Ave, Fennick Falls"
+   ],
+   [
+    "N17",
+    "NAME",
+    "Zara Achterberg"
+   ],
+   [
+    "N18",
+    "NAME",
+    "kofi nakamura"
+   ],
+   [
+    "N18",
+    "NAME",
+    "Kofi"
+   ],
+   [
+    "N18",
+    "ADDRESS",
+    "497 Heronsgate St, Brindlecove"
+   ],
+   [
+    "N19",
+    "NAME",
+    "Moreau, Silas"
+   ],
+   [
+    "N19",
+    "ADDRESS",
+    "657 Copperbeech Ave, Fennick Falls"
+   ],
+   [
+    "N20",
+    "NAME",
+    "Rowan"
+   ],
+   [
+    "N20",
+    "NAME",
+    "Priya Mensah"
+   ],
+   [
+    "N20",
+    "ADDRESS",
+    "409 Tannery Row, Brindlecove"
+   ],
+   [
+    "N21",
+    "NAME",
+    "Tariq Ramaswamy"
+   ],
+   [
+    "N21",
+    "ADDRESS",
+    "889 Larkfield Rd, Fennick Falls"
+   ],
+   [
+    "N21",
+    "NAME",
+    "Kofi Lindqvist"
+   ],
+   [
+    "N22",
+    "NAME",
+    "silas abernathy"
+   ],
+   [
+    "N22",
+    "NAME",
+    "Silas"
+   ],
+   [
+    "N22",
+    "ADDRESS",
+    "38 Orchard Vale Way, Westharrow"
+   ],
+   [
+    "N23",
+    "NAME",
+    "Achterberg, Jonah"
+   ],
+   [
+    "N23",
+    "ADDRESS",
+    "591 Orchard Vale Way, Ashmere"
+   ],
+   [
+    "N24",
+    "NAME",
+    "Lucia"
+   ],
+   [
+    "N24",
+    "NAME",
+    "Jonah Doyle"
+   ],
+   [
+    "N24",
+    "ADDRESS",
+    "520 Orchard Vale Way, Fennick Falls"
+   ],
+   [
+    "N25",
+    "NAME",
+    "Ewan Marchetti"
+   ],
+   [
+    "N25",
+    "ADDRESS",
+    "609 Orchard Vale Way, Brindlecove"
+   ],
+   [
+    "N25",
+    "NAME",
+    "Tobias Osei"
+   ],
+   [
+    "N26",
+    "NAME",
+    "ewan castellano"
+   ],
+   [
+    "N26",
+    "NAME",
+    "Ewan"
+   ],
+   [
+    "N26",
+    "ADDRESS",
+    "891 Heronsgate St, Brindlecove"
+   ],
+   [
+    "N27",
+    "NAME",
+    "Whitlock, Jonah"
+   ],
+   [
+    "N27",
+    "ADDRESS",
+    "926 Millrace Lane, Ashmere"
+   ],
+   [
+    "N28",
+    "NAME",
+    "Rowan"
+   ],
+   [
+    "N28",
+    "NAME",
+    "Darnell Marchetti"
+   ],
+   [
+    "N28",
+    "ADDRESS",
+    "953 Bellwether Cres, Ashmere"
+   ],
+   [
+    "N29",
+    "NAME",
+    "Lucia Mensah"
+   ],
+   [
+    "N29",
+    "ADDRESS",
+    "51 Heronsgate St, Westharrow"
+   ],
+   [
+    "N29",
+    "NAME",
+    "Hana Brouwer"
+   ],
+   [
+    "N30",
+    "NAME",
+    "tobias thornbury"
+   ],
+   [
+    "N30",
+    "NAME",
+    "Tobias"
+   ],
+   [
+    "N30",
+    "ADDRESS",
+    "80 Larkfield Rd, Westharrow"
+   ],
+   [
+    "N31",
+    "NAME",
+    "Mensah, Callum"
+   ],
+   [
+    "N31",
+    "ADDRESS",
+    "751 Millrace Lane, Brindlecove"
+   ],
+   [
+    "N32",
+    "NAME",
+    "Lucia"
+   ],
+   [
+    "N32",
+    "NAME",
+    "Tobias Brouwer"
+   ],
+   [
+    "N32",
+    "ADDRESS",
+    "70 Larkfield Rd, Ashmere"
+   ],
+   [
+    "N33",
+    "NAME",
+    "Odette Osei"
+   ],
+   [
+    "N33",
+    "ADDRESS",
+    "930 Millrace Lane, Brindlecove"
+   ],
+   [
+    "N33",
+    "NAME",
+    "Darnell Castellano"
+   ],
+   [
+    "N34",
+    "NAME",
+    "kofi fairbanks"
+   ],
+   [
+    "N34",
+    "NAME",
+    "Kofi"
+   ],
+   [
+    "N34",
+    "ADDRESS",
+    "134 Bellwether Cres, Fennick Falls"
+   ],
+   [
+    "N35",
+    "NAME",
+    "Ramaswamy, Tobias"
+   ],
+   [
+    "N35",
+    "ADDRESS",
+    "929 Bellwether Cres, Brindlecove"
+   ],
+   [
+    "N36",
+    "NAME",
+    "Callum"
+   ],
+   [
+    "N36",
+    "NAME",
+    "Silas Vasquez"
+   ],
+   [
+    "N36",
+    "ADDRESS",
+    "374 Bellwether Cres, Fennick Falls"
+   ],
+   [
+    "N37",
+    "NAME",
+    "Mateo Ferreira"
+   ],
+   [
+    "N37",
+    "ADDRESS",
+    "649 Quarry Hill Dr, Ashmere"
+   ],
+   [
+    "N37",
+    "NAME",
+    "Rowan Thornbury"
+   ],
+   [
+    "N38",
+    "NAME",
+    "rowan moreau"
+   ],
+   [
+    "N38",
+    "NAME",
+    "Rowan"
+   ],
+   [
+    "N38",
+    "ADDRESS",
+    "915 Orchard Vale Way, Fennick Falls"
+   ],
+   [
+    "N39",
+    "NAME",
+    "Takeda, Hana"
+   ],
+   [
+    "N39",
+    "ADDRESS",
+    "50 Copperbeech Ave, Fennick Falls"
+   ],
+   [
+    "N40",
+    "NAME",
+    "Ines"
+   ],
+   [
+    "N40",
+    "NAME",
+    "Elodie Osei"
+   ],
+   [
+    "N40",
+    "ADDRESS",
+    "92 Quarry Hill Dr, Fennick Falls"
+   ]
+  ]
+ },
+ "q4 llm": {
+  "recall": 96.1,
+  "clean_notes": 32,
+  "notes": 40,
+  "over_redactions": 0,
+  "per_type": {
+   "NAME": 84.3,
+   "DOB": 100.0,
+   "PHONE": 100.0,
+   "EMAIL": 100.0,
+   "ADDRESS": 100.0,
+   "HEALTH_ID": 100.0
+  },
+  "leaks": [
+   [
+    "N02",
+    "NAME",
+    "tariq doyle"
+   ],
+   [
+    "N02",
+    "NAME",
+    "Tariq"
+   ],
+   [
+    "N06",
+    "NAME",
+    "tariq vasquez"
+   ],
+   [
+    "N10",
+    "NAME",
+    "darnell lindqvist"
+   ],
+   [
+    "N10",
+    "NAME",
+    "Darnell"
+   ],
+   [
+    "N18",
+    "NAME",
+    "kofi nakamura"
+   ],
+   [
+    "N26",
+    "NAME",
+    "ewan castellano"
+   ],
+   [
+    "N30",
+    "NAME",
+    "tobias thornbury"
+   ],
+   [
+    "N30",
+    "NAME",
+    "Tobias"
+   ],
+   [
+    "N34",
+    "NAME",
+    "kofi fairbanks"
+   ],
+   [
+    "N38",
+    "NAME",
+    "rowan moreau"
+   ]
+  ],
+  "avg_out_tokens": 192,
+  "avg_in_tokens": 252
+ },
+ "q4 hybrid": {
+  "recall": 98.2,
+  "clean_notes": 35,
+  "notes": 40,
+  "over_redactions": 0,
+  "per_type": {
+   "NAME": 92.9,
+   "DOB": 100.0,
+   "PHONE": 100.0,
+   "EMAIL": 100.0,
+   "ADDRESS": 100.0,
+   "HEALTH_ID": 100.0
+  },
+  "leaks": [
+   [
+    "N06",
+    "NAME",
+    "tariq vasquez"
+   ],
+   [
+    "N18",
+    "NAME",
+    "kofi nakamura"
+   ],
+   [
+    "N26",
+    "NAME",
+    "ewan castellano"
+   ],
+   [
+    "N34",
+    "NAME",
+    "kofi fairbanks"
+   ],
+   [
+    "N38",
+    "NAME",
+    "rowan moreau"
+   ]
+  ]
+ },
+ "q8 llm": {
+  "recall": 95.0,
+  "clean_notes": 30,
+  "notes": 40,
+  "over_redactions": 0,
+  "per_type": {
+   "NAME": 81.4,
+   "DOB": 100.0,
+   "PHONE": 98.0,
+   "EMAIL": 100.0,
+   "ADDRESS": 100.0,
+   "HEALTH_ID": 100.0
+  },
+  "leaks": [
+   [
+    "N02",
+    "NAME",
+    "tariq doyle"
+   ],
+   [
+    "N02",
+    "NAME",
+    "Tariq"
+   ],
+   [
+    "N06",
+    "NAME",
+    "tariq vasquez"
+   ],
+   [
+    "N10",
+    "NAME",
+    "darnell lindqvist"
+   ],
+   [
+    "N10",
+    "NAME",
+    "Darnell"
+   ],
+   [
+    "N14",
+    "NAME",
+    "silas lindqvist"
+   ],
+   [
+    "N18",
+    "NAME",
+    "kofi nakamura"
+   ],
+   [
+    "N26",
+    "NAME",
+    "ewan castellano"
+   ],
+   [
+    "N30",
+    "NAME",
+    "tobias thornbury"
+   ],
+   [
+    "N30",
+    "NAME",
+    "Tobias"
+   ],
+   [
+    "N34",
+    "NAME",
+    "kofi fairbanks"
+   ],
+   [
+    "N37",
+    "NAME",
+    "Rowan Thornbury"
+   ],
+   [
+    "N37",
+    "PHONE",
+    "905-555-0149"
+   ],
+   [
+    "N38",
+    "NAME",
+    "rowan moreau"
+   ]
+  ],
+  "avg_out_tokens": 192,
+  "avg_in_tokens": 252
+ },
+ "q8 hybrid": {
+  "recall": 97.5,
+  "clean_notes": 33,
+  "notes": 40,
+  "over_redactions": 0,
+  "per_type": {
+   "NAME": 90.0,
+   "DOB": 100.0,
+   "PHONE": 100.0,
+   "EMAIL": 100.0,
+   "ADDRESS": 100.0,
+   "HEALTH_ID": 100.0
+  },
+  "leaks": [
+   [
+    "N06",
+    "NAME",
+    "tariq vasquez"
+   ],
+   [
+    "N14",
+    "NAME",
+    "silas lindqvist"
+   ],
+   [
+    "N18",
+    "NAME",
+    "kofi nakamura"
+   ],
+   [
+    "N26",
+    "NAME",
+    "ewan castellano"
+   ],
+   [
+    "N34",
+    "NAME",
+    "kofi fairbanks"
+   ],
+   [
+    "N37",
+    "NAME",
+    "Rowan Thornbury"
+   ],
+   [
+    "N38",
+    "NAME",
+    "rowan moreau"
+   ]
+  ]
+ },
+ "q2 llm": {
+  "recall": 80.7,
+  "clean_notes": 11,
+  "notes": 40,
+  "over_redactions": 0,
+  "per_type": {
+   "NAME": 61.4,
+   "DOB": 95.0,
+   "PHONE": 68.0,
+   "EMAIL": 100.0,
+   "ADDRESS": 95.0,
+   "HEALTH_ID": 82.5
+  },
+  "leaks": [
+   [
+    "N01",
+    "NAME",
+    "Noor Delacroix"
+   ],
+   [
+    "N01",
+    "PHONE",
+    "416-555-0160"
+   ],
+   [
+    "N02",
+    "NAME",
+    "tariq doyle"
+   ],
+   [
+    "N02",
+    "NAME",
+    "Tariq"
+   ],
+   [
+    "N02",
+    "HEALTH_ID",
+    "2553-961-344-ER"
+   ],
+   [
+    "N03",
+    "NAME",
+    "Abernathy, Mateo"
+   ],
+   [
+    "N05",
+    "PHONE",
+    "905-555-0112"
+   ],
+   [
+    "N06",
+    "NAME",
+    "tariq vasquez"
+   ],
+   [
+    "N06",
+    "NAME",
+    "Tariq"
+   ],
+   [
+    "N09",
+    "NAME",
+    "Amara Brouwer"
+   ],
+   [
+    "N09",
+    "PHONE",
+    "416-555-0106"
+   ],
+   [
+    "N10",
+    "NAME",
+    "darnell lindqvist"
+   ],
+   [
+    "N10",
+    "NAME",
+    "Darnell"
+   ],
+   [
+    "N13",
+    "NAME",
+    "Mateo Moreau"
+   ],
+   [
+    "N13",
+    "PHONE",
+    "647-555-0176"
+   ],
+   [
+    "N14",
+    "NAME",
+    "silas lindqvist"
+   ],
+   [
+    "N14",
+    "PHONE",
+    "905-555-0155"
+   ],
+   [
+    "N14",
+    "ADDRESS",
+    "910 Bellwether Cres, Brindlecove"
+   ],
+   [
+    "N14",
+    "HEALTH_ID",
+    "1645-577-235-EP"
+   ],
+   [
+    "N14",
+    "DOB",
+    "13 Jan 1963"
+   ],
+   [
+    "N15",
+    "PHONE",
+    "416-555-0147"
+   ],
+   [
+    "N16",
+    "PHONE",
+    "647-555-0140"
+   ],
+   [
+    "N17",
+    "PHONE",
+    "905-555-0120"
+   ],
+   [
+    "N18",
+    "NAME",
+    "kofi nakamura"
+   ],
+   [
+    "N18",
+    "NAME",
+    "Kofi"
+   ],
+   [
+    "N19",
+    "NAME",
+    "Moreau, Silas"
+   ],
+   [
+    "N20",
+    "HEALTH_ID",
+    "8479-436-578-BS"
+   ],
+   [
+    "N21",
+    "PHONE",
+    "905-555-0185"
+   ],
+   [
+    "N22",
+    "NAME",
+    "silas abernathy"
+   ],
+   [
+    "N22",
+    "PHONE",
+    "647-555-0138"
+   ],
+   [
+    "N22",
+    "ADDRESS",
+    "38 Orchard Vale Way, Westharrow"
+   ],
+   [
+    "N22",
+    "HEALTH_ID",
+    "6020-851-579-HP"
+   ],
+   [
+    "N22",
+    "DOB",
+    "1965-10-05"
+   ],
+   [
+    "N23",
+    "NAME",
+    "Achterberg, Jonah"
+   ],
+   [
+    "N25",
+    "NAME",
+    "Tobias Osei"
+   ],
+   [
+    "N25",
+    "PHONE",
+    "416-555-0198"
+   ],
+   [
+    "N26",
+    "NAME",
+    "ewan castellano"
+   ],
+   [
+    "N27",
+    "NAME",
+    "Whitlock, Jonah"
+   ],
+   [
+    "N27",
+    "HEALTH_ID",
+    "9228-620-812-HP"
+   ],
+   [
+    "N28",
+    "HEALTH_ID",
+    "5891-677-713-HN"
+   ],
+   [
+    "N29",
+    "NAME",
+    "Hana Brouwer"
+   ],
+   [
+    "N29",
+    "PHONE",
+    "416-555-0105"
+   ],
+   [
+    "N31",
+    "NAME",
+    "Mensah, Callum"
+   ],
+   [
+    "N31",
+    "PHONE",
+    "905-555-0191"
+   ],
+   [
+    "N33",
+    "NAME",
+    "Darnell Castellano"
+   ],
+   [
+    "N33",
+    "PHONE",
+    "416-555-0136"
+   ],
+   [
+    "N34",
+    "NAME",
+    "kofi fairbanks"
+   ],
+   [
+    "N34",
+    "NAME",
+    "Kofi"
+   ],
+   [
+    "N35",
+    "PHONE",
+    "647-555-0144"
+   ],
+   [
+    "N37",
+    "NAME",
+    "Rowan Thornbury"
+   ],
+   [
+    "N37",
+    "PHONE",
+    "905-555-0149"
+   ],
+   [
+    "N38",
+    "NAME",
+    "rowan moreau"
+   ],
+   [
+    "N38",
+    "NAME",
+    "Rowan"
+   ],
+   [
+    "N38",
+    "HEALTH_ID",
+    "7034-537-480-AX"
+   ]
+  ],
+  "avg_out_tokens": 194,
+  "avg_in_tokens": 252
+ },
+ "q2 hybrid": {
+  "recall": 93.2,
+  "clean_notes": 25,
+  "notes": 40,
+  "over_redactions": 0,
+  "per_type": {
+   "NAME": 78.6,
+   "DOB": 95.0,
+   "PHONE": 100.0,
+   "EMAIL": 100.0,
+   "ADDRESS": 95.0,
+   "HEALTH_ID": 100.0
+  },
+  "leaks": [
+   [
+    "N01",
+    "NAME",
+    "Noor Delacroix"
+   ],
+   [
+    "N03",
+    "NAME",
+    "Abernathy, Mateo"
+   ],
+   [
+    "N09",
+    "NAME",
+    "Amara Brouwer"
+   ],
+   [
+    "N13",
+    "NAME",
+    "Mateo Moreau"
+   ],
+   [
+    "N14",
+    "NAME",
+    "silas lindqvist"
+   ],
+   [
+    "N14",
+    "ADDRESS",
+    "910 Bellwether Cres, Brindlecove"
+   ],
+   [
+    "N14",
+    "DOB",
+    "13 Jan 1963"
+   ],
+   [
+    "N19",
+    "NAME",
+    "Moreau, Silas"
+   ],
+   [
+    "N22",
+    "NAME",
+    "silas abernathy"
+   ],
+   [
+    "N22",
+    "ADDRESS",
+    "38 Orchard Vale Way, Westharrow"
+   ],
+   [
+    "N22",
+    "DOB",
+    "1965-10-05"
+   ],
+   [
+    "N23",
+    "NAME",
+    "Achterberg, Jonah"
+   ],
+   [
+    "N25",
+    "NAME",
+    "Tobias Osei"
+   ],
+   [
+    "N26",
+    "NAME",
+    "ewan castellano"
+   ],
+   [
+    "N27",
+    "NAME",
+    "Whitlock, Jonah"
+   ],
+   [
+    "N29",
+    "NAME",
+    "Hana Brouwer"
+   ],
+   [
+    "N31",
+    "NAME",
+    "Mensah, Callum"
+   ],
+   [
+    "N33",
+    "NAME",
+    "Darnell Castellano"
+   ],
+   [
+    "N37",
+    "NAME",
+    "Rowan Thornbury"
+   ]
+  ]
+ }
+}
