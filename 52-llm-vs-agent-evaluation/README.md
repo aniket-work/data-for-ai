@@ -1,6 +1,6 @@
 # LLM Evaluation vs Agent Evaluation: Why RAG Metrics Are Not Enough
 
-Video: coming soon
+> **Video:** [Watch on YouTube](https://youtu.be/0haE8xEMeSM)
 
 RAG metrics grade one answer and its retrieved context. An agent also picks tools, fills in arguments, runs several steps and changes things, and that is where it fails. This lesson runs one small tool-using agent on 20 tasks and scores every run two ways: classic RAG metrics (Ragas and DeepEval) and agent metrics (DeepEval agentic metrics plus deterministic checks against gold), with a Braintrust Eval() experiment run fully locally. Then it measures how well each score tracks whether the task was really done.
 
