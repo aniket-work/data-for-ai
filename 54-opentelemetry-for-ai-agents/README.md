@@ -1,6 +1,6 @@
 # The OpenTelemetry Revolution for AI Agents: One Standard to Trace Every Agent, Tool and LLM Call
 
-Video: coming soon
+> **Video:** [Watch on YouTube](https://youtu.be/Wa94q-BqXfQ)
 
 When a multi-agent system is slow or expensive, the logs of each agent rarely tell you why. This lesson instruments a small but real **three-agent system** with the **OpenTelemetry SDK** and the **GenAI semantic conventions**, carries one trace across every agent with the **W3C traceparent** header, sends everything through an **OpenTelemetry Collector** to two backends (Jaeger and Arize Phoenix) plus a file, then reads the traces to find a bottleneck and a token hog, fixes both, and measures before and after.
 
