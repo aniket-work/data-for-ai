@@ -1,6 +1,6 @@
 # Lesson 50: Why Your AI Agent Fails Silently — AI Agent Observability (Hands-On)
 
-> **Video:** coming soon
+> **Video:** [Watch on YouTube](https://youtu.be/VLMmCZ5FEyU)
 
 An AI agent can return a confident, polite, **wrong** answer with HTTP 200 and a clean log line. This lesson builds a small support agent that does exactly that, then makes it observable: every agent decision, LLM call, tool call and memory or policy retrieval becomes an **OpenTelemetry** span using the **GenAI semantic conventions**, sent at the same time to a JSONL file, **Arize Phoenix** and self-hosted **Langfuse** (and, optionally, **LangSmith**). Simple rules over the traces then catch failures the logs never show.
 
