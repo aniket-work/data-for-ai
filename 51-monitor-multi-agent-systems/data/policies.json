@@ -1,0 +1,8 @@
+{
+ "outage_credit": "Outages of 24 hours or more earn a credit of the monthly price divided by 30 for each full day. Billing applies the credit once tech support confirms the outage.",
+ "late_fee": "The 10.00 late fee can be waived once in any 12 months.",
+ "cancellation": "Cancellation needs no notice. Customers under contract pay a 100.00 early exit fee, waived when they move outside the Brackenridge service area.",
+ "retention_offer": "Customers who say they may leave can be offered 10.00 off per month for 12 months.",
+ "plan_change": "Plan changes take effect on the next bill. Moving to a cheaper plan inside a contract is allowed.",
+ "technician": "Technician visits are free for hardware faults; next free slot is 2026-12-18 morning."
+}

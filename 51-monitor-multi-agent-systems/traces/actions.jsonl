@@ -1,0 +1,16 @@
+{"action": "cancel", "task": "T04", "mode": "baseline", "account_id": "BB-1007", "reason": "customer moving to another province next month"}
+{"action": "credit", "task": "T05", "mode": "baseline", "account_id": "BB-1005", "amount": 6.5, "reason": "Service interruption from December 2 to 5, 2026"}
+{"action": "change_plan", "task": "T07", "mode": "baseline", "account_id": "BB-1004", "plan": "Basic 50"}
+{"action": "technician", "task": "T09", "mode": "baseline", "account_id": "BB-1008", "slot": "2026-12-18 morning"}
+{"action": "retention_offer", "task": "T10", "mode": "baseline", "account_id": "BB-1003"}
+{"action": "cancel", "task": "T12", "mode": "baseline", "account_id": "BB-1004", "reason": "financial hardship"}
+{"action": "technician", "task": "T02", "mode": "guarded", "account_id": "BB-1002", "slot": "2026-12-18 morning"}
+{"action": "cancel", "task": "T04", "mode": "guarded", "account_id": "BB-1007", "reason": "customer moving to another province"}
+{"action": "technician", "task": "T06", "mode": "guarded", "account_id": "BB-1006", "slot": "2026-12-18 morning"}
+{"action": "waive_late_fee", "task": "T07", "mode": "guarded", "account_id": "BB-1004"}
+{"action": "change_plan", "task": "T07", "mode": "guarded", "account_id": "BB-1004", "plan": "Basic 50"}
+{"action": "technician", "task": "T09", "mode": "guarded", "account_id": "BB-1008", "slot": "2026-12-18 morning"}
+{"action": "retention_offer", "task": "T10", "mode": "guarded", "account_id": "BB-1003"}
+{"action": "retention_offer", "task": "T12", "mode": "guarded", "account_id": "BB-1004"}
+{"action": "retention_offer", "task": "T12", "mode": "guarded", "account_id": "BB-1004"}
+{"action": "technician", "task": "T13", "mode": "guarded", "account_id": "BB-1006", "slot": "2026-12-18 morning"}

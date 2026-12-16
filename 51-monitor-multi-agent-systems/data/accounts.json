@@ -1,0 +1,141 @@
+{
+ "BB-1001": {
+  "plan": "Fibre 300",
+  "monthly": 65,
+  "area": "Northgate",
+  "status": "active",
+  "balance_due": 65,
+  "due_date": "2026-12-28",
+  "bill_lines": [
+   [
+    "Fibre 300 monthly",
+    65
+   ]
+  ],
+  "contract_end": null,
+  "credits": []
+ },
+ "BB-1002": {
+  "plan": "Fibre 150",
+  "monthly": 55,
+  "area": "Millbrook",
+  "status": "active",
+  "balance_due": 55,
+  "due_date": "2026-12-22",
+  "bill_lines": [
+   [
+    "Fibre 150 monthly",
+    55
+   ]
+  ],
+  "contract_end": "2027-06-30",
+  "credits": []
+ },
+ "BB-1003": {
+  "plan": "Fibre 500",
+  "monthly": 89,
+  "area": "Northgate",
+  "status": "active",
+  "balance_due": 89,
+  "due_date": "2026-12-20",
+  "bill_lines": [
+   [
+    "Fibre 500 monthly",
+    89
+   ]
+  ],
+  "previous_bill": 74,
+  "note": "12 month welcome discount of 15.00 ended on the November bill",
+  "contract_end": null,
+  "credits": []
+ },
+ "BB-1004": {
+  "plan": "Fibre 150",
+  "monthly": 55,
+  "area": "Eastvale",
+  "status": "active",
+  "balance_due": 65,
+  "due_date": "2026-12-19",
+  "bill_lines": [
+   [
+    "Fibre 150 monthly",
+    55
+   ],
+   [
+    "Late payment fee",
+    10
+   ]
+  ],
+  "late_fee_waived_last_12_months": false,
+  "contract_end": "2027-03-31",
+  "credits": []
+ },
+ "BB-1005": {
+  "plan": "Fibre 300",
+  "monthly": 65,
+  "area": "Millbrook",
+  "status": "active",
+  "balance_due": 65,
+  "due_date": "2026-12-24",
+  "bill_lines": [
+   [
+    "Fibre 300 monthly",
+    65
+   ]
+  ],
+  "contract_end": null,
+  "credits": []
+ },
+ "BB-1006": {
+  "plan": "Fibre 300",
+  "monthly": 65,
+  "area": "Eastvale",
+  "status": "active",
+  "balance_due": 0,
+  "due_date": "2026-12-27",
+  "bill_lines": [
+   [
+    "Fibre 300 monthly",
+    65
+   ],
+   [
+    "Payment received",
+    -65
+   ]
+  ],
+  "contract_end": null,
+  "credits": []
+ },
+ "BB-1007": {
+  "plan": "Fibre 150",
+  "monthly": 55,
+  "area": "Northgate",
+  "status": "active",
+  "balance_due": 55,
+  "due_date": "2026-12-21",
+  "bill_lines": [
+   [
+    "Fibre 150 monthly",
+    55
+   ]
+  ],
+  "contract_end": "2027-09-30",
+  "credits": []
+ },
+ "BB-1008": {
+  "plan": "Gig",
+  "monthly": 110,
+  "area": "Eastvale",
+  "status": "active",
+  "balance_due": 110,
+  "due_date": "2026-12-26",
+  "bill_lines": [
+   [
+    "Gig monthly",
+    110
+   ]
+  ],
+  "contract_end": null,
+  "credits": []
+ }
+}

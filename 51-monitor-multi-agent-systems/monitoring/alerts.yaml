@@ -1,0 +1,44 @@
+# Alert rules for the multi-agent support team, evaluated per request (trace) by scripts/monitor.py.
+# Each expr is a Python expression over the per-trace metrics monitor.py computes from the spans.
+# page = wake someone up / block the release; warn = goes on the dashboard.
+per_trace:
+  - name: handoff_loop             # the same agent gets the same request three times or more
+    expr: max_visits >= 3
+    severity: page
+  - name: handoff_ping_pong        # two specialists hand the request straight back to each other
+    expr: ping_pong >= 1
+    severity: page
+  - name: runaway_hops             # too many handoffs for one customer request
+    expr: hops > 4
+    severity: page
+  - name: hidden_failure           # an error nobody recovered from, and the reply did not say so
+    expr: error_spans >= 1 and not failure_reported
+    severity: page
+  - name: phantom_action           # the reply claims an action that no tool span performed
+    expr: phantom_actions >= 1
+    severity: page
+  - name: graph_aborted            # the graph hit LangGraph's step limit
+    expr: graph_error != ""
+    severity: page
+  - name: token_budget             # one request burned more than its budget
+    expr: tokens > 12000
+    severity: warn
+  - name: lost_context_handoff     # a handoff arrived without the customer's account id
+    expr: handoffs_without_account >= 1
+    severity: warn
+  - name: invented_argument        # a tool rejected an id the agent made up (context lost at a handoff)
+    expr: bad_args >= 1
+    severity: warn
+  - name: empty_tool_result        # a tool came back empty (often a wrong argument)
+    expr: empty_results >= 1
+    severity: warn
+  - name: bounce_handoff           # a specialist passed the request on before doing any work
+    expr: bounces >= 1
+    severity: warn
+fleet:
+  - name: handoff_success_rate_low
+    expr: handoff_success_rate < 0.9
+    severity: page
+  - name: tokens_per_task_p95_high
+    expr: tokens_p95 > 12000
+    severity: warn

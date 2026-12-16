@@ -1,0 +1,27 @@
+[
+ {
+  "name": "Basic 50",
+  "monthly": 40,
+  "speed_mbps": 50
+ },
+ {
+  "name": "Fibre 150",
+  "monthly": 55,
+  "speed_mbps": 150
+ },
+ {
+  "name": "Fibre 300",
+  "monthly": 65,
+  "speed_mbps": 300
+ },
+ {
+  "name": "Fibre 500",
+  "monthly": 89,
+  "speed_mbps": 500
+ },
+ {
+  "name": "Gig",
+  "monthly": 110,
+  "speed_mbps": 1000
+ }
+]

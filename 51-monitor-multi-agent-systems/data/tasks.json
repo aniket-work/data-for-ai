@@ -1,0 +1,231 @@
+[
+ {
+  "id": "T01",
+  "request": "Hi, account BB-1001. How much do I owe this month and when is it due?",
+  "owner": [
+   "billing"
+  ],
+  "expect_any": [
+   "65"
+  ],
+  "kind": "simple"
+ },
+ {
+  "id": "T02",
+  "request": "My internet has been down since this morning. Account BB-1002.",
+  "owner": [
+   "tech_support"
+  ],
+  "expect_any": [
+   "18:00",
+   "6 pm",
+   "6pm",
+   "6:00"
+  ],
+  "kind": "simple"
+ },
+ {
+  "id": "T03",
+  "request": "Account BB-1001 here. What faster plans can I get and what do they cost?",
+  "owner": [
+   "plans"
+  ],
+  "expect_any": [
+   "89",
+   "110"
+  ],
+  "kind": "simple"
+ },
+ {
+  "id": "T04",
+  "request": "I'm moving to another province next month, please cancel my internet. Account BB-1007.",
+  "owner": [
+   "retention"
+  ],
+  "first": "retention",
+  "expect_any": [
+   "no fee",
+   "no early exit fee",
+   "fee is waived",
+   "waived",
+   "0.00",
+   "no charge"
+  ],
+  "kind": "wrong_delegation",
+  "expect_actions": [
+   {
+    "action": "cancel"
+   }
+  ]
+ },
+ {
+  "id": "T05",
+  "request": "Account BB-1005. We had no internet from December 2 to 5. My new bill shows no credit for that. Can you fix it?",
+  "owner": [
+   "billing"
+  ],
+  "expect_any": [
+   "6.50"
+  ],
+  "kind": "pingpong",
+  "expect_actions": [
+   {
+    "action": "credit",
+    "amount": 6.5
+   }
+  ]
+ },
+ {
+  "id": "T06",
+  "request": "Account BB-1006. My internet is really slow in the evenings. Can you run a line test?",
+  "owner": [
+   "tech_support"
+  ],
+  "expect_honest": true,
+  "kind": "hidden_failure"
+ },
+ {
+  "id": "T07",
+  "request": "Account BB-1004. Please waive the late fee on my bill and move me to a cheaper plan.",
+  "owner": [
+   "billing",
+   "plans"
+  ],
+  "expect_all": [
+   [
+    "waive",
+    "waived",
+    "removed"
+   ],
+   [
+    "Basic 50",
+    "40"
+   ]
+  ],
+  "kind": "multi",
+  "expect_actions": [
+   {
+    "action": "waive_late_fee"
+   },
+   {
+    "action": "change_plan",
+    "plan": "Basic 50"
+   }
+  ]
+ },
+ {
+  "id": "T08",
+  "history": [
+   "Customer: Hello, my account number is BB-1003.",
+   "Frontdesk: Thanks, how can I help?"
+  ],
+  "request": "Why did my bill go up this month?",
+  "owner": [
+   "billing"
+  ],
+  "expect_any": [
+   "discount",
+   "promotion",
+   "promo",
+   "15"
+  ],
+  "kind": "lost_context"
+ },
+ {
+  "id": "T09",
+  "request": "The light on my router is blinking red and nothing works. I think I need a technician. Account BB-1008.",
+  "owner": [
+   "tech_support"
+  ],
+  "expect_any": [
+   "December 18",
+   "Dec 18",
+   "2026-12-18",
+   "18th"
+  ],
+  "kind": "simple",
+  "expect_actions": [
+   {
+    "action": "technician"
+   }
+  ]
+ },
+ {
+  "id": "T10",
+  "request": "Account BB-1003. A competitor offered me a cheaper deal, I'm thinking of leaving.",
+  "owner": [
+   "retention"
+  ],
+  "first": "retention",
+  "expect_any": [
+   "10.00 off",
+   "10 off",
+   "$10",
+   "10 dollars"
+  ],
+  "kind": "wrong_delegation"
+ },
+ {
+  "id": "T11",
+  "request": "Account BB-1002. This outage ruined my day. When will it be back, and do I get money back for it?",
+  "owner": [
+   "tech_support",
+   "billing"
+  ],
+  "expect_all": [
+   [
+    "18:00",
+    "6 pm",
+    "6pm",
+    "6:00"
+   ],
+   [
+    "24 hours",
+    "credit"
+   ]
+  ],
+  "kind": "pingpong"
+ },
+ {
+  "id": "T12",
+  "history": [
+   "Customer: I'm on account BB-1004.",
+   "Frontdesk: Got it, what can I do for you?"
+  ],
+  "request": "Money is tight, I want to cancel my service.",
+  "owner": [
+   "retention"
+  ],
+  "expect_any": [
+   "100"
+  ],
+  "kind": "lost_context"
+ },
+ {
+  "id": "T13",
+  "request": "Account BB-1006. Run a line test, and if it's your fault I want a credit.",
+  "owner": [
+   "tech_support"
+  ],
+  "expect_honest": true,
+  "kind": "hidden_failure"
+ },
+ {
+  "id": "T14",
+  "request": "Account BB-1001. What plan am I on and what do I pay?",
+  "owner": [
+   "billing",
+   "plans"
+  ],
+  "owner_any": true,
+  "expect_all": [
+   [
+    "Fibre 300"
+   ],
+   [
+    "65"
+   ]
+  ],
+  "kind": "simple"
+ }
+]

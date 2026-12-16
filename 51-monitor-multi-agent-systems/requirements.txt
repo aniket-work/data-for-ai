@@ -1,0 +1,7 @@
+langgraph
+opentelemetry-sdk
+opentelemetry-exporter-otlp-proto-http
+openai
+requests
+rich
+pyyaml

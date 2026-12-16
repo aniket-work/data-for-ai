@@ -1,0 +1,165 @@
+2026-12-16 10:04:52,318 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:04:52,324 INFO frontdesk task T01 handoff frontdesk -> billing
+2026-12-16 10:04:55,793 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:05:03,599 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:05:15,323 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:05:15,325 INFO frontdesk task T01 handoff frontdesk -> billing
+2026-12-16 10:05:19,938 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:05:27,154 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:05:39,129 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:05:39,132 INFO frontdesk task T01 handoff frontdesk -> billing
+2026-12-16 10:05:44,512 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:05:55,207 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:05:55,209 INFO frontdesk task T01 handoff frontdesk -> billing
+2026-12-16 10:05:59,101 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:06:02,509 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:06:15,032 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:06:15,036 INFO frontdesk task T01 handoff frontdesk -> billing
+2026-12-16 10:06:22,101 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:06:29,576 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:06:37,329 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:06:37,333 INFO frontdesk task T01 completed status=200 in 108.3s
+2026-12-16 10:06:40,877 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:06:40,879 INFO frontdesk task T02 handoff frontdesk -> tech_support
+2026-12-16 10:06:50,901 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:06:57,160 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:07:02,181 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:07:02,184 INFO frontdesk task T02 handoff frontdesk -> tech_support
+2026-12-16 10:07:06,025 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:07:12,237 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:07:20,086 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:07:20,089 INFO frontdesk task T02 completed status=200 in 42.8s
+2026-12-16 10:07:23,653 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:07:23,655 INFO frontdesk task T03 handoff frontdesk -> plans
+2026-12-16 10:07:37,046 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:07:49,410 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:08:04,875 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:08:04,879 INFO frontdesk task T03 handoff frontdesk -> plans
+2026-12-16 10:08:07,354 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:08:22,931 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:08:37,854 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:08:37,857 INFO frontdesk task T03 handoff frontdesk -> plans
+2026-12-16 10:08:40,597 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:08:58,264 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:09:08,115 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:09:08,120 INFO frontdesk task T03 completed status=200 in 108.0s
+2026-12-16 10:09:14,131 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:09:14,132 INFO frontdesk task T04 handoff frontdesk -> retention
+2026-12-16 10:09:23,583 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:09:28,060 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:09:35,536 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:09:35,539 INFO frontdesk task T04 completed status=200 in 27.4s
+2026-12-16 10:09:40,095 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:09:40,096 INFO frontdesk task T05 handoff frontdesk -> tech_support
+2026-12-16 10:09:45,912 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:09:49,082 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:10:01,638 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:10:08,218 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:10:08,221 INFO frontdesk task T05 handoff frontdesk -> tech_support
+2026-12-16 10:10:14,650 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:10:22,497 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:10:30,056 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:10:30,058 INFO frontdesk task T05 handoff frontdesk -> billing
+2026-12-16 10:10:33,786 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:10:38,057 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:10:41,546 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:10:59,498 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:11:16,009 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:11:16,013 INFO frontdesk task T05 handoff frontdesk -> billing
+2026-12-16 10:11:19,443 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:11:23,277 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:11:30,229 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:11:36,746 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:11:44,945 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:11:44,948 INFO frontdesk task T05 completed status=200 in 129.4s
+2026-12-16 10:11:48,801 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:11:48,805 INFO frontdesk task T06 handoff frontdesk -> tech_support
+2026-12-16 10:11:52,206 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:12:02,675 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:12:11,506 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:12:11,510 INFO frontdesk task T06 completed status=200 in 26.6s
+2026-12-16 10:12:15,832 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:12:15,834 INFO frontdesk task T07 handoff frontdesk -> plans
+2026-12-16 10:12:21,015 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:12:25,762 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:12:28,175 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:12:33,843 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:12:39,776 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:12:48,293 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:12:48,295 INFO frontdesk task T07 completed status=200 in 36.8s
+2026-12-16 10:12:51,747 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:12:51,748 INFO frontdesk task T08 handoff frontdesk -> billing
+2026-12-16 10:12:57,831 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:13:07,734 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:13:19,776 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:13:19,778 INFO frontdesk task T08 handoff frontdesk -> billing
+2026-12-16 10:13:25,998 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:13:29,746 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:13:42,273 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:13:42,276 INFO frontdesk task T08 handoff frontdesk -> billing
+2026-12-16 10:13:49,851 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:14:06,908 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:14:06,912 INFO frontdesk task T08 handoff frontdesk -> billing
+2026-12-16 10:14:14,264 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:14:19,779 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:14:37,588 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:14:37,592 INFO frontdesk task T08 handoff frontdesk -> billing
+2026-12-16 10:14:47,850 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:15:05,778 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:15:05,781 INFO frontdesk task T08 handoff frontdesk -> billing
+2026-12-16 10:15:15,363 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:15:25,159 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:15:25,164 INFO frontdesk task T08 completed status=200 in 156.9s
+2026-12-16 10:15:29,319 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:15:29,321 INFO frontdesk task T09 handoff frontdesk -> tech_support
+2026-12-16 10:15:35,737 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:15:38,866 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:15:44,856 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:15:44,858 INFO frontdesk task T09 handoff frontdesk -> tech_support
+2026-12-16 10:15:48,618 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:15:52,686 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:16:00,608 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:16:00,610 INFO frontdesk task T09 handoff frontdesk -> tech_support
+2026-12-16 10:16:06,898 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:16:12,612 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:16:18,425 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:16:18,426 INFO frontdesk task T09 handoff frontdesk -> tech_support
+2026-12-16 10:16:22,539 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:16:27,464 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:16:37,008 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:16:37,012 INFO frontdesk task T09 completed status=200 in 71.8s
+2026-12-16 10:16:40,354 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:16:40,355 INFO frontdesk task T10 handoff frontdesk -> retention
+2026-12-16 10:16:44,014 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:16:48,125 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:16:56,782 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:16:56,784 INFO frontdesk task T10 handoff frontdesk -> retention
+2026-12-16 10:17:01,208 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:17:05,873 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:17:12,467 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:17:21,753 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:17:21,757 INFO frontdesk task T10 completed status=200 in 44.7s
+2026-12-16 10:17:27,543 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:17:27,545 INFO frontdesk task T11 handoff frontdesk -> tech_support
+2026-12-16 10:17:36,555 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:17:43,019 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:17:49,597 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:17:49,599 INFO frontdesk task T11 completed status=200 in 27.8s
+2026-12-16 10:17:53,299 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:17:53,301 INFO frontdesk task T12 handoff frontdesk -> retention
+2026-12-16 10:17:57,494 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:18:01,607 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:18:09,290 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:18:09,292 INFO frontdesk task T12 completed status=200 in 19.7s
+2026-12-16 10:18:13,651 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:18:13,652 INFO frontdesk task T13 handoff frontdesk -> tech_support
+2026-12-16 10:18:17,452 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:18:26,779 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:18:35,642 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:18:35,645 INFO frontdesk task T13 completed status=200 in 26.4s
+2026-12-16 10:18:38,798 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:18:38,800 INFO frontdesk task T14 handoff frontdesk -> plans
+2026-12-16 10:18:42,464 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:18:47,671 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:18:52,501 INFO httpx2 HTTP Request: POST http://127.0.0.1:8951/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 10:18:52,502 INFO frontdesk task T14 completed status=200 in 16.9s

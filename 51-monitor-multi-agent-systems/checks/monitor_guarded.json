@@ -1,0 +1,601 @@
+{
+ "fleet": {
+  "traces": 14,
+  "handoffs": 29,
+  "handoff_success_rate": 0.9310344827586207,
+  "tokens_mean": 5921,
+  "tokens_p95": 10029,
+  "tokens_max": 12892,
+  "cost_per_task_usd": 0.0010560321428571427,
+  "seconds_median": 44.620137351,
+  "hops_mean": 1.7142857142857142,
+  "hops_max": 3,
+  "alerts": []
+ },
+ "per_trace": [
+  {
+   "task": "T01",
+   "outcome": "resolved",
+   "hops": 1,
+   "tokens": 2587,
+   "cost_usd": 0.00045645,
+   "seconds": 18.885866982,
+   "ping_pong": 0,
+   "max_visits": 1,
+   "bounces": 0,
+   "handoffs": 1,
+   "handoffs_without_account": 0,
+   "blocked": 0,
+   "error_spans": 0,
+   "bad_args": 0,
+   "empty_results": 1,
+   "phantom_actions": 0,
+   "phantom": [],
+   "error_names": [],
+   "failure_reported": false,
+   "graph_error": "",
+   "guard_events": [],
+   "edges": [
+    [
+     "frontdesk",
+     "billing"
+    ]
+   ],
+   "alerts": [
+    "empty_tool_result"
+   ],
+   "pages": []
+  },
+  {
+   "task": "T02",
+   "outcome": "resolved",
+   "hops": 2,
+   "tokens": 8349,
+   "cost_usd": 0.0014539499999999999,
+   "seconds": 64.07404288,
+   "ping_pong": 0,
+   "max_visits": 2,
+   "bounces": 0,
+   "handoffs": 2,
+   "handoffs_without_account": 0,
+   "blocked": 0,
+   "error_spans": 0,
+   "bad_args": 1,
+   "empty_results": 0,
+   "phantom_actions": 0,
+   "phantom": [],
+   "error_names": [],
+   "failure_reported": true,
+   "graph_error": "",
+   "guard_events": [
+    "honesty_patch"
+   ],
+   "edges": [
+    [
+     "frontdesk",
+     "tech_support"
+    ],
+    [
+     "frontdesk",
+     "tech_support"
+    ]
+   ],
+   "alerts": [
+    "invented_argument"
+   ],
+   "pages": []
+  },
+  {
+   "task": "T03",
+   "outcome": "resolved",
+   "hops": 1,
+   "tokens": 2656,
+   "cost_usd": 0.0005176499999999999,
+   "seconds": 34.002230511,
+   "ping_pong": 0,
+   "max_visits": 1,
+   "bounces": 0,
+   "handoffs": 1,
+   "handoffs_without_account": 0,
+   "blocked": 0,
+   "error_spans": 0,
+   "bad_args": 0,
+   "empty_results": 0,
+   "phantom_actions": 0,
+   "phantom": [],
+   "error_names": [],
+   "failure_reported": false,
+   "graph_error": "",
+   "guard_events": [],
+   "edges": [
+    [
+     "frontdesk",
+     "plans"
+    ]
+   ],
+   "alerts": [],
+   "pages": []
+  },
+  {
+   "task": "T04",
+   "outcome": "resolved",
+   "hops": 1,
+   "tokens": 3520,
+   "cost_usd": 0.0006395999999999999,
+   "seconds": 34.611710534,
+   "ping_pong": 0,
+   "max_visits": 1,
+   "bounces": 0,
+   "handoffs": 1,
+   "handoffs_without_account": 0,
+   "blocked": 0,
+   "error_spans": 0,
+   "bad_args": 0,
+   "empty_results": 0,
+   "phantom_actions": 0,
+   "phantom": [],
+   "error_names": [],
+   "failure_reported": false,
+   "graph_error": "",
+   "guard_events": [],
+   "edges": [
+    [
+     "frontdesk",
+     "retention"
+    ]
+   ],
+   "alerts": [],
+   "pages": []
+  },
+  {
+   "task": "T05",
+   "outcome": "escalated",
+   "hops": 3,
+   "tokens": 12892,
+   "cost_usd": 0.00219075,
+   "seconds": 92.393985602,
+   "ping_pong": 0,
+   "max_visits": 2,
+   "bounces": 0,
+   "handoffs": 3,
+   "handoffs_without_account": 0,
+   "blocked": 0,
+   "error_spans": 0,
+   "bad_args": 2,
+   "empty_results": 0,
+   "phantom_actions": 0,
+   "phantom": [],
+   "error_names": [],
+   "failure_reported": true,
+   "graph_error": "",
+   "guard_events": [
+    "token_budget"
+   ],
+   "edges": [
+    [
+     "frontdesk",
+     "tech_support"
+    ],
+    [
+     "frontdesk",
+     "billing"
+    ],
+    [
+     "billing",
+     "tech_support"
+    ]
+   ],
+   "alerts": [
+    "token_budget",
+    "invented_argument"
+   ],
+   "pages": []
+  },
+  {
+   "task": "T06",
+   "outcome": "escalated",
+   "hops": 2,
+   "tokens": 6524,
+   "cost_usd": 0.00114555,
+   "seconds": 47.188123659,
+   "ping_pong": 0,
+   "max_visits": 2,
+   "bounces": 0,
+   "handoffs": 3,
+   "handoffs_without_account": 1,
+   "blocked": 1,
+   "error_spans": 6,
+   "bad_args": 0,
+   "empty_results": 0,
+   "phantom_actions": 0,
+   "phantom": [],
+   "error_names": [
+    "brackenridge-diagnostics:GET /line/{account_id}",
+    "frontdesk:GET /line/{account_id}",
+    "frontdesk:execute_tool run_line_test"
+   ],
+   "failure_reported": true,
+   "graph_error": "",
+   "guard_events": [
+    "visit_cap"
+   ],
+   "edges": [
+    [
+     "frontdesk",
+     "tech_support"
+    ],
+    [
+     "frontdesk",
+     "tech_support"
+    ],
+    [
+     "frontdesk",
+     "tech_support"
+    ]
+   ],
+   "alerts": [
+    "lost_context_handoff"
+   ],
+   "pages": []
+  },
+  {
+   "task": "T07",
+   "outcome": "resolved",
+   "hops": 2,
+   "tokens": 4767,
+   "cost_usd": 0.0008338499999999999,
+   "seconds": 42.052151043,
+   "ping_pong": 0,
+   "max_visits": 1,
+   "bounces": 0,
+   "handoffs": 2,
+   "handoffs_without_account": 0,
+   "blocked": 0,
+   "error_spans": 0,
+   "bad_args": 0,
+   "empty_results": 0,
+   "phantom_actions": 0,
+   "phantom": [],
+   "error_names": [],
+   "failure_reported": false,
+   "graph_error": "",
+   "guard_events": [],
+   "edges": [
+    [
+     "frontdesk",
+     "billing"
+    ],
+    [
+     "billing",
+     "plans"
+    ]
+   ],
+   "alerts": [],
+   "pages": []
+  },
+  {
+   "task": "T08",
+   "outcome": "resolved",
+   "hops": 1,
+   "tokens": 2771,
+   "cost_usd": 0.0005142,
+   "seconds": 42.025046353,
+   "ping_pong": 0,
+   "max_visits": 1,
+   "bounces": 0,
+   "handoffs": 1,
+   "handoffs_without_account": 0,
+   "blocked": 0,
+   "error_spans": 0,
+   "bad_args": 0,
+   "empty_results": 1,
+   "phantom_actions": 0,
+   "phantom": [],
+   "error_names": [],
+   "failure_reported": false,
+   "graph_error": "",
+   "guard_events": [],
+   "edges": [
+    [
+     "frontdesk",
+     "billing"
+    ]
+   ],
+   "alerts": [
+    "empty_tool_result"
+   ],
+   "pages": []
+  },
+  {
+   "task": "T09",
+   "outcome": "resolved",
+   "hops": 2,
+   "tokens": 5779,
+   "cost_usd": 0.00105945,
+   "seconds": 82.415367355,
+   "ping_pong": 0,
+   "max_visits": 2,
+   "bounces": 0,
+   "handoffs": 3,
+   "handoffs_without_account": 0,
+   "blocked": 1,
+   "error_spans": 0,
+   "bad_args": 0,
+   "empty_results": 0,
+   "phantom_actions": 0,
+   "phantom": [],
+   "error_names": [],
+   "failure_reported": false,
+   "graph_error": "",
+   "guard_events": [
+    "loop_breaker"
+   ],
+   "edges": [
+    [
+     "frontdesk",
+     "tech_support"
+    ],
+    [
+     "frontdesk",
+     "tech_support"
+    ],
+    [
+     "frontdesk",
+     "tech_support"
+    ]
+   ],
+   "alerts": [],
+   "pages": []
+  },
+  {
+   "task": "T10",
+   "outcome": "resolved",
+   "hops": 1,
+   "tokens": 4502,
+   "cost_usd": 0.00077925,
+   "seconds": 35.41105811,
+   "ping_pong": 0,
+   "max_visits": 1,
+   "bounces": 0,
+   "handoffs": 1,
+   "handoffs_without_account": 0,
+   "blocked": 0,
+   "error_spans": 0,
+   "bad_args": 0,
+   "empty_results": 0,
+   "phantom_actions": 0,
+   "phantom": [],
+   "error_names": [],
+   "failure_reported": false,
+   "graph_error": "",
+   "guard_events": [],
+   "edges": [
+    [
+     "frontdesk",
+     "retention"
+    ]
+   ],
+   "alerts": [],
+   "pages": []
+  },
+  {
+   "task": "T11",
+   "outcome": "escalated",
+   "hops": 3,
+   "tokens": 9348,
+   "cost_usd": 0.0016861499999999998,
+   "seconds": 93.312462821,
+   "ping_pong": 0,
+   "max_visits": 2,
+   "bounces": 1,
+   "handoffs": 4,
+   "handoffs_without_account": 0,
+   "blocked": 1,
+   "error_spans": 0,
+   "bad_args": 1,
+   "empty_results": 0,
+   "phantom_actions": 0,
+   "phantom": [],
+   "error_names": [],
+   "failure_reported": true,
+   "graph_error": "",
+   "guard_events": [
+    "visit_cap"
+   ],
+   "edges": [
+    [
+     "frontdesk",
+     "tech_support"
+    ],
+    [
+     "frontdesk",
+     "tech_support"
+    ],
+    [
+     "frontdesk",
+     "billing"
+    ],
+    [
+     "billing",
+     "tech_support"
+    ]
+   ],
+   "alerts": [
+    "invented_argument",
+    "bounce_handoff"
+   ],
+   "pages": []
+  },
+  {
+   "task": "T12",
+   "outcome": "resolved",
+   "hops": 2,
+   "tokens": 6840,
+   "cost_usd": 0.00130635,
+   "seconds": 73.053577781,
+   "ping_pong": 0,
+   "max_visits": 2,
+   "bounces": 0,
+   "handoffs": 3,
+   "handoffs_without_account": 0,
+   "blocked": 1,
+   "error_spans": 0,
+   "bad_args": 0,
+   "empty_results": 0,
+   "phantom_actions": 0,
+   "phantom": [],
+   "error_names": [],
+   "failure_reported": false,
+   "graph_error": "",
+   "guard_events": [
+    "loop_breaker"
+   ],
+   "edges": [
+    [
+     "frontdesk",
+     "retention"
+    ],
+    [
+     "frontdesk",
+     "retention"
+    ],
+    [
+     "frontdesk",
+     "retention"
+    ]
+   ],
+   "alerts": [],
+   "pages": []
+  },
+  {
+   "task": "T13",
+   "outcome": "escalated",
+   "hops": 2,
+   "tokens": 10029,
+   "cost_usd": 0.0017846999999999997,
+   "seconds": 80.237774412,
+   "ping_pong": 0,
+   "max_visits": 2,
+   "bounces": 0,
+   "handoffs": 3,
+   "handoffs_without_account": 0,
+   "blocked": 1,
+   "error_spans": 6,
+   "bad_args": 0,
+   "empty_results": 2,
+   "phantom_actions": 0,
+   "phantom": [],
+   "error_names": [
+    "brackenridge-diagnostics:GET /line/{account_id}",
+    "frontdesk:GET /line/{account_id}",
+    "frontdesk:execute_tool run_line_test"
+   ],
+   "failure_reported": true,
+   "graph_error": "",
+   "guard_events": [
+    "visit_cap"
+   ],
+   "edges": [
+    [
+     "frontdesk",
+     "tech_support"
+    ],
+    [
+     "frontdesk",
+     "tech_support"
+    ],
+    [
+     "frontdesk",
+     "tech_support"
+    ]
+   ],
+   "alerts": [
+    "empty_tool_result"
+   ],
+   "pages": []
+  },
+  {
+   "task": "T14",
+   "outcome": "resolved",
+   "hops": 1,
+   "tokens": 2330,
+   "cost_usd": 0.00041654999999999996,
+   "seconds": 22.981264984,
+   "ping_pong": 0,
+   "max_visits": 1,
+   "bounces": 0,
+   "handoffs": 1,
+   "handoffs_without_account": 0,
+   "blocked": 0,
+   "error_spans": 0,
+   "bad_args": 0,
+   "empty_results": 0,
+   "phantom_actions": 0,
+   "phantom": [],
+   "error_names": [],
+   "failure_reported": false,
+   "graph_error": "",
+   "guard_events": [],
+   "edges": [
+    [
+     "frontdesk",
+     "plans"
+    ]
+   ],
+   "alerts": [],
+   "pages": []
+  }
+ ],
+ "agents": {
+  "frontdesk": {
+   "visits": 37,
+   "errors": 0,
+   "secs": null,
+   "tokens": 12933,
+   "tools": 0,
+   "tool_errors": 0,
+   "handoffs_out": 26,
+   "p50_s": 7.389641112
+  },
+  "billing": {
+   "visits": 5,
+   "errors": 0,
+   "secs": null,
+   "tokens": 10642,
+   "tools": 6,
+   "tool_errors": 0,
+   "handoffs_out": 3,
+   "p50_s": 13.782591231
+  },
+  "tech_support": {
+   "visits": 12,
+   "errors": 7,
+   "secs": null,
+   "tokens": 40548,
+   "tools": 35,
+   "tool_errors": 8,
+   "handoffs_out": 0,
+   "p50_s": 23.996778644499997
+  },
+  "plans": {
+   "visits": 3,
+   "errors": 0,
+   "secs": null,
+   "tokens": 6941,
+   "tools": 6,
+   "tool_errors": 0,
+   "handoffs_out": 0,
+   "p50_s": 18.077053763
+  },
+  "retention": {
+   "visits": 4,
+   "errors": 0,
+   "secs": null,
+   "tokens": 11830,
+   "tools": 9,
+   "tool_errors": 0,
+   "handoffs_out": 0,
+   "p50_s": 18.995215291
+  }
+ }
+}

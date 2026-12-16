@@ -1,0 +1,29 @@
+{
+ "current": [
+  {
+   "id": "OUT-77",
+   "area": "Millbrook",
+   "started": "2026-12-16 07:40",
+   "cause": "fibre cut at the Millbrook cabinet",
+   "eta": "2026-12-16 18:00"
+  }
+ ],
+ "history": [
+  {
+   "id": "OUT-71",
+   "area": "Millbrook",
+   "start": "2026-12-02",
+   "end": "2026-12-05",
+   "days": 3,
+   "cause": "cabinet power fault"
+  },
+  {
+   "id": "OUT-64",
+   "area": "Eastvale",
+   "start": "2026-11-10",
+   "end": "2026-11-10",
+   "days": 0.25,
+   "cause": "planned maintenance"
+  }
+ ]
+}

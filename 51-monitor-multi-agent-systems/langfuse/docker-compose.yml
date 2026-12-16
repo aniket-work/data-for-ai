@@ -1,0 +1,140 @@
+# Self-hosted Langfuse for Lesson 51 (trimmed from the official compose file).
+# Unique project, container names and ports so it never collides with other lessons.
+# Every service uses host networking bound to 127.0.0.1 with its own port (this box blocks traffic
+# between containers on Docker bridge networks). The web UI is http://127.0.0.1:13251. Secrets come from ../.env (see .env.example).
+name: brackenridge-multiagent-obs
+
+x-common-env: &common-env
+  NEXTAUTH_URL: http://127.0.0.1:13251
+  DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD}@127.0.0.1:15451/postgres
+  SALT: ${SALT}
+  ENCRYPTION_KEY: ${ENCRYPTION_KEY}
+  TELEMETRY_ENABLED: "false"
+  CLICKHOUSE_MIGRATION_URL: clickhouse://127.0.0.1:19351
+  CLICKHOUSE_URL: http://127.0.0.1:18251
+  CLICKHOUSE_USER: clickhouse
+  CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD}
+  CLICKHOUSE_CLUSTER_ENABLED: "false"
+  LANGFUSE_S3_EVENT_UPLOAD_BUCKET: langfuse
+  LANGFUSE_S3_EVENT_UPLOAD_REGION: auto
+  LANGFUSE_S3_EVENT_UPLOAD_ACCESS_KEY_ID: minio
+  LANGFUSE_S3_EVENT_UPLOAD_SECRET_ACCESS_KEY: ${MINIO_PASSWORD}
+  LANGFUSE_S3_EVENT_UPLOAD_ENDPOINT: http://127.0.0.1:19251
+  LANGFUSE_S3_EVENT_UPLOAD_FORCE_PATH_STYLE: "true"
+  LANGFUSE_S3_EVENT_UPLOAD_PREFIX: events/
+  LANGFUSE_S3_MEDIA_UPLOAD_BUCKET: langfuse
+  LANGFUSE_S3_MEDIA_UPLOAD_REGION: auto
+  LANGFUSE_S3_MEDIA_UPLOAD_ACCESS_KEY_ID: minio
+  LANGFUSE_S3_MEDIA_UPLOAD_SECRET_ACCESS_KEY: ${MINIO_PASSWORD}
+  LANGFUSE_S3_MEDIA_UPLOAD_ENDPOINT: http://127.0.0.1:19251
+  LANGFUSE_S3_MEDIA_UPLOAD_FORCE_PATH_STYLE: "true"
+  LANGFUSE_S3_MEDIA_UPLOAD_PREFIX: media/
+  REDIS_HOST: 127.0.0.1
+  REDIS_PORT: "16351"
+  REDIS_AUTH: ${REDIS_PASSWORD}
+
+services:
+  langfuse-worker:
+    image: docker.langfuse.com/langfuse/langfuse-worker:4
+    container_name: bb51-langfuse-worker
+    restart: unless-stopped
+    depends_on: &deps
+      postgres: {condition: service_healthy}
+      minio: {condition: service_started}
+      redis: {condition: service_healthy}
+      clickhouse: {condition: service_healthy}
+    network_mode: host
+    environment:
+      <<: *common-env
+      PORT: "13252"
+      HOSTNAME: 127.0.0.1
+
+  langfuse-web:
+    image: docker.langfuse.com/langfuse/langfuse:4
+    container_name: bb51-langfuse-web
+    restart: unless-stopped
+    depends_on: *deps
+    network_mode: host
+    environment:
+      <<: *common-env
+      PORT: "13251"
+      HOSTNAME: 127.0.0.1
+      NEXTAUTH_SECRET: ${NEXTAUTH_SECRET}
+      LANGFUSE_INIT_ORG_ID: brackenridge
+      LANGFUSE_INIT_ORG_NAME: Brackenridge Broadband
+      LANGFUSE_INIT_PROJECT_ID: frontdesk
+      LANGFUSE_INIT_PROJECT_NAME: frontdesk
+      LANGFUSE_INIT_PROJECT_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY}
+      LANGFUSE_INIT_PROJECT_SECRET_KEY: ${LANGFUSE_SECRET_KEY}
+      LANGFUSE_INIT_USER_EMAIL: ${LANGFUSE_INIT_USER_EMAIL}
+      LANGFUSE_INIT_USER_NAME: Frontdesk Ops
+      LANGFUSE_INIT_USER_PASSWORD: ${LANGFUSE_INIT_USER_PASSWORD}
+
+  clickhouse:
+    image: docker.io/clickhouse/clickhouse-server:26.3.62.3
+    container_name: bb51-clickhouse
+    restart: unless-stopped
+    user: "101:101"
+    network_mode: host
+    environment:
+      CLICKHOUSE_DB: default
+      CLICKHOUSE_USER: clickhouse
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD}
+    volumes:
+      - bb51_clickhouse_data:/var/lib/clickhouse
+      - bb51_clickhouse_logs:/var/log/clickhouse-server
+      - ./clickhouse-ports.xml:/etc/clickhouse-server/config.d/zz-ports.xml:ro
+    healthcheck:
+      test: wget --no-verbose --tries=1 --spider http://127.0.0.1:18251/ping || exit 1
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  minio:
+    image: cgr.dev/chainguard/minio
+    container_name: bb51-minio
+    restart: unless-stopped
+    network_mode: host
+    entrypoint: sh
+    command: -c 'mkdir -p /data/langfuse && minio server --address "127.0.0.1:19251" --console-address "127.0.0.1:19252" /data'
+    environment:
+      MINIO_ROOT_USER: minio
+      MINIO_ROOT_PASSWORD: ${MINIO_PASSWORD}
+    volumes:
+      - bb51_minio_data:/data
+
+  redis:
+    image: docker.io/redis:7
+    container_name: bb51-redis
+    restart: unless-stopped
+    network_mode: host
+    command: --port 16351 --bind 127.0.0.1 --requirepass ${REDIS_PASSWORD} --maxmemory-policy noeviction
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -p 16351 ping | grep -qE 'PONG|NOAUTH'"]
+      interval: 3s
+      timeout: 10s
+      retries: 10
+
+  postgres:
+    image: docker.io/postgres:17
+    container_name: bb51-postgres
+    restart: unless-stopped
+    network_mode: host
+    command: postgres -p 15451 -c listen_addresses=127.0.0.1
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: postgres
+    volumes:
+      - bb51_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -p 15451 -U postgres"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  bb51_postgres_data:
+  bb51_clickhouse_data:
+  bb51_clickhouse_logs:
+  bb51_minio_data:
