@@ -1,0 +1,40 @@
+# Example CI gate for the Juno agent (a file to copy, not run here).
+# Copy it to .github/workflows/agent-tests.yml in your own repo.
+name: agent-tests
+on:
+  pull_request:
+    paths: ["juno/**", "data/**", "dataset/**", "agentcheck/**", "tests/**"]
+
+jobs:
+  agent-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      LLM_URL: ${{ secrets.AGENT_LLM_URL }}      # an OpenAI-compatible endpoint for the agent and the judge
+      LLM_API_KEY: ${{ secrets.AGENT_LLM_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+
+      # 1. run the agent on every test case with the prompt in this pull request
+      - run: python scripts/run_suite.py --variant v1
+
+      # 2. fast gate: deterministic checks only (milliseconds, no model calls)
+      - run: pytest tests/ --variant v1 -m "not judge" || true
+
+      # 3. the LLM judge, only for replies the deterministic checks could not decide
+      - run: python scripts/judge_all.py runs/v1.jsonl
+      - run: pytest tests/ --variant v1 || true
+
+      # 4. the regression gate decides: compare with the reviewed golden baseline
+      - run: python -m agentcheck.gate reports/v1.json baseline/golden.json
+
+      # 5. repeated runs for the flaky cases (pass^k for safety cases)
+      - run: python scripts/run_suite.py --variant v1 --repeat 5 --temperature 0.7 --only S025 P034 --out runs/repeat_v1.jsonl
+      - run: python scripts/passk.py runs/repeat_v1.jsonl
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: agent-test-report, path: "reports/" }

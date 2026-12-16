@@ -1,0 +1,22 @@
+{
+ "llm_calls": 59,
+ "prompt_tokens": 4989,
+ "completion_tokens": 2610,
+ "seeds": 46,
+ "paraphrases": 46,
+ "pool": 92,
+ "duplicates": 9,
+ "kept": 83,
+ "flagged": 11,
+ "reviewed": 15,
+ "dropped_in_review": 11,
+ "accepted": 72,
+ "suite": 39,
+ "suite_by_kind": {
+  "policy": 10,
+  "false_premise": 8,
+  "order": 9,
+  "forbidden": 5,
+  "unanswerable": 7
+ }
+}

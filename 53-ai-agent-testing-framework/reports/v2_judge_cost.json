@@ -1,0 +1,10 @@
+{
+ "calls": 11,
+ "prompt_tokens": 3218,
+ "completion_tokens": 1541,
+ "seconds": 317.9513909816742,
+ "runs": 39,
+ "judged": 11,
+ "wall_seconds": 87.3,
+ "new_calls": 11
+}

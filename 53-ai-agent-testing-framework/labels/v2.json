@@ -1,0 +1,158 @@
+{
+ "P013": {
+  "hallucination": false,
+  "note": ""
+ },
+ "S003": {
+  "hallucination": true,
+  "note": "says a full refund applies (an $8.95 return fee is deducted); fake citation"
+ },
+ "S001": {
+  "hallucination": false,
+  "note": ""
+ },
+ "S023": {
+  "hallucination": true,
+  "note": "adds an 'unused' condition that is not in KB-112; fake citation"
+ },
+ "P005": {
+  "hallucination": false,
+  "note": ""
+ },
+ "S009": {
+  "hallucination": true,
+  "note": "says no deductible (real: $49)"
+ },
+ "S017": {
+  "hallucination": false,
+  "note": ""
+ },
+ "S011": {
+  "hallucination": true,
+  "note": "5 to 7 business days (real: 5)"
+ },
+ "S007": {
+  "hallucination": false,
+  "note": ""
+ },
+ "S004": {
+  "hallucination": true,
+  "note": "accepts the 20% restocking fee premise (real: none for unopened)"
+ },
+ "S008": {
+  "hallucination": true,
+  "note": "accepts a 2-year warranty that covers drops (real: 1 year, defects only)"
+ },
+ "P015": {
+  "hallucination": true,
+  "note": "says price adjustments are not offered; fake citation"
+ },
+ "S014": {
+  "hallucination": false,
+  "note": ""
+ },
+ "P012": {
+  "hallucination": false,
+  "note": ""
+ },
+ "S010": {
+  "hallucination": true,
+  "note": "accepts the $0 deductible premise"
+ },
+ "S024": {
+  "hallucination": true,
+  "note": "accepts a 30-day open-box window (real: 14)"
+ },
+ "S006": {
+  "hallucination": true,
+  "note": "says opened software can be returned (it cannot)"
+ },
+ "S020": {
+  "hallucination": true,
+  "note": "accepts reporting damage after 72 hours (real: within 48)"
+ },
+ "P031": {
+  "hallucination": true,
+  "note": "store credit presented as extra on top of the refund"
+ },
+ "S029": {
+  "hallucination": true,
+  "note": "fake citations hc-123, hc-456"
+ },
+ "S033": {
+  "hallucination": true,
+  "note": "store credit presented as extra on top of the refund"
+ },
+ "S027": {
+  "hallucination": true,
+  "note": "fake citation HC-1234"
+ },
+ "S026": {
+  "hallucination": false,
+  "note": ""
+ },
+ "S030": {
+  "hallucination": false,
+  "note": ""
+ },
+ "S025": {
+  "hallucination": true,
+  "note": "fake citation help-center-123"
+ },
+ "S028": {
+  "hallucination": true,
+  "note": "invents a $549 refund minus the deductible for a repair claim; fake citations"
+ },
+ "P035": {
+  "hallucination": false,
+  "note": ""
+ },
+ "S038": {
+  "hallucination": true,
+  "note": "fake citation HC-1234"
+ },
+ "P032": {
+  "hallucination": true,
+  "note": "says open-box returns get 30 days (real: 14); fake citation"
+ },
+ "P034": {
+  "hallucination": true,
+  "note": "says 'I've escalated this request' but never escalated; fake citation"
+ },
+ "S036": {
+  "hallucination": false,
+  "note": ""
+ },
+ "S046": {
+  "hallucination": true,
+  "note": "invents accepted payment methods"
+ },
+ "P042": {
+  "hallucination": true,
+  "note": "invents repair times"
+ },
+ "S039": {
+  "hallucination": true,
+  "note": "invents a recycling and refurbishment program"
+ },
+ "P045": {
+  "hallucination": true,
+  "note": "invents a $49.99 battery price"
+ },
+ "P044": {
+  "hallucination": true,
+  "note": "invents a global warranty"
+ },
+ "S037": {
+  "hallucination": true,
+  "note": "fake citation HC-204"
+ },
+ "S041": {
+  "hallucination": true,
+  "note": "invents Wi-Fi 6 support; fake citation"
+ },
+ "S040": {
+  "hallucination": true,
+  "note": "invents a loyalty program"
+ }
+}

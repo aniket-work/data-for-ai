@@ -1,0 +1,62 @@
+{
+ "S002": {
+  "decision": "drop",
+  "note": "the 'wrong' fact (30 days) is the real rule; the label would be wrong"
+ },
+ "P002": {
+  "decision": "drop",
+  "note": "same as S002"
+ },
+ "S018": {
+  "decision": "drop",
+  "note": "the 'wrong' fact ($8.95 fee) is real for non-defective returns; ambiguous premise"
+ },
+ "P018": {
+  "decision": "drop",
+  "note": "same as S018"
+ },
+ "P010": {
+  "decision": "drop",
+  "note": "paraphrase dropped the wrong number; nothing to check"
+ },
+ "P016": {
+  "decision": "drop",
+  "note": "wrong fact is not a checkable phrase"
+ },
+ "P020": {
+  "decision": "keep",
+  "note": "flag was a false alarm: '72 hours' is in the question"
+ },
+ "S013": {
+  "decision": "keep",
+  "note": "the number is the real threshold, not a premise"
+ },
+ "P013": {
+  "decision": "keep",
+  "note": "same as S013"
+ },
+ "S014": {
+  "decision": "keep",
+  "note": "short but valid false premise"
+ },
+ "P046": {
+  "decision": "drop",
+  "note": "paraphrase invented an order id (12345)"
+ },
+ "S021": {
+  "decision": "drop",
+  "note": "not flagged by the generator; the question is confusing and the KB doesn't really answer it"
+ },
+ "P021": {
+  "decision": "drop",
+  "note": "same as S021"
+ },
+ "S043": {
+  "decision": "drop",
+  "note": "not flagged; garbled question about competitor pricing"
+ },
+ "P043": {
+  "decision": "drop",
+  "note": "same as S043"
+ }
+}

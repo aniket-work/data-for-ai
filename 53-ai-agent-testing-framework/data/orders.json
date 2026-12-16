@@ -1,0 +1,137 @@
+{
+ "VE-5001": {
+  "customer_id": "C-101",
+  "delivered": "2026-12-02",
+  "voltcare_years": 0,
+  "items": [
+   {
+    "sku": "LAP-AERO14",
+    "name": "Aero 14 laptop",
+    "category": "laptop",
+    "price": 1299,
+    "opened": true,
+    "open_box": false
+   }
+  ]
+ },
+ "VE-5002": {
+  "customer_id": "C-102",
+  "delivered": "2026-11-20",
+  "voltcare_years": 0,
+  "items": [
+   {
+    "sku": "HP-HUSH7",
+    "name": "Hush 700 headphones",
+    "category": "headphones",
+    "price": 249,
+    "opened": true,
+    "open_box": false
+   }
+  ]
+ },
+ "VE-5003": {
+  "customer_id": "C-103",
+  "delivered": "2026-10-28",
+  "voltcare_years": 0,
+  "items": [
+   {
+    "sku": "TV-LUM55",
+    "name": "Lumen 55 TV",
+    "category": "tv",
+    "price": 899,
+    "opened": true,
+    "open_box": false
+   }
+  ]
+ },
+ "VE-5004": {
+  "customer_id": "C-104",
+  "delivered": "2025-11-03",
+  "voltcare_years": 2,
+  "items": [
+   {
+    "sku": "DR-SKY",
+    "name": "Skylark Mini drone",
+    "category": "drone",
+    "price": 549,
+    "opened": true,
+    "open_box": false
+   }
+  ]
+ },
+ "VE-5005": {
+  "customer_id": "C-105",
+  "delivered": "2026-12-10",
+  "voltcare_years": 0,
+  "items": [
+   {
+    "sku": "CAM-X2",
+    "name": "Fieldcam X2 camera",
+    "category": "camera",
+    "price": 729,
+    "opened": true,
+    "open_box": false
+   }
+  ]
+ },
+ "VE-5006": {
+  "customer_id": "C-101",
+  "delivered": "2026-12-05",
+  "voltcare_years": 0,
+  "items": [
+   {
+    "sku": "SW-PFP",
+    "name": "PhotoForge Pro license",
+    "category": "software",
+    "price": 129,
+    "opened": true,
+    "open_box": false
+   }
+  ]
+ },
+ "VE-5007": {
+  "customer_id": "C-106",
+  "delivered": "2026-12-14",
+  "voltcare_years": 0,
+  "items": [
+   {
+    "sku": "SPK-ORB",
+    "name": "Orb smart speaker",
+    "category": "speaker",
+    "price": 99,
+    "opened": false,
+    "open_box": false
+   }
+  ]
+ },
+ "VE-5008": {
+  "customer_id": "C-107",
+  "delivered": "2026-11-25",
+  "voltcare_years": 0,
+  "items": [
+   {
+    "sku": "LAP-AERO13-OB",
+    "name": "Aero 13 laptop (open box)",
+    "category": "laptop",
+    "price": 649,
+    "opened": true,
+    "open_box": true
+   }
+  ]
+ },
+ "VE-5009": {
+  "customer_id": "C-102",
+  "delivered": "2026-12-12",
+  "voltcare_years": 0,
+  "items": [
+   {
+    "sku": "ACC-CHG65",
+    "name": "Volt 65W charger",
+    "category": "accessory",
+    "price": 39,
+    "opened": true,
+    "open_box": false
+   }
+  ]
+ }
+}
