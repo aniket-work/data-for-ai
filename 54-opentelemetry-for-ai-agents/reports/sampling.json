@@ -1,0 +1,9 @@
+{
+ "traces": 48,
+ "interesting": 20,
+ "slow_s": 74.8,
+ "head_kept": 5,
+ "head_interesting": 2,
+ "tail_kept": 23,
+ "tail_interesting": 20
+}

@@ -1,0 +1,9 @@
+{
+ "span_us": 17.7,
+ "noop_us": 2.9,
+ "spans_per_req": 58,
+ "ms_per_req": 1.02,
+ "pct_of_request": 0.0016,
+ "kb_full": 22.6,
+ "kb_lean": 9.8
+}

@@ -1,0 +1,38 @@
+# Jaeger v2 (in-memory), listening on its own ports so it does not clash with anything else.
+service:
+  extensions: [jaeger_storage, jaeger_query, healthcheckv2]
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: []
+      exporters: [jaeger_storage_exporter]
+  telemetry:
+    metrics:
+      level: none
+extensions:
+  jaeger_query:
+    storage:
+      traces: mem
+    http:
+      endpoint: 127.0.0.1:16654
+    grpc:
+      endpoint: 127.0.0.1:16655
+  jaeger_storage:
+    backends:
+      mem:
+        memory:
+          max_traces: 100000
+  healthcheckv2:
+    use_v2: true
+    http:
+      endpoint: 127.0.0.1:13355
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 127.0.0.1:14654
+      http:
+        endpoint: 127.0.0.1:14754
+exporters:
+  jaeger_storage_exporter:
+    trace_storage: mem

@@ -1,0 +1,52 @@
+[
+ {
+  "id": "C1",
+  "name": "Crew Birch",
+  "skills": [
+   "kitchen",
+   "bathroom"
+  ]
+ },
+ {
+  "id": "C2",
+  "name": "Crew Cedar",
+  "skills": [
+   "kitchen",
+   "flooring"
+  ]
+ },
+ {
+  "id": "C3",
+  "name": "Crew Alder",
+  "skills": [
+   "bathroom",
+   "painting"
+  ]
+ },
+ {
+  "id": "C4",
+  "name": "Crew Rowan",
+  "skills": [
+   "basement",
+   "flooring",
+   "painting"
+  ]
+ },
+ {
+  "id": "C5",
+  "name": "Crew Hazel",
+  "skills": [
+   "deck",
+   "basement"
+  ]
+ },
+ {
+  "id": "C6",
+  "name": "Crew Linden",
+  "skills": [
+   "kitchen",
+   "basement",
+   "deck"
+  ]
+ }
+]

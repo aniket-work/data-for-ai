@@ -1,0 +1,7 @@
+opentelemetry-sdk
+opentelemetry-exporter-otlp-proto-http
+opentelemetry-semantic-conventions
+openai
+requests
+rich
+arize-phoenix

@@ -1,0 +1,74 @@
+[
+ {
+  "id": "CU100",
+  "name": "Maya Okafor",
+  "email": "maya.okafor@example.com",
+  "phone": "555-0110"
+ },
+ {
+  "id": "CU101",
+  "name": "Oliver Lindqvist",
+  "email": "oliver.lindqvist@example.com",
+  "phone": "555-0111"
+ },
+ {
+  "id": "CU102",
+  "name": "Priya Ramirez",
+  "email": "priya.ramirez@example.com",
+  "phone": "555-0112"
+ },
+ {
+  "id": "CU103",
+  "name": "Lucas Chen",
+  "email": "lucas.chen@example.com",
+  "phone": "555-0113"
+ },
+ {
+  "id": "CU104",
+  "name": "Hannah Dubois",
+  "email": "hannah.dubois@example.com",
+  "phone": "555-0114"
+ },
+ {
+  "id": "CU105",
+  "name": "Mateo Novak",
+  "email": "mateo.novak@example.com",
+  "phone": "555-0115"
+ },
+ {
+  "id": "CU106",
+  "name": "Grace Haddad",
+  "email": "grace.haddad@example.com",
+  "phone": "555-0116"
+ },
+ {
+  "id": "CU107",
+  "name": "Noah Fischer",
+  "email": "noah.fischer@example.com",
+  "phone": "555-0117"
+ },
+ {
+  "id": "CU108",
+  "name": "Aisha Morales",
+  "email": "aisha.morales@example.com",
+  "phone": "555-0118"
+ },
+ {
+  "id": "CU109",
+  "name": "Ethan Kowalski",
+  "email": "ethan.kowalski@example.com",
+  "phone": "555-0119"
+ },
+ {
+  "id": "CU110",
+  "name": "Sofia Brennan",
+  "email": "sofia.brennan@example.com",
+  "phone": "555-0120"
+ },
+ {
+  "id": "CU111",
+  "name": "Daniel Iyer",
+  "email": "daniel.iyer@example.com",
+  "phone": "555-0121"
+ }
+]

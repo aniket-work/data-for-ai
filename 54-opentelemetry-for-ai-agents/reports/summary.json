@@ -1,0 +1,172 @@
+{
+ "before": {
+  "n": 12,
+  "p50": 63.6,
+  "p95": 80.3,
+  "mean": 62.6,
+  "cp_share": {
+   "LLM estimator": 0.43,
+   "LLM concierge": 0.358,
+   "LLM scheduler": 0.103,
+   "tool crew_availability": 0.067,
+   "tool check_permit": 0.034,
+   "tool get_catalog": 0.003,
+   "tool get_labour_estimate": 0.002,
+   "tool get_customer": 0.001,
+   "tool list_crews": 0.001,
+   "glue (HTTP, code)": 0.0
+  },
+  "tokens": {
+   "concierge": {
+    "in": 4556,
+    "out": 1972,
+    "calls": 24
+   },
+   "estimator": {
+    "in": 39296,
+    "out": 2383,
+    "calls": 24
+   },
+   "scheduler": {
+    "in": 4683,
+    "out": 442,
+    "calls": 12
+   }
+  },
+  "tin_per_req": 4045,
+  "tok_per_req": 4444,
+  "calls_per_req": 5.0,
+  "estimator_runs_per_req": 2.0,
+  "cost_per_1k": 0.85,
+  "spans_per_trace": 58,
+  "ok": 10,
+  "error_traces": 4
+ },
+ "after": {
+  "n": 12,
+  "p50": 34.5,
+  "p95": 43.3,
+  "mean": 35.0,
+  "cp_share": {
+   "LLM concierge": 0.482,
+   "LLM estimator": 0.397,
+   "glue (HTTP, code)": 0.086,
+   "LLM scheduler": 0.022,
+   "tool check_permit": 0.008,
+   "tool search_materials": 0.004,
+   "tool get_labour_estimate": 0.001,
+   "tool get_customer": 0.001,
+   "tool list_crews": 0.0
+  },
+  "tokens": {
+   "concierge": {
+    "in": 4346,
+    "out": 1816,
+    "calls": 23
+   },
+   "scheduler": {
+    "in": 3029,
+    "out": 446,
+    "calls": 12
+   },
+   "estimator": {
+    "in": 4755,
+    "out": 1012,
+    "calls": 12
+   }
+  },
+  "tin_per_req": 1011,
+  "tok_per_req": 1284,
+  "calls_per_req": 3.9,
+  "estimator_runs_per_req": 1.0,
+  "cost_per_1k": 0.32,
+  "spans_per_trace": 40,
+  "ok": 12,
+  "error_traces": 4
+ },
+ "before_r2": {
+  "n": 12,
+  "p50": 59.1,
+  "p95": 98.7,
+  "mean": 64.7,
+  "cp_share": {
+   "LLM estimator": 0.394,
+   "LLM concierge": 0.333,
+   "LLM scheduler": 0.105,
+   "glue (HTTP, code)": 0.071,
+   "tool crew_availability": 0.06,
+   "tool check_permit": 0.031,
+   "tool get_catalog": 0.003,
+   "tool get_labour_estimate": 0.002,
+   "tool get_customer": 0.001,
+   "tool list_crews": 0.001
+  },
+  "tokens": {
+   "concierge": {
+    "in": 4344,
+    "out": 1814,
+    "calls": 23
+   },
+   "estimator": {
+    "in": 39286,
+    "out": 2236,
+    "calls": 24
+   },
+   "scheduler": {
+    "in": 4683,
+    "out": 436,
+    "calls": 12
+   }
+  },
+  "tin_per_req": 4026,
+  "tok_per_req": 4400,
+  "calls_per_req": 4.9,
+  "estimator_runs_per_req": 2.0,
+  "cost_per_1k": 0.83,
+  "spans_per_trace": 57,
+  "ok": 10,
+  "error_traces": 4
+ },
+ "after_r2": {
+  "n": 12,
+  "p50": 28.2,
+  "p95": 33.5,
+  "mean": 28.7,
+  "cp_share": {
+   "LLM concierge": 0.539,
+   "LLM estimator": 0.426,
+   "LLM scheduler": 0.017,
+   "tool check_permit": 0.009,
+   "tool search_materials": 0.005,
+   "tool get_labour_estimate": 0.002,
+   "tool get_customer": 0.002,
+   "glue (HTTP, code)": 0.0,
+   "tool list_crews": 0.0
+  },
+  "tokens": {
+   "concierge": {
+    "in": 4552,
+    "out": 1944,
+    "calls": 24
+   },
+   "scheduler": {
+    "in": 3029,
+    "out": 444,
+    "calls": 12
+   },
+   "estimator": {
+    "in": 4755,
+    "out": 973,
+    "calls": 12
+   }
+  },
+  "tin_per_req": 1028,
+  "tok_per_req": 1308,
+  "calls_per_req": 4.0,
+  "estimator_runs_per_req": 1.0,
+  "cost_per_1k": 0.32,
+  "spans_per_trace": 40,
+  "ok": 12,
+  "error_traces": 4
+ }
+}

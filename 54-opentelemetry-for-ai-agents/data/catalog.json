@@ -1,0 +1,498 @@
+[
+ {
+  "sku": "TG-CAB-101",
+  "category": "cabinets",
+  "name": "Shaker base cabinet, white, 24 in",
+  "unit": "each",
+  "price": 289,
+  "tags": "kitchen shaker cabinet"
+ },
+ {
+  "sku": "TG-CAB-102",
+  "category": "cabinets",
+  "name": "Shaker wall cabinet, white, 30 in",
+  "unit": "each",
+  "price": 219,
+  "tags": "kitchen shaker cabinet"
+ },
+ {
+  "sku": "TG-CAB-103",
+  "category": "cabinets",
+  "name": "Flat-panel base cabinet, oak, 24 in",
+  "unit": "each",
+  "price": 335,
+  "tags": "kitchen modern cabinet oak"
+ },
+ {
+  "sku": "TG-CAB-104",
+  "category": "cabinets",
+  "name": "Flat-panel wall cabinet, oak, 30 in",
+  "unit": "each",
+  "price": 249,
+  "tags": "kitchen modern cabinet oak"
+ },
+ {
+  "sku": "TG-CAB-105",
+  "category": "cabinets",
+  "name": "Bathroom vanity, 36 in, white",
+  "unit": "each",
+  "price": 640,
+  "tags": "bathroom vanity"
+ },
+ {
+  "sku": "TG-CAB-106",
+  "category": "cabinets",
+  "name": "Bathroom vanity, 48 in, walnut",
+  "unit": "each",
+  "price": 980,
+  "tags": "bathroom vanity walnut"
+ },
+ {
+  "sku": "TG-CAB-107",
+  "category": "cabinets",
+  "name": "Pantry tall cabinet, white, 84 in",
+  "unit": "each",
+  "price": 720,
+  "tags": "kitchen pantry cabinet"
+ },
+ {
+  "sku": "TG-CAB-108",
+  "category": "cabinets",
+  "name": "Cabinet crown moulding, 8 ft",
+  "unit": "each",
+  "price": 46,
+  "tags": "kitchen trim cabinet"
+ },
+ {
+  "sku": "TG-CTR-101",
+  "category": "countertops",
+  "name": "Quartz countertop, Arctic White",
+  "unit": "sq ft",
+  "price": 78,
+  "tags": "kitchen quartz counter"
+ },
+ {
+  "sku": "TG-CTR-102",
+  "category": "countertops",
+  "name": "Quartz countertop, Calacatta look",
+  "unit": "sq ft",
+  "price": 96,
+  "tags": "kitchen quartz counter marble look"
+ },
+ {
+  "sku": "TG-CTR-103",
+  "category": "countertops",
+  "name": "Granite countertop, Steel Grey",
+  "unit": "sq ft",
+  "price": 64,
+  "tags": "kitchen granite counter"
+ },
+ {
+  "sku": "TG-CTR-104",
+  "category": "countertops",
+  "name": "Butcher block countertop, maple",
+  "unit": "sq ft",
+  "price": 42,
+  "tags": "kitchen wood counter"
+ },
+ {
+  "sku": "TG-CTR-105",
+  "category": "countertops",
+  "name": "Laminate countertop, Slate",
+  "unit": "sq ft",
+  "price": 24,
+  "tags": "kitchen budget counter laminate"
+ },
+ {
+  "sku": "TG-CTR-106",
+  "category": "countertops",
+  "name": "Quartz vanity top, 37 in",
+  "unit": "each",
+  "price": 410,
+  "tags": "bathroom vanity top quartz"
+ },
+ {
+  "sku": "TG-TIL-101",
+  "category": "tile",
+  "name": "Ceramic subway tile, white, 3x6",
+  "unit": "sq ft",
+  "price": 4.2,
+  "tags": "backsplash wall tile subway"
+ },
+ {
+  "sku": "TG-TIL-102",
+  "category": "tile",
+  "name": "Glass mosaic tile, sea green",
+  "unit": "sq ft",
+  "price": 18.5,
+  "tags": "backsplash mosaic"
+ },
+ {
+  "sku": "TG-TIL-103",
+  "category": "tile",
+  "name": "Porcelain floor tile, 12x24, grey",
+  "unit": "sq ft",
+  "price": 6.8,
+  "tags": "floor tile bathroom kitchen"
+ },
+ {
+  "sku": "TG-TIL-104",
+  "category": "tile",
+  "name": "Porcelain wood-look plank tile",
+  "unit": "sq ft",
+  "price": 7.4,
+  "tags": "floor tile wood look"
+ },
+ {
+  "sku": "TG-TIL-105",
+  "category": "tile",
+  "name": "Marble hex floor tile",
+  "unit": "sq ft",
+  "price": 16.0,
+  "tags": "bathroom floor marble"
+ },
+ {
+  "sku": "TG-TIL-106",
+  "category": "tile",
+  "name": "Shower wall tile, matte black",
+  "unit": "sq ft",
+  "price": 9.5,
+  "tags": "bathroom shower wall tile"
+ },
+ {
+  "sku": "TG-TIL-107",
+  "category": "tile",
+  "name": "Tile grout, unsanded, 25 lb",
+  "unit": "bag",
+  "price": 32,
+  "tags": "tile grout"
+ },
+ {
+  "sku": "TG-TIL-108",
+  "category": "tile",
+  "name": "Thinset mortar, 50 lb",
+  "unit": "bag",
+  "price": 38,
+  "tags": "tile mortar"
+ },
+ {
+  "sku": "TG-TIL-109",
+  "category": "tile",
+  "name": "Waterproofing membrane, 75 sq ft",
+  "unit": "roll",
+  "price": 145,
+  "tags": "shower waterproofing bathroom"
+ },
+ {
+  "sku": "TG-FLR-101",
+  "category": "flooring",
+  "name": "Engineered oak flooring, natural",
+  "unit": "sq ft",
+  "price": 8.9,
+  "tags": "floor hardwood oak"
+ },
+ {
+  "sku": "TG-FLR-102",
+  "category": "flooring",
+  "name": "Solid maple hardwood flooring",
+  "unit": "sq ft",
+  "price": 11.5,
+  "tags": "floor hardwood maple"
+ },
+ {
+  "sku": "TG-FLR-103",
+  "category": "flooring",
+  "name": "Luxury vinyl plank, waterproof, ash",
+  "unit": "sq ft",
+  "price": 4.6,
+  "tags": "floor vinyl basement waterproof"
+ },
+ {
+  "sku": "TG-FLR-104",
+  "category": "flooring",
+  "name": "Carpet, nylon, mid-pile, oatmeal",
+  "unit": "sq ft",
+  "price": 3.8,
+  "tags": "floor carpet basement bedroom"
+ },
+ {
+  "sku": "TG-FLR-105",
+  "category": "flooring",
+  "name": "Underlayment foam, 100 sq ft",
+  "unit": "roll",
+  "price": 39,
+  "tags": "floor underlayment"
+ },
+ {
+  "sku": "TG-FLR-106",
+  "category": "flooring",
+  "name": "Baseboard, primed MDF, 8 ft",
+  "unit": "each",
+  "price": 14,
+  "tags": "trim baseboard floor"
+ },
+ {
+  "sku": "TG-FLR-107",
+  "category": "flooring",
+  "name": "Floor transition strip, oak",
+  "unit": "each",
+  "price": 29,
+  "tags": "floor trim"
+ },
+ {
+  "sku": "TG-PNT-101",
+  "category": "paint",
+  "name": "Interior paint, eggshell, 1 gal",
+  "unit": "gal",
+  "price": 52,
+  "tags": "paint wall interior"
+ },
+ {
+  "sku": "TG-PNT-102",
+  "category": "paint",
+  "name": "Interior paint, semi-gloss trim, 1 gal",
+  "unit": "gal",
+  "price": 56,
+  "tags": "paint trim"
+ },
+ {
+  "sku": "TG-PNT-103",
+  "category": "paint",
+  "name": "Ceiling paint, flat white, 1 gal",
+  "unit": "gal",
+  "price": 44,
+  "tags": "paint ceiling"
+ },
+ {
+  "sku": "TG-PNT-104",
+  "category": "paint",
+  "name": "Primer, stain blocking, 1 gal",
+  "unit": "gal",
+  "price": 41,
+  "tags": "paint primer"
+ },
+ {
+  "sku": "TG-PNT-105",
+  "category": "paint",
+  "name": "Exterior deck stain, cedar, 1 gal",
+  "unit": "gal",
+  "price": 59,
+  "tags": "deck stain exterior"
+ },
+ {
+  "sku": "TG-PNT-106",
+  "category": "paint",
+  "name": "Painter supplies kit",
+  "unit": "kit",
+  "price": 65,
+  "tags": "paint supplies"
+ },
+ {
+  "sku": "TG-FIX-101",
+  "category": "fixtures",
+  "name": "Kitchen faucet, pull-down, brushed nickel",
+  "unit": "each",
+  "price": 289,
+  "tags": "kitchen faucet plumbing"
+ },
+ {
+  "sku": "TG-FIX-102",
+  "category": "fixtures",
+  "name": "Undermount sink, stainless, single bowl",
+  "unit": "each",
+  "price": 349,
+  "tags": "kitchen sink"
+ },
+ {
+  "sku": "TG-FIX-103",
+  "category": "fixtures",
+  "name": "Bathroom faucet, widespread, matte black",
+  "unit": "each",
+  "price": 215,
+  "tags": "bathroom faucet"
+ },
+ {
+  "sku": "TG-FIX-104",
+  "category": "fixtures",
+  "name": "Toilet, dual flush, elongated",
+  "unit": "each",
+  "price": 420,
+  "tags": "bathroom toilet"
+ },
+ {
+  "sku": "TG-FIX-105",
+  "category": "fixtures",
+  "name": "Shower valve and trim kit",
+  "unit": "each",
+  "price": 380,
+  "tags": "bathroom shower valve plumbing"
+ },
+ {
+  "sku": "TG-FIX-106",
+  "category": "fixtures",
+  "name": "Rain shower head, 10 in",
+  "unit": "each",
+  "price": 145,
+  "tags": "bathroom shower head"
+ },
+ {
+  "sku": "TG-FIX-107",
+  "category": "fixtures",
+  "name": "Freestanding bathtub, 60 in",
+  "unit": "each",
+  "price": 1450,
+  "tags": "bathroom tub"
+ },
+ {
+  "sku": "TG-FIX-108",
+  "category": "fixtures",
+  "name": "Glass shower door, frameless",
+  "unit": "each",
+  "price": 1100,
+  "tags": "bathroom shower glass door"
+ },
+ {
+  "sku": "TG-FIX-109",
+  "category": "fixtures",
+  "name": "Exhaust fan, quiet, 110 CFM",
+  "unit": "each",
+  "price": 189,
+  "tags": "bathroom fan ventilation"
+ },
+ {
+  "sku": "TG-LGT-101",
+  "category": "lighting",
+  "name": "LED recessed light, 6 in",
+  "unit": "each",
+  "price": 38,
+  "tags": "lighting recessed ceiling"
+ },
+ {
+  "sku": "TG-LGT-102",
+  "category": "lighting",
+  "name": "Pendant light, brass",
+  "unit": "each",
+  "price": 165,
+  "tags": "lighting pendant kitchen island"
+ },
+ {
+  "sku": "TG-LGT-103",
+  "category": "lighting",
+  "name": "Under-cabinet LED strip, 6 ft",
+  "unit": "each",
+  "price": 79,
+  "tags": "lighting under cabinet kitchen"
+ },
+ {
+  "sku": "TG-LGT-104",
+  "category": "lighting",
+  "name": "Vanity light bar, 3 lamp",
+  "unit": "each",
+  "price": 129,
+  "tags": "lighting bathroom vanity"
+ },
+ {
+  "sku": "TG-LGT-105",
+  "category": "lighting",
+  "name": "Dimmer switch, smart",
+  "unit": "each",
+  "price": 59,
+  "tags": "lighting switch electrical"
+ },
+ {
+  "sku": "TG-DRY-101",
+  "category": "drywall and framing",
+  "name": "Drywall sheet, 1/2 in, 4x8",
+  "unit": "sheet",
+  "price": 17,
+  "tags": "drywall basement wall"
+ },
+ {
+  "sku": "TG-DRY-102",
+  "category": "drywall and framing",
+  "name": "Moisture-resistant drywall, 4x8",
+  "unit": "sheet",
+  "price": 22,
+  "tags": "drywall bathroom basement"
+ },
+ {
+  "sku": "TG-DRY-103",
+  "category": "drywall and framing",
+  "name": "Steel stud, 8 ft",
+  "unit": "each",
+  "price": 9,
+  "tags": "framing stud basement"
+ },
+ {
+  "sku": "TG-DRY-104",
+  "category": "drywall and framing",
+  "name": "Mineral wool insulation, 60 sq ft",
+  "unit": "bag",
+  "price": 72,
+  "tags": "insulation basement wall"
+ },
+ {
+  "sku": "TG-DRY-105",
+  "category": "drywall and framing",
+  "name": "Joint compound, 4.5 gal",
+  "unit": "bucket",
+  "price": 24,
+  "tags": "drywall compound"
+ },
+ {
+  "sku": "TG-DRY-106",
+  "category": "drywall and framing",
+  "name": "Interior door, pre-hung, 30 in",
+  "unit": "each",
+  "price": 245,
+  "tags": "door basement bedroom"
+ },
+ {
+  "sku": "TG-DCK-101",
+  "category": "decking",
+  "name": "Composite deck board, 16 ft, grey",
+  "unit": "each",
+  "price": 64,
+  "tags": "deck composite board"
+ },
+ {
+  "sku": "TG-DCK-102",
+  "category": "decking",
+  "name": "Pressure-treated deck board, 12 ft",
+  "unit": "each",
+  "price": 18,
+  "tags": "deck wood board"
+ },
+ {
+  "sku": "TG-DCK-103",
+  "category": "decking",
+  "name": "Deck joist, pressure-treated 2x8, 12 ft",
+  "unit": "each",
+  "price": 24,
+  "tags": "deck framing joist"
+ },
+ {
+  "sku": "TG-DCK-104",
+  "category": "decking",
+  "name": "Aluminium railing kit, 6 ft",
+  "unit": "each",
+  "price": 189,
+  "tags": "deck railing"
+ },
+ {
+  "sku": "TG-DCK-105",
+  "category": "decking",
+  "name": "Concrete deck footing",
+  "unit": "each",
+  "price": 36,
+  "tags": "deck footing"
+ },
+ {
+  "sku": "TG-DCK-106",
+  "category": "decking",
+  "name": "Hidden deck fastener, box of 90",
+  "unit": "box",
+  "price": 49,
+  "tags": "deck fastener"
+ }
+]

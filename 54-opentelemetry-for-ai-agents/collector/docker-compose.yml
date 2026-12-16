@@ -1,0 +1,20 @@
+# Host networking: every service binds its own 127.0.0.1 port (some hosts drop container-to-container bridge traffic).
+name: thistlegate-otel
+services:
+  collector:
+    image: otel/opentelemetry-collector-contrib:0.167.0
+    container_name: tg54-collector
+    network_mode: host
+    command: ["--config=/etc/otelcol/otelcol.yaml"]
+    volumes:
+      - ./otelcol.yaml:/etc/otelcol/otelcol.yaml:ro
+      - ../traces/collector:/data
+    restart: unless-stopped
+  jaeger:
+    image: jaegertracing/jaeger:2.23.0
+    container_name: tg54-jaeger
+    network_mode: host
+    command: ["--config=/etc/jaeger/jaeger.yaml"]
+    volumes:
+      - ./jaeger.yaml:/etc/jaeger/jaeger.yaml:ro
+    restart: unless-stopped

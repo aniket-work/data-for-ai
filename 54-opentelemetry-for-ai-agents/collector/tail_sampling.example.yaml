@@ -1,0 +1,16 @@
+# NOT active in this lesson (we keep every trace for the demo). Drop-in processor for production:
+# keep every trace with an error, every slow trace, and 10% of the rest. Decided after the trace completes,
+# so all spans of one trace must reach the same collector (use the loadbalancing exporter in front of a collector pool).
+processors:
+  tail_sampling:
+    decision_wait: 30s
+    policies:
+      - name: errors
+        type: status_code
+        status_code: {status_codes: [ERROR]}
+      - name: slow
+        type: latency
+        latency: {threshold_ms: 60000}
+      - name: some-of-the-rest
+        type: probabilistic
+        probabilistic: {sampling_percentage: 10}

@@ -1,0 +1,62 @@
+[
+ {
+  "id": "Q01",
+  "customer_id": "CU100",
+  "text": "Hi, we want our kitchen redone, about 150 sq ft in Maplehurst. White shaker cabinets, quartz counters and a subway tile backsplash. Could you start the week of March 2?"
+ },
+ {
+  "id": "Q02",
+  "customer_id": "CU101",
+  "text": "Our main bathroom is tired. Roughly 60 sq ft in Ashbury. New vanity, a toilet, shower valve and black wall tile in the shower. Hoping for mid March."
+ },
+ {
+  "id": "Q03",
+  "customer_id": "CU102",
+  "text": "We'd like to finish our basement, around 600 sq ft, in Fenwick. Drywall, insulation, waterproof vinyl plank floors and some recessed lights. Start in April if possible."
+ },
+ {
+  "id": "Q04",
+  "customer_id": "CU103",
+  "text": "Can you build a composite deck, about 240 sq ft, with an aluminium railing? We live in Maplehurst. Any time in May works."
+ },
+ {
+  "id": "Q05",
+  "customer_id": "CU104",
+  "text": "Looking to replace the floors in our living room and hallway, about 420 sq ft, with engineered oak. We're in Ashbury. Early March please."
+ },
+ {
+  "id": "Q06",
+  "customer_id": "CU105",
+  "text": "Small kitchen refresh in Fenwick, 110 sq ft: oak flat-panel cabinets, butcher block counters, a new sink and faucet. Start week of March 16?"
+ },
+ {
+  "id": "Q07",
+  "customer_id": "CU106",
+  "text": "Guest bathroom in Maplehurst, about 45 sq ft. Marble hex floor tile, new vanity with a quartz top, vanity light and an exhaust fan. Late March."
+ },
+ {
+  "id": "Q08",
+  "customer_id": "CU107",
+  "text": "Please quote painting our whole main floor in Ashbury, around 900 sq ft of walls plus ceilings and trim. First week of April."
+ },
+ {
+  "id": "Q09",
+  "customer_id": "CU108",
+  "text": "We want a bigger kitchen remodel in Ashbury, 220 sq ft, Calacatta look quartz, pantry cabinet, island pendants and under-cabinet lights. April start."
+ },
+ {
+  "id": "Q10",
+  "customer_id": "CU109",
+  "text": "Basement bedroom in Maplehurst, about 180 sq ft: framing, drywall, a door, carpet and paint. Week of March 23."
+ },
+ {
+  "id": "Q11",
+  "customer_id": "CU110",
+  "text": "Wood deck in Fenwick, roughly 160 sq ft, pressure-treated boards and cedar stain. June is fine."
+ },
+ {
+  "id": "Q12",
+  "customer_id": "CU111",
+  "text": "Bathroom remodel in Fenwick, 70 sq ft, freestanding tub, frameless glass shower door, rain shower head and porcelain floor tile. Start mid April."
+ }
+]
