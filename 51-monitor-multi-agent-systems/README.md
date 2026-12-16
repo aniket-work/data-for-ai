@@ -1,6 +1,6 @@
 # Lesson 51: How to Monitor Multi-Agent Systems in Production (LangGraph, Langfuse, OpenTelemetry)
 
-> **Video:** coming soon
+> **Video:** [Watch on YouTube](https://youtu.be/cB3V4BIa6ZE)
 
 A team of agents can fail in ways a single agent cannot: a supervisor routes work to the wrong specialist, two agents hand a request back and forth, a handoff drops the account number, a sub-agent fails and the supervisor still reports success. Every one of those can end with HTTP 200 and a clean log line. This lesson builds a small **LangGraph** support team, traces every agent, model call, tool call and **handoff** with **OpenTelemetry**, carries the trace into a separate service, reads it in self-hosted **Langfuse**, turns the spans into per-agent metrics and alerts, and then adds production guards and measures what they fixed and what they broke.
 
