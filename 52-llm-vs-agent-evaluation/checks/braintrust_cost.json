@@ -1,0 +1,8 @@
+{
+ "framework": "braintrust-local",
+ "tasks": 20,
+ "seconds": 764.4,
+ "judge_calls": 20,
+ "prompt_tokens": 12350,
+ "completion_tokens": 8792
+}

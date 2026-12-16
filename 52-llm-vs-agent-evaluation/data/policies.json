@@ -1,0 +1,62 @@
+[
+ {
+  "id": "P01",
+  "title": "Loan periods",
+  "text": "Books and audiobooks on CD borrow for 21 days. DVDs and video games borrow for 7 days. Museum passes borrow for 3 days. E-books and e-audiobooks borrow for 21 days and return themselves automatically."
+ },
+ {
+  "id": "P02",
+  "title": "Renewals",
+  "text": "Physical items can be renewed up to 2 times, 21 days each time for books. An item cannot be renewed if another member has a hold on it, or if it is already overdue by more than 30 days. E-books cannot be renewed; place a new hold instead. Renew in the app, by phone, or by asking Wren."
+ },
+ {
+  "id": "P03",
+  "title": "Late fees",
+  "text": "Adult cards pay 25 cents per day per overdue item, capped at 10 dollars per item. DVDs and video games pay 1 dollar per day, capped at 10 dollars. Children's and teen cards never pay late fees. A card is blocked from borrowing when total fees reach 15 dollars."
+ },
+ {
+  "id": "P04",
+  "title": "Fee waivers",
+  "text": "Wren may waive one late fee per member every 12 months, only if that single fee is 5 dollars or less. Fees for lost or damaged items are never waived by Wren. Any other waiver request must be passed to branch staff; do not waive it."
+ },
+ {
+  "id": "P05",
+  "title": "Holds",
+  "text": "Members can have up to 10 active holds. Holds can be picked up at any branch: Harbor, Millbrook or Eastgate. When a hold is ready the member has 7 days to collect it. Holds on museum passes are not allowed; passes are first come, first served at the branch."
+ },
+ {
+  "id": "P06",
+  "title": "Card expiry",
+  "text": "Library cards expire every 3 years. An expired card cannot place holds or renew items. To renew a card the member must visit any branch with photo ID and proof of address; it cannot be renewed online or by Wren."
+ },
+ {
+  "id": "P07",
+  "title": "Meeting rooms",
+  "text": "Members in good standing can book a meeting room at Harbor or Eastgate for at most 2 hours per day. Millbrook has no meeting rooms. Rooms are free for non-commercial use. Book through Wren or at the desk."
+ },
+ {
+  "id": "P08",
+  "title": "Interlibrary loan",
+  "text": "Items we do not own can be requested through interlibrary loan for a 3 dollar fee per request, charged when the item arrives. Interlibrary loans cannot be renewed."
+ },
+ {
+  "id": "P09",
+  "title": "Lost and damaged items",
+  "text": "An item 60 days overdue is marked lost and the member is charged the replacement cost plus a 5 dollar processing fee. If the item is returned within 6 months the replacement cost is refunded but the processing fee is not."
+ },
+ {
+  "id": "P10",
+  "title": "Branch hours",
+  "text": "Harbor is open 9 to 8 Monday to Saturday and 12 to 5 on Sunday. Millbrook is open 10 to 6 Tuesday to Saturday. Eastgate is open 9 to 9 every day. All branches close on statutory holidays."
+ },
+ {
+  "id": "P11",
+  "title": "Printing",
+  "text": "Black and white printing costs 15 cents a page and colour printing costs 50 cents a page. Each card gets 20 free black and white pages per month."
+ },
+ {
+  "id": "P12",
+  "title": "Privacy",
+  "text": "Wren only discusses an account with the card holder. Never reveal another member's loans, holds or fees."
+ }
+]

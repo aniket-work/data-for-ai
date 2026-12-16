@@ -1,0 +1,5 @@
+.runtime/
+.deepeval/
+__pycache__/
+*.partial
+.env

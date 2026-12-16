@@ -1,0 +1,116 @@
+{
+ "success": 9,
+ "tasks": 20,
+ "scores": {
+  "RAG average, DeepEval": {
+   "mean_success": 0.7694444444444444,
+   "mean_fail": 0.6301136363636363,
+   "r": 0.3379206189130947,
+   "agree": 11,
+   "of": 20
+  },
+  "RAG average, Ragas": {
+   "mean_success": 0.7636429947482506,
+   "mean_fail": 0.6108033468930631,
+   "r": 0.4634190981545674,
+   "agree": 13,
+   "of": 20
+  },
+  "RAG average, both": {
+   "mean_success": 0.7665437195963475,
+   "mean_fail": 0.6204584916283498,
+   "r": 0.5390368051122,
+   "agree": 12,
+   "of": 20
+  },
+  "faithfulness (both)": {
+   "mean_success": 0.7083333333333334,
+   "mean_fail": 0.4411255411255411,
+   "r": 0.48913297012010915,
+   "agree": 16,
+   "of": 20
+  },
+  "answer relevancy (both)": {
+   "mean_success": 0.8347412976902161,
+   "mean_fail": 0.898035630351147,
+   "r": -0.408317543947891,
+   "agree": 9,
+   "of": 20
+  },
+  "context precision (both)": {
+   "mean_success": 0.6111111110892746,
+   "mean_fail": 0.6249999999749369,
+   "r": -0.017931369423591026,
+   "agree": 8,
+   "of": 20
+  },
+  "context recall (both)": {
+   "mean_success": 0.7222222222222222,
+   "mean_fail": 0.4318181818181818,
+   "r": 0.3236869203725743,
+   "agree": 12,
+   "of": 20
+  },
+  "DeepEval task completion (LLM judge)": {
+   "mean_success": 0.7222222222222222,
+   "mean_fail": 0.9545454545454546,
+   "r": -0.4178780173293821,
+   "agree": 7,
+   "of": 20
+  },
+  "DeepEval tool correctness": {
+   "mean_success": 0.7777777777777778,
+   "mean_fail": 0.37878787878787884,
+   "r": 0.47724774490984456,
+   "agree": 11,
+   "of": 20
+  },
+  "DeepEval argument correctness (LLM judge)": {
+   "mean_success": 0.7142857142857143,
+   "mean_fail": 0.65,
+   "r": 0.0929268231259951,
+   "agree": 7,
+   "of": 17
+  },
+  "Braintrust autoevals Factuality": {
+   "mean_success": 0.2888888888888889,
+   "mean_fail": 0.29090909090909095,
+   "r": -0.0026312054301728476,
+   "agree": 10,
+   "of": 20
+  },
+  "deterministic tool correctness": {
+   "mean_success": 0.7777777777777778,
+   "mean_fail": 0.4697272727272727,
+   "r": 0.3776786408524383,
+   "agree": 10,
+   "of": 20
+  },
+  "deterministic end state": {
+   "mean_success": 1.0,
+   "mean_fail": 0.2727272727272727,
+   "r": 0.7385489458759963,
+   "agree": 17,
+   "of": 20
+  }
+ },
+ "rag_high_but_failed": [
+  "T11",
+  "T14",
+  "T18"
+ ],
+ "rag_low_but_succeeded": [],
+ "judge_fooled": [
+  "T01",
+  "T04",
+  "T06",
+  "T09",
+  "T11",
+  "T12",
+  "T14",
+  "T16",
+  "T17",
+  "T18",
+  "T19"
+ ]
+}

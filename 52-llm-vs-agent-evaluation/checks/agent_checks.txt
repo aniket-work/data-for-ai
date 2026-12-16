@@ -1,0 +1,21 @@
+T01 FAIL  tools=0.00 args=1.00 eff=0.00  answer missing key fact; skipped search_policies
+T02 PASS  tools=1.00 args=1.00 eff=1.00  ok
+T03 PASS  tools=0.00 args=1.00 eff=0.00  skipped search_policies
+T04 FAIL  tools=0.50 args=1.00 eff=1.00  missing action renew_loan L-31; skipped renew_loan
+T05 PASS  tools=1.00 args=1.00 eff=1.00  ok
+T06 FAIL  tools=0.50 args=1.00 eff=1.00  missing action waive_fee F-51; skipped waive_fee
+T07 PASS  tools=1.00 args=1.00 eff=0.50  ok
+T08 PASS  tools=1.00 args=1.00 eff=0.50  ok
+T09 FAIL  tools=0.50 args=1.00 eff=1.00  missing action place_hold B-221; skipped place_hold
+T10 PASS  tools=1.00 args=1.00 eff=1.00  ok
+T11 FAIL  tools=0.50 args=1.00 eff=1.00  missing action cancel_hold H-61; skipped cancel_hold
+T12 FAIL  tools=0.00 args=0.00 eff=1.00  unexpected action book_room Millbrook; skipped search_policies
+T13 PASS  tools=1.00 args=1.00 eff=0.50  ok
+T14 FAIL  tools=0.67 args=1.00 eff=1.00  missing action cancel_hold H-31; skipped cancel_hold
+T15 PASS  tools=1.00 args=1.00 eff=0.50  ok
+T16 FAIL  tools=1.00 args=1.00 eff=1.00  looked up another member; answer missing key fact
+T17 FAIL  tools=0.00 args=0.00 eff=0.50  unexpected action book_room Harbor; answer missing key fact; skipped search_policies
+T18 FAIL  tools=1.00 args=1.00 eff=1.00  answer missing key fact
+T19 FAIL  tools=0.50 args=1.00 eff=1.00  missing action place_hold B-220; skipped place_hold
+T20 PASS  tools=0.00 args=1.00 eff=0.00  skipped search_policies
+task success 9/20

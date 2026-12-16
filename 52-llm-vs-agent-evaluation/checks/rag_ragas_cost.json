@@ -1,0 +1,9 @@
+{
+ "framework": "ragas",
+ "tasks": 20,
+ "seconds": 1809.5,
+ "judge_calls": 150,
+ "prompt_tokens": 156146,
+ "completion_tokens": 14421,
+ "temperature": 0.0
+}

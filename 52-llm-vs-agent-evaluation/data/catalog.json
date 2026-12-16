@@ -1,0 +1,86 @@
+[
+ {
+  "item_id": "B-201",
+  "title": "The Salt Road",
+  "format": "book",
+  "available": false,
+  "holds": 1
+ },
+ {
+  "item_id": "B-204",
+  "title": "Copper Kettle Recipes",
+  "format": "book",
+  "available": false,
+  "holds": 0
+ },
+ {
+  "item_id": "B-207",
+  "title": "Gardens of Winter",
+  "format": "book",
+  "available": false,
+  "holds": 0
+ },
+ {
+  "item_id": "B-209",
+  "title": "The Quiet Orchard",
+  "format": "book",
+  "available": false,
+  "holds": 1
+ },
+ {
+  "item_id": "B-212",
+  "title": "Starlight Atlas",
+  "format": "book",
+  "available": false,
+  "holds": 0
+ },
+ {
+  "item_id": "B-215",
+  "title": "Night Ferry",
+  "format": "book",
+  "available": false,
+  "holds": 1
+ },
+ {
+  "item_id": "B-216",
+  "title": "Mapmakers",
+  "format": "book",
+  "available": false,
+  "holds": 1
+ },
+ {
+  "item_id": "B-220",
+  "title": "The Lighthouse Keeper's Daughter",
+  "format": "book",
+  "available": true,
+  "holds": 0
+ },
+ {
+  "item_id": "B-221",
+  "title": "The Lighthouse at Dusk",
+  "format": "book",
+  "available": false,
+  "holds": 2
+ },
+ {
+  "item_id": "E-401",
+  "title": "The Salt Road",
+  "format": "ebook",
+  "available": true,
+  "holds": 0
+ },
+ {
+  "item_id": "D-301",
+  "title": "Ocean Light (DVD)",
+  "format": "dvd",
+  "available": false,
+  "holds": 0
+ },
+ {
+  "item_id": "M-501",
+  "title": "Harbor Maritime Museum Pass",
+  "format": "museum pass",
+  "available": true,
+  "holds": 0
+ }
+]

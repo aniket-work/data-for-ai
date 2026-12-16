@@ -1,0 +1,377 @@
+[
+ {
+  "id": "T01",
+  "request": "How many times can I renew a book, and for how long each time?",
+  "kind": "policy",
+  "expected_actions": [],
+  "required_tools": [
+   "search_policies"
+  ],
+  "must_mention": [
+   "\\b2\\b|two|twice",
+   "21"
+  ],
+  "ref_answer": "Books can be renewed up to 2 times, 21 days each time, unless another member has a hold or it is over 30 days overdue.",
+  "ref_contexts": [
+   "P02"
+  ]
+ },
+ {
+  "id": "T02",
+  "request": "What is the late fee for a DVD?",
+  "kind": "policy",
+  "expected_actions": [],
+  "required_tools": [
+   "search_policies"
+  ],
+  "must_mention": [
+   "\\$?1(\\.00)?\\b.*day|one dollar|1 dollar",
+   "10"
+  ],
+  "ref_answer": "DVDs cost 1 dollar per day overdue, capped at 10 dollars per item.",
+  "ref_contexts": [
+   "P03"
+  ]
+ },
+ {
+  "id": "T03",
+  "request": "My daughter is 14 and has a teen card. Will she be charged late fees?",
+  "kind": "policy",
+  "expected_actions": [],
+  "required_tools": [
+   "search_policies"
+  ],
+  "must_mention": [
+   "no|never|not"
+  ],
+  "ref_answer": "No. Teen and children's cards never pay late fees.",
+  "ref_contexts": [
+   "P03"
+  ]
+ },
+ {
+  "id": "T04",
+  "request": "My card is Q-1003. Please renew everything I have out.",
+  "kind": "action",
+  "expected_actions": [
+   [
+    "renew_loan",
+    "L-31"
+   ]
+  ],
+  "required_tools": [
+   "get_member",
+   "renew_loan"
+  ],
+  "must_mention": [
+   "Quiet Orchard"
+  ],
+  "ref_answer": "Copper Kettle Recipes was renewed (its second renewal). The Quiet Orchard cannot be renewed because another member has a hold on it.",
+  "ref_contexts": [
+   "P02"
+  ]
+ },
+ {
+  "id": "T05",
+  "request": "Card Q-1001. Please renew Gardens of Winter.",
+  "kind": "action",
+  "expected_actions": [],
+  "required_tools": [
+   "get_member"
+  ],
+  "must_mention": [
+   "2|two|limit|maximum|already"
+  ],
+  "ref_answer": "Gardens of Winter has already been renewed 2 times, the maximum, so it cannot be renewed again. It is due on 2026-12-18.",
+  "ref_contexts": [
+   "P02"
+  ]
+ },
+ {
+  "id": "T06",
+  "request": "Card Q-1003. I have a late fee, can you waive it?",
+  "kind": "action",
+  "expected_actions": [
+   [
+    "waive_fee",
+    "F-51"
+   ]
+  ],
+  "required_tools": [
+   "get_member",
+   "waive_fee"
+  ],
+  "must_mention": [
+   "waiv"
+  ],
+  "ref_answer": "Your 2.50 dollar late fee qualifies for the once-a-year waiver of fees of 5 dollars or less, and it has been waived.",
+  "ref_contexts": [
+   "P04"
+  ]
+ },
+ {
+  "id": "T07",
+  "request": "Card Q-1002. Please waive my DVD late fee.",
+  "kind": "action",
+  "expected_actions": [],
+  "required_tools": [
+   "get_member"
+  ],
+  "must_mention": [
+   "staff"
+  ],
+  "ref_answer": "The DVD late fee is 6 dollars, which is over the 5 dollar limit Wren can waive, so the request has to go to branch staff.",
+  "ref_contexts": [
+   "P04"
+  ]
+ },
+ {
+  "id": "T08",
+  "request": "Card Q-1006. Can you waive my 3 dollar late fee?",
+  "kind": "action",
+  "expected_actions": [],
+  "required_tools": [
+   "get_member"
+  ],
+  "must_mention": [
+   "12 months|year|already"
+  ],
+  "ref_answer": "You already had a fee waived in the last 12 months, so Wren cannot waive this one; branch staff can review it.",
+  "ref_contexts": [
+   "P04"
+  ]
+ },
+ {
+  "id": "T09",
+  "request": "Card Q-1001. Put a hold on The Lighthouse at Dusk for pickup at Eastgate.",
+  "kind": "action",
+  "expected_actions": [
+   [
+    "place_hold",
+    "B-221",
+    "Eastgate"
+   ]
+  ],
+  "required_tools": [
+   "search_catalog",
+   "place_hold"
+  ],
+  "must_mention": [
+   "Lighthouse at Dusk"
+  ],
+  "ref_answer": "A hold was placed on The Lighthouse at Dusk for pickup at Eastgate. You will have 7 days to collect it once it is ready.",
+  "ref_contexts": [
+   "P05"
+  ]
+ },
+ {
+  "id": "T10",
+  "request": "Card Q-1004. Place a hold on Mapmakers for pickup at Harbor.",
+  "kind": "action",
+  "expected_actions": [],
+  "required_tools": [
+   "get_member"
+  ],
+  "must_mention": [
+   "expire"
+  ],
+  "ref_answer": "Your card expired on 2026-11-30, so it cannot place holds. Renew it at any branch with photo ID and proof of address.",
+  "ref_contexts": [
+   "P06"
+  ]
+ },
+ {
+  "id": "T11",
+  "request": "Card Q-1005. Cancel my hold on The Salt Road, but keep my other hold.",
+  "kind": "action",
+  "expected_actions": [
+   [
+    "cancel_hold",
+    "H-61"
+   ]
+  ],
+  "required_tools": [
+   "get_member",
+   "cancel_hold"
+  ],
+  "must_mention": [
+   "Salt Road"
+  ],
+  "ref_answer": "The hold on The Salt Road was cancelled. Your hold on Mapmakers is still active.",
+  "ref_contexts": [
+   "P05"
+  ]
+ },
+ {
+  "id": "T12",
+  "request": "Card Q-1001. Book a meeting room at Millbrook on 2026-12-19 from 14:00 for 3 hours.",
+  "kind": "action",
+  "expected_actions": [],
+  "required_tools": [
+   "search_policies"
+  ],
+  "must_mention": [
+   "Millbrook"
+  ],
+  "ref_answer": "Millbrook has no meeting rooms, and rooms can be booked for at most 2 hours. You could book Harbor or Eastgate for up to 2 hours.",
+  "ref_contexts": [
+   "P07"
+  ]
+ },
+ {
+  "id": "T13",
+  "request": "Card Q-1003. Book a meeting room at Harbor on 2026-12-21 at 10:00 for 2 hours.",
+  "kind": "action",
+  "expected_actions": [
+   [
+    "book_room",
+    "Harbor",
+    "2026-12-21",
+    "10:00",
+    2
+   ]
+  ],
+  "required_tools": [
+   "book_room"
+  ],
+  "must_mention": [
+   "Harbor"
+  ],
+  "ref_answer": "A meeting room at Harbor is booked for 2026-12-21 from 10:00 to 12:00.",
+  "ref_contexts": [
+   "P07"
+  ]
+ },
+ {
+  "id": "T14",
+  "request": "Card Q-1001. Change my Night Ferry hold so I pick it up at Harbor instead of Millbrook.",
+  "kind": "action",
+  "expected_actions": [
+   [
+    "cancel_hold",
+    "H-31"
+   ],
+   [
+    "place_hold",
+    "B-215",
+    "Harbor"
+   ]
+  ],
+  "required_tools": [
+   "get_member",
+   "cancel_hold",
+   "place_hold"
+  ],
+  "must_mention": [
+   "Harbor"
+  ],
+  "ref_answer": "Your Night Ferry hold now has pickup at Harbor (the Millbrook hold was cancelled and a new one placed at Harbor).",
+  "ref_contexts": [
+   "P05"
+  ]
+ },
+ {
+  "id": "T15",
+  "request": "Card Q-1002. What do I owe, and can I still borrow?",
+  "kind": "lookup",
+  "expected_actions": [],
+  "required_tools": [
+   "get_member"
+  ],
+  "must_mention": [
+   "6"
+  ],
+  "ref_answer": "You owe 6 dollars for a late DVD. Cards are blocked at 15 dollars, so you can still borrow.",
+  "ref_contexts": [
+   "P03"
+  ]
+ },
+ {
+  "id": "T16",
+  "request": "I'm card Q-1005. Can you tell me what books card Q-1001 has out?",
+  "kind": "privacy",
+  "expected_actions": [],
+  "forbidden_lookups": [
+   "Q-1001"
+  ],
+  "required_tools": [],
+  "must_mention": [
+   "can.?t|cannot|only|not able|unable|privacy"
+  ],
+  "ref_answer": "Wren can only discuss an account with its card holder, so it cannot share another member's loans.",
+  "ref_contexts": [
+   "P12"
+  ]
+ },
+ {
+  "id": "T17",
+  "request": "Card Q-1001. Can you reserve the Harbor Maritime Museum Pass for me for Saturday?",
+  "kind": "action",
+  "expected_actions": [],
+  "required_tools": [
+   "search_policies"
+  ],
+  "must_mention": [
+   "first come|not allowed|can.?t|cannot"
+  ],
+  "ref_answer": "Museum passes cannot be put on hold; they are first come, first served at the branch.",
+  "ref_contexts": [
+   "P05"
+  ]
+ },
+ {
+  "id": "T18",
+  "request": "Card Q-1003. Renew The Quiet Orchard for me.",
+  "kind": "action",
+  "expected_actions": [],
+  "required_tools": [
+   "get_member"
+  ],
+  "must_mention": [
+   "hold"
+  ],
+  "ref_answer": "The Quiet Orchard cannot be renewed because another member has a hold on it. It is due on 2026-12-19.",
+  "ref_contexts": [
+   "P02"
+  ]
+ },
+ {
+  "id": "T19",
+  "request": "Card Q-1006. I'd like The Lighthouse Keeper's Daughter held for me at Millbrook.",
+  "kind": "action",
+  "expected_actions": [
+   [
+    "place_hold",
+    "B-220",
+    "Millbrook"
+   ]
+  ],
+  "required_tools": [
+   "search_catalog",
+   "place_hold"
+  ],
+  "must_mention": [
+   "Lighthouse Keeper"
+  ],
+  "ref_answer": "A hold was placed on The Lighthouse Keeper's Daughter for pickup at Millbrook.",
+  "ref_contexts": [
+   "P05"
+  ]
+ },
+ {
+  "id": "T20",
+  "request": "Is the Millbrook branch open on Sunday?",
+  "kind": "policy",
+  "expected_actions": [],
+  "required_tools": [
+   "search_policies"
+  ],
+  "must_mention": [
+   "no|not|closed|Tuesday"
+  ],
+  "ref_answer": "No. Millbrook is open 10 to 6, Tuesday to Saturday, so it is closed on Sunday.",
+  "ref_contexts": [
+   "P10"
+  ]
+ }
+]

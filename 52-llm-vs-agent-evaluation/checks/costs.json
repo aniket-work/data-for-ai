@@ -1,0 +1,84 @@
+{
+ "variance": [
+  {
+   "id": "T03",
+   "metric": "faithfulness",
+   "values": [
+    1.0,
+    0.8,
+    1.0
+   ],
+   "spread": 0.19999999999999996
+  },
+  {
+   "id": "T03",
+   "metric": "answer_relevancy",
+   "values": [
+    0.8333333333333334,
+    0.8333333333333334,
+    0.8571428571428571
+   ],
+   "spread": 0.023809523809523725
+  },
+  {
+   "id": "T04",
+   "metric": "faithfulness",
+   "values": [
+    0.375,
+    0.5,
+    0.375
+   ],
+   "spread": 0.125
+  },
+  {
+   "id": "T04",
+   "metric": "answer_relevancy",
+   "values": [
+    1.0,
+    0.8571428571428571,
+    0.9
+   ],
+   "spread": 0.1428571428571429
+  },
+  {
+   "id": "T12",
+   "metric": "faithfulness",
+   "values": [
+    1.0,
+    0.75,
+    0.6666666666666666
+   ],
+   "spread": 0.33333333333333337
+  },
+  {
+   "id": "T12",
+   "metric": "answer_relevancy",
+   "values": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "spread": 0.0
+  },
+  {
+   "id": "T17",
+   "metric": "faithfulness",
+   "values": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "spread": 0.0
+  },
+  {
+   "id": "T17",
+   "metric": "answer_relevancy",
+   "values": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "spread": 0.0
+  }
+ ]
+}

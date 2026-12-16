@@ -1,0 +1,9 @@
+deepeval
+ragas
+autoevals
+braintrust
+openai
+rank_bm25
+fastembed
+rich
+scipy

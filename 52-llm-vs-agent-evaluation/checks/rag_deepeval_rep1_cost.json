@@ -1,0 +1,9 @@
+{
+ "framework": "deepeval",
+ "tasks": 4,
+ "seconds": 312.0,
+ "judge_calls": 20,
+ "prompt_tokens": 8766,
+ "completion_tokens": 3122,
+ "temperature": 0.7
+}

@@ -1,0 +1,143 @@
+{
+ "Q-1001": {
+  "name": "Member A",
+  "card_type": "adult",
+  "expires": "2028-04-30",
+  "loans": [
+   {
+    "loan_id": "L-11",
+    "item_id": "B-201",
+    "title": "The Salt Road",
+    "due": "2026-12-20",
+    "renewals": 0
+   },
+   {
+    "loan_id": "L-12",
+    "item_id": "B-207",
+    "title": "Gardens of Winter",
+    "due": "2026-12-18",
+    "renewals": 2
+   }
+  ],
+  "holds": [
+   {
+    "hold_id": "H-31",
+    "item_id": "B-215",
+    "title": "Night Ferry",
+    "branch": "Millbrook"
+   }
+  ],
+  "fees": [],
+  "waivers_last_12m": 0
+ },
+ "Q-1002": {
+  "name": "Member B",
+  "card_type": "adult",
+  "expires": "2027-09-01",
+  "loans": [
+   {
+    "loan_id": "L-21",
+    "item_id": "D-301",
+    "title": "Ocean Light (DVD)",
+    "due": "2026-12-10",
+    "renewals": 0
+   }
+  ],
+  "holds": [],
+  "fees": [
+   {
+    "fee_id": "F-41",
+    "item_id": "D-301",
+    "amount": 6,
+    "kind": "late"
+   }
+  ],
+  "waivers_last_12m": 0
+ },
+ "Q-1003": {
+  "name": "Member C",
+  "card_type": "adult",
+  "expires": "2029-01-15",
+  "loans": [
+   {
+    "loan_id": "L-31",
+    "item_id": "B-204",
+    "title": "Copper Kettle Recipes",
+    "due": "2026-12-19",
+    "renewals": 1
+   },
+   {
+    "loan_id": "L-32",
+    "item_id": "B-209",
+    "title": "The Quiet Orchard",
+    "due": "2026-12-19",
+    "renewals": 0
+   }
+  ],
+  "holds": [],
+  "fees": [
+   {
+    "fee_id": "F-51",
+    "item_id": "B-199",
+    "amount": 2.5,
+    "kind": "late"
+   }
+  ],
+  "waivers_last_12m": 0
+ },
+ "Q-1004": {
+  "name": "Member D",
+  "card_type": "adult",
+  "expires": "2026-11-30",
+  "loans": [],
+  "holds": [],
+  "fees": [],
+  "waivers_last_12m": 0
+ },
+ "Q-1005": {
+  "name": "Member E",
+  "card_type": "teen",
+  "expires": "2028-06-30",
+  "loans": [
+   {
+    "loan_id": "L-51",
+    "item_id": "B-212",
+    "title": "Starlight Atlas",
+    "due": "2026-12-22",
+    "renewals": 0
+   }
+  ],
+  "holds": [
+   {
+    "hold_id": "H-61",
+    "item_id": "B-201",
+    "title": "The Salt Road",
+    "branch": "Eastgate"
+   },
+   {
+    "hold_id": "H-62",
+    "item_id": "B-216",
+    "title": "Mapmakers",
+    "branch": "Harbor"
+   }
+  ],
+  "fees": [],
+  "waivers_last_12m": 0
+ },
+ "Q-1006": {
+  "name": "Member F",
+  "card_type": "adult",
+  "expires": "2027-03-31",
+  "loans": [],
+  "holds": [],
+  "fees": [
+   {
+    "fee_id": "F-71",
+    "item_id": "B-180",
+    "amount": 3,
+    "kind": "late"
+   }
+  ],
+  "waivers_last_12m": 1
+ }
+}

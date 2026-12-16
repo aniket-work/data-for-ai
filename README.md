@@ -291,6 +291,10 @@ Click a thumbnail to watch on YouTube. Durations are approximate.
     <td><a href="https://youtu.be/cB3V4BIa6ZE"><img src="assets/readme/thumbnails/51-monitor-multi-agent-systems.jpg" alt="Video 51 thumbnail" width="100%"></a></td>
     <td><b>51 · How to Monitor Multi-Agent Systems in Production: LangGraph, Langfuse and OpenTelemetry</b><br><sub>Track B · Multi-agent systems · LangGraph · Supervisor and handoffs · OpenTelemetry · Langfuse · Alerts · Guards · llama.cpp · 13:35</sub><br><br>For the fictional internet provider Brackenridge Broadband, a LangGraph supervisor and four specialist agents answer 14 support requests, every one logged status 200, and only 7 are really solved. Every agent, model call, tool call and handoff becomes an OpenTelemetry span, carried into a separate diagnostics service and read in self-hosted Langfuse. Span-based alerts flag 5 of the 7 silent failures; production guards cut silent failures from 7 to 2 and raise handoff success from 70% to 93%, and they also break two things, measured too.<br><br>📁 <a href="51-monitor-multi-agent-systems/">51-monitor-multi-agent-systems</a> · 📐 <a href="51-monitor-multi-agent-systems/architecture.png">Architecture diagram</a> · <a href="https://youtu.be/cB3V4BIa6ZE">Video</a></td>
   </tr>
+  <tr>
+    <td><a href="52-llm-vs-agent-evaluation/"><img src="assets/readme/thumbnails/52-llm-vs-agent-evaluation.jpg" alt="Video 52 thumbnail" width="100%"></a></td>
+    <td><b>52 · LLM Evaluation vs Agent Evaluation: Why RAG Metrics Are Not Enough</b><br><sub>Track B · AI agents · Evaluation · DeepEval · Ragas · Braintrust · autoevals · LLM as a judge · llama.cpp · 15:18</sub><br><br>For the fictional library system Quillmere Libraries, a local tool-using assistant handles 20 member requests and only 9 are really done. Every run is scored two ways: RAG metrics from Ragas and DeepEval, and agent metrics from DeepEval's agentic metrics, deterministic checks and a fully local Braintrust Eval(). The average RAG score correlates only 0.54 with real success, answer relevancy is higher on failures, the task completion judge calls 11 failed tasks completed, and the deterministic end state check reaches 0.74. Judge variance and eval cost measured too.<br><br>📁 <a href="52-llm-vs-agent-evaluation/">52-llm-vs-agent-evaluation</a> · 📐 <a href="52-llm-vs-agent-evaluation/architecture.png">Architecture diagram</a> · Video coming soon</td>
+  </tr>
 </table>
 
 <details>
@@ -348,6 +352,7 @@ Click a thumbnail to watch on YouTube. Durations are approximate.
 | 49 | Taxonomy vs ontology vs knowledge graph: one gear rental domain built three ways, answered by SPARQL and SHACL vs a local LLM against gold, then an Apache OSSIE package in Saiku | [folder](49-taxonomy-ontology-knowledge-graph/) | [YouTube](https://youtu.be/4bIy_cp1j_E) |
 | 50 | Why your AI agent fails silently: a local tool-calling agent traced with OpenTelemetry GenAI conventions into Langfuse and Arize Phoenix; trace rules vs logs vs ground truth | [folder](50-ai-agent-observability/) | [YouTube](https://youtu.be/VLMmCZ5FEyU) |
 | 51 | How to monitor multi-agent systems in production: a LangGraph supervisor team traced with OpenTelemetry into self-hosted Langfuse; span-based alerts and production guards vs ground truth | [folder](51-monitor-multi-agent-systems/) | [YouTube](https://youtu.be/cB3V4BIa6ZE) |
+| 52 | LLM evaluation vs agent evaluation: one local tool-using agent scored with Ragas and DeepEval RAG metrics, DeepEval agentic metrics, deterministic checks and a local Braintrust Eval(), against real task success | [folder](52-llm-vs-agent-evaluation/) | Coming soon |
 </details>
 
 ## 🚀 Getting Started

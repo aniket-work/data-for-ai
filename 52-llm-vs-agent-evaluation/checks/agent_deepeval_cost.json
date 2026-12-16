@@ -1,0 +1,8 @@
+{
+ "framework": "deepeval-agentic",
+ "tasks": 20,
+ "seconds": 521.4,
+ "judge_calls": 57,
+ "prompt_tokens": 44980,
+ "completion_tokens": 4378
+}
