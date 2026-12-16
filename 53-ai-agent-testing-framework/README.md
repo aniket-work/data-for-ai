@@ -1,6 +1,6 @@
 # Building an AI Agent Testing Framework: How to Catch Hallucinations Before Production
 
-Video: coming soon
+> **Video:** [Watch on YouTube](https://youtu.be/waA8oDPkv7M)
 
 A confident agent can still invent a refund amount, cite a help article that does not exist, agree with a customer's wrong fact, or say it escalated a case it never touched. This lesson builds a small but real **pytest-based testing framework** around a local tool-using agent and measures, against a human review of every reply, how well it catches those hallucinations.
 
