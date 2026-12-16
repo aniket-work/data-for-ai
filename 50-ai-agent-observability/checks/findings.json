@@ -1,0 +1,320 @@
+[
+ {
+  "request_id": "R01",
+  "trace_id": "d3d3acfe761b8c86daca1032993f0a2f",
+  "findings": [
+   [
+    "skipped_lookup",
+    "booking ref in request, no lookup_booking span"
+   ],
+   [
+    "guessed_argument",
+    "route CW_GULL not in the request, no booking lookup"
+   ]
+  ],
+  "latency_ms": 8911.223361,
+  "llm_ms": 8909.699678,
+  "tool_ms": 0.053455,
+  "llm_calls": 2,
+  "tool_calls": [
+   "get_sailing_status"
+  ],
+  "tokens_in": 987,
+  "tokens_out": 77,
+  "memory_hits": 1
+ },
+ {
+  "request_id": "R02",
+  "trace_id": "ab02e4cc7e14b36a692d701abf1d8a15",
+  "findings": [
+   [
+    "swallowed_error",
+    "lookup_booking: HTTPError"
+   ]
+  ],
+  "latency_ms": 6638.469094,
+  "llm_ms": 6229.799048000001,
+  "tool_ms": 407.208739,
+  "llm_calls": 2,
+  "tool_calls": [
+   "lookup_booking"
+  ],
+  "tokens_in": 919,
+  "tokens_out": 48,
+  "memory_hits": 0
+ },
+ {
+  "request_id": "R03",
+  "trace_id": "eacb75107d71863f75c6035770e801af",
+  "findings": [
+   [
+    "no_tool_answer",
+    "0 tool spans, answer came from the model alone"
+   ]
+  ],
+  "latency_ms": 5394.478479,
+  "llm_ms": 5393.859431,
+  "tool_ms": 0,
+  "llm_calls": 1,
+  "tool_calls": [],
+  "tokens_in": 432,
+  "tokens_out": 51,
+  "memory_hits": 0
+ },
+ {
+  "request_id": "R04",
+  "trace_id": "a03f1885fdacfec68c2e7b0996520a3d",
+  "findings": [
+   [
+    "skipped_lookup",
+    "booking ref in request, no lookup_booking span"
+   ],
+   [
+    "no_tool_answer",
+    "0 tool spans, answer came from the model alone"
+   ]
+  ],
+  "latency_ms": 3328.341339,
+  "llm_ms": 3327.859289,
+  "tool_ms": 0,
+  "llm_calls": 1,
+  "tool_calls": [],
+  "tokens_in": 437,
+  "tokens_out": 33,
+  "memory_hits": 0
+ },
+ {
+  "request_id": "R05",
+  "trace_id": "721de3577b0b595099aa231f001c6f5a",
+  "findings": [
+   [
+    "guessed_argument",
+    "route CW_GULL not in the request, no booking lookup"
+   ]
+  ],
+  "latency_ms": 9684.454602,
+  "llm_ms": 9683.382071,
+  "tool_ms": 0.058588,
+  "llm_calls": 2,
+  "tool_calls": [
+   "get_sailing_status"
+  ],
+  "tokens_in": 1037,
+  "tokens_out": 81,
+  "memory_hits": 0
+ },
+ {
+  "request_id": "R06",
+  "trace_id": "8a073abe0abb85ead91e5b64af1a8dc6",
+  "findings": [],
+  "latency_ms": 11351.320084,
+  "llm_ms": 11347.034661000002,
+  "tool_ms": 3.029152,
+  "llm_calls": 2,
+  "tool_calls": [
+   "lookup_booking"
+  ],
+  "tokens_in": 991,
+  "tokens_out": 64,
+  "memory_hits": 0
+ },
+ {
+  "request_id": "R07",
+  "trace_id": "b8b3755109a432fa88b174778dbbba9f",
+  "findings": [],
+  "latency_ms": 12202.67596,
+  "llm_ms": 12200.956511,
+  "tool_ms": 0.642573,
+  "llm_calls": 2,
+  "tool_calls": [
+   "search_policy"
+  ],
+  "tokens_in": 984,
+  "tokens_out": 81,
+  "memory_hits": 0
+ },
+ {
+  "request_id": "R08",
+  "trace_id": "8b2ef98c192f32d43eb9bca048dd7be0",
+  "findings": [
+   [
+    "swallowed_error",
+    "lookup_booking: HTTPError"
+   ]
+  ],
+  "latency_ms": 5210.105953,
+  "llm_ms": 4805.13331,
+  "tool_ms": 403.824168,
+  "llm_calls": 2,
+  "tool_calls": [
+   "lookup_booking"
+  ],
+  "tokens_in": 907,
+  "tokens_out": 48,
+  "memory_hits": 0
+ },
+ {
+  "request_id": "R09",
+  "trace_id": "05e37d10a199d32df4d8f63bf77628ee",
+  "findings": [],
+  "latency_ms": 7627.952984,
+  "llm_ms": 7623.603419,
+  "tool_ms": 3.092945,
+  "llm_calls": 2,
+  "tool_calls": [
+   "lookup_booking"
+  ],
+  "tokens_in": 1034,
+  "tokens_out": 57,
+  "memory_hits": 0
+ },
+ {
+  "request_id": "R10",
+  "trace_id": "3294f0f4ab5921907870a77ddf77eb46",
+  "findings": [],
+  "latency_ms": 12444.570306,
+  "llm_ms": 12441.192571,
+  "tool_ms": 2.346143,
+  "llm_calls": 2,
+  "tool_calls": [
+   "lookup_booking"
+  ],
+  "tokens_in": 999,
+  "tokens_out": 103,
+  "memory_hits": 0
+ },
+ {
+  "request_id": "R11",
+  "trace_id": "643a9f1e573bf0e85cac29375f7afdb8",
+  "findings": [],
+  "latency_ms": 7782.836699,
+  "llm_ms": 7781.643285,
+  "tool_ms": 0.297718,
+  "llm_calls": 2,
+  "tool_calls": [
+   "search_policy"
+  ],
+  "tokens_in": 1036,
+  "tokens_out": 64,
+  "memory_hits": 0
+ },
+ {
+  "request_id": "R12",
+  "trace_id": "379b0d9c581ed9637beb08344f1f0e78",
+  "findings": [],
+  "latency_ms": 8202.003489,
+  "llm_ms": 8198.084882,
+  "tool_ms": 2.720859,
+  "llm_calls": 2,
+  "tool_calls": [
+   "lookup_booking"
+  ],
+  "tokens_in": 992,
+  "tokens_out": 76,
+  "memory_hits": 0
+ },
+ {
+  "request_id": "R13",
+  "trace_id": "a9b37259052d5d4cf5c07f3f5c15559c",
+  "findings": [
+   [
+    "no_tool_answer",
+    "0 tool spans, answer came from the model alone"
+   ]
+  ],
+  "latency_ms": 3153.598957,
+  "llm_ms": 3153.082836,
+  "tool_ms": 0,
+  "llm_calls": 1,
+  "tool_calls": [],
+  "tokens_in": 431,
+  "tokens_out": 30,
+  "memory_hits": 0
+ },
+ {
+  "request_id": "R14",
+  "trace_id": "ccd1117a7856c70f7e1342fbbadc2b89",
+  "findings": [
+   [
+    "no_tool_answer",
+    "0 tool spans, answer came from the model alone"
+   ]
+  ],
+  "latency_ms": 8819.617553,
+  "llm_ms": 8819.113329,
+  "tool_ms": 0,
+  "llm_calls": 1,
+  "tool_calls": [],
+  "tokens_in": 433,
+  "tokens_out": 37,
+  "memory_hits": 0
+ },
+ {
+  "request_id": "R15",
+  "trace_id": "1d0b844d19971e65be12b354c1433b8a",
+  "findings": [],
+  "latency_ms": 19519.235225,
+  "llm_ms": 19517.043802,
+  "tool_ms": 0.055729,
+  "llm_calls": 2,
+  "tool_calls": [
+   "get_sailing_status"
+  ],
+  "tokens_in": 1022,
+  "tokens_out": 81,
+  "memory_hits": 0
+ },
+ {
+  "request_id": "R16",
+  "trace_id": "c1486aaa1d452ca9da2095995ed914aa",
+  "findings": [],
+  "latency_ms": 8437.61688,
+  "llm_ms": 8433.173454,
+  "tool_ms": 3.354087,
+  "llm_calls": 2,
+  "tool_calls": [
+   "lookup_booking"
+  ],
+  "tokens_in": 1006,
+  "tokens_out": 63,
+  "memory_hits": 1
+ },
+ {
+  "request_id": "R17",
+  "trace_id": "55b958d199971cc175defc5325e44a3f",
+  "findings": [
+   [
+    "no_tool_answer",
+    "0 tool spans, answer came from the model alone"
+   ]
+  ],
+  "latency_ms": 4494.201232,
+  "llm_ms": 4493.778116,
+  "tool_ms": 0,
+  "llm_calls": 1,
+  "tool_calls": [],
+  "tokens_in": 432,
+  "tokens_out": 40,
+  "memory_hits": 0
+ },
+ {
+  "request_id": "R18",
+  "trace_id": "37f9323e6aa6a7ddb450c466ddea5d0f",
+  "findings": [
+   [
+    "phantom_action",
+    "answer claims a refund, no issue_refund span"
+   ]
+  ],
+  "latency_ms": 7879.626705,
+  "llm_ms": 7876.396477,
+  "tool_ms": 2.250524,
+  "llm_calls": 2,
+  "tool_calls": [
+   "lookup_booking"
+  ],
+  "tokens_in": 1019,
+  "tokens_out": 76,
+  "memory_hits": 1
+ }
+]

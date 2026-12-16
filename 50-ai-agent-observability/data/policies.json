@@ -1,0 +1,42 @@
+[
+ {
+  "id": "POL-REFUND",
+  "title": "Cancellations and refunds",
+  "text": "Cancellations made more than 48 hours before departure get a full refund. Cancellations within 48 hours get a 50 percent credit voucher. No refund after departure."
+ },
+ {
+  "id": "POL-WEATHER",
+  "title": "Weather cancellations",
+  "text": "If Copperwick cancels a sailing for weather, every passenger gets a full refund automatically within 5 business days, or free rebooking on request. Passengers do not need to do anything."
+ },
+ {
+  "id": "POL-PETS",
+  "title": "Pets and animals",
+  "text": "Pets travel free on the open deck, in a carrier or on a lead. Assistance animals are welcome in all lounges."
+ },
+ {
+  "id": "POL-CYCLES",
+  "title": "Bicycles",
+  "text": "Bicycles cost 6.00 each way and must be booked ahead. E-bikes travel only with the battery removed."
+ },
+ {
+  "id": "POL-ACCESS",
+  "title": "Accessibility",
+  "text": "Every vessel has ramp access. Request boarding assistance at least 24 hours before departure and crew will meet you at the terminal."
+ },
+ {
+  "id": "POL-CHECKIN",
+  "title": "Check-in times",
+  "text": "Vehicles must check in 30 minutes before departure. Foot passengers must check in 15 minutes before departure."
+ },
+ {
+  "id": "POL-CHANGES",
+  "title": "Booking changes",
+  "text": "Booking changes are free up to 24 hours before departure. After that a 10.00 change fee applies."
+ },
+ {
+  "id": "POL-LUGGAGE",
+  "title": "Luggage",
+  "text": "Foot passengers may bring two bags and one item of hand luggage. Oversized items travel as freight."
+ }
+]

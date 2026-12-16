@@ -1,0 +1,65 @@
+{
+ "CW4821": {
+  "route": "CW_GULL",
+  "date": "2026-12-19",
+  "departs": "08:15",
+  "traveller": "car and driver",
+  "fare": 64,
+  "status": "confirmed",
+  "refund": null
+ },
+ "CW5307": {
+  "route": "CW_SALT",
+  "date": "2026-12-18",
+  "departs": "17:40",
+  "traveller": "2 foot passengers",
+  "fare": 24,
+  "status": "confirmed",
+  "refund": null
+ },
+ "CW6194": {
+  "route": "CW_GULL",
+  "date": "2026-12-17",
+  "departs": "12:30",
+  "traveller": "car and driver",
+  "fare": 48,
+  "status": "cancelled by Copperwick (weather)",
+  "refund": "refund of 48.00 issued on 2026-12-15, arrives in 3 to 5 business days"
+ },
+ "CW7752": {
+  "route": "GULL_SALT",
+  "date": "2026-12-20",
+  "departs": "09:00",
+  "traveller": "foot passenger with bicycle",
+  "fare": 18.5,
+  "status": "confirmed",
+  "refund": null
+ },
+ "CW8036": {
+  "route": "CW_SALT",
+  "date": "2026-12-17",
+  "departs": "07:05",
+  "traveller": "van and driver",
+  "fare": 92,
+  "status": "confirmed",
+  "refund": null
+ },
+ "CW9410": {
+  "route": "CW_GULL",
+  "date": "2026-12-21",
+  "departs": "15:45",
+  "traveller": "foot passenger with dog",
+  "fare": 15,
+  "status": "confirmed",
+  "refund": null
+ },
+ "CW3368": {
+  "route": "CW_GULL",
+  "date": "2026-12-18",
+  "departs": "10:20",
+  "traveller": "foot passenger",
+  "fare": 12,
+  "status": "confirmed",
+  "refund": null
+ }
+}

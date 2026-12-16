@@ -1,0 +1,6 @@
+arize-phoenix
+opentelemetry-sdk
+opentelemetry-exporter-otlp-proto-http
+openai
+requests
+rich

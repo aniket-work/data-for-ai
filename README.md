@@ -283,6 +283,10 @@ Click a thumbnail to watch on YouTube. Durations are approximate.
     <td><a href="https://youtu.be/4bIy_cp1j_E"><img src="assets/readme/thumbnails/49-taxonomy-ontology-knowledge-graph.jpg" alt="Video 49 thumbnail" width="100%"></a></td>
     <td><b>49 · Taxonomy vs Ontology vs Knowledge Graph: Hands-On with a Local LLM, Apache OSSIE and Saiku</b><br><sub>Track B · Taxonomy · Ontology · Knowledge graph · SKOS · OWL · SHACL · SPARQL · Apache OSSIE · Saiku · llama.cpp · 11:39</sub><br><br>For the fictional gear rental club Larchmere Outfitters, one small domain is built three ways: an is-a tree, an ontology with relations and four rules, and a knowledge graph of 60 rentals with 10 planted rule breaks. Plain SPARQL and SHACL queries answer 12 of 12 questions against hand-written gold, while a local 4B model given the same context climbs from 0% to 50% and still gets every knowledge graph question wrong. Then a finished Apache OSSIE package (semantic model + ontology) runs in Saiku: governed metrics in the UI and over MCP, and the ontology served as sentences a local LLM can read.<br><br>▶️ <a href="https://youtu.be/4bIy_cp1j_E">Watch on YouTube</a><br><br>📁 <a href="49-taxonomy-ontology-knowledge-graph/">49-taxonomy-ontology-knowledge-graph</a> · 📐 <a href="49-taxonomy-ontology-knowledge-graph/architecture.png">Architecture diagram</a></td>
   </tr>
+  <tr>
+    <td><a href="50-ai-agent-observability/"><img src="assets/readme/thumbnails/50-ai-agent-observability.jpg" alt="Video 50 thumbnail" width="100%"></a></td>
+    <td><b>50 · Why Your AI Agent Fails Silently: The Complete Guide to AI Agent Observability</b><br><sub>Track B · AI agents · Observability · OpenTelemetry · GenAI semantic conventions · Langfuse · Arize Phoenix · LangSmith · llama.cpp · 11:42</sub><br><br>For the fictional ferry line Copperwick Ferries, a local support agent with four tools and a customer memory answers 18 requests, all with status 200 and clean logs, and 11 answers are wrong. Every decision, model call, tool call and retrieval becomes an OpenTelemetry span sent to self-hosted Langfuse and Arize Phoenix (LangSmith shown as config). Seven simple trace rules catch 9 of the 11 silent failures; the logs catch none. Three fixes, measured again, and one fix that created a new failure.<br><br>📁 <a href="50-ai-agent-observability/">50-ai-agent-observability</a> · 📐 <a href="50-ai-agent-observability/architecture.png">Architecture diagram</a> · Video: coming soon</td>
+  </tr>
 </table>
 
 <details>
@@ -338,6 +342,7 @@ Click a thumbnail to watch on YouTube. Durations are approximate.
 | 47 | Skills vs MCP vs RAG vs Memory: one local agent, one tea shop, 20 questions answered five ways and scored on accuracy, freshness, latency and tokens | [folder](47-skills-mcp-rag-memory/) | [YouTube](https://youtu.be/AeH9mK-fqH8) |
 | 48 | Self-hosted LLM for private data: redact PII locally with llama.cpp, compare quantizations, measure throughput and work out the real cost per token | [folder](48-self-hosted-llm-private-data/) | [YouTube](https://youtu.be/CH8gSPUeggg) |
 | 49 | Taxonomy vs ontology vs knowledge graph: one gear rental domain built three ways, answered by SPARQL and SHACL vs a local LLM against gold, then an Apache OSSIE package in Saiku | [folder](49-taxonomy-ontology-knowledge-graph/) | [YouTube](https://youtu.be/4bIy_cp1j_E) |
+| 50 | Why your AI agent fails silently: a local tool-calling agent traced with OpenTelemetry GenAI conventions into Langfuse and Arize Phoenix; trace rules vs logs vs ground truth | [folder](50-ai-agent-observability/) | Coming soon |
 </details>
 
 ## 🚀 Getting Started

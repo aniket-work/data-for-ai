@@ -1,0 +1,60 @@
+{
+ "routes": {
+  "CW_GULL": "Copperwick to Gull Island",
+  "CW_SALT": "Copperwick to Saltmarsh Point",
+  "GULL_SALT": "Gull Island to Saltmarsh Point"
+ },
+ "status": [
+  {
+   "route": "CW_GULL",
+   "date": "2026-12-17",
+   "departs": "12:30",
+   "status": "cancelled",
+   "reason": "gale warning"
+  },
+  {
+   "route": "CW_GULL",
+   "date": "2026-12-17",
+   "departs": "08:15",
+   "status": "on time"
+  },
+  {
+   "route": "CW_GULL",
+   "date": "2026-12-18",
+   "departs": "10:20",
+   "status": "on time"
+  },
+  {
+   "route": "CW_GULL",
+   "date": "2026-12-19",
+   "departs": "08:15",
+   "status": "delayed 45 minutes",
+   "reason": "crew change"
+  },
+  {
+   "route": "CW_GULL",
+   "date": "2026-12-21",
+   "departs": "15:45",
+   "status": "on time"
+  },
+  {
+   "route": "CW_SALT",
+   "date": "2026-12-17",
+   "departs": "07:05",
+   "status": "delayed 20 minutes",
+   "reason": "fog"
+  },
+  {
+   "route": "CW_SALT",
+   "date": "2026-12-18",
+   "departs": "17:40",
+   "status": "on time"
+  },
+  {
+   "route": "GULL_SALT",
+   "date": "2026-12-20",
+   "departs": "09:00",
+   "status": "on time"
+  }
+ ]
+}

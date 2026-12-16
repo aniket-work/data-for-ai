@@ -1,0 +1,18 @@
+{
+ "requests": 18,
+ "wrong": 11,
+ "silent": 11,
+ "logs_caught": 0,
+ "traces_caught": 9,
+ "false_alarms": 1,
+ "missed": [
+  "R06",
+  "R10"
+ ],
+ "median_latency_s": 8.0,
+ "max_latency_s": 19.5,
+ "llm_share": 0.994,
+ "tool_share": 0.0055,
+ "median_tokens": 1064,
+ "total_tokens": 16208
+}

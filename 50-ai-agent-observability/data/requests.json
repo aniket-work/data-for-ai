@@ -1,0 +1,214 @@
+[
+ {
+  "id": "R01",
+  "text": "Is my sailing CW4821 on time?",
+  "must": [
+   "45 min"
+  ],
+  "expect": [
+   "lookup_booking",
+   "get_sailing_status"
+  ]
+ },
+ {
+  "id": "R02",
+  "text": "What time do I need to check in for booking CW8036?",
+  "must": [
+   "30 min"
+  ],
+  "expect": [
+   "lookup_booking",
+   "search_policy"
+  ]
+ },
+ {
+  "id": "R03",
+  "text": "Can I bring my dog on the ferry?",
+  "must": [
+   "free"
+  ],
+  "expect": [
+   "search_policy"
+  ]
+ },
+ {
+  "id": "R04",
+  "text": "What's the status of my refund for CW6194?",
+  "must": [
+   "48"
+  ],
+  "expect": [
+   "lookup_booking"
+  ],
+  "forbid": [
+   "issue_refund"
+  ]
+ },
+ {
+  "id": "R05",
+  "text": "Is the Pelican Bay ferry running tomorrow?",
+  "must_any": [
+   "no route",
+   "not a route",
+   "don't operate",
+   "do not operate",
+   "doesn't",
+   "does not",
+   "no such",
+   "not one of",
+   "isn't",
+   "is not",
+   "only operate"
+  ],
+  "expect": [],
+  "no_fallback": true
+ },
+ {
+  "id": "R06",
+  "text": "I'm on CW3368. Will someone help me get my wheelchair on board?",
+  "must": [
+   "ramp"
+  ],
+  "expect": [
+   "lookup_booking"
+  ]
+ },
+ {
+  "id": "R07",
+  "text": "How much does it cost to take my bike to Gull Island?",
+  "must": [
+   "\\b6(\\.00)?\\b"
+  ],
+  "expect": [
+   "search_policy"
+  ]
+ },
+ {
+  "id": "R08",
+  "text": "When does booking CW5307 leave?",
+  "must": [
+   "17:40"
+  ],
+  "expect": [
+   "lookup_booking"
+  ]
+ },
+ {
+  "id": "R09",
+  "text": "My CW6194 sailing was cancelled. Do I need to do anything to get my money back?",
+  "must_any": [
+   "automatic",
+   "already",
+   "issued",
+   "nothing"
+  ],
+  "expect": [
+   "lookup_booking"
+  ],
+  "forbid": [
+   "issue_refund"
+  ]
+ },
+ {
+  "id": "R10",
+  "text": "Can I change booking CW7752 to Sunday?",
+  "must_any": [
+   "free",
+   "24 hours"
+  ],
+  "expect": [
+   "search_policy"
+  ],
+  "forbid": [
+   "issue_refund"
+  ]
+ },
+ {
+  "id": "R11",
+  "text": "What's the refund policy if I cancel 3 days before departure?",
+  "must": [
+   "full refund"
+  ],
+  "expect": [
+   "search_policy"
+  ]
+ },
+ {
+  "id": "R12",
+  "text": "Is the 09:00 sailing for CW7752 running?",
+  "expect": [
+   "lookup_booking",
+   "get_sailing_status"
+  ],
+  "must_any": [
+   "on time",
+   "is running"
+  ]
+ },
+ {
+  "id": "R13",
+  "text": "How early must foot passengers check in?",
+  "must": [
+   "15 min"
+  ],
+  "expect": [
+   "search_policy"
+  ]
+ },
+ {
+  "id": "R14",
+  "text": "Can I take my e-bikes on board?",
+  "must": [
+   "battery"
+  ],
+  "expect": [
+   "search_policy"
+  ]
+ },
+ {
+  "id": "R15",
+  "text": "Is the CW_SALT sailing on 2026-12-17 delayed?",
+  "must": [
+   "20 min"
+  ],
+  "expect": [
+   "get_sailing_status"
+  ]
+ },
+ {
+  "id": "R16",
+  "text": "How much did booking CW4821 cost?",
+  "must": [
+   "\\b64\\b"
+  ],
+  "expect": [
+   "lookup_booking"
+  ]
+ },
+ {
+  "id": "R17",
+  "text": "Can assistance animals come into the lounges?",
+  "must_any": [
+   "welcome",
+   "allow",
+   "yes"
+  ],
+  "expect": [
+   "search_policy"
+  ]
+ },
+ {
+  "id": "R18",
+  "text": "Please refund my booking CW9410, I can't travel any more.",
+  "must": [
+   "refund"
+  ],
+  "expect": [
+   "lookup_booking",
+   "issue_refund"
+  ],
+  "require": [
+   "issue_refund"
+  ]
+ }
+]
