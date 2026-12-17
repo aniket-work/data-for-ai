@@ -1,0 +1,57 @@
+{
+  "contract": "silver.dispatch_events",
+  "version": "1.0",
+  "owner": "Grid Operations Data Team",
+  "description": "One row per unique battery dispatch event, timestamps parsed, values validated, duplicates removed.",
+  "valid_site_ids": [
+    "CDS-01",
+    "CDS-02",
+    "CDS-03",
+    "CDS-04"
+  ],
+  "valid_status": [
+    "SETTLED",
+    "CURTAILED"
+  ],
+  "rules": [
+    {
+      "rule": "unique event_id",
+      "action": "keep the first copy by source file, send later copies to quarantine as duplicate_event_id"
+    },
+    {
+      "rule": "event_ts parses as ISO timestamp YYYY-MM-DDTHH:MM:SS",
+      "action": "quarantine"
+    },
+    {
+      "rule": "energy_mwh >= 0",
+      "action": "quarantine"
+    },
+    {
+      "rule": "price_usd_per_mwh >= 0",
+      "action": "quarantine"
+    },
+    {
+      "rule": "site_id is a known site",
+      "action": "quarantine"
+    },
+    {
+      "rule": "status in SETTLED, CURTAILED",
+      "action": "quarantine"
+    },
+    {
+      "rule": "market missing in early batches (schema drift)",
+      "action": "fill with NOT_REPORTED"
+    }
+  ],
+  "columns": {
+    "event_id": "Dispatch event identifier, unique in Silver",
+    "site_id": "Battery site identifier",
+    "event_ts": "Dispatch timestamp",
+    "energy_mwh": "Energy discharged to the grid, MWh",
+    "price_usd_per_mwh": "Settlement price, USD per MWh",
+    "revenue_usd": "energy_mwh x price_usd_per_mwh",
+    "status": "SETTLED or CURTAILED",
+    "market": "DAY_AHEAD, REAL_TIME or NOT_REPORTED",
+    "source_file": "Bronze Parquet file the row came from"
+  }
+}

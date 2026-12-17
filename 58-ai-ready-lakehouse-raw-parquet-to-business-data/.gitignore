@@ -1,0 +1,10 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+silver/
+gold/
+catalog/
+*.duckdb
+*.duckdb.wal
+*.log
