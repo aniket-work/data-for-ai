@@ -1,5 +1,7 @@
 # Lesson 58 · Building an AI-Ready Lakehouse: From Raw Parquet Files to AI-Accessible Business Data
 
+> **Video:** https://youtu.be/sK-Tj37fCXs
+
 Hands-on project for the Data for AI lesson. Cindercrest Grid Storage is a fictional battery storage operator; all data is synthetic.
 
 An AI agent that reads raw Parquet files in a data lake can run a perfectly valid query and still return a badly wrong business number. This project builds an AI-ready lakehouse in layers: raw Bronze Parquet drops, a curated Silver layer written to both Delta Lake and Apache Iceberg, and a Gold serving layer with a data catalog and column-level lineage. An agent serving demo then discovers datasets through the catalog, checks quality gates and lineage, refuses raw and quarantined tables, and answers with provenance.
