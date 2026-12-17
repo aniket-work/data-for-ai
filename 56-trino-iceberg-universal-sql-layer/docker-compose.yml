@@ -1,0 +1,42 @@
+# Lesson 56: one Trino engine over two sources.
+#   iceberg-rest : Apache Iceberg REST catalog (historical analytics, Parquet files in ./lakehouse)
+#   postgres     : live operational database (sites, contracts, open work orders)
+#   trino        : the universal SQL layer, with an iceberg catalog AND a postgres catalog
+# Host networking keeps the three services reachable on 127.0.0.1 (simple and reliable on one machine).
+name: calder-sql-layer
+services:
+  iceberg-rest:
+    image: apache/iceberg-rest-fixture:latest
+    container_name: l56-iceberg-rest
+    network_mode: host
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    volumes:
+      - ${LAKE_DIR:-./lakehouse}:/lake56
+    environment:
+      CATALOG_REST_PORT: "18561"
+      CATALOG_WAREHOUSE: file:///lake56/warehouse
+      CATALOG_URI: jdbc:sqlite:file:/lake56/catalog.db
+      CATALOG_JDBC_USER: lake
+      CATALOG_JDBC_PASSWORD: lake
+  postgres:
+    image: postgres:16-alpine
+    container_name: l56-postgres
+    network_mode: host
+    command: ["postgres", "-p", "18563", "-c", "listen_addresses=127.0.0.1"]
+    environment:
+      POSTGRES_USER: ops
+      POSTGRES_DB: calder_ops
+      POSTGRES_HOST_AUTH_METHOD: trust   # local demo only, bound to 127.0.0.1
+  trino:
+    image: trinodb/trino:latest
+    container_name: l56-trino
+    network_mode: host
+    depends_on: [iceberg-rest, postgres]
+    volumes:
+      - ${LAKE_DIR:-./lakehouse}:/lake56
+      - ./trino/config.properties:/etc/trino/config.properties:ro
+      - ./trino/jvm.config:/etc/trino/jvm.config:ro
+      - ./trino/access-control.properties:/etc/trino/access-control.properties:ro
+      - ./trino/rules.json:/etc/trino/rules.json:ro
+      - ./trino/catalog/iceberg.properties:/etc/trino/catalog/iceberg.properties:ro
+      - ./trino/catalog/postgres.properties:/etc/trino/catalog/postgres.properties:ro

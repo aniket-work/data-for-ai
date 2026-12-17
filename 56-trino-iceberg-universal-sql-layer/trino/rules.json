@@ -1,0 +1,88 @@
+{
+  "catalogs": [
+    {
+      "user": "admin",
+      "allow": "all"
+    },
+    {
+      "user": "agent",
+      "catalog": "(iceberg|postgres|system)",
+      "allow": "read-only"
+    },
+    {
+      "allow": "none"
+    }
+  ],
+  "schemas": [
+    {
+      "user": "admin",
+      "owner": true
+    },
+    {
+      "user": "agent",
+      "catalog": "iceberg",
+      "schema": "analytics",
+      "owner": false
+    },
+    {
+      "user": "agent",
+      "catalog": "postgres",
+      "schema": "ops",
+      "owner": false
+    }
+  ],
+  "tables": [
+    {
+      "user": "admin",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "DELETE",
+        "UPDATE",
+        "OWNERSHIP",
+        "GRANT_SELECT"
+      ]
+    },
+    {
+      "user": "agent",
+      "catalog": "iceberg",
+      "schema": "analytics",
+      "table": "(downtime_events|site_monthly_uptime)",
+      "privileges": [
+        "SELECT"
+      ]
+    },
+    {
+      "user": "agent",
+      "catalog": "postgres",
+      "schema": "ops",
+      "table": "(sites|open_work_orders)",
+      "privileges": [
+        "SELECT"
+      ]
+    },
+    {
+      "user": "agent",
+      "catalog": "postgres",
+      "schema": "ops",
+      "table": "contracts",
+      "privileges": [
+        "SELECT"
+      ],
+      "columns": [
+        {
+          "name": "contact_email",
+          "allow": false
+        },
+        {
+          "name": "billing_iban",
+          "allow": false
+        }
+      ]
+    },
+    {
+      "user": "agent",
+      "privileges": []
+    }
+  ]
+}

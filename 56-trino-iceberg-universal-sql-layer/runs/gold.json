@@ -1,0 +1,85 @@
+{
+ "today": "2026-12-17",
+ "events": 3617,
+ "event_files_expected": 48,
+ "events_by_region": {
+  "harbour": 1037,
+  "midtown": 917,
+  "uptown": 795,
+  "airport": 868
+ },
+ "sites": 32,
+ "contracts": 32,
+ "open_work_orders": 26,
+ "open_p1": 3,
+ "uptime_rows": 384,
+ "nov_breaches": [
+  {
+   "site_name": "Millrace Lofts",
+   "tier": "Silver",
+   "uptime_pct": 98.797,
+   "sla_uptime_pct": 99.0,
+   "open_p1": 0
+  },
+  {
+   "site_name": "Centrepoint Transit Hub",
+   "tier": "Gold",
+   "uptime_pct": 99.205,
+   "sla_uptime_pct": 99.5,
+   "open_p1": 1
+  },
+  {
+   "site_name": "Harborview Medical Tower",
+   "tier": "Gold",
+   "uptime_pct": 99.35,
+   "sla_uptime_pct": 99.5,
+   "open_p1": 2
+  }
+ ],
+ "at_risk": [
+  {
+   "site_id": "S09",
+   "site_name": "Centrepoint Transit Hub",
+   "tier": "Gold",
+   "sla_uptime_pct": 99.5,
+   "uptime_pct": 99.205,
+   "open_p1": 1,
+   "credit_at_risk_cad": 3120.0
+  },
+  {
+   "site_id": "S01",
+   "site_name": "Harborview Medical Tower",
+   "tier": "Gold",
+   "sla_uptime_pct": 99.5,
+   "uptime_pct": 99.35,
+   "open_p1": 2,
+   "credit_at_risk_cad": 2840.0
+  }
+ ],
+ "harbour_nov": {
+  "rows": 92,
+  "entrapments": 15,
+  "entrapment_minutes": 1289,
+  "downtime_minutes": 6602
+ },
+ "harborview_trend": {
+  "2025-12": 99.849,
+  "2026-01": 99.82,
+  "2026-02": 99.923,
+  "2026-03": 99.929,
+  "2026-04": 99.831,
+  "2026-05": 99.966,
+  "2026-06": 99.813,
+  "2026-07": 99.87,
+  "2026-08": 99.821,
+  "2026-09": 99.634,
+  "2026-10": 99.571,
+  "2026-11": 99.35
+ },
+ "harborview_doorop": {
+  "2026-08": 3,
+  "2026-09": 10,
+  "2026-10": 10,
+  "2026-11": 22
+ }
+}

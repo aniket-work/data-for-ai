@@ -1,0 +1,94 @@
+{
+ "federate": {
+  "rows": [
+   [
+    "Centrepoint Transit Hub",
+    "Gold",
+    99.5,
+    99.205,
+    1,
+    3120.0
+   ],
+   [
+    "Harborview Medical Tower",
+    "Gold",
+    99.5,
+    99.35,
+    2,
+    2840.0
+   ]
+  ],
+  "ms": [
+   263,
+   188,
+   154,
+   152,
+   150
+  ]
+ },
+ "plan": {
+  "replicated": 3,
+  "pushed": true,
+  "dynamic_filters": 3
+ },
+ "prune": {
+  "files_total": 48,
+  "files_match": 1,
+  "runs": {
+   "no filter (full scan)": {
+    "rows": 3617,
+    "physical": "225.70kB",
+    "splits": 48,
+    "node": "ScanProject",
+    "constraint": [],
+    "answer": [
+     3617,
+     225560
+    ],
+    "ms": 61
+   },
+   "filter on partition columns": {
+    "rows": 92,
+    "physical": "4.99kB",
+    "splits": 1,
+    "node": "ScanProject",
+    "constraint": [
+     "region, event_date"
+    ],
+    "answer": [
+     92,
+     6602
+    ],
+    "ms": 50
+   },
+   "function on event_date": {
+    "rows": 1037,
+    "physical": "57.78kB",
+    "splits": 12,
+    "node": "ScanFilterProject",
+    "constraint": [
+     "region"
+    ],
+    "answer": [
+     92,
+     6602
+    ],
+    "ms": 64
+   }
+  }
+ },
+ "pushdown": {
+  "equality filter": {
+   "plan_node": "TableScan[table = postgres:ops.open_work_orders open_work_orders constraint on [priority]]",
+   "verdict": "WHERE runs inside PostgreSQL[/]"
+  },
+  "function on the column": {
+   "plan_node": "ScanFilterProject[table = postgres:ops.open_work_orders open_work_orders, filterPredicate = (lower(priority) = varchar 'p1')]",
+   "verdict": "Trino pulls every row, then filters[/]"
+  },
+  "join of two PostgreSQL tables": {
+   "plan_node": "TableScan[table = postgres:Query[SELECT ... INNER JOIN ...]]",
+   "verdict": "whole join runs inside PostgreSQL[/]"
+  }
+ }
+}
