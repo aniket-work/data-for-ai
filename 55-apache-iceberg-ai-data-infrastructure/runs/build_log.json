@@ -1,0 +1,45 @@
+{
+  "S1": {
+    "snapshot_id": 5145070031158020947,
+    "rows": 4500,
+    "holdout": {
+      "rows": 900,
+      "accuracy": 0.9022,
+      "precision": 0.8476,
+      "recall": 0.8291,
+      "f1": 0.8382,
+      "predicted_rejects": 269,
+      "actual_rejects": 275
+    }
+  },
+  "reproduce": {
+    "live_snapshot": 2397240490847880985,
+    "same_sha256": true,
+    "same_metrics": true,
+    "same_predictions": true
+  },
+  "nightly_retrain_on_s3": {
+    "clean_holdout_s2": {
+      "rows": 1208,
+      "accuracy": 0.9098,
+      "precision": 0.8567,
+      "recall": 0.8078,
+      "f1": 0.8315,
+      "predicted_rejects": 314,
+      "actual_rejects": 333
+    },
+    "v1_on_same_holdout": {
+      "rows": 1208,
+      "accuracy": 0.9114,
+      "precision": 0.8576,
+      "recall": 0.8138,
+      "f1": 0.8351,
+      "predicted_rejects": 316,
+      "actual_rejects": 333
+    }
+  },
+  "S4": {
+    "current_snapshot_id": 7692362145289350950,
+    "equals_s2": true
+  }
+}

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Pellbrook Cold Chain · Iceberg Console</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#0B1120;--panel:#111A2E;--panel2:#0F172A;--line:#1E2A44;--text:#E5ECF6;--mute:#8A9BB8;--dim:#4B5B78;
+--c:#38BDF8;--cs:rgba(56,189,248,.14);--a:#F59E0B;--as:rgba(245,158,11,.14);}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,"Segoe UI",system-ui,sans-serif}
+code,pre,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-ligatures:none}
+header{display:flex;align-items:center;gap:18px;padding:18px 32px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0E1730,#0B1120)}
+.brand h1{margin:0;font-size:22px;font-weight:700;letter-spacing:.2px}.brand p{margin:2px 0 0;color:var(--mute);font-size:13px}
+.hdr-right{margin-left:auto;display:flex;gap:10px}.pill{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12.5px;color:var(--mute)}
+.pill b{color:var(--c);font-weight:600}.pill.warn b{color:var(--a)}
+nav{display:flex;gap:6px;padding:12px 32px 0;border-bottom:1px solid var(--line)}
+.tab{padding:10px 18px;border-radius:10px 10px 0 0;color:var(--mute);cursor:pointer;font-weight:600;font-size:14.5px;border:1px solid transparent;border-bottom:none}
+.tab.on{color:var(--text);background:var(--panel);border-color:var(--line)}.tab .n{color:var(--c);margin-right:6px}
+main{padding:22px 32px 40px}.pane{display:none}.pane.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.row{display:flex;gap:16px;align-items:stretch}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.k{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.08em}.v{font-size:28px;font-weight:700;margin-top:4px}
+.v small{font-size:13px;color:var(--mute);font-weight:500;margin-left:6px}.cy{color:var(--c)}.am{color:var(--a)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}.seg button{background:transparent;color:var(--mute);border:0;padding:8px 14px;font-weight:600;cursor:pointer;font-size:13px}
+.seg button.on{background:var(--cs);color:var(--c)}.seg button.bad.on{background:var(--as);color:var(--a)}
+.toolbar{display:flex;gap:14px;align-items:center;margin-bottom:16px;flex-wrap:wrap}.toolbar .lbl{color:var(--mute);font-size:13px}
+/* tree */
+.tree{display:grid;grid-template-columns:200px 250px 250px 270px 1fr;gap:26px;position:relative}
+.col h3{margin:0 0 10px;font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.1em}.col h3 span{color:var(--c)}
+.node{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;cursor:pointer;position:relative;transition:all .25s}
+.node:hover,.node.sel{border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 0 22px rgba(56,189,248,.28)}
+.node .t{font-weight:700;font-size:14px}.node .s{color:var(--mute);font-size:12px;margin-top:4px;word-break:break-all}
+.node::after{content:"";position:absolute;right:-27px;top:22px;width:26px;height:2px;background:linear-gradient(90deg,var(--c),transparent)}
+.col.last .node::after{display:none}.grid-files{display:grid;grid-template-columns:90px repeat(4,1fr);gap:8px}
+.gh{font-size:11.5px;color:var(--mute);text-align:center;padding:4px 0}.gm{font-size:12px;color:var(--mute);display:flex;align-items:center}
+.file{border:1px solid var(--line);border-radius:9px;padding:8px;font-size:11.5px;background:var(--panel2);cursor:pointer;transition:all .3s;min-height:62px}
+.file .r{font-weight:700;font-size:13px}.file .mm{color:var(--mute);margin-top:3px}.file.hot{border-color:var(--c);background:var(--cs);box-shadow:0 0 18px rgba(56,189,248,.35)}
+.file.pruned{opacity:.22;filter:grayscale(1)}.file.badstat .mm b{color:var(--a)}.file.empty{border-style:dashed;opacity:.35;cursor:default}
+.detail{margin-top:18px}.detail pre{margin:0;white-space:pre-wrap;font-size:12.5px;color:#C9D6EA;max-height:260px;overflow:auto}
+.prunebar{display:flex;gap:16px;align-items:center}.big{font-size:34px;font-weight:800}
+/* timeline */
+.tl{display:flex;align-items:center;gap:0;margin:6px 0 22px}.tn{display:flex;flex-direction:column;align-items:center;cursor:pointer;width:200px}
+.dot{width:54px;height:54px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;background:var(--panel);transition:all .25s}
+.tn.on .dot{border-color:var(--c);color:var(--c);box-shadow:0 0 24px rgba(56,189,248,.45)}.tn.bad .dot{color:var(--a)}.tn.bad.on .dot{border-color:var(--a);box-shadow:0 0 24px rgba(245,158,11,.45)}
+.tn .cap{margin-top:8px;font-size:12.5px;color:var(--mute);text-align:center}.tn .cap b{display:block;color:var(--text);font-size:13.5px}
+.bar{flex:1;height:2px;background:var(--line);min-width:40px}.bar.cy{background:linear-gradient(90deg,var(--c),var(--line))}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:11.5px;padding:4px 8px;border-radius:7px;border:1px solid var(--line);color:#C9D6EA}.chip.new{border-color:var(--a);color:var(--a);background:var(--as)}
+.meter{height:8px;background:var(--panel2);border-radius:6px;margin-top:10px;overflow:hidden}.meter i{display:block;height:100%;background:var(--c);border-radius:6px;transition:width .6s}
+.meter.bad i{background:var(--a)}table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;color:var(--mute);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--line);padding:7px 8px}
+td{padding:7px 8px;border-bottom:1px solid rgba(30,42,68,.6)}tr:nth-child(even) td{background:rgba(255,255,255,.015)}td.n{text-align:right;font-family:"IBM Plex Mono",monospace}
+.code{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12px;color:#C9D6EA;white-space:pre-wrap;margin:10px 0}
+/* engines */
+.eng{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.eng .card h4{margin:0;font-size:16px}.eng .role{color:var(--mute);font-size:12.5px;margin-top:2px}
+.ms{float:right;color:var(--c);font-weight:700}.sha{margin-top:10px;font-size:12px;color:var(--mute)}.sha b{color:var(--c)}
+.banner{margin-top:16px;border:1px solid var(--c);background:var(--cs);border-radius:12px;padding:14px 18px;font-weight:700;display:none}
+.banner.bad{border-color:var(--a);background:var(--as)}.btn{background:var(--c);color:#04121F;border:0;border-radius:10px;padding:10px 18px;font-weight:800;cursor:pointer;font-size:14px}
+.btn:disabled{opacity:.5}.spin{color:var(--mute);font-size:13px}.note{color:var(--mute);font-size:13px;line-height:1.5}
+</style></head><body>
+<header>
+<svg width="40" height="40" viewBox="0 0 40 40"><path d="M6 22 L15 9 L20 15 L25 8 L34 22 Z" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-linejoin="round"/><path d="M4 22 H36" stroke="#8A9BB8" stroke-width="1.5"/><path d="M9 22 L14 33 L20 30 L27 34 L31 22" fill="none" stroke="#38BDF8" stroke-opacity=".45" stroke-width="2" stroke-linejoin="round"/></svg>
+<div class="brand"><h1>Pellbrook Cold Chain · Iceberg Lakehouse Console</h1><p>One Apache Iceberg table, real metadata on disk, three engines, zero copies · lake.cold_chain.shipment_legs</p></div>
+<div class="hdr-right"><span class="pill">format <b id="fmt">v2</b></span><span class="pill">main → <b id="mainptr">…</b></span><span class="pill warn">S3 kept for forensics <b>tag s3_bad_batch</b></span></div>
+</header>
+<nav><div class="tab on" data-p="tree"><span class="n">1</span>Metadata Tree</div><div class="tab" data-p="tt"><span class="n">2</span>Time Travel</div><div class="tab" data-p="eng"><span class="n">3</span>Multi-Engine</div><div class="tab" data-p="lin"><span class="n">4</span>Model Lineage</div></nav>
+<main>
+<section class="pane on" id="p-tree">
+ <div class="toolbar"><span class="lbl">Snapshot</span><div class="seg" id="treeSnap"></div><span class="lbl" style="margin-left:14px">Query</span><div class="seg" id="pruneSel">
+ <button data-q="" class="on">Full scan</button><button data-q="quebec_september">Quebec · September</button><button data-q="impossible_temps" class="bad">Logger p95 &gt; 30 °C</button></div>
+ <div class="prunebar" id="pruneStat" style="margin-left:auto"></div></div>
+ <div class="tree" id="tree"></div>
+ <div class="card detail"><div class="k" id="detTitle">Click any node to read the real file</div><pre id="det" class="mono"></pre></div>
+</section>
+<section class="pane" id="p-tt">
+ <div class="tl" id="tl"></div>
+ <div id="ttBody"></div>
+</section>
+<section class="pane" id="p-eng">
+ <div class="toolbar"><span class="lbl">Same query, same snapshot id, three engines</span><div class="seg" id="engSnap"></div><button class="btn" id="runEng">Run live on 3 engines</button><span class="spin" id="engSpin"></span></div>
+ <div class="eng" id="engCards"></div><div class="banner" id="engBanner"></div>
+</section>
+<section class="pane" id="p-lin">
+ <div class="row"><div class="card" style="flex:1"><div class="k">Model lineage · queried live in Trino (Iceberg table joined to the table's snapshot history)</div><div class="code mono" id="linSql"></div><div id="linTbl"></div></div></div>
+ <div class="row" style="margin-top:16px" id="linFacts"></div>
+</section>
+</main>
+<script>
+var KEYS=["S1","S2","S3","S4"],NAMES={S1:"Baseline",S2:"Schema evolved",S3:"Bad batch",S4:"Rollback"};
+var DESC={S1:"Jul–Sep clean · model trained",S2:"+humidity_pct · October",S3:"November · firmware 4.2",S4:"main → S2 again"};
+var st={treeKey:"S4",prune:"",ttKey:"S1",engKey:"S4",views:{},trees:{}};
+function $(id){return document.getElementById(id)}
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+function fmt(n){return (n==null)?"–":Number(n).toLocaleString("en-US")}
+function api(p){return fetch(p).then(function(r){return r.json()})}
+function seg(id,cur,cb){var s=$(id);s.innerHTML="";KEYS.forEach(function(k){var b=el("button",(k==cur?"on ":"")+(k=="S3"?"bad":""),k+" · "+NAMES[k]);b.onclick=function(){cb(k)};s.appendChild(b)})}
+document.querySelectorAll(".tab").forEach(function(t){t.onclick=function(){document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on")});document.querySelectorAll(".pane").forEach(function(x){x.classList.remove("on")});t.classList.add("on");$("p-"+t.dataset.p).classList.add("on");if(t.dataset.p=="lin")loadLin();}});
+function showDet(title,obj){$("detTitle").textContent=title;$("det").textContent=typeof obj=="string"?obj:JSON.stringify(obj,null,2)}
+function getView(k){if(st.views[k])return Promise.resolve(st.views[k]);return api("/api/snapshot/"+k).then(function(v){st.views[k]=v;return v})}
+function getTree(k){if(st.trees[k])return Promise.resolve(st.trees[k]);return api("/api/tree/"+k).then(function(v){st.trees[k]=v;return v})}
+/* ---------- tree ---------- */
+function renderTree(){seg("treeSnap",st.treeKey,function(k){st.treeKey=k;renderTree()});
+ Promise.all([getTree(st.treeKey),getView(st.treeKey)]).then(function(r){var t=r[0],v=r[1];var T=$("tree");T.innerHTML="";
+  var c0=el("div","col");c0.appendChild(el("h3",null,"<span>0</span> Catalog"));var n0=el("div","node","<div class='t'>REST catalog</div><div class='s'>"+t.catalog.table+"</div><div class='s'>pointer → current metadata.json</div>");n0.onclick=function(){sel(n0);showDet("Catalog entry (REST loadTable)",t.catalog)};c0.appendChild(n0);
+  var m=t.metadata_json;var c1=el("div","col");c1.appendChild(el("h3",null,"<span>1</span> metadata.json"));var n1=el("div","node","<div class='t'>"+m.path.split("/").pop().slice(0,22)+"…</div><div class='s'>format v"+m.format_version+" · "+m.snapshots.length+" snapshots · "+m.schemas+" schemas</div><div class='s'>spec "+m.partition_spec.join(", ")+"</div><div class='s'>"+m.metadata_versions_on_disk+" metadata versions on disk</div>");n1.onclick=function(){sel(n1);showDet("metadata.json (raw file, parsed)",m)};c1.appendChild(n1);
+  m.snapshots.forEach(function(s){var key=KEYS.find(function(k){return st.views[k]&&st.views[k].snapshot_id==s.id})||"";var nn=el("div","node","<div class='t "+(s.id==t.snapshot_id?"cy":"")+"'>snapshot …"+String(s.id).slice(-6)+"</div><div class='s'>"+s.op+" +"+s.added_files+" files · +"+fmt(s.added_rows)+" rows · schema "+s.schema_id+"</div>");nn.style.padding="8px 12px";nn.onclick=function(){sel(nn);showDet("snapshot "+s.id,s)};c1.appendChild(nn)});
+  var ml=t.manifest_list;var c2=el("div","col");c2.appendChild(el("h3",null,"<span>2</span> Manifest list (.avro)"));var n2=el("div","node sel","<div class='t'>snap-…"+String(ml.snapshot_id).slice(-6)+".avro</div><div class='s'>"+st.treeKey+" · "+ml.entries.length+" manifests</div>");n2.onclick=function(){sel(n2);showDet("Manifest list (Avro, read with fastavro)",ml)};c2.appendChild(n2);
+  var c3=el("div","col");c3.appendChild(el("h3",null,"<span>3</span> Manifests (.avro + stats)"));
+  ml.entries.forEach(function(e,i){var ps=e.partition_summary.map(function(p){return p.field+" "+p.lower+(p.lower!=p.upper?"…"+p.upper:"")}).join(" · ");var man=t.manifests[i];
+   var hot=st.prune?man.files.some(function(f){return isHot(v,f)}):true;var n=el("div","node","<div class='t'>"+e.manifest.split("/").pop().slice(0,14)+"…-m0.avro</div><div class='s'>"+man.files.length+" data files · "+ps+"</div>");
+   if(st.prune&&!hot){n.style.opacity=.3}n.onclick=function(){sel(n);showDet("Manifest (Avro) · per-file column min/max",man)};c3.appendChild(n)});
+  var c4=el("div","col last");c4.appendChild(el("h3",null,"<span>4</span> Parquet data files · month × region"));var g=el("div","grid-files");g.appendChild(el("div","gh",""));
+  var regions=["Atlantic","Ontario","Prairies","Quebec"];regions.forEach(function(r){g.appendChild(el("div","gh",r))});
+  var files=[];t.manifests.forEach(function(mm){files=files.concat(mm.files)});var months=Array.from(new Set(files.map(function(f){return f.partition.ship_month}))).sort();
+  months.forEach(function(mo){g.appendChild(el("div","gm",mo));regions.forEach(function(r){var f=files.find(function(x){return x.partition.ship_month==mo&&x.partition.region==r});
+    if(!f){g.appendChild(el("div","file empty",""));return}var mm=f.min_max.logger_temp_p95_c||[];var bad=mm[1]>30;
+    var d=el("div","file"+(bad?" badstat":"")+(st.prune?(isHot(v,f)?" hot":" pruned"):""),"<div class='r'>"+fmt(f.rows)+" rows</div><div class='mm'>p95 °C <b>"+mm[0]+" … "+mm[1]+"</b></div>");
+    d.onclick=function(){showDet("Parquet data file · stats from its manifest entry",f)};g.appendChild(d)})});
+  c4.appendChild(g);[c0,c1,c2,c3,c4].forEach(function(c){T.appendChild(c)});
+  var ps=$("pruneStat");ps.innerHTML="";if(st.prune){var p=v.pruning.find(function(x){return x.query==st.prune});ps.innerHTML="<span class='big cy'>"+p.files_scanned+"</span><span class='note'>files scanned of "+p.files_total+"<br><b class='am'>"+p.files_pruned+" skipped</b> from metadata alone · "+fmt(p.matching_rows)+" rows</span>"}
+  else ps.innerHTML="<span class='note'>"+files.length+" data files · "+fmt(v.rows)+" rows in "+st.treeKey+"</span>";
+ })}
+function isHot(v,f){var p=v.pruning.find(function(x){return x.query==st.prune});return p&&p.scanned_files.some(function(s){return f.file.endsWith(s)})}
+function sel(n){document.querySelectorAll(".node.sel").forEach(function(x){x.classList.remove("sel")});n.classList.add("sel")}
+document.querySelectorAll("#pruneSel button").forEach(function(b){b.onclick=function(){document.querySelectorAll("#pruneSel button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");st.prune=b.dataset.q;renderTree()}});
+/* ---------- time travel ---------- */
+function renderTL(){var tl=$("tl");tl.innerHTML="";KEYS.forEach(function(k,i){if(i)tl.appendChild(el("div","bar"+(i<=KEYS.indexOf(st.ttKey)?" cy":"")));var n=el("div","tn"+(k==st.ttKey?" on":"")+(k=="S3"?" bad":""),"<div class='dot'>"+k+"</div><div class='cap'><b>"+NAMES[k]+"</b>"+DESC[k]+"</div>");n.onclick=function(){st.ttKey=k;renderTL()};tl.appendChild(n)});
+ $("ttBody").innerHTML="<div class='spin'>reading snapshot "+st.ttKey+" from Iceberg…</div>";
+ Promise.all([getView(st.ttKey),getView("S1")]).then(function(r){var v=r[0],b=r[1];var bad=v.impossible_rows>0;var B=el("div");
+  var cards=el("div","cards");
+  cards.appendChild(el("div","card","<div class='k'>Snapshot id · "+v.tag+"</div><div class='v mono' style='font-size:19px'>"+v.snapshot_id+"</div><div class='note'>"+v.operation+" · schema "+v.schema_id+(v.is_current?" · <b class='cy'>current (main)</b>":"")+"</div>"));
+  cards.appendChild(el("div","card","<div class='k'>Rows visible</div><div class='v'>"+fmt(v.rows)+"<small>"+v.months[0]+" → "+v.months[v.months.length-1]+"</small></div><div class='note'>"+v.data_files+" Parquet files referenced</div>"));
+  var eh=v.eval_holdout,en=v.eval_newest_month;cards.appendChild(el("div","card","<div class='k'>excursion-v1 · F1 on holdout</div><div class='v "+(eh.f1<0.8?"am":"cy")+"'>"+eh.f1.toFixed(4)+"<small>acc "+eh.accuracy.toFixed(4)+"</small></div><div class='meter"+(eh.f1<0.8?" bad":"")+"'><i style='width:"+(eh.f1*100)+"%'></i></div><div class='note'>baseline S1 "+b.eval_holdout.f1.toFixed(4)+" · "+fmt(eh.rows)+" holdout rows</div>"));
+  cards.appendChild(el("div","card","<div class='k'>Newest month "+en.month+" · F1</div><div class='v "+(en.f1<0.7?"am":"cy")+"'>"+en.f1.toFixed(4)+"<small>precision "+en.precision.toFixed(4)+"</small></div><div class='meter"+(en.f1<0.7?" bad":"")+"'><i style='width:"+(en.f1*100)+"%'></i></div><div class='note'>"+fmt(en.predicted_rejects)+" lots flagged · "+fmt(en.actual_rejects)+" truly spoiled</div>"));
+  B.appendChild(cards);
+  var row=el("div","row");row.style.marginTop="14px";
+  var sc=el("div","card");sc.style.flex="1.25";sc.innerHTML="<div class='k'>Schema in this snapshot · "+v.columns.length+" columns</div>";var ch=el("div","chips");v.columns.forEach(function(c){ch.appendChild(el("span","chip"+(c.name=="humidity_pct"?" new":""),c.name+" <span style='opacity:.6'>"+c.type+"</span>"))});sc.appendChild(ch);
+  sc.appendChild(el("div","note","<br>"+(v.columns.length>12?"<b class='am'>humidity_pct</b> was added by metadata only: the 12 Parquet files written in S1 were not rewritten, old rows read it as null.":"Original schema (schema id 0).")));row.appendChild(sc);
+  var pc=el("div","card");pc.style.flex="1";var h="<div class='k'>Metadata pruning in "+v.key+"</div><table><tr><th>Query</th><th>Scanned</th><th>Skipped</th><th>Rows</th></tr>";v.pruning.forEach(function(p){h+="<tr><td>"+p.label.split(" (")[0]+"</td><td class='n cy'>"+p.files_scanned+" / "+p.files_total+"</td><td class='n'>"+p.files_pruned+"</td><td class='n "+(p.query=="impossible_temps"&&p.matching_rows?"am":"")+"'>"+fmt(p.matching_rows)+"</td></tr>"});pc.innerHTML=h+"</table>";row.appendChild(pc);
+  var fc=el("div","card");fc.style.flex="1";var h2="<div class='k'>Logger firmware · avg p95 °C</div><table><tr><th>Firmware</th><th>Rows</th><th>Avg p95 °C</th></tr>";Object.keys(v.by_firmware).forEach(function(k){var f=v.by_firmware[k];h2+="<tr><td>"+k+"</td><td class='n'>"+fmt(f.rows)+"</td><td class='n "+(f.avg_p95_c>30?"am":"")+"'>"+f.avg_p95_c.toFixed(2)+"</td></tr>"});fc.innerHTML=h2+"</table><div class='note' style='margin-top:8px'>"+(bad?"<b class='am'>"+v.impossible_rows+" rows</b> report Fahrenheit in a Celsius column.":"No impossible readings.")+"</div>";row.appendChild(fc);
+  B.appendChild(row);
+  B.appendChild(el("div","code mono","-- time travel by exact snapshot id (works the same in Trino, DuckDB and PyIceberg)\nSELECT count(*) FROM lake.cold_chain.shipment_legs FOR VERSION AS OF "+v.snapshot_id+";   -- "+fmt(v.rows)+" rows"));
+  $("ttBody").innerHTML="";$("ttBody").appendChild(B)})}
+/* ---------- engines ---------- */
+function renderEngSeg(){seg("engSnap",st.engKey,function(k){st.engKey=k;renderEngSeg();runEng()})}
+function runEng(){$("runEng").disabled=true;$("engSpin").textContent="querying the same Iceberg snapshot from 3 engines…";$("engBanner").style.display="none";
+ api("/api/engines/"+st.engKey).then(function(r){var C=$("engCards");C.innerHTML="";r.engines.forEach(function(e){var c=el("div","card");var h="<span class='ms'>"+e.ms+" ms</span><h4>"+e.engine+"</h4><div class='role'>"+e.role+"</div><div class='code mono'>"+e.code.replace(/</g,"&lt;")+"</div><table><tr><th>Region</th><th>Legs</th><th>Rejected</th><th>Avg p95 °C</th><th>Transit h</th></tr>";
+  e.rows.forEach(function(x){h+="<tr><td>"+x[0]+"</td><td class='n'>"+fmt(x[1])+"</td><td class='n'>"+fmt(x[2])+"</td><td class='n "+(x[3]>8?"am":"")+"'>"+x[3].toFixed(3)+"</td><td class='n'>"+x[4].toFixed(2)+"</td></tr>"});c.innerHTML=h+"</table><div class='sha'>result sha256 <b class='mono'>"+e.sha256+"</b></div>";C.appendChild(c)});
+  var b=$("engBanner");b.className="banner"+(r.identical?"":" bad");b.innerHTML=r.identical?"✓ Identical results from PyIceberg, DuckDB and Trino · snapshot "+r.snapshot_id+" · one copy of the data, read in place":"✗ Results differ";b.style.display="block";$("runEng").disabled=false;$("engSpin").textContent=""})}
+$("runEng").onclick=runEng;
+/* ---------- lineage ---------- */
+function loadLin(){api("/api/lineage").then(function(r){$("linSql").textContent=r.sql;var h="<table><tr><th>Run</th><th>Purpose</th><th>Model</th><th>Source tag</th><th>Snapshot id</th><th>Train rows</th><th>Data sha256</th><th>Accuracy</th><th>F1</th></tr>";
+ r.rows.forEach(function(x){h+="<tr><td>"+x.run_id+"</td><td>"+x.purpose+"</td><td>"+x.model_name+"</td><td class='cy'>"+x.source_tag+"</td><td class='mono'>"+x.source_snapshot_id+"</td><td class='n'>"+fmt(x.train_rows)+"</td><td class='mono'>"+x.data_sha256+"</td><td class='n'>"+x.accuracy.toFixed(4)+"</td><td class='n'>"+x.f1.toFixed(4)+"</td></tr>"});$("linTbl").innerHTML=h+"</table>";
+ var same=r.rows.length>1&&r.rows.every(function(x){return x.data_sha256==r.rows[0].data_sha256&&x.f1==r.rows[0].f1});var F=$("linFacts");F.innerHTML="";
+ [["Reproducible training",same?"run-002 retrained from the S1 tag while S3 was live: same data hash, same F1":"mismatch"],["Zero-copy access","Python ML, DuckDB and Trino read the same Parquet files through one catalog"],["Safe schema evolution","A new feature column without rewriting a single old file"],["Instant rollback","main moved back to S2 in one metadata commit; S3 stays queryable for root cause"]].forEach(function(f,i){F.appendChild(el("div","card","<div class='k'>"+f[0]+"</div><div style='margin-top:6px;font-size:14px;line-height:1.45' class='"+(i==0?"cy":"")+"'>"+f[1]+"</div>"))});
+ Array.from(F.children).forEach(function(c){c.style.flex="1"})})}
+/* ---------- boot ---------- */
+api("/api/overview").then(function(o){$("fmt").textContent="v"+o.format_version;var cur=KEYS.slice(0,3).find(function(k){return o.snapshots[k]==o.current});$("mainptr").textContent=(cur||"?")+" · …"+o.current.slice(-6);
+ Promise.all(KEYS.map(getView)).then(function(){renderTree();renderTL();renderEngSeg()})});
+</script></body></html>

@@ -1,0 +1,10 @@
+pyiceberg[sql-sqlite,pyarrow,pyiceberg-core]==0.12.0
+pyarrow
+duckdb==2.0.1
+trino
+scikit-learn==1.10.0
+numpy
+fastavro
+requests
+fastapi
+uvicorn
