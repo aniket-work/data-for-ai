@@ -1,0 +1,44 @@
+# Lesson 59: MCP + Trino. Three containers, one SQL engine, many sources.
+#   iceberg-rest : Apache Iceberg REST catalog (lakehouse history, Parquet files in ./lakehouse)
+#   postgres     : operational database (live terminal operations + a large enterprise estate of tables)
+#   trino        : the federated SQL engine with three catalogs: lakehouse (Iceberg), ops (PostgreSQL), reference (memory)
+# The MCP server (mcp_trino_server.py) runs on the host and talks to Trino on 127.0.0.1:18592.
+# Host networking keeps the services reachable on 127.0.0.1 (simple and reliable on one machine).
+name: vantage-mcp-trino
+services:
+  iceberg-rest:
+    image: apache/iceberg-rest-fixture:latest
+    container_name: l59-iceberg-rest
+    network_mode: host
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    volumes:
+      - ${LAKE_DIR:-./lakehouse}:/lake59
+    environment:
+      CATALOG_REST_PORT: "18591"
+      CATALOG_WAREHOUSE: file:///lake59/warehouse
+      CATALOG_URI: jdbc:sqlite:file:/lake59/catalog.db
+      CATALOG_JDBC_USER: lake
+      CATALOG_JDBC_PASSWORD: lake
+  postgres:
+    image: postgres:16-alpine
+    container_name: l59-postgres
+    network_mode: host
+    command: ["postgres", "-p", "18593", "-c", "listen_addresses=127.0.0.1"]
+    environment:
+      POSTGRES_USER: ops
+      POSTGRES_DB: vantage_ops
+      POSTGRES_HOST_AUTH_METHOD: trust   # local demo only, bound to 127.0.0.1
+  trino:
+    image: trinodb/trino:latest
+    container_name: l59-trino
+    network_mode: host
+    depends_on: [iceberg-rest, postgres]
+    volumes:
+      - ${LAKE_DIR:-./lakehouse}:/lake59
+      - ./trino/config.properties:/etc/trino/config.properties:ro
+      - ./trino/jvm.config:/etc/trino/jvm.config:ro
+      - ./trino/access-control.properties:/etc/trino/access-control.properties:ro
+      - ./trino/rules.json:/etc/trino/rules.json:ro
+      - ./trino/catalog/lakehouse.properties:/etc/trino/catalog/lakehouse.properties:ro
+      - ./trino/catalog/ops.properties:/etc/trino/catalog/ops.properties:ro
+      - ./trino/catalog/reference.properties:/etc/trino/catalog/reference.properties:ro

@@ -1,0 +1,70 @@
+{
+  "catalogs": [
+    {
+      "user": "admin",
+      "allow": "all"
+    },
+    {
+      "user": "mcp_agent",
+      "catalog": "(lakehouse|ops|reference|system)",
+      "allow": "read-only"
+    },
+    {
+      "allow": "none"
+    }
+  ],
+  "schemas": [
+    {
+      "user": "admin",
+      "owner": true
+    },
+    {
+      "user": "mcp_agent",
+      "catalog": "ops",
+      "schema": "hr",
+      "owner": false
+    },
+    {
+      "user": "mcp_agent",
+      "owner": false
+    }
+  ],
+  "tables": [
+    {
+      "user": "admin",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "DELETE",
+        "UPDATE",
+        "OWNERSHIP",
+        "GRANT_SELECT"
+      ]
+    },
+    {
+      "user": "mcp_agent",
+      "catalog": "ops",
+      "schema": "hr",
+      "privileges": []
+    },
+    {
+      "user": "mcp_agent",
+      "catalog": "(lakehouse|ops|reference)",
+      "privileges": [
+        "SELECT"
+      ]
+    },
+    {
+      "user": "mcp_agent",
+      "catalog": "system",
+      "schema": "(metadata|information_schema|jdbc)",
+      "privileges": [
+        "SELECT"
+      ]
+    },
+    {
+      "user": "mcp_agent",
+      "privileges": []
+    }
+  ]
+}
