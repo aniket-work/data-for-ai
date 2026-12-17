@@ -1,5 +1,7 @@
 # Lesson 56 · Trino + Apache Iceberg: Building a Universal SQL Layer for AI Agents
 
+> **Video:** https://youtu.be/7dGYKEEBn9Q
+
 One Trino engine in front of two very different sources, and one governed door for an AI agent.
 
 ![Architecture](architecture.png)
