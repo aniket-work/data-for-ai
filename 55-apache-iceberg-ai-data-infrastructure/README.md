@@ -1,6 +1,6 @@
 # 55 · Apache Iceberg: Why Open Table Formats Matter for the Future of AI Data Infrastructure
 
-> **Video:** coming soon
+> **Video:** https://youtu.be/sU6uPuFJb_o
 
 An AI model is only as reproducible as the data it learned from. This lesson builds one real **Apache Iceberg** table and shows, hands-on, why an open table format matters for AI: a metadata tree that skips files it does not need, snapshots you can travel back to, schema changes that never rewrite old files, instant rollback after a bad batch, and three different engines reading the same files with zero copies.
 
