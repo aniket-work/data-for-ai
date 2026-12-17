@@ -1,0 +1,102 @@
+semantic_models:
+  - name: invoices
+    description: "Invoices issued to customer accounts. Gross revenue is the invoice amount."
+    model: ref('invoices')
+    defaults:
+      agg_time_dimension: invoice_date
+    entities:
+      - name: invoice
+        type: primary
+        expr: invoice_id
+      - name: account
+        type: foreign
+        expr: account_id
+    dimensions:
+      - name: invoice_date
+        type: time
+        type_params:
+          time_granularity: day
+      - name: invoice_status
+        type: categorical
+        expr: status
+    measures:
+      - name: invoice_amount
+        description: "Sum of invoice amounts before credits."
+        agg: sum
+        expr: amount
+      - name: invoice_count
+        agg: count
+        expr: invoice_id
+
+  - name: credit_memos
+    description: "Credit memos issued against invoices: refunds, returns and pricing adjustments."
+    model: ref('credit_memos')
+    defaults:
+      agg_time_dimension: credit_date
+    entities:
+      - name: credit_memo
+        type: primary
+        expr: credit_memo_id
+      - name: invoice
+        type: foreign
+        expr: invoice_id
+      - name: account
+        type: foreign
+        expr: account_id
+    dimensions:
+      - name: credit_date
+        type: time
+        type_params:
+          time_granularity: day
+      - name: credit_status
+        type: categorical
+        expr: status
+    measures:
+      - name: credit_amount
+        description: "Sum of credit memo amounts."
+        agg: sum
+        expr: amount
+
+  - name: accounts
+    description: "Customer accounts, with internal, test and strategic flags."
+    model: ref('accounts')
+    entities:
+      - name: account
+        type: primary
+        expr: account_id
+    dimensions:
+      - name: account_name
+        type: categorical
+      - name: is_internal
+        type: categorical
+      - name: is_strategic
+        type: categorical
+      - name: region
+        type: categorical
+
+  - name: subscriptions
+    description: "Supply program subscriptions. A cancelled subscription stays in its renewal grace period for 30 days."
+    model: ref('subscriptions')
+    defaults:
+      agg_time_dimension: start_date
+    entities:
+      - name: subscription
+        type: primary
+        expr: subscription_id
+      - name: account
+        type: foreign
+        expr: account_id
+    dimensions:
+      - name: start_date
+        type: time
+        type_params:
+          time_granularity: day
+      - name: subscription_status
+        type: categorical
+        expr: status
+      - name: end_date
+        type: categorical
+    measures:
+      - name: subscribed_accounts
+        agg: count_distinct
+        expr: account_id

@@ -1,0 +1,61 @@
+@prefix : <https://alderbrook.example/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://alderbrook.example/ontology> a owl:Ontology ; rdfs:label "Alderbrook Industrial Supply enterprise ontology" .
+
+# ---- Domain hierarchy ----
+:Organization a owl:Class ; rdfs:label "Organization" .
+:CorporateGroup a owl:Class ; rdfs:subClassOf :Organization ; rdfs:label "Corporate group" .
+:CustomerAccount a owl:Class ; rdfs:subClassOf :Organization ; rdfs:label "Customer account" .
+:InternalAccount a owl:Class ; rdfs:subClassOf :Organization ; rdfs:label "Internal or test account" .
+
+:parentOf a owl:ObjectProperty ; rdfs:domain :Organization ; rdfs:range :Organization .
+:ownsOrControls a owl:ObjectProperty, owl:TransitiveProperty ;
+    rdfs:subPropertyOf :parentOf ;
+    rdfs:comment "Ownership of 50 percent or more, directly or through subsidiaries." .
+:strategicAccount a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+
+# ---- Business eligibility rules that a flat metric table does not carry ----
+:BusinessRule a owl:Class .
+:GroupRollupRule a :BusinessRule ;
+    rdfs:comment "A corporate group's revenue includes the group parent and every account it owns or controls, directly or indirectly." .
+:StrategicInheritanceRule a :BusinessRule ;
+    rdfs:comment "An account owned or controlled by a strategic account is itself treated as strategic." .
+:NetRevenueRule a :BusinessRule ;
+    rdfs:comment "Net Revenue is posted invoices minus posted credit memos, for real customer accounts only." .
+:ActiveCustomerRule a :BusinessRule ;
+    rdfs:comment "An Active Customer has a subscription that is active, or cancelled no more than 30 days before the as-of date." .
+:renewalGraceDays :ActiveCustomerRule 30 .
+
+# ---- Instances: corporate ownership (account ids match warehouse.duckdb) ----
+:acct1 a :CorporateGroup ; rdfs:label "Northstar Holding" ; :accountId 1 ; :strategicAccount true .
+:acct2 a :CustomerAccount ; rdfs:label "Northstar Mining" ; :accountId 2 .
+:acct3 a :CustomerAccount ; rdfs:label "Northstar Logistics" ; :accountId 3 .
+:acct4 a :CustomerAccount ; rdfs:label "Northstar Energy Services" ; :accountId 4 .
+:acct5 a :CustomerAccount ; rdfs:label "Bluewater Fabrication" ; :accountId 5 .
+:acct6 a :CustomerAccount ; rdfs:label "Bluewater Marine Parts" ; :accountId 6 .
+:acct7 a :CustomerAccount ; rdfs:label "Redfern Foods" ; :accountId 7 .
+:acct8 a :CustomerAccount ; rdfs:label "Harbor & Pine Contractors" ; :accountId 8 .
+:acct9 a :InternalAccount ; rdfs:label "Alderbrook Sandbox Test Co" ; :accountId 9 .
+:acct10 a :InternalAccount ; rdfs:label "Alderbrook Internal Training Lab" ; :accountId 10 .
+:acct11 a :CustomerAccount ; rdfs:label "Sable Ridge Utilities" ; :accountId 11 .
+:acct12 a :CustomerAccount ; rdfs:label "Copperline Rail Maintenance" ; :accountId 12 ; :strategicAccount true .
+
+:acct1 :ownsOrControls :acct2 , :acct3 .
+:acct2 :ownsOrControls :acct4 .
+:acct5 :ownsOrControls :acct6 .
+
+# ---- Product family equivalence ----
+:Product a owl:Class .
+:ProductFamily a owl:Class .
+:inFamily a owl:ObjectProperty .
+:equivalentProduct a owl:ObjectProperty, owl:SymmetricProperty, owl:TransitiveProperty ;
+    rdfs:comment "Products that count as the same offering for revenue reporting." .
+:SupplyPrograms a :ProductFamily ; rdfs:label "Supply Programs" .
+:VendingStandard a :Product ; rdfs:label "Vending Standard" ; :inFamily :SupplyPrograms .
+:ManagedInventoryPro a :Product ; rdfs:label "Managed Inventory Pro" ; :inFamily :SupplyPrograms .
+:PartsHubBasic a :Product ; rdfs:label "Parts Hub Basic" ; :inFamily :SupplyPrograms .
+:VendingStandard :equivalentProduct :ManagedInventoryPro .

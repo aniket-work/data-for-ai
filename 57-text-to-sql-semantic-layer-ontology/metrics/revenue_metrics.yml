@@ -1,0 +1,42 @@
+metrics:
+  - name: gross_revenue
+    description: "Posted invoices to real customers. Draft and void invoices, and internal or sandbox accounts, are excluded."
+    type: simple
+    label: Gross Revenue
+    type_params:
+      measure: invoice_amount
+    filter: |
+      {{ Dimension('invoice__invoice_status') }} = 'posted'
+      AND {{ Dimension('account__is_internal') }} = false
+
+  - name: credits_issued
+    description: "Posted credit memos to real customers."
+    type: simple
+    label: Credits Issued
+    type_params:
+      measure: credit_amount
+    filter: |
+      {{ Dimension('credit_memo__credit_status') }} = 'posted'
+      AND {{ Dimension('account__is_internal') }} = false
+
+  - name: net_revenue
+    description: "Net Revenue = Gross Revenue minus Credits Issued. Each side is aggregated at its own grain, so credit memos never multiply invoices."
+    type: derived
+    label: Net Revenue
+    type_params:
+      expr: gross_revenue - credits_issued
+      metrics:
+        - name: gross_revenue
+        - name: credits_issued
+
+  - name: active_customers
+    description: "Active Customer = a real customer account with a subscription that is active, or cancelled within the 30 day renewal grace period before the as-of date."
+    type: simple
+    label: Active Customers
+    type_params:
+      measure: subscribed_accounts
+    filter: |
+      {{ Dimension('account__is_internal') }} = false
+      AND ({{ Dimension('subscription__subscription_status') }} = 'active'
+        OR ({{ Dimension('subscription__subscription_status') }} = 'cancelled'
+          AND {{ Dimension('subscription__end_date') }} >= as_of_date - INTERVAL 30 DAY))

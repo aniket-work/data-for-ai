@@ -1,0 +1,107 @@
+cubes:
+  - name: invoices
+    sql_table: invoices
+    description: "Invoices issued to customer accounts."
+    joins:
+      - name: accounts
+        relationship: many_to_one
+        sql: "{CUBE}.account_id = {accounts}.account_id"
+    dimensions:
+      - name: invoice_id
+        sql: invoice_id
+        type: number
+        primary_key: true
+      - name: invoice_date
+        sql: invoice_date
+        type: time
+      - name: status
+        sql: status
+        type: string
+    measures:
+      - name: gross_revenue
+        title: Gross Revenue
+        description: "Posted invoices to real customers. Draft and void invoices, and internal or sandbox accounts, are excluded."
+        sql: amount
+        type: sum
+        filters:
+          - sql: "{CUBE}.status = 'posted'"
+          - sql: "{accounts.is_internal} = false"
+      - name: net_revenue
+        title: Net Revenue
+        description: "Gross Revenue minus posted credit memos, subtracted from a separate pre-aggregated query so credit memos never multiply invoices."
+        sql: "{gross_revenue} - {credits.credits_issued}"
+        type: number
+
+  - name: credits
+    sql_table: credit_memos
+    joins:
+      - name: accounts
+        relationship: many_to_one
+        sql: "{CUBE}.account_id = {accounts}.account_id"
+    dimensions:
+      - name: credit_memo_id
+        sql: credit_memo_id
+        type: number
+        primary_key: true
+      - name: credit_date
+        sql: credit_date
+        type: time
+      - name: status
+        sql: status
+        type: string
+    measures:
+      - name: credits_issued
+        title: Credits Issued
+        description: "Posted credit memos to real customers."
+        sql: amount
+        type: sum
+        filters:
+          - sql: "{CUBE}.status = 'posted'"
+          - sql: "{accounts.is_internal} = false"
+
+  - name: accounts
+    sql_table: accounts
+    dimensions:
+      - name: account_id
+        sql: account_id
+        type: number
+        primary_key: true
+      - name: account_name
+        sql: account_name
+        type: string
+      - name: is_internal
+        sql: is_internal
+        type: boolean
+      - name: is_strategic
+        sql: is_strategic
+        type: boolean
+      - name: region
+        sql: region
+        type: string
+
+  - name: subscriptions
+    sql_table: subscriptions
+    joins:
+      - name: accounts
+        relationship: many_to_one
+        sql: "{CUBE}.account_id = {accounts}.account_id"
+    dimensions:
+      - name: subscription_id
+        sql: subscription_id
+        type: number
+        primary_key: true
+      - name: status
+        sql: status
+        type: string
+      - name: end_date
+        sql: end_date
+        type: time
+    measures:
+      - name: active_customers
+        title: Active Customers
+        description: "Real customer accounts with a subscription that is active, or cancelled within the 30 day renewal grace period."
+        sql: account_id
+        type: count_distinct
+        filters:
+          - sql: "{accounts.is_internal} = false"
+          - sql: "({CUBE}.status = 'active' OR ({CUBE}.status = 'cancelled' AND {CUBE}.end_date >= DATE '2026-11-30' - INTERVAL 30 DAY))"

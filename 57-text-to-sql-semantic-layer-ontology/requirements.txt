@@ -1,0 +1,4 @@
+duckdb>=1.0
+PyYAML>=6.0
+rdflib>=7.0
+rich>=13.0
