@@ -1,5 +1,7 @@
 # Lesson 57 · Text-to-SQL Is Not Enough: How AI Agents Should Understand Enterprise Data
 
+> **Video:** https://youtu.be/2IsvaUYixlk
+
 Hands-on project for the Data for AI lesson. Alderbrook Industrial Supply is a fictional B2B distributor; all data is synthetic.
 
 A Text-to-SQL query can be valid SQL and still return the wrong business number. This project shows three silent semantic bugs, then fixes them with a semantic layer (dbt Semantic Layer / MetricFlow YAML and Cube YAML) and an enterprise ontology (RDF/OWL, rdflib, SPARQL).
