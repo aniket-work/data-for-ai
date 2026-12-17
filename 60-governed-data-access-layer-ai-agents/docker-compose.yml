@@ -1,0 +1,20 @@
+# Lesson 60: a governed data access layer for autonomous AI agents.
+# One container: PostgreSQL 16 with native Row-Level Security (ENABLE + FORCE), column privileges and masking views.
+# The governed gateway (governed_gateway.py) runs on the host and is the ONLY component that holds database credentials.
+# Host networking keeps PostgreSQL on 127.0.0.1:18603 (local demo only).
+name: brampton-governed-access
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: l60-postgres
+    network_mode: host
+    command: ["postgres", "-p", "18603", "-c", "listen_addresses=127.0.0.1", "-c", "log_statement=none"]
+    environment:
+      POSTGRES_USER: bcc_admin
+      POSTGRES_DB: brampton_credit
+      POSTGRES_PASSWORD: ${PG_ADMIN_PASSWORD:-local-demo-only}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -p 18603 -U bcc_admin -d brampton_credit"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
