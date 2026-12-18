@@ -1,5 +1,7 @@
 # Lesson 60: How to Build a Governed Data Access Layer for Autonomous AI Agents
 
+> **Video:** https://youtu.be/9VGG-98U1JY
+
 An autonomous AI agent should never hold a shared "god mode" database account. In this lesson we build a small,
 real **governed data access layer** for a fictional multi-region commercial lender, **Brampton Commercial Credit**
 (all data is synthetic), and then attack it.

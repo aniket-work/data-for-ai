@@ -1,6 +1,6 @@
 # Lesson 59: MCP + Trino: Giving AI Agents Access to Thousands of Enterprise Data Tables
 
-> **Video:** coming soon
+> **Video:** https://youtu.be/LqDjp3pe9Aw
 
 An AI agent at **Vantage Rail & Port** (a fictional rail freight and port terminal operator, all data synthetic) has to answer:
 
