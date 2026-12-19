@@ -1,6 +1,6 @@
 # Lesson 63: How to Build a Data Catalog That AI Agents Can Actually Understand
 
-> **Video:** coming soon
+> **Video:** [Watch Lesson 63 on YouTube](https://youtu.be/MuZaRDjwkHA)
 
 Same warehouse, same eight freight analytics questions, two AI data agents. The **Raw Schema Agent** sees only table
 definitions and the vague comments humans left behind. It scores **1 of 8**: it reads a deprecated table, inflates revenue
