@@ -86,7 +86,6 @@ flowchart LR
     A1 -. "same IoT data" .-> B1
 ```
 
-| 66 | LTAP and the real-time lakehouse: unifying transactional and analytical workloads on one governed Delta Lake / Iceberg copy, hands-on comparison of legacy two-copy ETL vs unified LTAP single-copy (Reyden serving pattern + Delta Lake + DuckDB) with 0 double-bookings, sub-millisecond point lookups, live OLAP joins, and zero governance drift | [folder](66-ltap-real-time-lakehouse/) | Coming soon |
 </details>
 
 ## 🎬 Video Catalog
@@ -350,7 +349,7 @@ Click a thumbnail to watch on YouTube. Durations are approximate.
   </tr>
   <tr>
     <td><img src="assets/readme/thumbnails/66-ltap-real-time-lakehouse.jpg" alt="Video 66 thumbnail" width="100%"></td>
-    <td><b>66 · LTAP &amp; the Real-Time Lakehouse: One Copy, Zero ETL, Millisecond Queries (Hands-On)</b><br><sub>LTAP · Real-Time Lakehouse · Reyden Pattern · Delta Lake · Apache Iceberg · DuckDB · Zero ETL · 12:57</sub><br><br>At the fictional microgrid operator Mariner Harbor Energy, 24 dispatch agents double-book depleted substation SUB-HARBOR-04 twenty-one times because a legacy two-copy ETL lakehouse lags 14 minutes behind OLTP — triggering $107,250 in peak-tariff penalties and 120 unmasked PII reads. We build and benchmark a unified single-copy LTAP stack locally on Delta Lake + DuckDB: 0 double-bookings, $0 penalty, 0.003 ms p50 concurrent point lookups (600 reads), 16.33 ms ACID Delta commits, 30.95 ms live DuckDB OLAP joins on 24,000 telemetry rows, and 0 governance drift across 610 audited reads. Video: Coming soon<br><br>📁 <a href="66-ltap-real-time-lakehouse/">66-ltap-real-time-lakehouse</a> · 📐 <a href="66-ltap-real-time-lakehouse/architecture.png">Architecture</a></td>
+    <td><b>66 · LTAP &amp; the Real-Time Lakehouse: One Copy, Zero ETL, Millisecond Queries (Hands-On)</b><br><sub>LTAP · Real-Time Lakehouse · Reyden Pattern · Delta Lake · Apache Iceberg · DuckDB · Zero ETL · 12:57</sub><br><br>At the fictional microgrid operator Mariner Harbor Energy, 24 dispatch agents double-book depleted substation SUB-HARBOR-04 twenty-one times because a legacy two-copy ETL lakehouse lags 14 minutes behind OLTP — triggering $107,250 in peak-tariff penalties and 120 unmasked PII reads. We build and benchmark a unified single-copy LTAP stack locally on Delta Lake + DuckDB: 0 double-bookings, $0 penalty, 0.003 ms p50 concurrent point lookups (600 reads), 16.33 ms ACID Delta commits, 30.95 ms live DuckDB OLAP joins on 24,000 telemetry rows, and 0 governance drift across 610 audited reads. Video: <a href="https://youtu.be/yW0Cl1zkp3A">Watch on YouTube</a><br><br>📁 <a href="66-ltap-real-time-lakehouse/">66-ltap-real-time-lakehouse</a> · 📐 <a href="66-ltap-real-time-lakehouse/architecture.png">Architecture</a></td>
   </tr>
 </table>
 
@@ -423,6 +422,7 @@ Click a thumbnail to watch on YouTube. Durations are approximate.
 | 63 | How to build a data catalog that AI agents can actually understand, hands-on with a raw schema agent vs an agent-ready catalog agent over eight freight analytics tasks, six catalog metadata layers, progressive discovery, join fan-out guards, PII rules, a plan validator and a head to head scorecard | [folder](63-agent-ready-data-catalog/) | [YouTube](https://youtu.be/MuZaRDjwkHA) |
 | 64 | Data contracts for AI: preventing broken AI applications when data schemas change, hands-on with an unprotected pipeline vs a contract-enforced pipeline over eight schema change and data quality incidents, versioned contracts, schema evolution, a backward compatibility gate in CI, runtime validation, data quality checks, a dead letter quarantine and a head to head scorecard | [folder](64-data-contracts-for-ai/) | [YouTube](https://youtu.be/f1RrieLRbaE) |
 | 65 | Agent state and memory on the lakehouse: Lakebase + LangGraph hands-on with PostgresSaver checkpoints, PostgresStore memory, crash recovery, human-in-the-loop interrupts, Synced Tables to Parquet + DuckDB, and copy-on-write database branching with PII masking and time-travel replay | [folder](65-agent-state-memory-lakebase-langgraph/) | [YouTube](https://youtu.be/4y369sy7NvE) |
+| 66 | LTAP and the real-time lakehouse: unifying transactional and analytical workloads on one governed Delta Lake / Iceberg copy, hands-on comparison of legacy two-copy ETL vs unified LTAP single-copy (Reyden serving pattern + Delta Lake + DuckDB) with 0 double-bookings, sub-millisecond point lookups, live OLAP joins, and zero governance drift | [folder](66-ltap-real-time-lakehouse/) | [YouTube](https://youtu.be/yW0Cl1zkp3A) |
 </details>
 
 ## 🚀 Getting Started

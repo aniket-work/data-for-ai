@@ -1,6 +1,6 @@
 # Lesson 66 — LTAP and the Real-Time Lakehouse
 
-> **Video:** Coming soon ([Data for AI on YouTube](https://www.youtube.com/@data-4-ai))
+> **Video:** [Watch Lesson 66 on YouTube](https://youtu.be/yW0Cl1zkp3A)
 
 ![Lesson 66 Thumbnail](thumbnail.jpg)
 
