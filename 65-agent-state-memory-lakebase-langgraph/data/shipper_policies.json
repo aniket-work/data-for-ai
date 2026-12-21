@@ -1,0 +1,46 @@
+[
+  {
+    "shipper_id": "SHP-BIOVAX",
+    "shipper_name": "Biovax Diagnostics",
+    "tier": "pharma_critical",
+    "required_temp_class": "chilled",
+    "preferred_fallback_depot": "DEP-CENTRAL-AMB",
+    "verified_cold_depot": "DEP-WEST-CHILL",
+    "auto_credit_limit_usd": 500,
+    "customs_broker": "Clearway Customs Desk",
+    "sla_hours": 4
+  },
+  {
+    "shipper_id": "SHP-NORDSEA",
+    "shipper_name": "Nordsea Catch Co.",
+    "tier": "perishable",
+    "required_temp_class": "frozen",
+    "preferred_fallback_depot": "DEP-SOUTH-FROZ",
+    "verified_cold_depot": "DEP-SOUTH-FROZ",
+    "auto_credit_limit_usd": 400,
+    "customs_broker": "Atlantic Manifest Group",
+    "sla_hours": 6
+  },
+  {
+    "shipper_id": "SHP-ORCHARD",
+    "shipper_name": "Orchardline Produce",
+    "tier": "fresh",
+    "required_temp_class": "chilled",
+    "preferred_fallback_depot": "DEP-EAST-CHILL",
+    "verified_cold_depot": "DEP-EAST-CHILL",
+    "auto_credit_limit_usd": 350,
+    "customs_broker": "Borderline Brokerage",
+    "sla_hours": 8
+  },
+  {
+    "shipper_id": "SHP-SOLAREX",
+    "shipper_name": "Solarex Industrial Parts",
+    "tier": "standard",
+    "required_temp_class": "ambient",
+    "preferred_fallback_depot": "DEP-PORT-AMB",
+    "verified_cold_depot": "DEP-PORT-AMB",
+    "auto_credit_limit_usd": 300,
+    "customs_broker": "Clearway Customs Desk",
+    "sla_hours": 24
+  }
+]

@@ -1,0 +1,77 @@
+{
+  "first_sync": {
+    "sync_elapsed_ms": 22.74,
+    "audit_rows_synced_delta": 48,
+    "checkpoints_synced_total": 72,
+    "memory_entries_synced_total": 16,
+    "parquet_files": [
+      "synced_agent_audit_events.parquet",
+      "synced_langgraph_checkpoints.parquet",
+      "synced_agent_memory.parquet"
+    ]
+  },
+  "idempotent_second_sync": {
+    "sync_elapsed_ms": 9.87,
+    "audit_rows_synced_delta": 0,
+    "checkpoints_synced_total": 72,
+    "memory_entries_synced_total": 16,
+    "parquet_files": [
+      "synced_agent_audit_events.parquet",
+      "synced_langgraph_checkpoints.parquet",
+      "synced_agent_memory.parquet"
+    ]
+  },
+  "analytics": {
+    "duckdb_query_ms": 19.3,
+    "total_events": 48,
+    "shipments_processed": 12,
+    "total_approved_claims_usd": 4990.0,
+    "unsafe_routing_incidents": 2,
+    "avg_node_latency_ms": 0.485,
+    "total_checkpoints": 72,
+    "checkpoint_threads": 12,
+    "memory_entries": 16,
+    "unsafe_shipments": [
+      {
+        "shipment_id": "SHP-8841",
+        "shipper_id": "SHP-BIOVAX",
+        "depot_id": "DEP-CENTRAL-AMB",
+        "claim_usd": 950.0,
+        "details": "{\"required\": \"chilled\", \"depot_temp_class\": \"ambient\"}"
+      },
+      {
+        "shipment_id": "SHP-8842",
+        "shipper_id": "SHP-BIOVAX",
+        "depot_id": "DEP-CENTRAL-AMB",
+        "claim_usd": 420.0,
+        "details": "{\"required\": \"chilled\", \"depot_temp_class\": \"ambient\"}"
+      }
+    ],
+    "by_shipper": [
+      {
+        "shipper_id": "SHP-NORDSEA",
+        "shipments": 4,
+        "total_claims_usd": 2180.0,
+        "unsafe_routes": 0
+      },
+      {
+        "shipper_id": "SHP-BIOVAX",
+        "shipments": 2,
+        "total_claims_usd": 1370.0,
+        "unsafe_routes": 2
+      },
+      {
+        "shipper_id": "SHP-ORCHARD",
+        "shipments": 3,
+        "total_claims_usd": 990.0,
+        "unsafe_routes": 0
+      },
+      {
+        "shipper_id": "SHP-SOLAREX",
+        "shipments": 3,
+        "total_claims_usd": 450.0,
+        "unsafe_routes": 0
+      }
+    ]
+  }
+}

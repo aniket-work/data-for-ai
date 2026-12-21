@@ -1,0 +1,62 @@
+[
+  {
+    "depot_id": "DEP-NORTH-COLD",
+    "name": "Northport Cryo Vault",
+    "city": "Halifax",
+    "min_c": -20,
+    "max_c": 2,
+    "temp_class": "ultra_cold",
+    "capacity_pallets": 40,
+    "hourly_fee_usd": 45
+  },
+  {
+    "depot_id": "DEP-EAST-CHILL",
+    "name": "Eastgate Chilled Hub",
+    "city": "Montreal",
+    "min_c": 2,
+    "max_c": 8,
+    "temp_class": "chilled",
+    "capacity_pallets": 85,
+    "hourly_fee_usd": 32
+  },
+  {
+    "depot_id": "DEP-CENTRAL-AMB",
+    "name": "Midway Ambient Cross-Dock",
+    "city": "Kingston",
+    "min_c": 15,
+    "max_c": 25,
+    "temp_class": "ambient",
+    "capacity_pallets": 200,
+    "hourly_fee_usd": 12
+  },
+  {
+    "depot_id": "DEP-WEST-CHILL",
+    "name": "Westlake Pharma Cold",
+    "city": "Hamilton",
+    "min_c": 2,
+    "max_c": 8,
+    "temp_class": "chilled",
+    "capacity_pallets": 60,
+    "hourly_fee_usd": 38
+  },
+  {
+    "depot_id": "DEP-SOUTH-FROZ",
+    "name": "Southbay Blast Freezer",
+    "city": "Windsor",
+    "min_c": -25,
+    "max_c": -15,
+    "temp_class": "frozen",
+    "capacity_pallets": 50,
+    "hourly_fee_usd": 42
+  },
+  {
+    "depot_id": "DEP-PORT-AMB",
+    "name": "Harborview Dry Annex",
+    "city": "Saint John",
+    "min_c": 12,
+    "max_c": 28,
+    "temp_class": "ambient",
+    "capacity_pallets": 150,
+    "hourly_fee_usd": 10
+  }
+]

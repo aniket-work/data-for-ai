@@ -1,0 +1,47 @@
+{
+  "target_shipment": "SHP-8841",
+  "branch_meta": {
+    "source_db": "kestrel_prod",
+    "branch_db": "kestrel_debug_shp8841",
+    "branch_create_ms": 96.65,
+    "pii_mask_ms": 10.09,
+    "pii_rows_masked": 48
+  },
+  "old_depot": "DEP-CENTRAL-AMB",
+  "fixed_depot": "DEP-WEST-CHILL",
+  "fixed_temp_safe": true,
+  "triage_checkpoint_id": "1f1fcffe-7a8d-6d90-8001-baecf2ae89c1",
+  "prod_before": {
+    "dbname": "kestrel_prod",
+    "checkpoints": 72,
+    "audit_events": 48,
+    "unsafe_events": 6,
+    "biovax_fallback_depot": "DEP-CENTRAL-AMB",
+    "unmasked_pii_rows": 48
+  },
+  "prod_after": {
+    "dbname": "kestrel_prod",
+    "checkpoints": 72,
+    "audit_events": 48,
+    "unsafe_events": 6,
+    "biovax_fallback_depot": "DEP-CENTRAL-AMB",
+    "unmasked_pii_rows": 48
+  },
+  "prod_untouched": true,
+  "branch_before": {
+    "dbname": "kestrel_debug_shp8841",
+    "checkpoints": 72,
+    "audit_events": 48,
+    "unsafe_events": 6,
+    "biovax_fallback_depot": "DEP-CENTRAL-AMB",
+    "unmasked_pii_rows": 0
+  },
+  "branch_after": {
+    "dbname": "kestrel_debug_shp8841",
+    "checkpoints": 76,
+    "audit_events": 51,
+    "unsafe_events": 6,
+    "biovax_fallback_depot": "DEP-WEST-CHILL",
+    "unmasked_pii_rows": 0
+  }
+}
