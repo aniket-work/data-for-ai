@@ -2,7 +2,7 @@
 
 ![Lesson 69 Thumbnail](thumbnail.jpg)
 
-> **Video:** *coming soon* · **Runtime:** 11:19 · **100% local, zero paid cloud keys**
+> **Video:** [Watch Lesson 69 on YouTube](https://youtu.be/qHuEgQGd3Bk) · **Runtime:** 11:19 · **100% local, zero paid cloud keys**
 
 At the fictional global maritime operator **Tidecrest Maritime**, the exact same 250,000 container shipments were copied three times every night across Delta Lake, Apache Iceberg, and BI exports — tripling storage costs and causing hours of dashboard drift.
 
