@@ -1,0 +1,212 @@
+{
+  "dataset": {
+    "n_rows": 2000,
+    "parquet_size_mb": 82.47,
+    "lance_size_mb": 95.05
+  },
+  "random_access": {
+    "point_lookup_samples": 60,
+    "lance_point_p50_ms": 0.313,
+    "lance_point_p95_ms": 0.589,
+    "parquet_point_p50_ms": 11.833,
+    "parquet_point_p95_ms": 39.608,
+    "point_speedup_x": 37.7,
+    "batch_size": 64,
+    "batch_iters": 20,
+    "lance_batch_p50_ms": 2.485,
+    "lance_batch_p95_ms": 4.442,
+    "parquet_batch_p50_ms": 28.501,
+    "parquet_batch_p95_ms": 143.658,
+    "batch_speedup_x": 11.5,
+    "lance_projection_only_ms": 6.302,
+    "projection_rows": 2000
+  },
+  "search": {
+    "query_text": "bleaching thermal stress propeller",
+    "vector_only_ms": 8.777,
+    "vector_top1_habitat": "bleached_coral",
+    "fts_only_ms": 5.259,
+    "fts_top1_id": "SRV-00295",
+    "hybrid_ms": 15.147,
+    "hybrid_top5": [
+      {
+        "record_id": "SRV-00007",
+        "site_id": "REEF-CENTRAL-02",
+        "region": "Central Lagoon",
+        "habitat_class": "bleached_coral",
+        "water_temp_c": 32.11,
+        "bleaching_risk": "HIGH",
+        "acoustic_event": "propeller_hum",
+        "png_kb": 35.3,
+        "wav_kb": 6.3,
+        "rrf_score": 0.0164
+      },
+      {
+        "record_id": "SRV-00295",
+        "site_id": "REEF-SOUTH-03",
+        "region": "South Barrier",
+        "habitat_class": "bleached_coral",
+        "water_temp_c": 31.26,
+        "bleaching_risk": "HIGH",
+        "acoustic_event": "propeller_hum",
+        "png_kb": 35.7,
+        "wav_kb": 6.3,
+        "rrf_score": 0.0164
+      },
+      {
+        "record_id": "SRV-00710",
+        "site_id": "REEF-SOUTH-04",
+        "region": "South Barrier",
+        "habitat_class": "bleached_coral",
+        "water_temp_c": 31.69,
+        "bleaching_risk": "HIGH",
+        "acoustic_event": "propeller_hum",
+        "png_kb": 35.3,
+        "wav_kb": 6.3,
+        "rrf_score": 0.0161
+      },
+      {
+        "record_id": "SRV-00523",
+        "site_id": "REEF-CENTRAL-01",
+        "region": "Central Lagoon",
+        "habitat_class": "bleached_coral",
+        "water_temp_c": 31.67,
+        "bleaching_risk": "HIGH",
+        "acoustic_event": "propeller_hum",
+        "png_kb": 35.1,
+        "wav_kb": 6.3,
+        "rrf_score": 0.0161
+      },
+      {
+        "record_id": "SRV-00054",
+        "site_id": "REEF-CENTRAL-02",
+        "region": "Central Lagoon",
+        "habitat_class": "bleached_coral",
+        "water_temp_c": 32.69,
+        "bleaching_risk": "HIGH",
+        "acoustic_event": "propeller_hum",
+        "png_kb": 35.4,
+        "wav_kb": 6.3,
+        "rrf_score": 0.0159
+      }
+    ]
+  },
+  "analytics": {
+    "duckdb_ms": 45.398,
+    "duckdb_top_rows": [
+      {
+        "region": "South Barrier",
+        "habitat_class": "bleached_coral",
+        "survey_count": 121,
+        "avg_temp_c": 30.51,
+        "high_risk_cnt": 95
+      },
+      {
+        "region": "Central Lagoon",
+        "habitat_class": "bleached_coral",
+        "survey_count": 127,
+        "avg_temp_c": 30.61,
+        "high_risk_cnt": 92
+      },
+      {
+        "region": "North Atoll",
+        "habitat_class": "thermal_vent",
+        "survey_count": 133,
+        "avg_temp_c": 32.19,
+        "high_risk_cnt": 89
+      },
+      {
+        "region": "Central Lagoon",
+        "habitat_class": "thermal_vent",
+        "survey_count": 136,
+        "avg_temp_c": 31.92,
+        "high_risk_cnt": 85
+      },
+      {
+        "region": "North Atoll",
+        "habitat_class": "bleached_coral",
+        "survey_count": 125,
+        "avg_temp_c": 30.45,
+        "high_risk_cnt": 81
+      },
+      {
+        "region": "South Barrier",
+        "habitat_class": "thermal_vent",
+        "survey_count": 122,
+        "avg_temp_c": 31.97,
+        "high_risk_cnt": 71
+      },
+      {
+        "region": "Central Lagoon",
+        "habitat_class": "staghorn_coral",
+        "survey_count": 153,
+        "avg_temp_c": 26.71,
+        "high_risk_cnt": 8
+      },
+      {
+        "region": "Central Lagoon",
+        "habitat_class": "seagrass_meadow",
+        "survey_count": 133,
+        "avg_temp_c": 25.17,
+        "high_risk_cnt": 8
+      }
+    ],
+    "polars_ms": 7.187,
+    "polars_sites": [
+      {
+        "site_id": "REEF-CENTRAL-02",
+        "surveys": 338,
+        "mean_temp_c": 26.969999313354492,
+        "high_risk": 105,
+        "total_km": 840.9000244140625
+      },
+      {
+        "site_id": "REEF-SOUTH-03",
+        "surveys": 313,
+        "mean_temp_c": 26.649999618530273,
+        "high_risk": 98,
+        "total_km": 785.9000244140625
+      },
+      {
+        "site_id": "REEF-NORTH-02",
+        "surveys": 317,
+        "mean_temp_c": 27.0,
+        "high_risk": 92,
+        "total_km": 795.2999877929688
+      },
+      {
+        "site_id": "REEF-CENTRAL-01",
+        "surveys": 343,
+        "mean_temp_c": 26.549999237060547,
+        "high_risk": 92,
+        "total_km": 857.7000122070312
+      },
+      {
+        "site_id": "REEF-NORTH-01",
+        "surveys": 342,
+        "mean_temp_c": 26.6200008392334,
+        "high_risk": 91,
+        "total_km": 868.0
+      },
+      {
+        "site_id": "REEF-SOUTH-04",
+        "surveys": 347,
+        "mean_temp_c": 26.190000534057617,
+        "high_risk": 83,
+        "total_km": 862.0999755859375
+      }
+    ],
+    "pandas_ms": 2.107,
+    "pandas_high_risk_pct": 28.1
+  },
+  "versioning": {
+    "clean_version": 2,
+    "high_risk_clean": 98,
+    "corrupt_version": 3,
+    "high_risk_corrupt": 0,
+    "high_risk_time_travel": 98,
+    "restored_version": 4,
+    "high_risk_restored": 98,
+    "total_versions": 4
+  }
+}
