@@ -1,0 +1,162 @@
+{
+  "company": "Tidecrest Maritime",
+  "v0_initial": {
+    "shipments_delta_version": 3,
+    "shipments_file_count": 4,
+    "all_inodes_match": true,
+    "engines": [
+      {
+        "engine": "Polars",
+        "protocol": "Delta Lake (_delta_log)",
+        "row_count": 250000,
+        "total_revenue_usd": 3222133881.73,
+        "total_demurrage_usd": 93677069.63,
+        "temp_breach_count": 6212,
+        "avg_transit_hours": 262.63,
+        "query_ms": 16.4
+      },
+      {
+        "engine": "PyIceberg",
+        "protocol": "Iceberg REST Catalog API",
+        "row_count": 250000,
+        "total_revenue_usd": 3222133881.73,
+        "total_demurrage_usd": 93677069.63,
+        "temp_breach_count": 6212,
+        "avg_transit_hours": 262.63,
+        "query_ms": 77.4
+      },
+      {
+        "engine": "DuckDB (Delta)",
+        "protocol": "DuckDB delta_scan()",
+        "row_count": 250000,
+        "total_revenue_usd": 3222133881.73,
+        "total_demurrage_usd": 93677069.63,
+        "temp_breach_count": 6212,
+        "avg_transit_hours": 262.63,
+        "query_ms": 11.7
+      },
+      {
+        "engine": "DuckDB (Iceberg)",
+        "protocol": "DuckDB iceberg_scan()",
+        "row_count": 250000,
+        "total_revenue_usd": 3222133881.73,
+        "total_demurrage_usd": 93677069.63,
+        "temp_breach_count": 6212,
+        "avg_transit_hours": 262.63,
+        "query_ms": 12.0
+      }
+    ],
+    "materialized_view": {
+      "groups": 16,
+      "total_shipments_iceberg": 250000,
+      "total_shipments_delta": 250000,
+      "total_revenue_iceberg_usd": 3222133881.73,
+      "total_revenue_delta_usd": 3222133881.73,
+      "exact_match": true
+    }
+  },
+  "v1_after_streaming": {
+    "shipments_delta_version": 4,
+    "shipments_file_count": 5,
+    "all_inodes_match": true,
+    "engines": [
+      {
+        "engine": "Polars",
+        "protocol": "Delta Lake (_delta_log)",
+        "row_count": 265000,
+        "total_revenue_usd": 3415441105.69,
+        "total_demurrage_usd": 99150167.49,
+        "temp_breach_count": 6569,
+        "avg_transit_hours": 262.62,
+        "query_ms": 7.1
+      },
+      {
+        "engine": "PyIceberg",
+        "protocol": "Iceberg REST Catalog API",
+        "row_count": 265000,
+        "total_revenue_usd": 3415441105.69,
+        "total_demurrage_usd": 99150167.49,
+        "temp_breach_count": 6569,
+        "avg_transit_hours": 262.62,
+        "query_ms": 71.1
+      },
+      {
+        "engine": "DuckDB (Delta)",
+        "protocol": "DuckDB delta_scan()",
+        "row_count": 265000,
+        "total_revenue_usd": 3415441105.69,
+        "total_demurrage_usd": 99150167.49,
+        "temp_breach_count": 6569,
+        "avg_transit_hours": 262.62,
+        "query_ms": 9.0
+      },
+      {
+        "engine": "DuckDB (Iceberg)",
+        "protocol": "DuckDB iceberg_scan()",
+        "row_count": 265000,
+        "total_revenue_usd": 3415441105.69,
+        "total_demurrage_usd": 99150167.49,
+        "temp_breach_count": 6569,
+        "avg_transit_hours": 262.62,
+        "query_ms": 8.8
+      }
+    ],
+    "materialized_view": {
+      "groups": 16,
+      "total_shipments_iceberg": 265000,
+      "total_shipments_delta": 265000,
+      "total_revenue_iceberg_usd": 3415441105.69,
+      "total_revenue_delta_usd": 3415441105.69,
+      "exact_match": true
+    },
+    "stream_append_rows": 15000,
+    "stream_write_ms": 66.7,
+    "mv_refresh_ms": 23.7,
+    "incremental_sync_ms": 148.8
+  },
+  "storage_comparison": {
+    "single_copy_parquet_bytes": 5140844,
+    "single_copy_parquet_mb": 4.9,
+    "delta_log_kb": 13.2,
+    "iceberg_metadata_kb": 44.0,
+    "iceberg_parquet_bytes_copied": 0,
+    "metadata_overhead_pct": 0.876,
+    "single_copy_total_mb": 4.96,
+    "three_copy_etl_mb": 14.75,
+    "storage_saved_pct": 66.38
+  },
+  "corridors": [
+    {
+      "corridor": "Intra-Asia",
+      "shipments": 66250,
+      "teus": 209747,
+      "revenue_usd": 854663072.08,
+      "demurrage_usd": 25202787.12,
+      "breaches": 1621
+    },
+    {
+      "corridor": "Suez-Europe",
+      "shipments": 66250,
+      "teus": 210310,
+      "revenue_usd": 854480842.6,
+      "demurrage_usd": 24689253.79,
+      "breaches": 1612
+    },
+    {
+      "corridor": "Trans-Atlantic",
+      "shipments": 66250,
+      "teus": 210100,
+      "revenue_usd": 854714928.2,
+      "demurrage_usd": 24796648.85,
+      "breaches": 1674
+    },
+    {
+      "corridor": "Trans-Pacific",
+      "shipments": 66250,
+      "teus": 209508,
+      "revenue_usd": 851582262.81,
+      "demurrage_usd": 24461477.73,
+      "breaches": 1662
+    }
+  ]
+}
