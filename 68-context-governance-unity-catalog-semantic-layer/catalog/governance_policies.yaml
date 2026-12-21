@@ -1,0 +1,32 @@
+# Catalog-Level Governance Policies (Unity Catalog + Apache Polaris RBAC/ABAC pattern)
+# Enforced consistently for every human user, dashboard, notebook, and AI agent.
+roles:
+  finance_exec:
+    description: Global finance leadership — all regions, partial tax ID mask, full certified metrics.
+    allow_raw_tables: false
+    allow_governed_views: true
+    row_filter: "1 = 1"
+    column_masks:
+      billing_contact: "UNMASKED"
+      tax_id: "CONCAT('***-***-', RIGHT(a.tax_id, 2))"
+      internal_discount_pct: "UNMASKED"
+
+  na_regional_analyst:
+    description: North America analyst — GDPR/regional row filter + full PII masking.
+    allow_raw_tables: false
+    allow_governed_views: true
+    row_filter: "a.region = 'NA'"
+    column_masks:
+      billing_contact: "'[MASKED_EMAIL]'"
+      tax_id: "'[MASKED_TAX_ID]'"
+      internal_discount_pct: "NULL"
+
+  ai_support_agent:
+    description: Automated AI agent — NA non-gov accounts only, zero PII exposure, blocked from raw tables.
+    allow_raw_tables: false
+    allow_governed_views: true
+    row_filter: "a.region = 'NA' AND a.account_tier != 'gov_restricted'"
+    column_masks:
+      billing_contact: "'[REDACTED_PII]'"
+      tax_id: "'[REDACTED_PII]'"
+      internal_discount_pct: "NULL"

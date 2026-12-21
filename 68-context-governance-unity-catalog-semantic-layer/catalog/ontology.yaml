@@ -1,0 +1,79 @@
+# Machine-Readable Business Ontology (Genie Ontology & Apache OSSIE pattern)
+# Gives AI agents, BI dashboards, and SQL engines a shared model of what data means.
+ontology:
+  name: alderbrook_revenue_ontology
+  version: "2.1.0"
+  domain: B2B SaaS Revenue & Customer Governance
+  standards_alignment:
+    - Unity Catalog / Genie Ontology
+    - Apache OSSIE (Open Semantic Interchange)
+    - Apache Polaris Open Catalog Governance
+
+entities:
+  Account:
+    table: raw_accounts
+    primary_key: account_id
+    grain: one_row_per_enterprise_customer
+    synonyms: ["customer", "logo", "company", "client", "organization"]
+    dimensions:
+      - name: region
+        values: ["NA", "EU", "APAC", "LATAM"]
+        description: Geographic sales & regulatory jurisdiction
+      - name: account_tier
+        values: ["enterprise", "growth", "mid_market", "gov_restricted"]
+        description: Commercial segment and compliance classification
+    restricted_pii_columns:
+      - billing_contact
+      - tax_id
+      - internal_discount_pct
+
+  Subscription:
+    table: raw_subscriptions
+    primary_key: subscription_id
+    grain: one_row_per_contract_subscription
+    synonyms: ["contract", "plan", "recurring_plan"]
+    dimensions:
+      - name: plan_tier
+        values: ["enterprise_plus", "enterprise_core", "growth_pro"]
+      - name: status
+        values: ["active", "churned", "trial"]
+    business_rules:
+      - "Trial subscriptions MUST be excluded from recurring revenue and active customer counts."
+      - "ARR is defined exclusively as SUM(mrr_usd * 12) over active subscriptions."
+
+  Invoice:
+    table: raw_invoices
+    primary_key: invoice_id
+    grain: one_row_per_billing_document
+    business_rules:
+      - "Never compute ARR from raw_invoices: invoices mix one_time_onboarding, pro_services, voided, and annual prepayments."
+
+  UsageEvent:
+    table: raw_usage_events
+    primary_key: event_id
+    grain: one_row_per_daily_api_usage_batch
+    business_rules:
+      - "NEVER join UsageEvent directly to Subscription before summing mrr_usd (one_to_many fan-out trap). Pre-aggregate usage by subscription_id first."
+
+relationships:
+  - name: subscription_belongs_to_account
+    from_entity: Subscription
+    to_entity: Account
+    join_key: account_id
+    cardinality: many_to_one
+    fan_out_safe_for_from_measures: true
+
+  - name: subscription_has_usage_events
+    from_entity: Subscription
+    to_entity: UsageEvent
+    join_key: subscription_id
+    cardinality: one_to_many
+    fan_out_safe_for_from_measures: false
+    safe_strategy: pre_aggregate_right_side_by_join_key
+
+metric_synonyms:
+  arr: ["arr", "annual recurring revenue", "top-line", "annualized recurring", "recurring revenue"]
+  active_enterprise_accounts: ["active accounts", "paying customers", "active logos", "enterprise logos"]
+  net_revenue_retention_pct: ["nrr", "net revenue retention", "net retention", "expansion retention"]
+  gross_churn_rate_pct: ["churn", "gross churn", "churn rate", "logo churn"]
+  avg_arr_per_account: ["arpa", "average arr", "arr per account", "acv"]

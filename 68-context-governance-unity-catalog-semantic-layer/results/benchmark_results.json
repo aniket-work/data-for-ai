@@ -1,0 +1,291 @@
+{
+  "company": "Alderbrook Cloud",
+  "dataset_counts": {
+    "raw_accounts": 400,
+    "raw_subscriptions": 520,
+    "raw_invoices": 2400,
+    "raw_usage_events": 12000
+  },
+  "scenario_1_metric_drift": {
+    "canonical_arr_usd": 35206973.04,
+    "governed_sql_usd": 35206973.04,
+    "governed_dashboard_usd": 35206973.04,
+    "governed_ai_agent_usd": 35206973.04,
+    "governed_drift_pct": 0.0,
+    "raw_ai_agent_invoices_usd": 44737982.75,
+    "raw_ai_agent_error_pct": 27.07,
+    "raw_bi_includes_trials_usd": 35768273.88,
+    "raw_bi_error_pct": 1.59,
+    "raw_notebook_paid_sub_inv_usd": 34564679.97,
+    "raw_notebook_error_pct": -1.82
+  },
+  "scenario_2_join_fanout": {
+    "raw_fanout_arr_usd": 1051248321.24,
+    "raw_fanout_multiplier": 29.86,
+    "governed_arr_usd": 35206973.04,
+    "governed_error_pct": 0.0,
+    "total_api_calls": 151069521,
+    "by_region": [
+      {
+        "region": "APAC",
+        "arr": 6569604.36,
+        "total_api_calls": 31457491
+      },
+      {
+        "region": "EU",
+        "arr": 10368540.6,
+        "total_api_calls": 45500618
+      },
+      {
+        "region": "LATAM",
+        "arr": 3184227.6,
+        "total_api_calls": 13733240
+      },
+      {
+        "region": "NA",
+        "arr": 15084600.48,
+        "total_api_calls": 60378172
+      }
+    ]
+  },
+  "scenario_3_ontology_synonyms": {
+    "question": "What is our top-line annualized recurring by plan tier?",
+    "matched_synonym": "annualized recurring",
+    "resolved_metric": "arr",
+    "dimensions": [
+      "plan_tier"
+    ],
+    "by_plan_tier": [
+      {
+        "plan_tier": "enterprise_core",
+        "arr": 11437493.64
+      },
+      {
+        "plan_tier": "enterprise_plus",
+        "arr": 20302715.16
+      },
+      {
+        "plan_tier": "growth_pro",
+        "arr": 3466764.24
+      }
+    ],
+    "certified_kpis": {
+      "arr_usd": 35206973.04,
+      "active_accounts": 334,
+      "nrr_pct": 95.66,
+      "gross_churn_pct": 15.55,
+      "arpa_usd": 105410.1
+    }
+  },
+  "scenario_4_row_filters": {
+    "raw_total_accounts": 400,
+    "finance_exec_visible": 400,
+    "na_regional_analyst_visible": 161,
+    "na_expected": 161,
+    "ai_support_agent_visible": 145,
+    "ai_support_expected": 145,
+    "eu_apac_latam_leaked_raw": 239,
+    "eu_apac_latam_leaked_governed": 0,
+    "na_analyst_arr_usd": 15084600.48,
+    "ai_support_arr_usd": 13908155.52
+  },
+  "scenario_5_pii_masking": {
+    "raw_pii_rows_exposed": 400,
+    "governed_pii_rows_exposed": 0,
+    "raw_table_access_blocked": true,
+    "block_reason": "DENIED by Catalog Policy (allow_raw_tables=false): use certified governed views.",
+    "ai_support_masked_columns": [
+      "billing_contact",
+      "tax_id",
+      "internal_discount_pct"
+    ],
+    "ai_support_sample": [
+      {
+        "account_id": "ACC-0004",
+        "account_name": "Vanguard Grid 004",
+        "region": "NA",
+        "account_tier": "enterprise",
+        "billing_contact": "[REDACTED_PII]",
+        "tax_id": "[REDACTED_PII]",
+        "internal_discount_pct": null
+      },
+      {
+        "account_id": "ACC-0006",
+        "account_name": "Crestline Labs 006",
+        "region": "NA",
+        "account_tier": "growth",
+        "billing_contact": "[REDACTED_PII]",
+        "tax_id": "[REDACTED_PII]",
+        "internal_discount_pct": null
+      },
+      {
+        "account_id": "ACC-0007",
+        "account_name": "Ironclad Works 007",
+        "region": "NA",
+        "account_tier": "enterprise",
+        "billing_contact": "[REDACTED_PII]",
+        "tax_id": "[REDACTED_PII]",
+        "internal_discount_pct": null
+      }
+    ],
+    "finance_exec_sample": [
+      {
+        "account_id": "ACC-0001",
+        "account_name": "Cobalt Platforms 001",
+        "region": "EU",
+        "account_tier": "enterprise",
+        "billing_contact": "ap-eu-0001 [at] alderbrook-client.example",
+        "tax_id": "***-***-11",
+        "internal_discount_pct": 0.0
+      },
+      {
+        "account_id": "ACC-0002",
+        "account_name": "Meridian Data 002",
+        "region": "EU",
+        "account_tier": "mid_market",
+        "billing_contact": "ap-eu-0002 [at] alderbrook-client.example",
+        "tax_id": "***-***-12",
+        "internal_discount_pct": 0.0
+      }
+    ],
+    "raw_unmasked_sample_tax_ids": [
+      "TX-NA-1111-13",
+      "TX-NA-1148-14",
+      "TX-NA-1185-15"
+    ]
+  },
+  "scenario_6_audit": {
+    "total_audit_events": 15,
+    "blocked_events": 1,
+    "recent": [
+      {
+        "audit_id": 15,
+        "principal": "support-bot-7",
+        "role": "ai_support_agent",
+        "consumer": "ai_agent",
+        "resolved_metric": "RAW:raw_accounts",
+        "row_filter_applied": "a.region = 'NA' AND a.account_tier != 'gov_restricted'",
+        "masked_columns": "billing_contact,tax_id,internal_discount_pct",
+        "blocked": true,
+        "rows_returned": 0,
+        "latency_ms": 0.004
+      },
+      {
+        "audit_id": 14,
+        "principal": "support-bot-7",
+        "role": "ai_support_agent",
+        "consumer": "ai_agent",
+        "resolved_metric": "arr",
+        "row_filter_applied": "a.region = 'NA' AND a.account_tier != 'gov_restricted'",
+        "masked_columns": "",
+        "blocked": false,
+        "rows_returned": 1,
+        "latency_ms": 1.53
+      },
+      {
+        "audit_id": 13,
+        "principal": "analyst-na-1",
+        "role": "na_regional_analyst",
+        "consumer": "bi_dashboard",
+        "resolved_metric": "arr",
+        "row_filter_applied": "a.region = 'NA'",
+        "masked_columns": "",
+        "blocked": false,
+        "rows_returned": 1,
+        "latency_ms": 1.655
+      },
+      {
+        "audit_id": 12,
+        "principal": "cfo-office",
+        "role": "finance_exec",
+        "consumer": "sql_client",
+        "resolved_metric": "governed_accounts_view",
+        "row_filter_applied": "1 = 1",
+        "masked_columns": "tax_id",
+        "blocked": false,
+        "rows_returned": 400,
+        "latency_ms": 1.721
+      },
+      {
+        "audit_id": 11,
+        "principal": "support-bot-7",
+        "role": "ai_support_agent",
+        "consumer": "ai_agent",
+        "resolved_metric": "governed_accounts_view",
+        "row_filter_applied": "a.region = 'NA' AND a.account_tier != 'gov_restricted'",
+        "masked_columns": "billing_contact,tax_id,internal_discount_pct",
+        "blocked": false,
+        "rows_returned": 145,
+        "latency_ms": 1.031
+      },
+      {
+        "audit_id": 10,
+        "principal": "analyst-na-1",
+        "role": "na_regional_analyst",
+        "consumer": "bi_dashboard",
+        "resolved_metric": "governed_accounts_view",
+        "row_filter_applied": "a.region = 'NA'",
+        "masked_columns": "billing_contact,tax_id,internal_discount_pct",
+        "blocked": false,
+        "rows_returned": 161,
+        "latency_ms": 1.126
+      },
+      {
+        "audit_id": 9,
+        "principal": "agent-service",
+        "role": "finance_exec",
+        "consumer": "ai_agent",
+        "resolved_metric": "avg_arr_per_account",
+        "row_filter_applied": "1 = 1",
+        "masked_columns": "",
+        "blocked": false,
+        "rows_returned": 1,
+        "latency_ms": 3.986
+      },
+      {
+        "audit_id": 8,
+        "principal": "agent-service",
+        "role": "finance_exec",
+        "consumer": "ai_agent",
+        "resolved_metric": "active_enterprise_accounts",
+        "row_filter_applied": "1 = 1",
+        "masked_columns": "",
+        "blocked": false,
+        "rows_returned": 1,
+        "latency_ms": 1.968
+      }
+    ]
+  },
+  "scorecard": [
+    {
+      "check": "Global ARR Metric Consistency (SQL / BI / Agent)",
+      "raw_agent": "3 numbers (up to +27.1%)",
+      "governed": "1 exact number (0.0% drift)"
+    },
+    {
+      "check": "One-to-Many Join Fan-Out (Subscriptions x Usage)",
+      "raw_agent": "29.86x inflated ARR",
+      "governed": "0.0% error (pre-aggregated)"
+    },
+    {
+      "check": "Business Synonym Resolution ('top-line annualized')",
+      "raw_agent": "Guesses wrong column/table",
+      "governed": "100% mapped via Ontology"
+    },
+    {
+      "check": "Regional / GDPR Row-Level Isolation (NA Analyst)",
+      "raw_agent": "Leaks 239 non-NA accounts",
+      "governed": "0 leaked (161 NA only)"
+    },
+    {
+      "check": "PII Column Masking & Raw Table Block (AI Agent)",
+      "raw_agent": "400 raw PII rows exposed",
+      "governed": "0 PII exposed \u00b7 raw blocked"
+    },
+    {
+      "check": "Centralized Query & Policy Audit Trail",
+      "raw_agent": "0% logged",
+      "governed": "100% logged (15 events)"
+    }
+  ]
+}

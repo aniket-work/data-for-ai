@@ -1,0 +1,65 @@
+# Canonical Metric Views (Unity Catalog Metrics & Apache OSSIE pattern)
+# Define every metric ONCE; compile & reuse identically across SQL, Dashboards, Notebooks, and AI Agents.
+catalog: alderbrook_prod
+schema: governed_metrics
+
+metrics:
+  arr:
+    display_name: Annual Recurring Revenue (ARR)
+    unit: USD
+    owner: Finance Analytics
+    certified: true
+    description: Annualized recurring revenue from active non-trial subscriptions.
+    base_entity: Subscription
+    allowed_dimensions: ["region", "account_tier", "plan_tier"]
+    sql_view: v_metric_arr
+    expression: "ROUND(SUM(s.mrr_usd * 12), 2)"
+    filter: "s.status = 'active'"
+
+  active_enterprise_accounts:
+    display_name: Active Paying Accounts
+    unit: count
+    owner: Revenue Operations
+    certified: true
+    description: Distinct accounts holding at least one active non-trial subscription.
+    base_entity: Subscription
+    allowed_dimensions: ["region", "account_tier", "plan_tier"]
+    sql_view: v_metric_active_accounts
+    expression: "COUNT(DISTINCT s.account_id)"
+    filter: "s.status = 'active'"
+
+  net_revenue_retention_pct:
+    display_name: Net Revenue Retention (NRR %)
+    unit: percent
+    owner: Finance Analytics
+    certified: true
+    description: Current active MRR divided by prior-year MRR across non-trial cohort (active + churned).
+    base_entity: Subscription
+    allowed_dimensions: ["region", "account_tier", "plan_tier"]
+    sql_view: v_metric_nrr
+    expression: "ROUND(100.0 * SUM(s.mrr_usd) / NULLIF(SUM(s.prior_year_mrr_usd), 0), 2)"
+    filter: "s.status IN ('active', 'churned') AND s.prior_year_mrr_usd > 0"
+
+  gross_churn_rate_pct:
+    display_name: Gross MRR Churn Rate (%)
+    unit: percent
+    owner: Customer Success
+    certified: true
+    description: Percentage of prior-year MRR lost from churned subscriptions.
+    base_entity: Subscription
+    allowed_dimensions: ["region", "account_tier", "plan_tier"]
+    sql_view: v_metric_gross_churn
+    expression: "ROUND(100.0 * SUM(CASE WHEN s.status = 'churned' THEN s.prior_year_mrr_usd ELSE 0 END) / NULLIF(SUM(s.prior_year_mrr_usd), 0), 2)"
+    filter: "s.status IN ('active', 'churned') AND s.prior_year_mrr_usd > 0"
+
+  avg_arr_per_account:
+    display_name: Average ARR per Active Account (ARPA)
+    unit: USD
+    owner: Finance Analytics
+    certified: true
+    description: Total ARR divided by distinct active accounts.
+    base_entity: Subscription
+    allowed_dimensions: ["region", "account_tier", "plan_tier"]
+    sql_view: v_metric_arpa
+    expression: "ROUND(SUM(s.mrr_usd * 12) / NULLIF(COUNT(DISTINCT s.account_id), 0), 2)"
+    filter: "s.status = 'active'"
