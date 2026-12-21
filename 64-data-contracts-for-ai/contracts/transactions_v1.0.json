@@ -1,0 +1,77 @@
+{
+  "contract": "harborline.checkout.transactions",
+  "version": "1.0",
+  "producer": "checkout-service",
+  "consumers": [
+    "fraud-ai",
+    "support-ai"
+  ],
+  "primary_key": "txn_id",
+  "fields": {
+    "txn_id": {
+      "type": "string",
+      "required": true
+    },
+    "event_ts": {
+      "type": "timestamp",
+      "required": true
+    },
+    "customer_id": {
+      "type": "string",
+      "required": true
+    },
+    "merchant_id": {
+      "type": "string",
+      "required": true
+    },
+    "amount_usd": {
+      "type": "number",
+      "required": true,
+      "unit": "USD",
+      "minimum": 0.01,
+      "maximum": 5000.0
+    },
+    "merchant_category": {
+      "type": "string",
+      "required": true,
+      "nullable": true,
+      "enum": [
+        "grocery",
+        "fuel",
+        "restaurant",
+        "electronics",
+        "travel",
+        "pharmacy"
+      ]
+    },
+    "channel": {
+      "type": "string",
+      "required": true,
+      "enum": [
+        "card_present",
+        "ecommerce",
+        "mobile_wallet"
+      ]
+    },
+    "risk_score": {
+      "type": "number",
+      "required": true,
+      "minimum": 0.0,
+      "maximum": 1.0
+    }
+  },
+  "quality": {
+    "freshness_sla_minutes": 60,
+    "null_rate_max": {
+      "merchant_category": 0.05
+    },
+    "duplicate_primary_key": "quarantine_row",
+    "distribution": {
+      "amount_usd": {
+        "baseline_median": null,
+        "median_ratio_max": 3.0
+      }
+    }
+  },
+  "migration": null
+}
