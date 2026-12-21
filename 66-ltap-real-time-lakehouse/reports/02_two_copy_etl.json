@@ -1,0 +1,20 @@
+{
+  "architecture": "Legacy Two-Copy ETL + Separate Serving Cache",
+  "storage_copies": 2,
+  "etl_batch_lag_minutes": 14,
+  "etl_copy_ms": 3.7,
+  "total_requests": 120,
+  "approved_orders": 120,
+  "double_bookings": 21,
+  "harbor04_overbook_orders": 21,
+  "overcommitted_mwh": 78.0,
+  "tariff_penalty_usd": 107250.0,
+  "governance_drift_unmasked_reads": 120,
+  "stale_olap_harbor04_mwh": 12.0,
+  "true_oltp_harbor04_mwh": -78.0,
+  "tx_p50_ms": 7.28,
+  "tx_p95_ms": 8.58,
+  "olap_query_ms": 26.33,
+  "total_benchmark_ms": 122.99,
+  "timestamp": "2026-12-21T06:01:09.268965+00:00"
+}

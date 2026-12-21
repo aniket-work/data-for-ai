@@ -1,0 +1,65 @@
+{
+  "architecture": "Unified LTAP Single-Copy (Delta Lake + Real-Time Serving + DuckDB OLAP)",
+  "storage_copies": 1,
+  "etl_batch_lag_minutes": 0,
+  "total_requests": 120,
+  "committed_orders": 99,
+  "rejected_protected_orders": 21,
+  "double_bookings": 0,
+  "tariff_penalty_usd": 0.0,
+  "harbor04_committed": 3,
+  "harbor04_protected_rejections": 21,
+  "harbor04_final_mwh": 1.5,
+  "governance_drift_unmasked_reads": 0,
+  "governance_audit_events": 610,
+  "point_lookups_count": 600,
+  "point_lookup_p50_ms": 0.003,
+  "point_lookup_p95_ms": 0.008,
+  "point_lookup_p99_ms": 0.022,
+  "tx_p50_ms": 0.006,
+  "tx_p95_ms": 0.01,
+  "olap_runs": 10,
+  "olap_p50_ms": 30.95,
+  "olap_p95_ms": 52.89,
+  "delta_commit": {
+    "delta_commit_ms": 16.33,
+    "substations_delta_version": 1,
+    "orders_delta_version": 1
+  },
+  "regional_olap_summary": [
+    {
+      "region": "NORTH-COVE",
+      "substations": 15,
+      "total_available_mwh": 696.7,
+      "total_reserved_mwh": 743.3,
+      "avg_load_mw": 52.8,
+      "peak_temp_c": 39.5
+    },
+    {
+      "region": "HARBOR-BAY",
+      "substations": 16,
+      "total_available_mwh": 756.0,
+      "total_reserved_mwh": 764.0,
+      "avg_load_mw": 52.54,
+      "peak_temp_c": 39.5
+    },
+    {
+      "region": "WEST-INLET",
+      "substations": 14,
+      "total_available_mwh": 828.1,
+      "total_reserved_mwh": 531.9,
+      "avg_load_mw": 49.59,
+      "peak_temp_c": 39.5
+    },
+    {
+      "region": "SOUTH-REEF",
+      "substations": 15,
+      "total_available_mwh": 898.9,
+      "total_reserved_mwh": 541.1,
+      "avg_load_mw": 52.71,
+      "peak_temp_c": 39.5
+    }
+  ],
+  "total_benchmark_ms": 427.58,
+  "timestamp": "2026-12-21T06:01:09.858798+00:00"
+}
