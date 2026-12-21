@@ -1,6 +1,6 @@
 # Lesson 64: Data Contracts for AI: Preventing Broken AI Applications When Data Schemas Change
 
-> **Video:** coming soon
+> **Video:** [Watch Lesson 64 on YouTube](https://youtu.be/f1RrieLRbaE)
 
 Same eight schema change and data quality incidents, two AI pipelines. The **Unprotected AI Pipeline** loads every batch
 straight into the feature store. It handles **1 of 8** safely: a silent column rename, a unit flip, a type change, an
