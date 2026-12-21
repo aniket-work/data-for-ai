@@ -1,6 +1,6 @@
 # Lesson 65 — Agent State and Memory on the Lakehouse (Lakebase + LangGraph)
 
-> **Video:** Coming soon ([Data for AI on YouTube](https://www.youtube.com/@data-4-ai))
+> **Video:** [Watch Lesson 65 on YouTube](https://youtu.be/4y369sy7NvE)
 
 ![Lesson 65 Thumbnail](thumbnail.jpg)
 
