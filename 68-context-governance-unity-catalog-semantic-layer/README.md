@@ -1,6 +1,8 @@
 # Lesson 68: The Context & Governance Layer (Unity Catalog, Semantic Layers & Open Standards)
 
-> **Video:** *(YouTube link coming soon)* · **Channel:** [Data for AI (@data-4-ai)](https://www.youtube.com/@data-4-ai)
+> **Video:** [Watch Lesson 68 on YouTube](https://youtu.be/SekxaXeCtWE)
+
+![Lesson 68 Thumbnail](thumbnail.jpg)
 
 ![Context and Governance Layer Architecture](architecture.png)
 
