@@ -1,5 +1,9 @@
 # Lesson 67 — The Multimodal Lakehouse (Lance and LanceDB)
 
+> **Video:** [Watch Lesson 67 on YouTube](https://youtu.be/UVx_MYZWReI)
+
+![Lesson 67 Thumbnail](thumbnail.jpg)
+
 A runnable, zero-cloud-key hands-on implementation of a **Multimodal Lakehouse** using **Lance** (open file format, table format, and catalog spec) and **LanceDB**, benchmarked head-to-head against Apache Parquet and queried zero-copy with **DuckDB**, **Polars**, and **Pandas**.
 
 ![Solstice Reef Observatory Multimodal Lakehouse Architecture](architecture.png)
