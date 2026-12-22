@@ -1,0 +1,17 @@
+dataset_id,dataset,source,n_rows,n_cols,n_classes,model,roc_auc,accuracy,f1_macro,avg_fold_sec
+wine,Wine (Public),sklearn / UCI,178,13,3,TabPFN v2 (Zero-Tune),1.0,0.9943,0.9949,1.305
+wine,Wine (Public),sklearn / UCI,178,13,3,XGBoost (Default),0.9979,0.9662,0.9659,0.072
+wine,Wine (Public),sklearn / UCI,178,13,3,XGBoost (Tuned GridCV),0.9973,0.9605,0.9599,3.043
+wine,Wine (Public),sklearn / UCI,178,13,3,Random Forest,0.9988,0.9775,0.9784,0.306
+breast_cancer,Breast Cancer (Public),sklearn / UCI,569,30,2,TabPFN v2 (Zero-Tune),0.9968,0.9737,0.9716,3.812
+breast_cancer,Breast Cancer (Public),sklearn / UCI,569,30,2,XGBoost (Default),0.9931,0.9631,0.9604,0.076
+breast_cancer,Breast Cancer (Public),sklearn / UCI,569,30,2,XGBoost (Tuned GridCV),0.9938,0.9613,0.9582,3.951
+breast_cancer,Breast Cancer (Public),sklearn / UCI,569,30,2,Random Forest,0.9896,0.9543,0.9509,0.324
+harborline_spoilage,Harborline Spoilage,ColdChain Domain,1200,12,2,TabPFN v2 (Zero-Tune),0.9662,0.9683,0.8376,5.147
+harborline_spoilage,Harborline Spoilage,ColdChain Domain,1200,12,2,XGBoost (Default),0.9506,0.9583,0.805,0.061
+harborline_spoilage,Harborline Spoilage,ColdChain Domain,1200,12,2,XGBoost (Tuned GridCV),0.9484,0.9558,0.7812,3.183
+harborline_spoilage,Harborline Spoilage,ColdChain Domain,1200,12,2,Random Forest,0.9544,0.9625,0.7907,0.365
+digits,Digits (Public),sklearn / UCI,1797,64,10,TabPFN v2 (Zero-Tune),0.9997,0.985,0.9849,14.187
+digits,Digits (Public),sklearn / UCI,1797,64,10,XGBoost (Default),0.9989,0.9638,0.9638,0.185
+digits,Digits (Public),sklearn / UCI,1797,64,10,XGBoost (Tuned GridCV),0.9991,0.9672,0.9672,10.687
+digits,Digits (Public),sklearn / UCI,1797,64,10,Random Forest,0.9995,0.9761,0.976,0.384

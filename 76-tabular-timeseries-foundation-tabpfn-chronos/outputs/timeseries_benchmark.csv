@@ -1,0 +1,13 @@
+series_id,series,source,unit,horizon,model,mae,rmse,smape_pct,latency_sec,pi80_coverage_pct
+airline_passengers,Airline Passengers (Public),Box-Jenkins Monthly,k pax,24,Seasonal Naive,71.25,76.995,17.01,0.0,
+airline_passengers,Airline Passengers (Public),Box-Jenkins Monthly,k pax,24,XGBoost (Calendar/Fourier),70.043,77.429,16.58,0.084,
+airline_passengers,Airline Passengers (Public),Box-Jenkins Monthly,k pax,24,Chronos-Bolt-Tiny (Zero-Shot),36.897,48.09,7.84,0.303,75.0
+airline_passengers,Airline Passengers (Public),Box-Jenkins Monthly,k pax,24,TabPFN-TS (Tabular Reframe),52.112,55.289,12.28,5.817,
+mauna_loa_co2,Mauna Loa CO2 (Public),NOAA / statsmodels Monthly,ppm,24,Seasonal Naive,1.882,2.066,0.51,0.0,
+mauna_loa_co2,Mauna Loa CO2 (Public),NOAA / statsmodels Monthly,ppm,24,XGBoost (Calendar/Fourier),1.946,2.132,0.53,0.115,
+mauna_loa_co2,Mauna Loa CO2 (Public),NOAA / statsmodels Monthly,ppm,24,Chronos-Bolt-Tiny (Zero-Shot),0.64,0.685,0.17,0.604,95.8
+mauna_loa_co2,Mauna Loa CO2 (Public),NOAA / statsmodels Monthly,ppm,24,TabPFN-TS (Tabular Reframe),0.366,0.445,0.1,5.279,
+harborline_pallets,Harborline Depot Pallets,ColdChain Weekly,pallets/wk,24,Seasonal Naive,144.783,145.15,21.16,0.0,
+harborline_pallets,Harborline Depot Pallets,ColdChain Weekly,pallets/wk,24,XGBoost (Calendar/Fourier),44.966,50.259,6.03,0.073,
+harborline_pallets,Harborline Depot Pallets,ColdChain Weekly,pallets/wk,24,Chronos-Bolt-Tiny (Zero-Shot),36.674,42.528,4.91,0.426,100.0
+harborline_pallets,Harborline Depot Pallets,ColdChain Weekly,pallets/wk,24,TabPFN-TS (Tabular Reframe),20.107,22.895,2.63,3.149,
