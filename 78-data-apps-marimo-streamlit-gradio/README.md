@@ -1,5 +1,7 @@
 # Lesson 78 — Build & Share AI Data Apps Fast: marimo vs Streamlit vs Gradio (Hands-On)
 
+**Watch the video:** [Build & Share AI Data Apps Fast: marimo vs Streamlit vs Gradio (Hands-On)](https://youtu.be/5iNv9oW7zIw)
+
 > **Practical Question:** *"How do I actually show my AI data project to people without asking them to run Python notebooks?"*
 
 At the fictional **Solstice ColdChain**, data scientists trained a local `scikit-learn` `GradientBoostingClassifier` on **1,200 vaccine & biologics shipments** to predict cold-chain spoilage risk (temperature excursion, humidity, door-open minutes, transit hours, compressor vibration, ambient temp).
