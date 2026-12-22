@@ -1,0 +1,16 @@
+{
+  "company": "Helios Solar Inspection",
+  "num_images": 2000,
+  "num_shards": 20,
+  "resolution": "1024x1024",
+  "jpeg_quality": 75,
+  "hotspot_gt_count": 453,
+  "total_jpeg_mb": 307.56,
+  "total_parquet_mb": 303.49,
+  "total_decoded_ram_mb": 6000.0,
+  "total_decoded_ram_gb": 5.86,
+  "avg_jpeg_kb": 157.47,
+  "avg_decoded_kb": 3072.0,
+  "inflation_factor": 19.51,
+  "generation_seconds": 2.71
+}
