@@ -1,0 +1,242 @@
+{
+  "company": "Kestrel Biofoundry",
+  "corpus_name": "Kestrel Industrial Fermentation & Bioprocess Corpus",
+  "summary": {
+    "raw_docs": 180,
+    "curated_docs": 60,
+    "docs_dropped": 120,
+    "doc_reduction_pct": 66.7,
+    "raw_tokens": 15355,
+    "curated_tokens": 4933,
+    "tokens_saved": 10422,
+    "token_reduction_pct": 67.9,
+    "avg_quality_kept": 0.819,
+    "avg_quality_dropped": 0.197,
+    "pii_docs_redacted": 16,
+    "pii_tokens_redacted": 38,
+    "pii_breakdown": {
+      "email": 14,
+      "phone": 10,
+      "ipv4": 8,
+      "api_key": 6
+    },
+    "total_pipeline_ms": 5239.0,
+    "kept_ground_truth": {
+      "clean_technical": 60
+    }
+  },
+  "stages": [
+    {
+      "stage": "0_raw_ingest",
+      "label": "Raw Ingest",
+      "in_docs": 180,
+      "out_docs": 180,
+      "dropped": 0,
+      "tokens_remaining": 15355,
+      "ms": 0.0
+    },
+    {
+      "stage": "1_extraction",
+      "label": "Extraction & Norm",
+      "in_docs": 180,
+      "out_docs": 180,
+      "dropped": 0,
+      "cleaned_counts": {
+        "html_stripped": 20,
+        "mojibake_fixed": 17,
+        "boilerplate_trimmed": 40
+      },
+      "tokens_remaining": 13896,
+      "ms": 7.6
+    },
+    {
+      "stage": "2_language",
+      "label": "Language Filter (EN)",
+      "in_docs": 180,
+      "out_docs": 163,
+      "dropped": 17,
+      "drop_breakdown": {
+        "fr": 6,
+        "de": 5,
+        "es": 5,
+        "unknown": 1
+      },
+      "tokens_remaining": 13142,
+      "ms": 4.9
+    },
+    {
+      "stage": "3_rule_pii",
+      "label": "Rule Filter + PII",
+      "in_docs": 163,
+      "out_docs": 137,
+      "dropped": 26,
+      "drop_breakdown": {
+        "too_short": 14,
+        "high_repetition": 7,
+        "boilerplate_page": 5
+      },
+      "pii_redacted_docs": 16,
+      "pii_redacted_tokens": {
+        "email": 14,
+        "phone": 10,
+        "ipv4": 8,
+        "api_key": 6
+      },
+      "tokens_remaining": 11691,
+      "ms": 12.9
+    },
+    {
+      "stage": "4a_exact_dedup",
+      "label": "Exact Dedup (SHA-256)",
+      "in_docs": 137,
+      "out_docs": 115,
+      "dropped": 22,
+      "tokens_remaining": 9652,
+      "ms": 2.3
+    },
+    {
+      "stage": "4b_fuzzy_dedup",
+      "label": "Fuzzy Dedup (MinHash LSH)",
+      "in_docs": 115,
+      "out_docs": 91,
+      "dropped": 24,
+      "tokens_remaining": 7050,
+      "ms": 243.0
+    },
+    {
+      "stage": "4c_semantic_dedup",
+      "label": "Semantic Dedup (ONNX)",
+      "in_docs": 91,
+      "out_docs": 75,
+      "dropped": 16,
+      "tokens_remaining": 5863,
+      "ms": 4751.6
+    },
+    {
+      "stage": "5_model_quality",
+      "label": "Model Quality Filter",
+      "in_docs": 75,
+      "out_docs": 60,
+      "dropped": 15,
+      "tokens_remaining": 4933,
+      "ms": 211.6
+    }
+  ],
+  "dedup_tiers": {
+    "exact_sha256": {
+      "dropped": 22,
+      "ms": 2.3,
+      "catches": "Byte-identical mirrors & repeated S3 shards"
+    },
+    "fuzzy_minhash_lsh": {
+      "dropped": 24,
+      "ms": 243.0,
+      "catches": "Updated headers, revision dates & minor SOP edits (Jaccard >= 0.50)"
+    },
+    "semantic_onnx": {
+      "dropped": 16,
+      "ms": 4751.6,
+      "catches": "Reworded lab paraphrases (low Jaccard, Cosine >= 0.84)"
+    }
+  },
+  "examples": {
+    "fuzzy_caught_exact_missed": [
+      {
+        "kept_id": "kbf_0001",
+        "dropped_id": "kbf_0127",
+        "jaccard": 0.661,
+        "sha256_match": false,
+        "kept_snippet": "Fed-Batch Glucose Ramp for Pichia pastoris\n\nIn fed-batch cultivation of Pichia pastoris strain KB-412, maintain dissolved oxygen above 30 percent air saturation usin",
+        "dropped_snippet": "[REV 2.1 \u2014 Updated 2026-11-01 \u2014 Kestrel Biofoundry SOP-100]\n\nFed-Batch Glucose Ramp for Pichia pastoris\n\nIn fed-batch cultivation of Pichia pastoris strain KB-412, m"
+      },
+      {
+        "kept_id": "kbf_0002",
+        "dropped_id": "kbf_0128",
+        "jaccard": 0.713,
+        "sha256_match": false,
+        "kept_snippet": "Dissolved Oxygen Probe Calibration SOP\n\nCalibrate optical dissolved oxygen probes before steam-in-place sterilization of 500-liter stainless bioreactors. Perform zer",
+        "dropped_snippet": "[REV 3.1 \u2014 Updated 2026-11-02 \u2014 Kestrel Biofoundry SOP-101]\n\nDissolved Oxygen Probe Calibration SOP\n\nCalibrate optical dissolved oxygen probes before steam-in-place "
+      },
+      {
+        "kept_id": "kbf_0003",
+        "dropped_id": "kbf_0129",
+        "jaccard": 0.68,
+        "sha256_match": false,
+        "kept_snippet": "Antifoam Addition Without Membrane Fouling\n\nExcessive silicone antifoam in high-density yeast fermentations reduces kLa oxygen transfer coefficients by up to 35 perc",
+        "dropped_snippet": "[REV 4.1 \u2014 Updated 2026-11-03 \u2014 Kestrel Biofoundry SOP-102]\n\nAntifoam Addition Without Membrane Fouling\n\nExcessive silicone antifoam in high-density yeast fermentati"
+      },
+      {
+        "kept_id": "kbf_0004",
+        "dropped_id": "kbf_0130",
+        "jaccard": 0.532,
+        "sha256_match": false,
+        "kept_snippet": "Steam-in-Place Sterilization Hold Validation\n\nValidate steam-in-place cycles on Kestrel Biofoundry production vessels by placing calibrated wireless RTD loggers at t",
+        "dropped_snippet": "[REV 5.1 \u2014 Updated 2026-11-04 \u2014 Kestrel Biofoundry SOP-103]\n\nSteam-in-Place Sterilization Hold Validation\n\nValidate steam-in-place cycles on Kestrel Biofoundry produ"
+      }
+    ],
+    "semantic_caught_minhash_missed": [
+      {
+        "kept_id": "kbf_0001",
+        "dropped_id": "kbf_0151",
+        "cosine": 0.92,
+        "jaccard": 0.0,
+        "kept_snippet": "Fed-Batch Glucose Ramp for Pichia pastoris\n\nIn fed-batch cultivation of Pichia pastoris strain KB-412, maintain dissolved oxygen above 30 percent air saturation usin",
+        "dropped_snippet": "Lab Bench Summary \u2014 BIOREACTOR Note #1\n\nFor Pichia pastoris KB-412 fed-batch runs, keep oxygen saturation over thirty percent by linking impeller speed with suppleme"
+      },
+      {
+        "kept_id": "kbf_0002",
+        "dropped_id": "kbf_0152",
+        "cosine": 0.906,
+        "jaccard": 0.013,
+        "kept_snippet": "Dissolved Oxygen Probe Calibration SOP\n\nCalibrate optical dissolved oxygen probes before steam-in-place sterilization of 500-liter stainless bioreactors. Perform zer",
+        "dropped_snippet": "Lab Bench Summary \u2014 BIOREACTOR Note #2\n\nBefore running steam sterilization on 500L stainless fermenters, calibrate optical oxygen sensors. Check the zero baseline un"
+      },
+      {
+        "kept_id": "kbf_0003",
+        "dropped_id": "kbf_0153",
+        "cosine": 0.868,
+        "jaccard": 0.0,
+        "kept_snippet": "Antifoam Addition Without Membrane Fouling\n\nExcessive silicone antifoam in high-density yeast fermentations reduces kLa oxygen transfer coefficients by up to 35 perc",
+        "dropped_snippet": "Lab Bench Summary \u2014 BIOREACTOR Note #3\n\nOverdosing silicone defoamer during dense yeast cultures cuts oxygen mass transfer by roughly a third and clogs ultrafiltrati"
+      },
+      {
+        "kept_id": "kbf_0004",
+        "dropped_id": "kbf_0154",
+        "cosine": 0.914,
+        "jaccard": 0.0,
+        "kept_snippet": "Steam-in-Place Sterilization Hold Validation\n\nValidate steam-in-place cycles on Kestrel Biofoundry production vessels by placing calibrated wireless RTD loggers at t",
+        "dropped_snippet": "Lab Bench Summary \u2014 BIOREACTOR Note #4\n\nConfirm steam sterilization performance in Kestrel production tanks using wireless temperature sensors positioned at the bott"
+      }
+    ],
+    "model_caught_rules_missed": [
+      {
+        "id": "kbf_0104",
+        "quality_score": 0.391,
+        "sim_hq": 0.647,
+        "sim_lq": 0.692,
+        "snippet": "Table of Contents. Jump to section. Previous Page. Next Page. Edit this page. View History. Page Information. Permanent Link. Cite this Page. Download as PDF. Printable V"
+      },
+      {
+        "id": "kbf_0167",
+        "quality_score": 0.117,
+        "sim_hq": 0.627,
+        "sim_lq": 0.83,
+        "snippet": "In today's fast-paced world of modern innovation, organizations everywhere are constantly looking for exciting new ways to unlock synergy and transform their operational "
+      },
+      {
+        "id": "kbf_0168",
+        "quality_score": 0.114,
+        "sim_hq": 0.628,
+        "sim_lq": 0.833,
+        "snippet": "Welcome to our weekly community roundup! We hope everyone had a fantastic weekend filled with sunshine, great coffee, and relaxing walks in the park. Don't forget to brin"
+      },
+      {
+        "id": "kbf_0169",
+        "quality_score": 0.181,
+        "sim_hq": 0.604,
+        "sim_lq": 0.755,
+        "snippet": "Have you ever wondered why some companies grow faster than others? The secret is simple: great teamwork, clear communication, and a passion for winning every day. By stay"
+      }
+    ]
+  }
+}
