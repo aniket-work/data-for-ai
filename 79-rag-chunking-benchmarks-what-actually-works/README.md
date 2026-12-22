@@ -1,5 +1,7 @@
 # Lesson 79 · RAG Chunking: What Actually Works in 2026 (Local CPU Benchmarks)
 
+**Watch the video:** [RAG Chunking: What Actually Works in 2026 (Local CPU Benchmarks)](https://youtu.be/c0gA3tYWcgA)
+
 > **Video:** *(publishing soon on [Data for AI](https://www.youtube.com/@data-4-ai))*  
 > **Stack:** Python · `sentence-transformers` (`all-MiniLM-L6-v2`, `BAAI/bge-small-en-v1.5`, `cross-encoder/ms-marco-MiniLM-L-6-v2`) · `rank-bm25` · FastAPI · Matplotlib (100% local CPU, zero paid cloud API keys)
 
