@@ -1,5 +1,7 @@
 # Lesson 70 — Embeddings, Rerankers & Late Interaction (ColBERT, ColPali & Matryoshka)
 
+**Watch the video:** [Embeddings, Rerankers & Late Interaction: ColBERT, ColPali & Matryoshka (Hands-On)](https://youtu.be/wz53HeRjcpk)
+
 Hands-on local benchmark comparing **single-vector dense embeddings**, **Matryoshka Representation Learning (MRL)**, **ColBERT v2.0 token-level late interaction (MaxSim)**, **cross-encoder reranking (BGE-reranker-base)**, and **ColPali-style visual patch late interaction** on the fictional **Vespera Precision Optics** technical corpus — 100% local on CPU via ONNX Runtime with zero paid cloud keys.
 
 ![Architecture](architecture.png)
