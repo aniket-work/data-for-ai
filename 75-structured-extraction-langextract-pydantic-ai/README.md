@@ -1,5 +1,7 @@
 # Lesson 75 — Turn Messy Text into Structured Data with LLMs (LangExtract vs Pydantic AI)
 
+**Watch the video:** [Messy Text to Structured Data with LLMs: LangExtract vs Pydantic AI (Hands-On)](https://youtu.be/GsJwPngzBx4)
+
 ![Thumbnail](thumbnail.jpg)
 
 A 100% local, zero-cloud-key hands-on project for the fictional **Northstar MedSupply** comparing two complementary Python structured-extraction libraries:
