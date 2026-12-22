@@ -1,5 +1,7 @@
 # Lesson 72 · Data Versioning & Safe Sandboxes for AI Agents (lakeFS & DVC)
 
+**Watch the video:** [Data Versioning & Safe Sandboxes for AI Agents: lakeFS vs DVC (Hands-On)](https://youtu.be/mg9g5-FzjWU)
+
 <p align="center">
   <img src="thumbnail.jpg" alt="Lesson 72 Thumbnail: Data Versioning & AI Sandboxes (lakeFS & DVC)" width="78%">
 </p>
