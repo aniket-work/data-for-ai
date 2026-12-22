@@ -1,0 +1,208 @@
+<meta charset="UTF-8">
+<style>
+.lx-highlight { position: relative; border-radius:3px; padding:1px 2px;}
+.lx-highlight .lx-tooltip {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+  background: #333;
+  color: #fff;
+  text-align: left;
+  border-radius: 4px;
+  padding: 6px 8px;
+  position: absolute;
+  z-index: 1000;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  max-width: 240px;
+  white-space: normal;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+.lx-highlight:hover .lx-tooltip { visibility: visible; opacity:1; }
+.lx-animated-wrapper { max-width: 100%; font-family: Arial, sans-serif; }
+.lx-controls {
+  background: #fafafa; border: 1px solid #90caf9; border-radius: 8px;
+  padding: 12px; margin-bottom: 16px;
+}
+.lx-button-row {
+  display: flex; justify-content: center; gap: 8px; margin-bottom: 12px;
+}
+.lx-control-btn {
+  background: #4285f4; color: white; border: none; border-radius: 4px;
+  padding: 8px 16px; cursor: pointer; font-size: 13px; font-weight: 500;
+  transition: background-color 0.2s;
+}
+.lx-control-btn:hover { background: #3367d6; }
+.lx-progress-container {
+  margin-bottom: 8px;
+}
+.lx-progress-slider {
+  width: 100%; margin: 0; appearance: none; height: 6px;
+  background: #ddd; border-radius: 3px; outline: none;
+}
+.lx-progress-slider::-webkit-slider-thumb {
+  appearance: none; width: 18px; height: 18px; background: #4285f4;
+  border-radius: 50%; cursor: pointer;
+}
+.lx-progress-slider::-moz-range-thumb {
+  width: 18px; height: 18px; background: #4285f4; border-radius: 50%;
+  cursor: pointer; border: none;
+}
+.lx-status-text {
+  text-align: center; font-size: 12px; color: #666; margin-top: 4px;
+}
+.lx-text-window {
+  font-family: monospace; white-space: pre-wrap; border: 1px solid #90caf9;
+  padding: 12px; max-height: 260px; overflow-y: auto; margin-bottom: 12px;
+  line-height: 1.6;
+}
+.lx-attributes-panel {
+  background: #fafafa; border: 1px solid #90caf9; border-radius: 6px;
+  padding: 8px 10px; margin-top: 8px; font-size: 13px;
+}
+.lx-current-highlight {
+  border-bottom: 4px solid #ff4444;
+  font-weight: bold;
+  animation: lx-pulse 1s ease-in-out;
+}
+@keyframes lx-pulse {
+  0% { text-decoration-color: #ff4444; }
+  50% { text-decoration-color: #ff0000; }
+  100% { text-decoration-color: #ff4444; }
+}
+.lx-legend {
+  font-size: 12px; margin-bottom: 8px;
+  padding-bottom: 8px; border-bottom: 1px solid #e0e0e0;
+}
+.lx-label {
+  display: inline-block;
+  padding: 2px 4px;
+  border-radius: 3px;
+  margin-right: 4px;
+  color: #000;
+}
+.lx-attr-key {
+  font-weight: 600;
+  color: #1565c0;
+  letter-spacing: 0.3px;
+}
+.lx-attr-value {
+  font-weight: 400;
+  opacity: 0.85;
+  letter-spacing: 0.2px;
+}
+
+/* Add optimizations with larger fonts and better readability for GIFs */
+.lx-gif-optimized .lx-text-window { font-size: 16px; line-height: 1.8; }
+.lx-gif-optimized .lx-attributes-panel { font-size: 15px; }
+.lx-gif-optimized .lx-current-highlight { text-decoration-thickness: 4px; }
+</style>
+    <div class="lx-animated-wrapper lx-gif-optimized">
+      <div class="lx-attributes-panel">
+        <div class="lx-legend">Highlights Legend: <span class="lx-label" style="background-color:#D2E3FC;">compliance_std</span> <span class="lx-label" style="background-color:#C8E6C9;">contract_ref</span> <span class="lx-label" style="background-color:#FEF0C3;">effective_date</span> <span class="lx-label" style="background-color:#F9DEDC;">monetary_amount</span> <span class="lx-label" style="background-color:#FFDDBE;">party</span> <span class="lx-label" style="background-color:#EADDFF;">payment_term</span> <span class="lx-label" style="background-color:#C4E9E4;">sla_clause</span></div>
+        <div id="attributesContainer"></div>
+      </div>
+      <div class="lx-text-window" id="textWindow">
+        MASTER MEDICAL SUPPLY AGREEMENT — REF <span class="lx-highlight lx-current-highlight" data-idx="0" style="background-color:#C8E6C9;">NS-MSA-2026-041</span>
+This Master Supply Agreement is executed on <span class="lx-highlight" data-idx="1" style="background-color:#FEF0C3;">2026-07-01</span> between <span class="lx-highlight" data-idx="2" style="background-color:#FFDDBE;">Northstar MedSupply Inc.</span> (Buyer,
+regional depot in Duluth) and <span class="lx-highlight" data-idx="3" style="background-color:#FFDDBE;">Boreal Surgical Instruments Ltd.</span> (Supplier). Unless terminated earlier under
+Section 9, the initial term runs through <span class="lx-highlight" data-idx="4" style="background-color:#FEF0C3;">2028-06-30</span> with an automatic 12-month renewal unless written
+notice is delivered at least 60 days prior.
+SECTION 2 — PRICING AND MINIMUM COMMITMENTS. Supplier shall furnish Model V4 Portable
+Infusion Pumps at a unit price of <span class="lx-highlight" data-idx="5" style="background-color:#F9DEDC;">$1,420.00 USD</span> for quarterly orders of 20 units or more, and Cold-Chain
+Sensor Kits (SKU CSK-900) at <span class="lx-highlight" data-idx="6" style="background-color:#F9DEDC;">$185.00 USD</span> per kit. Buyer commits to an annual minimum spend of
+<span class="lx-highlight" data-idx="7" style="background-color:#F9DEDC;">$240,000.00 USD</span>. Invoices are due <span class="lx-highlight" data-idx="8" style="background-color:#EADDFF;">Net 45 days</span> from verified dock receipt (superseding the draft Net 30
+language discussed in May).
+SECTION 4 — COLD-CHAIN SLA AND PENALTIES. All temperature-sensitive reagents and sensor
+calibration cartridges must remain <span class="lx-highlight" data-idx="9" style="background-color:#C4E9E4;">between 2C and 8C</span> during transit. Any excursion outside this band
+exceeding 30 minutes triggers an <span class="lx-highlight" data-idx="10" style="background-color:#C4E9E4;">automatic 15% invoice credit</span> and mandatory replacement within 48
+hours at Supplier expense. Repeated breaches (more than 2 per quarter) allow Buyer to terminate without
+penalty.
+SECTION 7 — QUALITY AUDIT AND LIABILITY CAP. Supplier maintains <span class="lx-highlight" data-idx="11" style="background-color:#D2E3FC;">ISO 13485</span> certification and
+grants Northstar MedSupply audit rights on 10 business days notice. Aggregate liability is capped at
+<span class="lx-highlight" data-idx="12" style="background-color:#F9DEDC;">$500,000.00 USD</span> except for willful misconduct or regulatory recall costs. Amendment A-1 (<span class="lx-highlight" data-idx="13" style="background-color:#FEF0C3;">2026-07-12</span>):
+emergency air-freight surcharge is waived for clinic outages.
+      </div>
+      <div class="lx-controls">
+        <div class="lx-button-row">
+          <button class="lx-control-btn" onclick="playPause()">▶️ Play</button>
+          <button class="lx-control-btn" onclick="prevExtraction()">⏮ Previous</button>
+          <button class="lx-control-btn" onclick="nextExtraction()">⏭ Next</button>
+        </div>
+        <div class="lx-progress-container">
+          <input type="range" id="progressSlider" class="lx-progress-slider"
+                 min="0" max="13" value="0"
+                 onchange="jumpToExtraction(this.value)">
+        </div>
+        <div class="lx-status-text">
+          Entity <span id="entityInfo">1/14</span> |
+          Pos <span id="posInfo">[38-53]</span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function() {
+        const extractions = [{"index": 0, "class": "contract_ref", "text": "NS-MSA-2026-041", "color": "#C8E6C9", "startPos": 38, "endPos": 53, "beforeText": "MASTER MEDICAL SUPPLY AGREEMENT \u2014 REF ", "extractionText": "NS-MSA-2026-041", "afterText": "\nThis Master Supply Agreement is executed on 2026-07-01 between Northstar MedSupply Inc. (Buyer,\nregional depot in Duluth) and Boreal Surgical Instrum", "attributesHtml": "\u003cdiv\u003e\u003cstrong\u003eclass:\u003c/strong\u003e contract_ref\u003c/div\u003e\u003cdiv\u003e\u003cstrong\u003eattributes:\u003c/strong\u003e {\u003cspan class=\"lx-attr-key\"\u003erole\u003c/span\u003e: \u003cspan class=\"lx-attr-value\"\u003eagreement_id\u003c/span\u003e}\u003c/div\u003e"}, {"index": 1, "class": "effective_date", "text": "2026-07-01", "color": "#FEF0C3", "startPos": 98, "endPos": 108, "beforeText": "MASTER MEDICAL SUPPLY AGREEMENT \u2014 REF NS-MSA-2026-041\nThis Master Supply Agreement is executed on ", "extractionText": "2026-07-01", "afterText": " between Northstar MedSupply Inc. (Buyer,\nregional depot in Duluth) and Boreal Surgical Instruments Ltd. (Supplier). Unless terminated earlier under\nS", "attributesHtml": "\u003cdiv\u003e\u003cstrong\u003eclass:\u003c/strong\u003e effective_date\u003c/div\u003e\u003cdiv\u003e\u003cstrong\u003eattributes:\u003c/strong\u003e {\u003cspan class=\"lx-attr-key\"\u003eformat\u003c/span\u003e: \u003cspan class=\"lx-attr-value\"\u003eISO-8601\u003c/span\u003e}\u003c/div\u003e"}, {"index": 2, "class": "party", "text": "Northstar MedSupply Inc.", "color": "#FFDDBE", "startPos": 117, "endPos": 141, "beforeText": "MASTER MEDICAL SUPPLY AGREEMENT \u2014 REF NS-MSA-2026-041\nThis Master Supply Agreement is executed on 2026-07-01 between ", "extractionText": "Northstar MedSupply Inc.", "afterText": " (Buyer,\nregional depot in Duluth) and Boreal Surgical Instruments Ltd. (Supplier). Unless terminated earlier under\nSection 9, the initial term runs t", "attributesHtml": "\u003cdiv\u003e\u003cstrong\u003eclass:\u003c/strong\u003e party\u003c/div\u003e\u003cdiv\u003e\u003cstrong\u003eattributes:\u003c/strong\u003e {\u003cspan class=\"lx-attr-key\"\u003erole\u003c/span\u003e: \u003cspan class=\"lx-attr-value\"\u003ebuyer\u003c/span\u003e}\u003c/div\u003e"}, {"index": 3, "class": "party", "text": "Boreal Surgical Instruments Ltd.", "color": "#FFDDBE", "startPos": 180, "endPos": 212, "beforeText": "T \u2014 REF NS-MSA-2026-041\nThis Master Supply Agreement is executed on 2026-07-01 between Northstar MedSupply Inc. (Buyer,\nregional depot in Duluth) and ", "extractionText": "Boreal Surgical Instruments Ltd.", "afterText": " (Supplier). Unless terminated earlier under\nSection 9, the initial term runs through 2028-06-30 with an automatic 12-month renewal unless written\nnot", "attributesHtml": "\u003cdiv\u003e\u003cstrong\u003eclass:\u003c/strong\u003e party\u003c/div\u003e\u003cdiv\u003e\u003cstrong\u003eattributes:\u003c/strong\u003e {\u003cspan class=\"lx-attr-key\"\u003erole\u003c/span\u003e: \u003cspan class=\"lx-attr-value\"\u003esupplier\u003c/span\u003e}\u003c/div\u003e"}, {"index": 4, "class": "effective_date", "text": "2028-06-30", "color": "#FEF0C3", "startPos": 298, "endPos": 308, "beforeText": ",\nregional depot in Duluth) and Boreal Surgical Instruments Ltd. (Supplier). Unless terminated earlier under\nSection 9, the initial term runs through ", "extractionText": "2028-06-30", "afterText": " with an automatic 12-month renewal unless written\nnotice is delivered at least 60 days prior.\nSECTION 2 \u2014 PRICING AND MINIMUM COMMITMENTS. Supplier s", "attributesHtml": "\u003cdiv\u003e\u003cstrong\u003eclass:\u003c/strong\u003e effective_date\u003c/div\u003e\u003cdiv\u003e\u003cstrong\u003eattributes:\u003c/strong\u003e {\u003cspan class=\"lx-attr-key\"\u003eformat\u003c/span\u003e: \u003cspan class=\"lx-attr-value\"\u003eISO-8601\u003c/span\u003e}\u003c/div\u003e"}, {"index": 5, "class": "monetary_amount", "text": "$1,420.00 USD", "color": "#F9DEDC", "startPos": 523, "endPos": 536, "beforeText": "vered at least 60 days prior.\nSECTION 2 \u2014 PRICING AND MINIMUM COMMITMENTS. Supplier shall furnish Model V4 Portable\nInfusion Pumps at a unit price of ", "extractionText": "$1,420.00 USD", "afterText": " for quarterly orders of 20 units or more, and Cold-Chain\nSensor Kits (SKU CSK-900) at $185.00 USD per kit. Buyer commits to an annual minimum spend o", "attributesHtml": "\u003cdiv\u003e\u003cstrong\u003eclass:\u003c/strong\u003e monetary_amount\u003c/div\u003e\u003cdiv\u003e\u003cstrong\u003eattributes:\u003c/strong\u003e {\u003cspan class=\"lx-attr-key\"\u003ecurrency\u003c/span\u003e: \u003cspan class=\"lx-attr-value\"\u003eUSD\u003c/span\u003e}\u003c/div\u003e"}, {"index": 6, "class": "monetary_amount", "text": "$185.00 USD", "color": "#F9DEDC", "startPos": 623, "endPos": 634, "beforeText": "del V4 Portable\nInfusion Pumps at a unit price of $1,420.00 USD for quarterly orders of 20 units or more, and Cold-Chain\nSensor Kits (SKU CSK-900) at ", "extractionText": "$185.00 USD", "afterText": " per kit. Buyer commits to an annual minimum spend of\n$240,000.00 USD. Invoices are due Net 45 days from verified dock receipt (superseding the draft ", "attributesHtml": "\u003cdiv\u003e\u003cstrong\u003eclass:\u003c/strong\u003e monetary_amount\u003c/div\u003e\u003cdiv\u003e\u003cstrong\u003eattributes:\u003c/strong\u003e {\u003cspan class=\"lx-attr-key\"\u003ecurrency\u003c/span\u003e: \u003cspan class=\"lx-attr-value\"\u003eUSD\u003c/span\u003e}\u003c/div\u003e"}, {"index": 7, "class": "monetary_amount", "text": "$240,000.00 USD", "color": "#F9DEDC", "startPos": 688, "endPos": 703, "beforeText": "or quarterly orders of 20 units or more, and Cold-Chain\nSensor Kits (SKU CSK-900) at $185.00 USD per kit. Buyer commits to an annual minimum spend of\n", "extractionText": "$240,000.00 USD", "afterText": ". Invoices are due Net 45 days from verified dock receipt (superseding the draft Net 30\nlanguage discussed in May).\nSECTION 4 \u2014 COLD-CHAIN SLA AND PEN", "attributesHtml": "\u003cdiv\u003e\u003cstrong\u003eclass:\u003c/strong\u003e monetary_amount\u003c/div\u003e\u003cdiv\u003e\u003cstrong\u003eattributes:\u003c/strong\u003e {\u003cspan class=\"lx-attr-key\"\u003ecurrency\u003c/span\u003e: \u003cspan class=\"lx-attr-value\"\u003eUSD\u003c/span\u003e}\u003c/div\u003e"}, {"index": 8, "class": "payment_term", "text": "Net 45 days", "color": "#EADDFF", "startPos": 722, "endPos": 733, "beforeText": " more, and Cold-Chain\nSensor Kits (SKU CSK-900) at $185.00 USD per kit. Buyer commits to an annual minimum spend of\n$240,000.00 USD. Invoices are due ", "extractionText": "Net 45 days", "afterText": " from verified dock receipt (superseding the draft Net 30\nlanguage discussed in May).\nSECTION 4 \u2014 COLD-CHAIN SLA AND PENALTIES. All temperature-sensit", "attributesHtml": "\u003cdiv\u003e\u003cstrong\u003eclass:\u003c/strong\u003e payment_term\u003c/div\u003e\u003cdiv\u003e\u003cstrong\u003eattributes:\u003c/strong\u003e {\u003cspan class=\"lx-attr-key\"\u003esupersedes\u003c/span\u003e: \u003cspan class=\"lx-attr-value\"\u003eNet 30\u003c/span\u003e}\u003c/div\u003e"}, {"index": 9, "class": "sla_clause", "text": "between 2C and 8C", "color": "#C4E9E4", "startPos": 942, "endPos": 959, "beforeText": "anguage discussed in May).\nSECTION 4 \u2014 COLD-CHAIN SLA AND PENALTIES. All temperature-sensitive reagents and sensor\ncalibration cartridges must remain ", "extractionText": "between 2C and 8C", "afterText": " during transit. Any excursion outside this band\nexceeding 30 minutes triggers an automatic 15% invoice credit and mandatory replacement within 48\nhou", "attributesHtml": "\u003cdiv\u003e\u003cstrong\u003eclass:\u003c/strong\u003e sla_clause\u003c/div\u003e\u003cdiv\u003e\u003cstrong\u003eattributes:\u003c/strong\u003e {\u003cspan class=\"lx-attr-key\"\u003ecategory\u003c/span\u003e: \u003cspan class=\"lx-attr-value\"\u003ecold_chain_sla\u003c/span\u003e}\u003c/div\u003e"}, {"index": 10, "class": "sla_clause", "text": "automatic 15% invoice credit", "color": "#C4E9E4", "startPos": 1041, "endPos": 1069, "beforeText": "ents and sensor\ncalibration cartridges must remain between 2C and 8C during transit. Any excursion outside this band\nexceeding 30 minutes triggers an ", "extractionText": "automatic 15% invoice credit", "afterText": " and mandatory replacement within 48\nhours at Supplier expense. Repeated breaches (more than 2 per quarter) allow Buyer to terminate without\npenalty.\n", "attributesHtml": "\u003cdiv\u003e\u003cstrong\u003eclass:\u003c/strong\u003e sla_clause\u003c/div\u003e\u003cdiv\u003e\u003cstrong\u003eattributes:\u003c/strong\u003e {\u003cspan class=\"lx-attr-key\"\u003ecategory\u003c/span\u003e: \u003cspan class=\"lx-attr-value\"\u003ecold_chain_sla\u003c/span\u003e}\u003c/div\u003e"}, {"index": 11, "class": "compliance_std", "text": "ISO 13485", "color": "#D2E3FC", "startPos": 1283, "endPos": 1292, "beforeText": "Repeated breaches (more than 2 per quarter) allow Buyer to terminate without\npenalty.\nSECTION 7 \u2014 QUALITY AUDIT AND LIABILITY CAP. Supplier maintains ", "extractionText": "ISO 13485", "afterText": " certification and\ngrants Northstar MedSupply audit rights on 10 business days notice. Aggregate liability is capped at\n$500,000.00 USD except for wil", "attributesHtml": "\u003cdiv\u003e\u003cstrong\u003eclass:\u003c/strong\u003e compliance_std\u003c/div\u003e\u003cdiv\u003e\u003cstrong\u003eattributes:\u003c/strong\u003e {\u003cspan class=\"lx-attr-key\"\u003eaudit_notice\u003c/span\u003e: \u003cspan class=\"lx-attr-value\"\u003e10 business days\u003c/span\u003e}\u003c/div\u003e"}, {"index": 12, "class": "monetary_amount", "text": "$500,000.00 USD", "color": "#F9DEDC", "startPos": 1412, "endPos": 1427, "beforeText": ". Supplier maintains ISO 13485 certification and\ngrants Northstar MedSupply audit rights on 10 business days notice. Aggregate liability is capped at\n", "extractionText": "$500,000.00 USD", "afterText": " except for willful misconduct or regulatory recall costs. Amendment A-1 (2026-07-12):\nemergency air-freight surcharge is waived for clinic outages.", "attributesHtml": "\u003cdiv\u003e\u003cstrong\u003eclass:\u003c/strong\u003e monetary_amount\u003c/div\u003e\u003cdiv\u003e\u003cstrong\u003eattributes:\u003c/strong\u003e {\u003cspan class=\"lx-attr-key\"\u003ecurrency\u003c/span\u003e: \u003cspan class=\"lx-attr-value\"\u003eUSD\u003c/span\u003e}\u003c/div\u003e"}, {"index": 13, "class": "effective_date", "text": "2026-07-12", "color": "#FEF0C3", "startPos": 1501, "endPos": 1511, "beforeText": "on 10 business days notice. Aggregate liability is capped at\n$500,000.00 USD except for willful misconduct or regulatory recall costs. Amendment A-1 (", "extractionText": "2026-07-12", "afterText": "):\nemergency air-freight surcharge is waived for clinic outages.", "attributesHtml": "\u003cdiv\u003e\u003cstrong\u003eclass:\u003c/strong\u003e effective_date\u003c/div\u003e\u003cdiv\u003e\u003cstrong\u003eattributes:\u003c/strong\u003e {\u003cspan class=\"lx-attr-key\"\u003eformat\u003c/span\u003e: \u003cspan class=\"lx-attr-value\"\u003eISO-8601\u003c/span\u003e}\u003c/div\u003e"}];
+        let currentIndex = 0;
+        let isPlaying = false;
+        let animationInterval = null;
+        let animationSpeed = 1.0;
+
+        function updateDisplay() {
+          const extraction = extractions[currentIndex];
+          if (!extraction) return;
+
+          document.getElementById('attributesContainer').innerHTML = extraction.attributesHtml;
+          document.getElementById('entityInfo').textContent = (currentIndex + 1) + '/' + extractions.length;
+          document.getElementById('posInfo').textContent = '[' + extraction.startPos + '-' + extraction.endPos + ']';
+          document.getElementById('progressSlider').value = currentIndex;
+
+          const playBtn = document.querySelector('.lx-control-btn');
+          if (playBtn) playBtn.textContent = isPlaying ? '⏸ Pause' : '▶️ Play';
+
+          const prevHighlight = document.querySelector('.lx-text-window .lx-current-highlight');
+          if (prevHighlight) prevHighlight.classList.remove('lx-current-highlight');
+          const currentSpan = document.querySelector('.lx-text-window span[data-idx="' + currentIndex + '"]');
+          if (currentSpan) {
+            currentSpan.classList.add('lx-current-highlight');
+            currentSpan.scrollIntoView({block: 'center', behavior: 'smooth'});
+          }
+        }
+
+        function nextExtraction() {
+          currentIndex = (currentIndex + 1) % extractions.length;
+          updateDisplay();
+        }
+
+        function prevExtraction() {
+          currentIndex = (currentIndex - 1 + extractions.length) % extractions.length;
+          updateDisplay();
+        }
+
+        function jumpToExtraction(index) {
+          currentIndex = parseInt(index);
+          updateDisplay();
+        }
+
+        function playPause() {
+          if (isPlaying) {
+            clearInterval(animationInterval);
+            isPlaying = false;
+          } else {
+            animationInterval = setInterval(nextExtraction, animationSpeed * 1000);
+            isPlaying = true;
+          }
+          updateDisplay();
+        }
+
+        window.playPause = playPause;
+        window.nextExtraction = nextExtraction;
+        window.prevExtraction = prevExtraction;
+        window.jumpToExtraction = jumpToExtraction;
+
+        updateDisplay();
+      })();
+    </script>

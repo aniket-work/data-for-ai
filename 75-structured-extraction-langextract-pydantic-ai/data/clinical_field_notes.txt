@@ -1,0 +1,14 @@
+BIOMEDICAL FIELD INSPECTION LOG — WEEK 32 (2026-08-05)
+
+[Entry 1] Cedarview Clinic — Exam Wing B
+Checked Infusion Pump serial IP-44109 on 2026-08-04. Flow-rate test showed +0.4% variance (within +/-2.0% tolerance).
+Battery health 94%. Status: PASS. Next routine inspection scheduled for 2027-02-04.
+
+[Entry 2] Harborline Outpatient — Cold Storage Room 2
+Inspected Cold-Chain Logger serial CC-77215 on 2026-08-04. Probe drifted +1.9C above reference bath at 4.0C
+(exceeds +/-0.5C threshold). Status: CALIBRATION_DUE. Technician note: swap cartridge before Friday reagent delivery.
+
+[Entry 3] Pinecrest Diagnostics — Urgent Care Bay 4
+Evaluated Portable Ventilator serial PV-90312 on 2026-08-05. Pressure relief valve stuck during 40 cmH2O stress test;
+alarm speaker intermittent. Status: OUT_OF_SERVICE. Tagged red and pulled from floor; escalate to Boreal Surgical RMA desk
+(555-0192) for priority replacement by 2026-08-08.

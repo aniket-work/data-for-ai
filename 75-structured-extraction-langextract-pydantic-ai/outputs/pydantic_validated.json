@@ -1,0 +1,194 @@
+{
+  "purchase_orders": [
+    {
+      "po_number": "PO-2026-8841",
+      "clinic_site": "Cedarview Clinic",
+      "item_name": "Model V4 Portable Infusion Pumps",
+      "quantity": 24,
+      "unit_price_usd": 1420.0,
+      "total_usd": 34080.0,
+      "payment_terms": "NET_45",
+      "status": "HOLD",
+      "release_date": "2026-08-14",
+      "source_quote": "HOLD shipment until 2026-08-14",
+      "quote_verified_in_source": true
+    },
+    {
+      "po_number": "PO-2026-8842",
+      "clinic_site": "Harborline Outpatient",
+      "item_name": "Cold-Chain Sensor Kits (SKU CSK-900)",
+      "quantity": 30,
+      "unit_price_usd": 185.0,
+      "total_usd": 5550.0,
+      "payment_terms": "NET_45",
+      "status": "APPROVED",
+      "release_date": "2026-08-09",
+      "source_quote": "APPROVED for immediate release to Harborline Outpatient on 2026-08-09",
+      "quote_verified_in_source": true
+    }
+  ],
+  "clinical_inspections": [
+    {
+      "clinic_site": "Cedarview Clinic",
+      "device_serial": "IP-44109",
+      "inspection_date": "2026-08-04",
+      "status": "PASS",
+      "finding_summary": "Flow-rate +0.4% variance within tolerance; battery 94%.",
+      "source_quote": "Flow-rate test showed +0.4% variance",
+      "quote_verified_in_source": true
+    },
+    {
+      "clinic_site": "Harborline Outpatient",
+      "device_serial": "CC-77215",
+      "inspection_date": "2026-08-04",
+      "status": "CALIBRATION_DUE",
+      "finding_summary": "Probe drifted +1.9C above reference bath at 4.0C.",
+      "source_quote": "Probe drifted +1.9C above reference bath at 4.0C",
+      "quote_verified_in_source": true
+    },
+    {
+      "clinic_site": "Pinecrest Diagnostics",
+      "device_serial": "PV-90312",
+      "inspection_date": "2026-08-05",
+      "status": "OUT_OF_SERVICE",
+      "finding_summary": "Pressure relief valve stuck at 40 cmH2O; pulled for RMA.",
+      "source_quote": "Pressure relief valve stuck during 40 cmH2O stress test",
+      "quote_verified_in_source": true
+    }
+  ],
+  "retry_audit_log": [
+    {
+      "case": "PO-2026-8841 (stale total + bad date)",
+      "attempt": 1,
+      "payload": {
+        "po_number": "PO-2026-8841",
+        "clinic_site": "Cedarview Clinic",
+        "item_name": "Model V4 Portable Infusion Pumps",
+        "quantity": 24,
+        "unit_price_usd": 1420.0,
+        "total_usd": 25560.0,
+        "payment_terms": "NET_45",
+        "status": "HOLD",
+        "release_date": "Aug 14th 2026",
+        "source_quote": "HOLD shipment until 2026-08-14"
+      },
+      "retry_feedback": null
+    },
+    {
+      "case": "PO-2026-8841 (stale total + bad date)",
+      "attempt": 2,
+      "payload": {
+        "po_number": "PO-2026-8841",
+        "clinic_site": "Cedarview Clinic",
+        "item_name": "Model V4 Portable Infusion Pumps",
+        "quantity": 24,
+        "unit_price_usd": 1420.0,
+        "total_usd": 34080.0,
+        "payment_terms": "NET_45",
+        "status": "HOLD",
+        "release_date": "2026-08-14",
+        "source_quote": "HOLD shipment until 2026-08-14"
+      },
+      "retry_feedback": "validation retry"
+    },
+    {
+      "case": "PO-2026-8842 (negative price + bad enum)",
+      "attempt": 1,
+      "payload": {
+        "po_number": "PO-2026-8842",
+        "clinic_site": "Harborline Outpatient",
+        "item_name": "Cold-Chain Sensor Kits (SKU CSK-900)",
+        "quantity": 30,
+        "unit_price_usd": -185.0,
+        "total_usd": 5550.0,
+        "payment_terms": "NET_45",
+        "status": "SHIP_NOW",
+        "release_date": "2026-08-09",
+        "source_quote": "APPROVED for immediate release to Harborline Outpatient on 2026-08-09"
+      },
+      "retry_feedback": null
+    },
+    {
+      "case": "PO-2026-8842 (negative price + bad enum)",
+      "attempt": 2,
+      "payload": {
+        "po_number": "PO-2026-8842",
+        "clinic_site": "Harborline Outpatient",
+        "item_name": "Cold-Chain Sensor Kits (SKU CSK-900)",
+        "quantity": 30,
+        "unit_price_usd": 185.0,
+        "total_usd": 5550.0,
+        "payment_terms": "NET_45",
+        "status": "APPROVED",
+        "release_date": "2026-08-09",
+        "source_quote": "APPROVED for immediate release to Harborline Outpatient on 2026-08-09"
+      },
+      "retry_feedback": "validation retry"
+    },
+    {
+      "case": "Cedarview IP-44109 (clean first pass)",
+      "attempt": 1,
+      "payload": {
+        "clinic_site": "Cedarview Clinic",
+        "device_serial": "IP-44109",
+        "inspection_date": "2026-08-04",
+        "status": "PASS",
+        "finding_summary": "Flow-rate +0.4% variance within tolerance; battery 94%.",
+        "source_quote": "Flow-rate test showed +0.4% variance"
+      },
+      "retry_feedback": null
+    },
+    {
+      "case": "Harborline CC-77215 (bad serial format)",
+      "attempt": 1,
+      "payload": {
+        "clinic_site": "Harborline Outpatient",
+        "device_serial": "cc77215",
+        "inspection_date": "2026-08-04",
+        "status": "CALIBRATION_DUE",
+        "finding_summary": "Probe drifted +1.9C above reference bath at 4.0C.",
+        "source_quote": "Probe drifted +1.9C above reference bath at 4.0C"
+      },
+      "retry_feedback": null
+    },
+    {
+      "case": "Harborline CC-77215 (bad serial format)",
+      "attempt": 2,
+      "payload": {
+        "clinic_site": "Harborline Outpatient",
+        "device_serial": "CC-77215",
+        "inspection_date": "2026-08-04",
+        "status": "CALIBRATION_DUE",
+        "finding_summary": "Probe drifted +1.9C above reference bath at 4.0C.",
+        "source_quote": "Probe drifted +1.9C above reference bath at 4.0C"
+      },
+      "retry_feedback": "validation retry"
+    },
+    {
+      "case": "Pinecrest PV-90312 (out-of-enum status)",
+      "attempt": 1,
+      "payload": {
+        "clinic_site": "Pinecrest Diagnostics",
+        "device_serial": "PV-90312",
+        "inspection_date": "2026-08-05",
+        "status": "BROKEN",
+        "finding_summary": "Pressure relief valve stuck at 40 cmH2O; pulled for RMA.",
+        "source_quote": "Pressure relief valve stuck during 40 cmH2O stress test"
+      },
+      "retry_feedback": null
+    },
+    {
+      "case": "Pinecrest PV-90312 (out-of-enum status)",
+      "attempt": 2,
+      "payload": {
+        "clinic_site": "Pinecrest Diagnostics",
+        "device_serial": "PV-90312",
+        "inspection_date": "2026-08-05",
+        "status": "OUT_OF_SERVICE",
+        "finding_summary": "Pressure relief valve stuck at 40 cmH2O; pulled for RMA.",
+        "source_quote": "Pressure relief valve stuck during 40 cmH2O stress test"
+      },
+      "retry_feedback": "validation retry"
+    }
+  ]
+}

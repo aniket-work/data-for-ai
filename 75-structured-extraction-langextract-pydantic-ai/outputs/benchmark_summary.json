@@ -1,0 +1,47 @@
+{
+  "company": "Northstar MedSupply",
+  "langextract": {
+    "total_documents": 3,
+    "total_extractions": 45,
+    "exact_grounded": 45,
+    "grounding_accuracy_pct": 100.0,
+    "jsonl_path": "outputs/extractions.jsonl",
+    "html_review_path": "outputs/langextract_review.html",
+    "per_document": [
+      {
+        "document_id": "supplier_contract_ns2026.pdf",
+        "chars": 1575,
+        "extractions": 14,
+        "exact_grounded": 14
+      },
+      {
+        "document_id": "procurement_email_thread.txt",
+        "chars": 1008,
+        "extractions": 13,
+        "exact_grounded": 13
+      },
+      {
+        "document_id": "clinical_field_notes.txt",
+        "chars": 925,
+        "extractions": 18,
+        "exact_grounded": 18
+      }
+    ],
+    "elapsed_ms": 11.1
+  },
+  "pydantic_ai": {
+    "total_records": 5,
+    "first_pass_valid": 1,
+    "first_pass_valid_pct": 20.0,
+    "validation_retries_triggered": 4,
+    "post_retry_valid": 5,
+    "post_retry_valid_pct": 100.0,
+    "quotes_grounded_pct": 100.0,
+    "elapsed_ms": 79.6
+  },
+  "decision_rule": {
+    "use_langextract": "Long, messy, multi-paragraph PDFs, contracts, or clinical notes requiring exact character-offset source grounding, JSONL export, and human HTML review.",
+    "use_pydantic_ai": "Shorter, predictable inputs (intake forms, emails, API payloads) requiring strict Pydantic v2 types, cross-field math checks, and automatic validation retries.",
+    "use_hybrid": "Run LangExtract first to extract grounded evidence spans from long PDFs, then pass those spans into Pydantic AI to emit strict SQL/warehouse-ready rows."
+  }
+}

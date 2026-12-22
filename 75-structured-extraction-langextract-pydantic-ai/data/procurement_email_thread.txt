@@ -1,0 +1,20 @@
+Subject: RE: FW: Q3 Infusion Pump Reorder — URGENT adjustment
+Date: 2026-08-03 09:14
+From: procurement-ops@northstar-med.example
+To: orders@boreal-surgical.example
+
+Hi team,
+Quick update before you cut the packing slip for PO-2026-8841.
+Cedarview Clinic just opened two extra bays, so please bump the Model V4 Portable Infusion Pumps
+order from 18 units to 24 units at our contracted $1,420.00 USD rate (total $34,080.00 USD).
+Also confirm Net 45 payment terms — finance flagged that the last draft still showed Net 30.
+Please HOLD shipment until 2026-08-14 because our Duluth receiving dock is under floor resurfacing.
+
+--- Forwarded message ---
+Date: 2026-08-02 16:40
+From: depot-lead@northstar-med.example
+To: procurement-ops@northstar-med.example
+
+Also tack on 30 Cold-Chain Sensor Kits (SKU CSK-900) at $185.00 USD ($5,550.00 USD) under PO-2026-8842.
+Status is APPROVED for immediate release to Harborline Outpatient on 2026-08-09.
+Contact receiving desk at 555-0148 if the carrier arrives after 17:00.
