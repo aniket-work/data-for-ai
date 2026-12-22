@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: stg_riders
+    description: "Cleaned rider profiles at 1 row per rider_id."
+    columns:
+      - name: rider_id
+        tests: [unique, not_null]
+      - name: plan_tier
+        tests: [not_null]
+  - name: stg_trips
+    description: "Completed micromobility trips at 1 row per trip_id."
+    columns:
+      - name: trip_id
+        tests: [unique, not_null]
+      - name: rider_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_riders')
+                field: rider_id
+      - name: fare_cents
+        tests: [not_null]
+  - name: stg_promo_credits
+    description: "Promo credit ledger at 1 row per promo_credit_id (many rows per trip_id!)."
+    columns:
+      - name: promo_credit_id
+        tests: [unique, not_null]
+      - name: trip_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_trips')
+                field: trip_id
+  - name: stg_swap_events
+    description: "Battery cabinet swap telemetry including late-arriving offline cabinet uploads."
+    columns:
+      - name: swap_id
+        tests: [unique, not_null]

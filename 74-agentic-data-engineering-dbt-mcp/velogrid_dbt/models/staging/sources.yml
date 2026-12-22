@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: raw_riders
+      - name: raw_trips
+      - name: raw_promo_credits
+      - name: raw_swap_events

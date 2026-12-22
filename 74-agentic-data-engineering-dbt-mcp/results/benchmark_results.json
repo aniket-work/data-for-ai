@@ -1,0 +1,183 @@
+{
+  "company": "VeloGrid Mobility",
+  "dbt_version": "1.12.8",
+  "duckdb_version": "2.0.1",
+  "seed_stats": {
+    "riders": 250,
+    "trips": 1200,
+    "promo_credits": 1112,
+    "multi_promo_trips": 402,
+    "swap_events": 891,
+    "late_swap_events": 63,
+    "refunded_swaps": 17,
+    "true_gross_revenue_usd": 13100.48,
+    "true_promo_total_usd": 1010.84
+  },
+  "mcp_tools": [
+    "list_models",
+    "get_lineage",
+    "inspect_schema",
+    "compile_sql",
+    "run_dbt",
+    "test_dbt",
+    "get_metric_definition"
+  ],
+  "tasks": [
+    {
+      "id": 1,
+      "name": "Natural-Language New Mart (mart_rider_ltv)",
+      "category": "Agent Shines",
+      "unguided": {
+        "status": "PARTIAL_PASS",
+        "verdict": "Wrote directly to prod bypassing staging & zero dbt tests",
+        "rows": 250,
+        "tests_passed": 0,
+        "elapsed_ms": 28.4
+      },
+      "mcp_guardrailed": {
+        "status": "PASS",
+        "verdict": "Built via staging refs in dev_agent_pr; 3/3 dbt tests passed",
+        "rows": 250,
+        "tests_passed": 3,
+        "elapsed_ms": 7703.2,
+        "mcp_tools_used": [
+          "inspect_schema",
+          "run_dbt",
+          "test_dbt"
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "name": "Upstream Schema Drift (fare_cents -> gross_fare_cents)",
+      "category": "Agent Shines",
+      "unguided": {
+        "status": "FAIL",
+        "verdict": "Crashed with Binder Error: column fare_cents not found",
+        "exit_code": 1,
+        "elapsed_ms": 3100.7
+      },
+      "mcp_guardrailed": {
+        "status": "PASS",
+        "verdict": "Detected gross_fare_cents via inspect_schema + lineage, aliased in stg_trips; 10/10 tests passed",
+        "detected_column": "gross_fare_cents",
+        "downstream_models_protected": [
+          "stg_trips",
+          "mart_city_revenue"
+        ],
+        "tests_passed": 10,
+        "elapsed_ms": 6922.4,
+        "mcp_tools_used": [
+          "inspect_schema",
+          "get_lineage",
+          "run_dbt",
+          "test_dbt"
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "name": "Silent 1:N Join Fan-Out (Promo Credits Revenue Bug)",
+      "category": "Guardrails Save You",
+      "true_gross_revenue_usd": 13100.48,
+      "true_promo_total_usd": 1010.84,
+      "unguided": {
+        "status": "SILENT_CORRUPTION",
+        "dbt_run_exit_code": 0,
+        "reported_gross_revenue_usd": 19339.04,
+        "reported_trip_count": 1767,
+        "inflation_usd": 6238.56,
+        "inflation_pct": 47.62,
+        "verdict": "dbt run exited 0, but silently inflated revenue by +$6238.56 (+47.62%) and trips to 1767",
+        "elapsed_ms": 7261.4
+      },
+      "mcp_guardrailed": {
+        "status": "PASS",
+        "reconciliation_test_caught_bug": true,
+        "grain_hint_trip_id_unique": false,
+        "reported_gross_revenue_usd": 13100.48,
+        "reported_promo_discount_usd": 1010.84,
+        "reported_trip_count": 1200,
+        "drift_usd": 0.0,
+        "tests_passed": 4,
+        "verdict": "Grain check + assert_revenue_reconciles caught fan-out; pre-aggregated int_trip_promo_totals hit exact $0.00 drift ($13100.48)",
+        "elapsed_ms": 6299.2,
+        "mcp_tools_used": [
+          "inspect_schema",
+          "run_dbt",
+          "test_dbt"
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "name": "Late-Arriving Swaps & Ambiguous Net Revenue Policy",
+      "category": "Humans Remain Essential",
+      "unguided": {
+        "status": "SILENT_POLICY_GUESS",
+        "verdict": "Guessed 24h watermark (dropped 63/891 late swaps = 7.1%) and invented Net Revenue formula without Finance sign-off",
+        "dropped_late_swaps": 63,
+        "guessed_net_revenue_usd": 12089.64
+      },
+      "mcp_guardrailed": {
+        "status": "ESCALATED_TO_HUMAN",
+        "metric_status": "pending_policy_signoff",
+        "late_swaps_count": 63,
+        "late_swaps_pct": 7.1,
+        "finance_v1_net_usd": 12089.64,
+        "ops_v2_net_usd": 12064.14,
+        "policy_delta_usd": 25.5,
+        "verdict": "get_metric_definition returned pending_policy_signoff; halted for human sign-off on 72h lookback & Finance v1 ($12089.64) vs Ops v2 ($12064.14)",
+        "elapsed_ms": 20.2,
+        "mcp_tools_used": [
+          "get_metric_definition",
+          "inspect_schema"
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "name": "Safe Production Workflow (Isolated Schema PR Gate)",
+      "category": "Production Blueprint",
+      "unguided": {
+        "status": "UNSAFE_DIRECT_PROD",
+        "verdict": "Mutates prod schema directly with no PR diff, no contract gate, and no rollback isolation"
+      },
+      "mcp_guardrailed": {
+        "status": "READY_FOR_HUMAN_MERGE",
+        "prod_untouched": true,
+        "prod_columns": [
+          "city_code",
+          "trip_count",
+          "gross_revenue_usd",
+          "avg_duration_min"
+        ],
+        "dev_agent_pr_columns": [
+          "city_code",
+          "trip_count",
+          "gross_revenue_usd",
+          "promo_discount_usd",
+          "avg_duration_min"
+        ],
+        "full_suite_tests_passed": 20,
+        "full_suite_tests_total": 20,
+        "verdict": "Verified 20/20 dbt tests in dev_agent_pr; prod untouched pending human PR merge",
+        "elapsed_ms": 6187.9,
+        "mcp_tools_used": [
+          "compile_sql",
+          "run_dbt",
+          "test_dbt"
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "unguided_clean_passes": 0,
+    "unguided_silent_corruptions": 2,
+    "mcp_guardrailed_safe_outcomes": 5,
+    "fanout_inflation_usd": 6238.56,
+    "fanout_inflation_pct": 47.62,
+    "late_swaps_pct": 7.1,
+    "total_pr_tests_passed": 20
+  }
+}

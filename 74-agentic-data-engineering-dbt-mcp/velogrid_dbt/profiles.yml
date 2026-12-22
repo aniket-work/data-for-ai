@@ -1,0 +1,13 @@
+velogrid_duckdb:
+  target: prod
+  outputs:
+    prod:
+      type: duckdb
+      path: "../velogrid.duckdb"
+      schema: prod
+      threads: 4
+    dev_agent_pr:
+      type: duckdb
+      path: "../velogrid.duckdb"
+      schema: dev_agent_pr
+      threads: 4

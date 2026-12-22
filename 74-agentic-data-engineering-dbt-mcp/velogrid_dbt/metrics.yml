@@ -1,0 +1,20 @@
+version: 1
+metrics:
+  gross_trip_revenue_usd:
+    owner: finance_analytics
+    status: approved
+    grain: trip_id
+    formula: "SUM(stg_trips.fare_cents) / 100.0"
+    description: "Total completed trip fare before promo credits or swap refunds."
+  promo_discount_usd:
+    owner: growth_analytics
+    status: approved
+    grain: trip_id
+    formula: "SUM(int_trip_promo_totals.total_credit_cents) / 100.0"
+    description: "Sum of stacked promo credits pre-aggregated to trip_id grain before joining trips."
+  net_trip_revenue_usd:
+    owner: finance_analytics
+    status: pending_policy_signoff
+    grain: trip_id
+    formula: "AMBIGUOUS: Finance v1 excludes refunded swap fees; Ops v2 deducts refunded swap_fee_cents."
+    description: "Requires human Finance & Ops sign-off before any agent modifies production revenue reporting."

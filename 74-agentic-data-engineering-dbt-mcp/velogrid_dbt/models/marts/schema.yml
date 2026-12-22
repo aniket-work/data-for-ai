@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: mart_city_revenue
+    description: "City-level gross revenue summary reconciled to stg_trips."
+    columns:
+      - name: city_code
+        tests: [unique, not_null]
+      - name: gross_revenue_usd
+        tests: [not_null]
+  - name: mart_fleet_utilization
+    description: "City-level battery swap telemetry and late-arrival tracking."
+    columns:
+      - name: city_code
+        tests: [unique, not_null]

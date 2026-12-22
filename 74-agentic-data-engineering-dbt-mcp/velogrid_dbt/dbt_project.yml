@@ -1,0 +1,21 @@
+name: "velogrid_mobility"
+version: "1.0.0"
+config-version: 2
+
+profile: "velogrid_duckdb"
+
+model-paths: ["models"]
+test-paths: ["tests"]
+target-path: "dbt_artifacts"
+clean-targets:
+  - "dbt_artifacts"
+  - "dbt_packages"
+
+models:
+  velogrid_mobility:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table
