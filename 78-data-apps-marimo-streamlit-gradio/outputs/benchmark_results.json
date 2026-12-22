@@ -1,0 +1,57 @@
+{
+  "apps": {
+    "marimo": {
+      "port": 8578,
+      "cold_start_s": 1.055,
+      "http_status": 200,
+      "loc": 133,
+      "cells_recomputed_on_predictor_tweak": 1,
+      "total_cells": 5,
+      "auto_rest_api": false,
+      "notebook_to_app_migration_steps": 0
+    },
+    "streamlit": {
+      "port": 8579,
+      "cold_start_s": 0.811,
+      "http_status": 200,
+      "loc": 112,
+      "rerun_model": "Top-to-bottom script rerun (mitigated with @st.cache_data)",
+      "auto_rest_api": false,
+      "notebook_to_app_migration_steps": 1
+    },
+    "gradio": {
+      "port": 8580,
+      "cold_start_s": 3.211,
+      "http_status": 200,
+      "loc": 127,
+      "auto_rest_api": true,
+      "api_info_ms": 9.9,
+      "named_endpoints": [
+        "/predict_spoilage",
+        "/run_prediction",
+        "/explore_fleet"
+      ],
+      "hf_space_files": [
+        "README.md",
+        "app.py",
+        "requirements.txt"
+      ],
+      "notebook_to_app_migration_steps": 1
+    }
+  },
+  "marimo_script_mode_ok": true,
+  "marimo_script_mode_s": 2.391,
+  "git_diff": {
+    "marimo_changed_lines": 2,
+    "jupyter_changed_lines": 20,
+    "diff_reduction_ratio": 10.0
+  },
+  "model_metrics": {
+    "rows": 1200,
+    "positive_rate": 0.3433,
+    "roc_auc": 0.787,
+    "f1": 0.5753,
+    "precision": 0.7636,
+    "recall": 0.4615
+  }
+}

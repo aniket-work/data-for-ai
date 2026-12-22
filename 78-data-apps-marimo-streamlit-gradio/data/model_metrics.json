@@ -1,0 +1,8 @@
+{
+  "rows": 1200,
+  "positive_rate": 0.3433,
+  "roc_auc": 0.787,
+  "f1": 0.5753,
+  "precision": 0.7636,
+  "recall": 0.4615
+}
