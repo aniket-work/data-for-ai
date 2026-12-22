@@ -1,5 +1,7 @@
 # Lesson 73 — Multimodal Data Processing Engines: Daft vs Ray Data vs PySpark (Real Local Benchmark)
 
+**Watch the video:** [Multimodal Data Engines: Daft vs Ray Data vs PySpark (Real Local Benchmark)](https://youtu.be/M1daQgMToSQ)
+
 ![Lesson 73 Thumbnail](thumbnail.jpg)
 
 Standard tabular data engines struggle with images, audio, and video because a compressed JPEG inflates roughly **20× in memory** the moment it is decoded into raw RGB pixels. Daft's vendor-published cluster benchmarks claim **2–7× faster than Ray Data** and **4–18× faster than Apache Spark** — so instead of taking vendor charts on faith, this lesson builds a **100% local, zero-cloud-key reproducible benchmark** comparing **Daft**, **Ray Data**, and **PySpark** on real drone imagery.
