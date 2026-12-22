@@ -1,0 +1,15 @@
+{
+  "lecture_media": "cascadia_lecture_clip.mp4",
+  "lecture_duration_sec": 34.47,
+  "caption_first_ms": 0.3,
+  "caption_first_cues": 4,
+  "hearsay_cli_fallback_sec": 2.845,
+  "hearsay_cli_speedup_caption_vs_fallback": 9483.2,
+  "hearsay_cli_output_chars": 803,
+  "hearsay_cli_stdout": "╭────────────────────────────────── hearsay ───────────────────────────────────╮\n│ ✓ cascadia_lecture_clip                                                      │\n│ 1 sections · 1 paragraphs · method: whisper-base                             │\n│ →                                                                            │\n│ ./outputs/transcripts/cascadia_lecture_hearsa",
+  "exported_rag_markdown": [
+    "cascadia_podcast_ep14.md",
+    "cascadia_design_review.md",
+    "cascadia_lecture_clip.md"
+  ]
+}

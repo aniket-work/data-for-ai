@@ -1,0 +1,81 @@
+{
+  "indexed_chunks": 17,
+  "queries_evaluated": 6,
+  "top1_doc_recall_pct": 100.0,
+  "top1_speaker_citation_pct": 100.0,
+  "avg_query_latency_ms": 0.89,
+  "results": [
+    {
+      "query": "Why did Cascadia switch to faster-whisper with int8 quantization?",
+      "expected_doc": "cascadia_podcast_ep14",
+      "expected_speaker": "Maya Chen",
+      "top1_doc": "cascadia_podcast_ep14",
+      "top1_speaker": "Maya Chen",
+      "top1_timestamp": "00:20",
+      "top1_snippet": "Moving to faster whisper with 8 -bit integer quantization on C Translate 2 cut our CPU latency by roughly 4 times with virtually identical word error rate.",
+      "doc_hit": true,
+      "speaker_hit": true,
+      "latency_ms": 1.2
+    },
+    {
+      "query": "What should we check about pyannote diarization model licenses?",
+      "expected_doc": "cascadia_design_review",
+      "expected_speaker": "Marcus Patel",
+      "top1_doc": "cascadia_design_review",
+      "top1_speaker": "Marcus Patel",
+      "top1_timestamp": "00:07",
+      "top1_snippet": "First, check the model license. Gated diurization weights like pionote require accepting hugging face terms and reviewing commercial usage permissions.",
+      "doc_hit": true,
+      "speaker_hit": true,
+      "latency_ms": 0.91
+    },
+    {
+      "query": "What consent and copyright rules apply before indexing meetings or podcasts?",
+      "expected_doc": "cascadia_design_review",
+      "expected_speaker": "Priya Nair",
+      "top1_doc": "cascadia_design_review",
+      "top1_speaker": "Priya Nair",
+      "top1_timestamp": "00:18",
+      "top1_snippet": "Second, verify content rights. Every meeting needs recorded participant consent, an external podcasts or lectures need clear permission before indexing. Good cat.",
+      "doc_hit": true,
+      "speaker_hit": true,
+      "latency_ms": 0.82
+    },
+    {
+      "query": "How does hearsay avoid local inference on YouTube videos with captions?",
+      "expected_doc": "cascadia_podcast_ep14",
+      "expected_speaker": "Maya Chen",
+      "top1_doc": "cascadia_podcast_ep14",
+      "top1_speaker": "Maya Chen",
+      "top1_timestamp": "00:40",
+      "top1_snippet": "And for YouTube talks that already publish clean captions, using a caption first pipeline like hearsay avoids running local inference altogether.",
+      "doc_hit": true,
+      "speaker_hit": true,
+      "latency_ms": 0.82
+    },
+    {
+      "query": "How does WhisperX achieve millisecond word boundaries?",
+      "expected_doc": "cascadia_lecture_clip",
+      "expected_speaker": "Prof. Lin",
+      "top1_doc": "cascadia_lecture_clip",
+      "top1_speaker": "Prof. Lin",
+      "top1_timestamp": "00:08",
+      "top1_snippet": "Forced alignment models like Whisper X use a phoneme recognition network to snap every spoken word to millisecond boundaries.",
+      "doc_hit": true,
+      "speaker_hit": true,
+      "latency_ms": 0.77
+    },
+    {
+      "query": "Why combine voice activity detection with word timestamps in classrooms?",
+      "expected_doc": "cascadia_lecture_clip",
+      "expected_speaker": "Prof. Lin",
+      "top1_doc": "cascadia_lecture_clip",
+      "top1_speaker": "Prof. Lin",
+      "top1_timestamp": "00:25",
+      "top1_snippet": "Combine those timestamps with voice Supplementary detection,",
+      "doc_hit": true,
+      "speaker_hit": true,
+      "latency_ms": 0.81
+    }
+  ]
+}

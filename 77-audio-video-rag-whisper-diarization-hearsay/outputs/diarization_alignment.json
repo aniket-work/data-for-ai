@@ -1,0 +1,327 @@
+{
+  "pipeline": "faster-whisper word_timestamps=True + Silero VAD + Open-License MFCC/Pitch Ward Clustering",
+  "whisperx_note": "WhisperX adds wav2vec2 phoneme forced alignment and pyannote neural diarization. Because pyannote/speaker-diarization-3.1 uses gated Hugging Face weights, always confirm model licensing permissions (commercial vs non-commercial) and HF terms before production use.",
+  "records": [
+    {
+      "id": "cascadia_podcast_ep14",
+      "title": "Cascadia Soundworks Podcast Ep 14: Indexing Audio for RAG",
+      "source_type": "podcast",
+      "duration_sec": 60.282,
+      "num_speakers": 2,
+      "total_words_aligned": 140,
+      "coarse_segment_avg_sec": 3.67,
+      "word_level_avg_sec": 0.338,
+      "turn_start_mae_ms": 186.3,
+      "detected_turns": 10,
+      "speaker_turn_accuracy_pct": 100.0,
+      "speaker_duration_accuracy_pct": 100.0,
+      "diarization_error_rate_pct": 0.0,
+      "turns": [
+        {
+          "start": 0.0,
+          "end": 2.4,
+          "cluster_id": "SPEAKER_01",
+          "predicted_speaker": "Maya Chen",
+          "ground_truth_speaker": "Maya Chen",
+          "match": true,
+          "word_count": 6,
+          "text": "Welcome back to Cascadia SoundWorks Engineering."
+        },
+        {
+          "start": 3.62,
+          "end": 9.18,
+          "cluster_id": "SPEAKER_01",
+          "predicted_speaker": "Maya Chen",
+          "ground_truth_speaker": "Maya Chen",
+          "match": true,
+          "word_count": 17,
+          "text": "Today we are unpacking how we turned 40 hours of internal podcasts into a searchable knowledge base."
+        },
+        {
+          "start": 10.96,
+          "end": 13.68,
+          "cluster_id": "SPEAKER_00",
+          "predicted_speaker": "Devon Brooks",
+          "ground_truth_speaker": "Devon Brooks",
+          "match": true,
+          "word_count": 8,
+          "text": "Our biggest bottleneck at launch was transcription speed."
+        },
+        {
+          "start": 14.5,
+          "end": 19.1,
+          "cluster_id": "SPEAKER_00",
+          "predicted_speaker": "Devon Brooks",
+          "ground_truth_speaker": "Devon Brooks",
+          "match": true,
+          "word_count": 15,
+          "text": "Original whisper on a standard CPU node took almost as long as the recording itself."
+        },
+        {
+          "start": 20.42,
+          "end": 30.18,
+          "cluster_id": "SPEAKER_01",
+          "predicted_speaker": "Maya Chen",
+          "ground_truth_speaker": "Maya Chen",
+          "match": true,
+          "word_count": 27,
+          "text": "Moving to faster whisper with 8 -bit integer quantization on C Translate 2 cut our CPU latency by roughly 4 times with virtually identical word error rate."
+        },
+        {
+          "start": 31.48,
+          "end": 39.08,
+          "cluster_id": "SPEAKER_00",
+          "predicted_speaker": "Devon Brooks",
+          "ground_truth_speaker": "Devon Brooks",
+          "match": true,
+          "word_count": 25,
+          "text": "Once we paired word level timestamps with hybrid search, engineers could click a timestamp citation and jump straight to the exact sentence in the audio."
+        },
+        {
+          "start": 40.14,
+          "end": 48.42,
+          "cluster_id": "SPEAKER_01",
+          "predicted_speaker": "Maya Chen",
+          "ground_truth_speaker": "Maya Chen",
+          "match": true,
+          "word_count": 21,
+          "text": "And for YouTube talks that already publish clean captions, using a caption first pipeline like hearsay avoids running local inference altogether."
+        },
+        {
+          "start": 49.94,
+          "end": 50.62,
+          "cluster_id": "SPEAKER_00",
+          "predicted_speaker": "Devon Brooks",
+          "ground_truth_speaker": "Devon Brooks",
+          "match": true,
+          "word_count": 1,
+          "text": "Exactly."
+        },
+        {
+          "start": 51.5,
+          "end": 55.98,
+          "cluster_id": "SPEAKER_00",
+          "predicted_speaker": "Devon Brooks",
+          "ground_truth_speaker": "Devon Brooks",
+          "match": true,
+          "word_count": 13,
+          "text": "Only fall back to local whisper transcription when captions are missing or corrupted."
+        },
+        {
+          "start": 57.18,
+          "end": 59.2,
+          "cluster_id": "SPEAKER_00",
+          "predicted_speaker": "Devon Brooks",
+          "ground_truth_speaker": "Devon Brooks",
+          "match": true,
+          "word_count": 7,
+          "text": "That keeps our nightly ingest budget tiny."
+        }
+      ]
+    },
+    {
+      "id": "cascadia_design_review",
+      "title": "Cascadia Architecture Design Review: Diarization & Compliance",
+      "source_type": "meeting",
+      "duration_sec": 58.986,
+      "num_speakers": 3,
+      "total_words_aligned": 123,
+      "coarse_segment_avg_sec": 4.5,
+      "word_level_avg_sec": 0.355,
+      "turn_start_mae_ms": 79.0,
+      "detected_turns": 12,
+      "speaker_turn_accuracy_pct": 91.7,
+      "speaker_duration_accuracy_pct": 98.8,
+      "diarization_error_rate_pct": 1.2,
+      "turns": [
+        {
+          "start": 0.0,
+          "end": 5.6,
+          "cluster_id": "SPEAKER_02",
+          "predicted_speaker": "Elena Ortiz",
+          "ground_truth_speaker": "Elena Ortiz",
+          "match": true,
+          "word_count": 17,
+          "text": "Let us review the two compliance blockers before we ship speaker diurization for our customer advisory meetings."
+        },
+        {
+          "start": 7.38,
+          "end": 9.18,
+          "cluster_id": "SPEAKER_01",
+          "predicted_speaker": "Marcus Patel",
+          "ground_truth_speaker": "Marcus Patel",
+          "match": true,
+          "word_count": 5,
+          "text": "First, check the model license."
+        },
+        {
+          "start": 10.32,
+          "end": 16.22,
+          "cluster_id": "SPEAKER_01",
+          "predicted_speaker": "Marcus Patel",
+          "ground_truth_speaker": "Marcus Patel",
+          "match": true,
+          "word_count": 15,
+          "text": "Gated diurization weights like pionote require accepting hugging face terms and reviewing commercial usage permissions."
+        },
+        {
+          "start": 18.18,
+          "end": 18.58,
+          "cluster_id": "SPEAKER_00",
+          "predicted_speaker": "Priya Nair",
+          "ground_truth_speaker": "Priya Nair",
+          "match": true,
+          "word_count": 1,
+          "text": "Second,"
+        },
+        {
+          "start": 19.02,
+          "end": 20.18,
+          "cluster_id": "SPEAKER_00",
+          "predicted_speaker": "Priya Nair",
+          "ground_truth_speaker": "Priya Nair",
+          "match": true,
+          "word_count": 3,
+          "text": "verify content rights."
+        },
+        {
+          "start": 21.5,
+          "end": 23.76,
+          "cluster_id": "SPEAKER_00",
+          "predicted_speaker": "Priya Nair",
+          "ground_truth_speaker": "Priya Nair",
+          "match": true,
+          "word_count": 6,
+          "text": "Every meeting needs recorded participant consent,"
+        },
+        {
+          "start": 24.36,
+          "end": 28.52,
+          "cluster_id": "SPEAKER_00",
+          "predicted_speaker": "Priya Nair",
+          "ground_truth_speaker": "Priya Nair",
+          "match": true,
+          "word_count": 10,
+          "text": "an external podcasts or lectures need clear permission before indexing."
+        },
+        {
+          "start": 30.0,
+          "end": 30.52,
+          "cluster_id": "SPEAKER_00",
+          "predicted_speaker": "Priya Nair",
+          "ground_truth_speaker": "Elena Ortiz",
+          "match": false,
+          "word_count": 2,
+          "text": "Good cat."
+        },
+        {
+          "start": 31.64,
+          "end": 38.12,
+          "cluster_id": "SPEAKER_02",
+          "predicted_speaker": "Elena Ortiz",
+          "ground_truth_speaker": "Elena Ortiz",
+          "match": true,
+          "word_count": 19,
+          "text": "For our open source demo and offline workstations, we can run acoustic embedding clustering locally with zero gated tokens."
+        },
+        {
+          "start": 39.68,
+          "end": 40.36,
+          "cluster_id": "SPEAKER_01",
+          "predicted_speaker": "Marcus Patel",
+          "ground_truth_speaker": "Marcus Patel",
+          "match": true,
+          "word_count": 1,
+          "text": "Agreed."
+        },
+        {
+          "start": 41.34,
+          "end": 49.04,
+          "cluster_id": "SPEAKER_01",
+          "predicted_speaker": "Marcus Patel",
+          "ground_truth_speaker": "Marcus Patel",
+          "match": true,
+          "word_count": 21,
+          "text": "Let us also store speaker attribution alongside minute and second timestamps inside plain markdown so any retrieval engine can ingest it."
+        },
+        {
+          "start": 50.38,
+          "end": 57.68,
+          "cluster_id": "SPEAKER_00",
+          "predicted_speaker": "Priya Nair",
+          "ground_truth_speaker": "Priya Nair",
+          "match": true,
+          "word_count": 23,
+          "text": "That gives our legal team an auditable trail from every generated answer back to the exact speaker and second in the original recording."
+        }
+      ]
+    },
+    {
+      "id": "cascadia_lecture_clip",
+      "title": "Cascadia University Lecture: Forced Alignment & Word Timestamps",
+      "source_type": "lecture_video",
+      "duration_sec": 34.47,
+      "num_speakers": 1,
+      "total_words_aligned": 77,
+      "coarse_segment_avg_sec": 7.25,
+      "word_level_avg_sec": 0.358,
+      "turn_start_mae_ms": 231.0,
+      "detected_turns": 5,
+      "speaker_turn_accuracy_pct": 100.0,
+      "speaker_duration_accuracy_pct": 100.0,
+      "diarization_error_rate_pct": 0.0,
+      "turns": [
+        {
+          "start": 0.0,
+          "end": 7.34,
+          "cluster_id": "SPEAKER_00",
+          "predicted_speaker": "Prof. Lin",
+          "ground_truth_speaker": "Prof. Lin",
+          "match": true,
+          "word_count": 23,
+          "text": "Standard whisper segments span 10 to 30 seconds, which is two -course when a student wants to jump to a single formula explanation."
+        },
+        {
+          "start": 8.9,
+          "end": 15.32,
+          "cluster_id": "SPEAKER_00",
+          "predicted_speaker": "Prof. Lin",
+          "ground_truth_speaker": "Prof. Lin",
+          "match": true,
+          "word_count": 19,
+          "text": "Forced alignment models like Whisper X use a phoneme recognition network to snap every spoken word to millisecond boundaries."
+        },
+        {
+          "start": 16.82,
+          "end": 24.48,
+          "cluster_id": "SPEAKER_00",
+          "predicted_speaker": "Prof. Lin",
+          "ground_truth_speaker": "Prof. Lin",
+          "match": true,
+          "word_count": 19,
+          "text": "Even without external phoneme weights, faster whisper can extract cross -attention word timestamps directly during beam search on CPU."
+        },
+        {
+          "start": 25.74,
+          "end": 29.12,
+          "cluster_id": "SPEAKER_00",
+          "predicted_speaker": "Prof. Lin",
+          "ground_truth_speaker": "Prof. Lin",
+          "match": true,
+          "word_count": 7,
+          "text": "Combine those timestamps with voice Supplementary detection,"
+        },
+        {
+          "start": 29.76,
+          "end": 33.32,
+          "cluster_id": "SPEAKER_00",
+          "predicted_speaker": "Prof. Lin",
+          "ground_truth_speaker": "Prof. Lin",
+          "match": true,
+          "word_count": 9,
+          "text": "and you eliminate hallucinated phrases during long classroom silences."
+        }
+      ]
+    }
+  ]
+}

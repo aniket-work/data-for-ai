@@ -1,0 +1,166 @@
+{
+  "corpus": "Cascadia Soundworks (podcast + meeting + lecture video)",
+  "total_audio_sec": 153.74,
+  "model": "base.en",
+  "beam_size": 5,
+  "cpu_threads": 4,
+  "hardware": "Local 4-core CPU (no GPU, zero paid API keys)",
+  "results": [
+    {
+      "name": "openai-whisper (base.en, fp32, beam=5)",
+      "engine": "openai",
+      "compute_type": "fp32",
+      "vad": false,
+      "cpu_threads": 4,
+      "model_load_sec": 0.782,
+      "total_audio_sec": 153.74,
+      "total_transcribe_sec": 24.717,
+      "rtf": 0.1608,
+      "speedup_vs_openai": 1.0,
+      "wer_pct": 4.45,
+      "per_file": [
+        {
+          "id": "cascadia_podcast_ep14",
+          "audio_sec": 60.282,
+          "transcribe_sec": 10.305,
+          "rtf": 0.1709,
+          "wer_pct": 4.35,
+          "transcript": "Welcome back to Cascadia SoundWorks Engineering. Today we are unpacking how we turned 40 hours of internal podcasts into a searchable knowledge base. Our biggest bottleneck at launch was transcription speed. Original whisper on a standard CPU node took almost as long as the recording itself. Moving to faster whisper with 8-bit integer quantization on C Translate 2 cut our CPU latency by roughly 4 times with virtually identical word error rate. Once we paired word level timestamps with hybrid search, engineers could click a timestamp citation and jump straight to the exact sentence in the audio. And for YouTube talks that already publish clean captions, using a caption first pipeline like hearsay avoids running local inference altogether. Exactly. Only fall back to local whisper transcription when captions are missing or corrupted. That keeps our nightly ingest budget tiny."
+        },
+        {
+          "id": "cascadia_design_review",
+          "audio_sec": 58.986,
+          "transcribe_sec": 8.702,
+          "rtf": 0.1475,
+          "wer_pct": 2.44,
+          "transcript": "Let us review the two compliance blockers before we ship speaker diarization for our customer advisory meetings. First, check the model license. Gated diarization weights like pionote require accepting hugging face terms and reviewing commercial usage permissions. Second, verify content rights. Every meeting needs recorded participant consent, an external podcasts or lectures need clear permission before indexing. Good cat. For our open source demo and offline workstations, we can run acoustic embedding clustering locally with zero gated tokens. Agreed. Let us also store speaker attribution alongside minute and second timestamps inside plain markdown so any retrieval engine can ingest it. That gives our legal team an auditable trail from every generated answer back to the exact speaker and second in the original recording."
+        },
+        {
+          "id": "cascadia_lecture_clip",
+          "audio_sec": 34.47,
+          "transcribe_sec": 5.709,
+          "rtf": 0.1656,
+          "wer_pct": 7.89,
+          "transcript": "Standard whisper segments span 10 to 30 seconds, which is two-course when a student wants to jump to a single formula explanation. Forced alignment models like Whisper X use a phoneme recognition network to snap every spoken word to millisecond boundaries. Even without external phoneme weights, faster whisper can extract cross-attention word timestamps directly during beam search on CPU. Combine those timestamps with voice activity detection, and you eliminate hallucinated phrases during long classroom silences."
+        }
+      ]
+    },
+    {
+      "name": "faster-whisper (base.en, float32, beam=5)",
+      "engine": "faster",
+      "compute_type": "float32",
+      "vad": false,
+      "cpu_threads": 4,
+      "model_load_sec": 0.586,
+      "total_audio_sec": 153.74,
+      "total_transcribe_sec": 7.782,
+      "rtf": 0.0506,
+      "speedup_vs_openai": 3.18,
+      "wer_pct": 4.45,
+      "per_file": [
+        {
+          "id": "cascadia_podcast_ep14",
+          "audio_sec": 60.282,
+          "transcribe_sec": 3.239,
+          "rtf": 0.0537,
+          "wer_pct": 4.35,
+          "transcript": "Welcome back to Cascadia SoundWorks Engineering. Today we are unpacking how we turned 40 hours of internal podcasts into a searchable knowledge base. Our biggest bottleneck at launch was transcription speed. Original whisper on a standard CPU node took almost as long as the recording itself. Moving to faster whisper with 8-bit integer quantization on C Translate 2 cut our CPU latency by roughly 4 times with virtually identical word error rate. Once we paired word level timestamps with hybrid search, engineers could click a timestamp citation and jump straight to the exact sentence in the audio. And for YouTube talks that already publish clean captions, using a caption first pipeline like hearsay avoids running local inference altogether. Exactly. Only fall back to local whisper transcription when captions are missing or corrupted. That keeps our nightly ingest budget tiny."
+        },
+        {
+          "id": "cascadia_design_review",
+          "audio_sec": 58.986,
+          "transcribe_sec": 2.454,
+          "rtf": 0.0416,
+          "wer_pct": 2.44,
+          "transcript": "Let us review the two compliance blockers before we ship speaker diarization for our customer advisory meetings. First, check the model license. Gated diarization weights like pionote require accepting hugging face terms and reviewing commercial usage permissions. Second, verify content rights. Every meeting needs recorded participant consent, an external podcasts or lectures need clear permission before indexing. Good cat. For our open source demo and offline workstations, we can run acoustic embedding clustering locally with zero gated tokens. Agreed. Let us also store speaker attribution alongside minute and second timestamps inside plain markdown so any retrieval engine can ingest it. That gives our legal team an auditable trail from every generated answer back to the exact speaker and second in the original recording."
+        },
+        {
+          "id": "cascadia_lecture_clip",
+          "audio_sec": 34.47,
+          "transcribe_sec": 2.088,
+          "rtf": 0.0606,
+          "wer_pct": 7.89,
+          "transcript": "Standard whisper segments span 10 to 30 seconds, which is two-course when a student wants to jump to a single formula explanation. Forced alignment models like Whisper X use a phoneme recognition network to snap every spoken word to millisecond boundaries. Even without external phoneme weights, faster whisper can extract cross-attention word timestamps directly during beam search on CPU. Combine those timestamps with voice activity detection, and you eliminate hallucinated phrases during long classroom silences."
+        }
+      ]
+    },
+    {
+      "name": "faster-whisper (base.en, int8, beam=5)",
+      "engine": "faster",
+      "compute_type": "int8",
+      "vad": false,
+      "cpu_threads": 4,
+      "model_load_sec": 0.332,
+      "total_audio_sec": 153.74,
+      "total_transcribe_sec": 4.19,
+      "rtf": 0.0273,
+      "speedup_vs_openai": 5.9,
+      "wer_pct": 4.75,
+      "per_file": [
+        {
+          "id": "cascadia_podcast_ep14",
+          "audio_sec": 60.282,
+          "transcribe_sec": 1.782,
+          "rtf": 0.0296,
+          "wer_pct": 5.8,
+          "transcript": "Welcome back to Cascadia SoundWorks Engineering. Today we are unpacking how we turned 40 hours of internal podcasts into a searchable knowledge base. Our biggest bottleneck at launch was transcription speed. Original whisper on a standard CPU node took almost as long as the recording itself. Moving to faster whisper with 8-bit integer quantization on C-Translate, 2-cut our CPU latency by roughly 4 times with virtually identical word error rate. Once we paired word-level timestamps with hybrid search, engineersrial click a timestamp citation and jump straight to the exact sentence in the audio. And for YouTube talks that already publish clean captions, using a caption first pipeline like hearsay avoids running local inference altogether. Exactly. Only fall back to local whisper transcription when captions are missing or corrupted. That keeps our nightly ingest budget tiny."
+        },
+        {
+          "id": "cascadia_design_review",
+          "audio_sec": 58.986,
+          "transcribe_sec": 1.343,
+          "rtf": 0.0228,
+          "wer_pct": 1.63,
+          "transcript": "Let us review the two compliance blockers before we ship speaker diarization for our customer advisory meetings. First, check the model license. Gated diarization weights like pineote require accepting hugging face terms and reviewing commercial usage permissions. Second, verify content rights. Every meeting needs recorded participant consent and external podcasts or lectures need clear permission before indexing. Good cat. For our open source demo and offline workstations, we can run acoustic embedding clustering locally with zero gated tokens. Agreed. Let us also store speaker attribution alongside minute and second timestamps inside plain markdown so any retrieval engine can ingest it. That gives our legal team an auditable trail from every generated answer back to the exact speaker and second in the original recording."
+        },
+        {
+          "id": "cascadia_lecture_clip",
+          "audio_sec": 34.47,
+          "transcribe_sec": 1.063,
+          "rtf": 0.0308,
+          "wer_pct": 7.89,
+          "transcript": "Standard whisper segments span 10 to 30 seconds, which is two-course when a student wants to jump to a single formula explanation. Forced alignment models like Whisper X use a phoneme recognition network to snap every spoken word to millisecond boundaries. Even without external phoneme weights, faster whisper can extract cross-attention word timestamps directly during beam search on CPU. Combine those timestamps with voice activity detection, and you eliminate hallucinated phrases during long classroom silences."
+        }
+      ]
+    },
+    {
+      "name": "faster-whisper (base.en, int8 + VAD, beam=5)",
+      "engine": "faster",
+      "compute_type": "int8",
+      "vad": true,
+      "cpu_threads": 4,
+      "model_load_sec": 0.406,
+      "total_audio_sec": 153.74,
+      "total_transcribe_sec": 4.839,
+      "rtf": 0.0315,
+      "speedup_vs_openai": 5.11,
+      "wer_pct": 4.45,
+      "per_file": [
+        {
+          "id": "cascadia_podcast_ep14",
+          "audio_sec": 60.282,
+          "transcribe_sec": 2.029,
+          "rtf": 0.0337,
+          "wer_pct": 4.35,
+          "transcript": "Welcome back to Cascadia SoundWorks Engineering. Today we are unpacking how we turned 40 hours of internal podcasts into a searchable knowledge base. Our biggest bottleneck at launch was transcription speed. Original whisper on a standard CPU node took almost as long as the recording itself. Moving to faster whisper with 8-bit integer quantization on C-Translate, 2-cut our CPU latency by roughly 4 times with virtually identical word error rate. Once we paired word level timestamps with hybrid search, engineers could click a timestamp citation and jump straight to the exact sentence in the audio. And for YouTube talks that already publish clean captions, using a caption first pipeline like hearsay avoids running local inference altogether. Exactly. Only fall back to local whisper transcription when captions are missing or corrupted. That keeps our nightly ingest budget tiny."
+        },
+        {
+          "id": "cascadia_design_review",
+          "audio_sec": 58.986,
+          "transcribe_sec": 1.625,
+          "rtf": 0.0275,
+          "wer_pct": 2.44,
+          "transcript": "Let us review the two compliance blockers before we ship speaker diarization for our customer advisory meetings. First, check the model license. Gated diarization weights like pineote require accepting hugging face terms and reviewing commercial usage permissions. Second, verify content rights. Every meeting needs recorded participant consent and external podcasts or lectures need clear permission before indexing. Good cat. For our open source demo and offline workstations, we can run acoustic embedding clustering locally with zero gated tokens. Agreed. Let us also store speaker attribution alongside minute and second timest952 inside plain markdown. So any retrieval engine can ingest it. That gives our legal team an auditable trail from every generated answer back to the exact speaker and second in the original recording."
+        },
+        {
+          "id": "cascadia_lecture_clip",
+          "audio_sec": 34.47,
+          "transcribe_sec": 1.184,
+          "rtf": 0.0343,
+          "wer_pct": 7.89,
+          "transcript": "Standard whisper segments span 10 to 30 seconds, which is two-course when a student wants to jump to a single formula explanation. Forced alignment models like Whisper X use a phoneme recognition network to snap every spoken word to millisecond boundaries. Even without external phoneme weights, faster whisper can extract cross-attention word timestamps directly during beam search on CPU. Combine those timestamps with voice activity detection, and you eliminate hallucinated phrases during long classroom silences."
+        }
+      ]
+    }
+  ]
+}

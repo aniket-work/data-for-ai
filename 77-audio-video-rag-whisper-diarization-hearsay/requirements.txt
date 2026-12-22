@@ -1,0 +1,14 @@
+faster-whisper>=1.1.0
+openai-whisper>=20240930
+av>=11,<14
+hearsay>=0.6.0
+fastapi>=0.115.0
+uvicorn>=0.32.0
+scikit-learn>=1.5.0
+scipy>=1.14.0
+matplotlib>=3.9.0
+numpy>=1.26.0
+edge-tts>=6.1.0
+rank-bm25>=0.2.2
+pillow>=10.4.0
+jiwer>=3.0.4
