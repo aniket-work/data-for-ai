@@ -1,5 +1,7 @@
 # Lesson 74 — Agentic Data Engineering: AI Agents, dbt MCP & Pipeline Guardrails (Hands-On)
 
+**Watch the video:** [Agentic Data Engineering: AI Agents, dbt MCP & Pipeline Guardrails (Hands-On)](https://youtu.be/WTkfnHPdUrA)
+
 > **Candid 5-Task Stress Test**: Will AI agents replace data engineers? Instead of speculating, this repo runs a 100% local, zero-cloud-key benchmark on real **dbt-core (1.12.8)** + **dbt-duckdb (1.12.0)** + **DuckDB (2.0.1)** comparing an **Unguided SQL Agent** against a **Guardrailed Agent** equipped with a local **JSON-RPC 2.0 dbt MCP server**, reusable **Agent Skills** (`SKILL.md` + rules), automated **dbt data tests**, and an isolated `dev_agent_pr` pull-request schema.
 
 ![Lesson 74 Thumbnail](thumbnail.jpg)
