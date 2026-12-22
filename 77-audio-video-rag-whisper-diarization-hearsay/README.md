@@ -1,5 +1,7 @@
 # Lesson 77 · Audio & Video to Searchable RAG Data: faster-whisper, Diarization & hearsay (Hands-On)
 
+**Watch the video:** [Audio & Video to Searchable RAG Data: faster-whisper, Diarization & hearsay (Hands-On)](https://youtu.be/yu0vxiqeQ_k)
+
 Turn podcasts, engineering meetings, and video lectures into a searchable RAG knowledge base with exact `[MM:SS]` speaker citations — **100% locally on CPU** with zero paid cloud keys.
 
 ![Architecture](architecture.png)
