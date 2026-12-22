@@ -1,5 +1,7 @@
 # Lesson 71 — Training-Data Curation: Cleaning, Filtering & 3-Tier Deduplication (Hands-On)
 
+**Watch the video:** [Training-Data Curation: Cleaning, Filtering & 3-Tier Deduplication (Hands-On)](https://youtu.be/ibuOpCySZPo)
+
 > **Data-centric AI for training and fine-tuning LLMs:** unpack **NVIDIA NeMo Curator** (Apache-2.0, text + image + video + audio), **Hugging Face DataTrove**, and **Data-Juicer**, then run a complete 6-stage local curation pipeline (zero paid cloud keys) with exact funnel telemetry and an interactive FastAPI workbench.
 
 ![Lesson 71 Thumbnail](thumbnail.jpg)
