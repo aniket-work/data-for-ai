@@ -1,0 +1,367 @@
+[
+  {
+    "id": "Q01",
+    "category": "direct_procedure",
+    "doc": "01_turbine_startup_sop.md",
+    "query": "What separator liquid level triggers safety interlock VGP-INT-104 and how fast does it close?",
+    "evidence": [
+      "VGP-INT-104",
+      "78 percent",
+      "380 milliseconds"
+    ]
+  },
+  {
+    "id": "Q02",
+    "category": "direct_procedure",
+    "doc": "01_turbine_startup_sop.md",
+    "query": "What pressure must primary flash separator BRINE-SEP-2B stabilize at before opening the bypass valve?",
+    "evidence": [
+      "BRINE-SEP-2B",
+      "11.4 bar"
+    ]
+  },
+  {
+    "id": "Q03",
+    "category": "direct_procedure",
+    "doc": "01_turbine_startup_sop.md",
+    "query": "What is the minimum stabilizing load after generator breaker closure to avoid reverse-power tripping?",
+    "evidence": [
+      "6.5 MW",
+      "90 seconds"
+    ]
+  },
+  {
+    "id": "Q04",
+    "category": "direct_procedure",
+    "doc": "02_brine_chemistry_silica_manual.md",
+    "query": "What is the minimum allowed brine pH at the carbon-steel reinjection manifold before corrosion spikes?",
+    "evidence": [
+      "4.8",
+      "0.45 mm"
+    ]
+  },
+  {
+    "id": "Q05",
+    "category": "direct_procedure",
+    "doc": "02_brine_chemistry_silica_manual.md",
+    "query": "How long must operators flush chemical injection quill QUILL-CH-07 with condensate when changing dosage tiers?",
+    "evidence": [
+      "QUILL-CH-07",
+      "5 minutes"
+    ]
+  },
+  {
+    "id": "Q06",
+    "category": "direct_procedure",
+    "doc": "03_wellhead_safety_h2s_protocol.md",
+    "query": "What ambient H2S concentration triggers Stage 2 Red Evacuation and what detector covers Caldera North?",
+    "evidence": [
+      "20 ppm",
+      "H2S-SNS-14"
+    ]
+  },
+  {
+    "id": "Q07",
+    "category": "direct_procedure",
+    "doc": "03_wellhead_safety_h2s_protocol.md",
+    "query": "How fast does pneumatic actuator ESD-V09 close the master wellhead wing valve?",
+    "evidence": [
+      "ESD-V09",
+      "4.2 seconds"
+    ]
+  },
+  {
+    "id": "Q08",
+    "category": "direct_procedure",
+    "doc": "09_district_heating_sla_contract.md",
+    "query": "What are the two liquidated damages tiers for winter district heating shortfall?",
+    "evidence": [
+      "$4,200",
+      "$7,800"
+    ]
+  },
+  {
+    "id": "Q09",
+    "category": "direct_procedure",
+    "doc": "09_district_heating_sla_contract.md",
+    "query": "Within how many hours must preliminary Force Majeure notice be delivered under the Fjordhaven contract?",
+    "evidence": [
+      "24 hours",
+      "7 calendar days"
+    ]
+  },
+  {
+    "id": "Q10",
+    "category": "direct_procedure",
+    "doc": "10_grid_interconnection_telemetry_spec.md",
+    "query": "What circuit breaker connects the 132 kV transmission tie line at Basalt Ridge and what is its max opening time?",
+    "evidence": [
+      "SUB-BR3-52A",
+      "32 milliseconds"
+    ]
+  },
+  {
+    "id": "Q11",
+    "category": "direct_procedure",
+    "doc": "10_grid_interconnection_telemetry_spec.md",
+    "query": "What SCADA alarm fires when the primary fiber telemetry ring fails over to microwave backhaul?",
+    "evidence": [
+      "TEL-FAIL-02",
+      "4-second"
+    ]
+  },
+  {
+    "id": "Q12",
+    "category": "direct_procedure",
+    "doc": "02_brine_chemistry_silica_manual.md",
+    "query": "What polymer inhibitor dosage in mg/L is required when reservoir enthalpy is 1,301 to 1,500 kJ/kg?",
+    "evidence": [
+      "1,301 - 1,500",
+      "9.5"
+    ]
+  },
+  {
+    "id": "Q13",
+    "category": "cross_paragraph",
+    "doc": "07_incident_2026_04_caldera_trip.md",
+    "query": "Why did both redundant relays PR-03 and PR-04 trip together on April 14 and what firmware bug caused it?",
+    "evidence": [
+      "PR-03",
+      "R-4.18.2",
+      "common-mode"
+    ]
+  },
+  {
+    "id": "Q14",
+    "category": "cross_paragraph",
+    "doc": "07_incident_2026_04_caldera_trip.md",
+    "query": "Which firmware version fixed the Caldera North relay bug and what new staggering policy prevents future common-mode trips?",
+    "evidence": [
+      "R-4.19.5",
+      "45 days"
+    ]
+  },
+  {
+    "id": "Q15",
+    "category": "cross_paragraph",
+    "doc": "08_incident_2026_07_brine_reinjection.md",
+    "query": "What failed inside check valve CHK-RVS-08 during the July 22 pump swap and how did it trigger the rupture disk?",
+    "evidence": [
+      "CHK-RVS-08",
+      "35 degrees open",
+      "water-hammer"
+    ]
+  },
+  {
+    "id": "Q16",
+    "category": "cross_paragraph",
+    "doc": "08_incident_2026_07_brine_reinjection.md",
+    "query": "What replacement valve and VFD transfer sequence fixed the Rift Valley South reinjection pressure surge?",
+    "evidence": [
+      "45 milliseconds",
+      "25-second"
+    ]
+  },
+  {
+    "id": "Q17",
+    "category": "cross_paragraph",
+    "doc": "01_turbine_startup_sop.md",
+    "query": "During turbine warm-up, what casing temperature delta requires holding speed and what is the max vibration at 1,200 RPM?",
+    "evidence": [
+      "28 degrees Celsius",
+      "42 micrometers"
+    ]
+  },
+  {
+    "id": "Q18",
+    "category": "cross_paragraph",
+    "doc": "01_turbine_startup_sop.md",
+    "query": "Why must operators ramp through 1,850 to 2,150 RPM quickly and what exhaust hood spray temperature limit applies during load pickup?",
+    "evidence": [
+      "250 RPM per minute",
+      "62 degrees Celsius"
+    ]
+  },
+  {
+    "id": "Q19",
+    "category": "cross_paragraph",
+    "doc": "02_brine_chemistry_silica_manual.md",
+    "query": "How does lowering brine pH with sulfuric acid prevent silica scaling and what happens if pH drops below 4.8?",
+    "evidence": [
+      "80 percent",
+      "0.45 mm"
+    ]
+  },
+  {
+    "id": "Q20",
+    "category": "cross_paragraph",
+    "doc": "03_wellhead_safety_h2s_protocol.md",
+    "query": "What SCBA rating is required for confined valve cellar entry and what must the standby attendant have outside the hatch?",
+    "evidence": [
+      "300 bar",
+      "rescue tripod"
+    ]
+  },
+  {
+    "id": "Q21",
+    "category": "cross_paragraph",
+    "doc": "03_wellhead_safety_h2s_protocol.md",
+    "query": "After remote ESD-V09 isolation, how long must crews wait and what sensor checks are needed before approaching the wellpad?",
+    "evidence": [
+      "ESD-V09",
+      "15 minutes",
+      "zero-ppm"
+    ]
+  },
+  {
+    "id": "Q22",
+    "category": "cross_paragraph",
+    "doc": "09_district_heating_sla_contract.md",
+    "query": "What are the firm winter vs summer MWth delivery commitments to Fjordhaven Municipal Utility?",
+    "evidence": [
+      "115 MWth",
+      "55 MWth"
+    ]
+  },
+  {
+    "id": "Q23",
+    "category": "cross_paragraph",
+    "doc": "10_grid_interconnection_telemetry_spec.md",
+    "query": "How do the governor droop settings differ between Caldera North and Basalt Ridge and how fast must primary reserve respond below 49.85 Hz?",
+    "evidence": [
+      "4.0 percent",
+      "5.0 percent",
+      "12 seconds"
+    ]
+  },
+  {
+    "id": "Q24",
+    "category": "cross_paragraph",
+    "doc": "07_incident_2026_04_caldera_trip.md",
+    "query": "What peak rotor speed occurred during the April 14 load rejection and how much imbalance charge did Vespera incur?",
+    "evidence": [
+      "3,210 RPM",
+      "$41,500"
+    ]
+  },
+  {
+    "id": "Q25",
+    "category": "context_stripped",
+    "doc": "04_q1_2026_generation_financials.md",
+    "query": "In Q1 2026, by how much did Caldera North's quarterly maintenance reserve increase and why?",
+    "evidence": [
+      "$1.84 million",
+      "diaphragm"
+    ]
+  },
+  {
+    "id": "Q26",
+    "category": "context_stripped",
+    "doc": "05_q2_2026_generation_financials.md",
+    "query": "In Q2 2026, by how much did Rift Valley South's quarterly maintenance reserve increase and what did it fund?",
+    "evidence": [
+      "$2.35 million",
+      "titanium"
+    ]
+  },
+  {
+    "id": "Q27",
+    "category": "context_stripped",
+    "doc": "06_q3_2026_generation_financials.md",
+    "query": "In Q3 2026, by how much did Caldera North's quarterly maintenance reserve increase and for what equipment?",
+    "evidence": [
+      "$3.12 million",
+      "retube kit"
+    ]
+  },
+  {
+    "id": "Q28",
+    "category": "context_stripped",
+    "doc": "04_q1_2026_generation_financials.md",
+    "query": "What was Caldera North's capacity factor in Q1 2026 during the March turbine overhaul?",
+    "evidence": [
+      "71.2",
+      "rotor balancing"
+    ]
+  },
+  {
+    "id": "Q29",
+    "category": "context_stripped",
+    "doc": "05_q2_2026_generation_financials.md",
+    "query": "What was Rift Valley South's capacity factor in Q2 2026 after the May heat-exchanger chemical washes?",
+    "evidence": [
+      "79.8",
+      "695 mg/L"
+    ]
+  },
+  {
+    "id": "Q30",
+    "category": "context_stripped",
+    "doc": "06_q3_2026_generation_financials.md",
+    "query": "What capacity factor did Caldera North drop to in Q3 2026 after the August condenser tube leak?",
+    "evidence": [
+      "64.8",
+      "94-hour"
+    ]
+  },
+  {
+    "id": "Q31",
+    "category": "context_stripped",
+    "doc": "04_q1_2026_generation_financials.md",
+    "query": "What was Basalt Ridge's net generation and O&M spend in Q1 2026?",
+    "evidence": [
+      "78,400",
+      "2.41"
+    ]
+  },
+  {
+    "id": "Q32",
+    "category": "context_stripped",
+    "doc": "05_q2_2026_generation_financials.md",
+    "query": "What was Basalt Ridge's capacity factor record in Q2 2026 and what improved condenser efficiency?",
+    "evidence": [
+      "91.6",
+      "3.4 percent"
+    ]
+  },
+  {
+    "id": "Q33",
+    "category": "context_stripped",
+    "doc": "06_q3_2026_generation_financials.md",
+    "query": "How much thermal energy and revenue did district heating deliver to Fjordhaven in Q3 2026?",
+    "evidence": [
+      "148,200 MWth",
+      "$4.15 million"
+    ]
+  },
+  {
+    "id": "Q34",
+    "category": "context_stripped",
+    "doc": "04_q1_2026_generation_financials.md",
+    "query": "What was Vespera's fleet net generation and blended realized tariff in Q1 2026?",
+    "evidence": [
+      "312,400 MWh",
+      "$92.00"
+    ]
+  },
+  {
+    "id": "Q35",
+    "category": "context_stripped",
+    "doc": "05_q2_2026_generation_financials.md",
+    "query": "What was Vespera's fleet net generation and blended realized tariff in Q2 2026?",
+    "evidence": [
+      "328,900 MWh",
+      "$91.00"
+    ]
+  },
+  {
+    "id": "Q36",
+    "category": "context_stripped",
+    "doc": "06_q3_2026_generation_financials.md",
+    "query": "What was Vespera's fleet net generation and blended realized tariff in Q3 2026?",
+    "evidence": [
+      "301,500 MWh",
+      "$95.00"
+    ]
+  }
+]
