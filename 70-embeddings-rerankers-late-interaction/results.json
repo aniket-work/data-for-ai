@@ -1,0 +1,186 @@
+{
+  "company": "Vespera Precision Optics",
+  "corpus_docs": 80,
+  "eval_queries": 24,
+  "visual_pages": 12,
+  "visual_queries": 12,
+  "models": {
+    "dense_mrl": "nomic-ai/nomic-embed-text-v1.5",
+    "late_interaction": "colbert-ir/colbertv2.0",
+    "cross_encoder": "BAAI/bge-reranker-base"
+  },
+  "matryoshka": {
+    "64": {
+      "recall_at_1": 54.2,
+      "recall_at_3": 66.7,
+      "recall_at_5": 75.0,
+      "mrr_at_5": 0.6139,
+      "search_ms": 0.011,
+      "total_q_ms": 10.68,
+      "index_kb": 20.0,
+      "ram_1m_docs_gb": 0.24
+    },
+    "128": {
+      "recall_at_1": 58.3,
+      "recall_at_3": 62.5,
+      "recall_at_5": 70.8,
+      "mrr_at_5": 0.6208,
+      "search_ms": 0.002,
+      "total_q_ms": 10.67,
+      "index_kb": 40.0,
+      "ram_1m_docs_gb": 0.48
+    },
+    "256": {
+      "recall_at_1": 58.3,
+      "recall_at_3": 70.8,
+      "recall_at_5": 75.0,
+      "mrr_at_5": 0.6472,
+      "search_ms": 0.002,
+      "total_q_ms": 10.67,
+      "index_kb": 80.0,
+      "ram_1m_docs_gb": 0.95
+    },
+    "512": {
+      "recall_at_1": 58.3,
+      "recall_at_3": 70.8,
+      "recall_at_5": 79.2,
+      "mrr_at_5": 0.6667,
+      "search_ms": 0.854,
+      "total_q_ms": 11.52,
+      "index_kb": 160.0,
+      "ram_1m_docs_gb": 1.91
+    },
+    "768": {
+      "recall_at_1": 54.2,
+      "recall_at_3": 75.0,
+      "recall_at_5": 79.2,
+      "mrr_at_5": 0.6493,
+      "search_ms": 0.511,
+      "total_q_ms": 11.18,
+      "index_kb": 240.0,
+      "ram_1m_docs_gb": 2.86
+    }
+  },
+  "matryoshka_c2f_64_768": {
+    "recall_at_1": 54.2,
+    "recall_at_3": 75.0,
+    "recall_at_5": 79.2,
+    "mrr_at_5": 0.6493,
+    "search_ms": 0.015,
+    "total_q_ms": 10.69,
+    "hot_index_kb": 20.0,
+    "hot_ram_1m_docs_gb": 0.24,
+    "ram_reduction_x": 12.0
+  },
+  "colbert_v2": {
+    "recall_at_1": 100.0,
+    "recall_at_3": 100.0,
+    "recall_at_5": 100.0,
+    "mrr_at_5": 1.0,
+    "avg_doc_tokens": 87.2,
+    "search_ms": 1.68,
+    "total_q_ms": 15.76,
+    "index_kb": 3489.0,
+    "ram_1m_docs_gb_fp16": 20.8
+  },
+  "dense_plus_bge_reranker": {
+    "recall_at_1": 100.0,
+    "recall_at_3": 100.0,
+    "recall_at_5": 100.0,
+    "mrr_at_5": 1.0,
+    "top_k_candidates": 15,
+    "rerank_ms": 463.04,
+    "total_q_ms": 474.23
+  },
+  "mrl64_plus_colbert": {
+    "recall_at_1": 91.7,
+    "recall_at_3": 91.7,
+    "recall_at_5": 91.7,
+    "mrr_at_5": 0.9167,
+    "top_k_candidates": 15,
+    "rerank_ms": 0.34,
+    "total_q_ms": 25.09
+  },
+  "visual_retrieval": {
+    "flat_ocr_pooled": {
+      "recall_at_1": 58.3,
+      "recall_at_3": 91.7,
+      "recall_at_5": 91.7,
+      "mrr_at_5": 0.7083
+    },
+    "patch_grid_maxsim": {
+      "recall_at_1": 100.0,
+      "recall_at_3": 100.0,
+      "recall_at_5": 100.0,
+      "mrr_at_5": 1.0
+    }
+  },
+  "case_studies": [
+    {
+      "query_id": "Q01",
+      "category": "exact_part_code",
+      "query": "What is the thermal drift tolerance and wavelength for VX-4420-D?",
+      "gold_id": "DOC-VX-04",
+      "gold_part": "VX-4420-D",
+      "dense_top1": "DOC-VX-01",
+      "dense_part": "VX-4420-A",
+      "colbert_top1": "DOC-VX-04",
+      "bge_top1": "DOC-VX-04"
+    },
+    {
+      "query_id": "Q02",
+      "category": "exact_part_code",
+      "query": "Which fault code and rail type belong to VX-4420-B Rev 4.2?",
+      "gold_id": "DOC-VX-02",
+      "gold_part": "VX-4420-B",
+      "dense_top1": "DOC-ADV-01",
+      "dense_part": "ADV-2026-01",
+      "colbert_top1": "DOC-VX-02",
+      "bge_top1": "DOC-VX-02"
+    },
+    {
+      "query_id": "Q04",
+      "category": "exact_part_code",
+      "query": "What calibration procedure fixes zero-point drift on PZ-8810-L?",
+      "gold_id": "DOC-PZ-03",
+      "gold_part": "PZ-8810-L",
+      "dense_top1": "DOC-PZ-04",
+      "dense_part": "PZ-8810-XL",
+      "colbert_top1": "DOC-PZ-03",
+      "bge_top1": "DOC-PZ-03"
+    },
+    {
+      "query_id": "Q05",
+      "category": "exact_part_code",
+      "query": "Operating temperature and indium gasket code for CR-310-K mount",
+      "gold_id": "DOC-CR-02",
+      "gold_part": "CR-310-K",
+      "dense_top1": "DOC-ADV-04",
+      "dense_part": "ADV-2026-04",
+      "colbert_top1": "DOC-CR-02",
+      "bge_top1": "DOC-CR-02"
+    },
+    {
+      "query_id": "Q09",
+      "category": "tolerance_number",
+      "query": "Which interferometer has 0.03 um thermal drift tolerance and active-damped base?",
+      "gold_id": "DOC-VX-10",
+      "gold_part": "VX-4420-K",
+      "dense_top1": "DOC-VX-04",
+      "dense_part": "VX-4420-D",
+      "colbert_top1": "DOC-VX-10",
+      "bge_top1": "DOC-VX-10"
+    },
+    {
+      "query_id": "Q10",
+      "category": "tolerance_number",
+      "query": "Which piezo nanopositioner supports 1000 um travel and 14.0 kg payload?",
+      "gold_id": "DOC-PZ-04",
+      "gold_part": "PZ-8810-XL",
+      "dense_top1": "DOC-PZ-02",
+      "dense_part": "PZ-8810-M",
+      "colbert_top1": "DOC-PZ-04",
+      "bge_top1": "DOC-PZ-04"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+fastembed>=0.7.0
+fastapi>=0.115.0
+uvicorn>=0.32.0
+numpy>=1.26.0
+pillow>=10.4.0
+matplotlib>=3.9.0
+rank-bm25>=0.2.2
+pydantic>=2.9.0
