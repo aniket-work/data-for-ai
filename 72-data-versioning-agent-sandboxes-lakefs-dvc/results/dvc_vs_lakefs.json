@@ -1,0 +1,24 @@
+{
+  "dvc": {
+    "pointer_file": "data/fleet_telemetry.parquet.dvc",
+    "pointer_bytes": 105,
+    "pointer_preview": "outs:\n- md5: 917bd95dcfa4b63e11b6845052dc298d\n  size: 575614\n  hash: md5\n  path: fleet_telemetry.parquet",
+    "dvc_add_v1_ms": 519.51,
+    "dvc_push_v1_ms": 377.83,
+    "git_branch_ms": 2.22,
+    "dvc_add_v2_ms": 507.16,
+    "dvc_push_v2_ms": 376.08,
+    "timetravel_git_plus_dvc_ms": 443.68,
+    "timetravel_rows_verified": 50000,
+    "storage_model": "Git commits tiny .dvc MD5 pointers; data files live in local/S3/GCS cache",
+    "best_for": "Local ML experiments, Git-coupled code+model+dataset pipelines, small-to-medium datasets"
+  },
+  "lakefs": {
+    "branch_ms_avg": 13.73,
+    "duplicated_bytes_on_branch": 0,
+    "zero_copy_verified": true,
+    "timetravel_ms": 8.81,
+    "storage_model": "Zero-copy metadata pointers directly over S3/GCS/Azure/local object storage",
+    "best_for": "Petabyte-scale data lakes, parallel AI agent sandboxes, atomic multi-object merges & pre-merge hooks"
+  }
+}

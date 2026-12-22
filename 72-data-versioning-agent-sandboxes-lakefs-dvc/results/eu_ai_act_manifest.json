@@ -1,0 +1,39 @@
+{
+  "regulation": "EU AI Act (Art. 10 Data Governance & Art. 12 Record-Keeping)",
+  "organization": "Vespera Maritime Logistics",
+  "repository": "vespera-fleet",
+  "release_tag": "eu-ai-act-v1.1",
+  "active_commit_id": "2349b95213cdd3c4c4309e70169d38526772626875938f5aa5da7b765380241e",
+  "parent_baseline_commit_id": "e5372eced9339d632996f18889b6174786ad1ac71f109b11dda10773ef8a9671",
+  "dataset_path": "datasets/fleet_telemetry.parquet",
+  "sha256": "009ff4f5d6cd62fbf61794f7956f4dbe3c4c1dd357b2da5818a7e9db19acdbf3",
+  "bytes": 680621,
+  "row_count": 52500,
+  "columns": [
+    "record_id",
+    "vessel_code",
+    "port_code",
+    "cargo_class",
+    "temp_c",
+    "humidity_pct",
+    "seal_intact",
+    "risk_class",
+    "thermal_margin_c"
+  ],
+  "baseline_row_count": 50000,
+  "baseline_sha256": "10f208ee056a52259c8b30926c63560b684e11d4e65363b79629cd68e9832333",
+  "agent_audit_trail": [
+    {
+      "branch": "agent-rogue",
+      "commit_id": "978e637cc38f757a0100d00dec676aa24c28b02d2d67e82549b4b824b16ec93e",
+      "verdict": "BLOCKED",
+      "score": "1/5"
+    },
+    {
+      "branch": "agent-clean",
+      "commit_id": "d69a3273127dd05cb31334c795e984c5d58700f7daf5f054e5ac1fbd6d3562a2",
+      "verdict": "APPROVED",
+      "score": "5/5"
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "repo": "vespera-fleet",
+  "dataset_path": "datasets/fleet_telemetry.parquet",
+  "v1_commit_id": "e5372eced9339d632996f18889b6174786ad1ac71f109b11dda10773ef8a9671",
+  "v1_rows": 50000,
+  "v1_bytes": 575614,
+  "v1_sha256": "10f208ee056a52259c8b30926c63560b684e11d4e65363b79629cd68e9832333",
+  "v1_physical_address": "local:///home/lakefs/data/vespera-fleet/data/fsifajpd8toc73epljk0/dcl0rv1d8toc73epljlg",
+  "zero_copy_verified": true,
+  "duplicated_bytes_on_branch": 0,
+  "agent_clean_branch_ms": 13.83,
+  "agent_rogue_branch_ms": 13.63,
+  "prod_untouched_after_rogue": true,
+  "rogue_commit_id": "978e637cc38f757a0100d00dec676aa24c28b02d2d67e82549b4b824b16ec93e",
+  "clean_commit_id": "d69a3273127dd05cb31334c795e984c5d58700f7daf5f054e5ac1fbd6d3562a2",
+  "merged_commit_id": "2349b95213cdd3c4c4309e70169d38526772626875938f5aa5da7b765380241e",
+  "rogue_gate": {
+    "branch": "agent-rogue",
+    "approved": false,
+    "verdict": "BLOCKED",
+    "passed_count": 1,
+    "total_checks": 5,
+    "checks": [
+      {
+        "rule": "row_count_guard",
+        "threshold": "delta >= -2.0%",
+        "observed": "-37.00% (31,500 vs 50,000)",
+        "passed": false
+      },
+      {
+        "rule": "zero_critical_nulls",
+        "threshold": "null_rate == 0.0%",
+        "observed": "13.16% (4,146 nulls)",
+        "passed": false
+      },
+      {
+        "rule": "schema_compatibility",
+        "threshold": "all 8 base columns present",
+        "observed": "OK",
+        "passed": true
+      },
+      {
+        "rule": "label_drift_guard",
+        "threshold": "max_shift <= 5.0 pp & all 4 classes present",
+        "observed": "max_shift=9.21 pp, missing=['reroute_urgent', 'seal_breach']",
+        "passed": false
+      },
+      {
+        "rule": "physical_temp_bounds",
+        "threshold": "-40.0C <= temp_c <= 40.0C",
+        "observed": "350 out-of-range readings",
+        "passed": false
+      }
+    ],
+    "row_count": 31500,
+    "prod_class_dist_pct": {
+      "normal": 79.98,
+      "temp_drift": 10.79,
+      "seal_breach": 5.06,
+      "reroute_urgent": 4.17
+    },
+    "cand_class_dist_pct": {
+      "normal": 89.19,
+      "temp_drift": 10.81
+    }
+  },
+  "clean_gate": {
+    "branch": "agent-clean",
+    "approved": true,
+    "verdict": "APPROVED",
+    "passed_count": 5,
+    "total_checks": 5,
+    "checks": [
+      {
+        "rule": "row_count_guard",
+        "threshold": "delta >= -2.0%",
+        "observed": "+5.00% (52,500 vs 50,000)",
+        "passed": true
+      },
+      {
+        "rule": "zero_critical_nulls",
+        "threshold": "null_rate == 0.0%",
+        "observed": "0.00% (0 nulls)",
+        "passed": true
+      },
+      {
+        "rule": "schema_compatibility",
+        "threshold": "all 8 base columns present",
+        "observed": "OK",
+        "passed": true
+      },
+      {
+        "rule": "label_drift_guard",
+        "threshold": "max_shift <= 5.0 pp & all 4 classes present",
+        "observed": "max_shift=0.05 pp, missing=[]",
+        "passed": true
+      },
+      {
+        "rule": "physical_temp_bounds",
+        "threshold": "-40.0C <= temp_c <= 40.0C",
+        "observed": "0 out-of-range readings",
+        "passed": true
+      }
+    ],
+    "row_count": 52500,
+    "prod_class_dist_pct": {
+      "normal": 79.98,
+      "temp_drift": 10.79,
+      "seal_breach": 5.06,
+      "reroute_urgent": 4.17
+    },
+    "cand_class_dist_pct": {
+      "normal": 80.03,
+      "temp_drift": 10.79,
+      "seal_breach": 5.04,
+      "reroute_urgent": 4.14
+    }
+  },
+  "timetravel_ms": 8.81,
+  "timetravel_rows_verified": 50000,
+  "v11_rows": 52500,
+  "v11_bytes": 680621,
+  "v11_sha256": "009ff4f5d6cd62fbf61794f7956f4dbe3c4c1dd357b2da5818a7e9db19acdbf3",
+  "eu_ai_act_manifest": {
+    "regulation": "EU AI Act (Art. 10 Data Governance & Art. 12 Record-Keeping)",
+    "organization": "Vespera Maritime Logistics",
+    "repository": "vespera-fleet",
+    "release_tag": "eu-ai-act-v1.1",
+    "active_commit_id": "2349b95213cdd3c4c4309e70169d38526772626875938f5aa5da7b765380241e",
+    "parent_baseline_commit_id": "e5372eced9339d632996f18889b6174786ad1ac71f109b11dda10773ef8a9671",
+    "dataset_path": "datasets/fleet_telemetry.parquet",
+    "sha256": "009ff4f5d6cd62fbf61794f7956f4dbe3c4c1dd357b2da5818a7e9db19acdbf3",
+    "bytes": 680621,
+    "row_count": 52500,
+    "columns": [
+      "record_id",
+      "vessel_code",
+      "port_code",
+      "cargo_class",
+      "temp_c",
+      "humidity_pct",
+      "seal_intact",
+      "risk_class",
+      "thermal_margin_c"
+    ],
+    "baseline_row_count": 50000,
+    "baseline_sha256": "10f208ee056a52259c8b30926c63560b684e11d4e65363b79629cd68e9832333",
+    "agent_audit_trail": [
+      {
+        "branch": "agent-rogue",
+        "commit_id": "978e637cc38f757a0100d00dec676aa24c28b02d2d67e82549b4b824b16ec93e",
+        "verdict": "BLOCKED",
+        "score": "1/5"
+      },
+      {
+        "branch": "agent-clean",
+        "commit_id": "d69a3273127dd05cb31334c795e984c5d58700f7daf5f054e5ac1fbd6d3562a2",
+        "verdict": "APPROVED",
+        "score": "5/5"
+      }
+    ]
+  }
+}
