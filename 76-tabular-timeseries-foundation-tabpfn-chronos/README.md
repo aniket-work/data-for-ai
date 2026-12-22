@@ -1,5 +1,7 @@
 # Lesson 76 · Tabular & Time-Series Foundation Models: TabPFN vs XGBoost & Chronos (Hands-On)
 
+**Watch the video:** [Tabular & Time-Series Foundation Models: TabPFN vs XGBoost & Chronos (Hands-On)](https://youtu.be/ZbqzNi3V5zU)
+
 ![Lesson 76 Thumbnail](thumbnail.jpg)
 
 > **Predict without training — tested honestly on local CPU with zero paid API keys.**
