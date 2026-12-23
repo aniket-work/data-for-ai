@@ -1,0 +1,100 @@
+{
+  "enterprise": "Northcrest Industrial Inspection & Energy Services",
+  "dataset_summary": {
+    "num_cases": 40,
+    "pdfs": 40,
+    "images": 40,
+    "telemetry_tables": 40,
+    "telemetry_rows": 960,
+    "pdf_table_rows": 200,
+    "erp_sql_records": 1200
+  },
+  "exp1": {
+    "text_only_pdf_rag": {
+      "accuracy_pct": 0.0,
+      "correct_count": 0,
+      "total_questions": 30,
+      "modality_coverage_pct": 30.6,
+      "missing_evidence_rate_pct": 100.0
+    },
+    "sql_only_erp": {
+      "accuracy_pct": 0.0,
+      "correct_count": 0,
+      "total_questions": 30,
+      "modality_coverage_pct": 30.6,
+      "missing_evidence_rate_pct": 100.0
+    },
+    "unified_4mod_index": {
+      "accuracy_pct": 100.0,
+      "correct_count": 30,
+      "total_questions": 30,
+      "modality_coverage_pct": 100.0,
+      "missing_evidence_rate_pct": 0.0
+    }
+  },
+  "exp2": {
+    "naive_flat_dump": {
+      "pdf_cell_accuracy_pct": 40.0,
+      "pdf_cells_correct": 320,
+      "pdf_cells_total": 800,
+      "image_recall_pct": 0.0,
+      "entity_link_rate_pct": 50.0
+    },
+    "layout_vision_ocr": {
+      "pdf_cell_accuracy_pct": 100.0,
+      "pdf_cells_correct": 800,
+      "pdf_cells_total": 800,
+      "image_recall_pct": 100.0,
+      "image_hits": 80,
+      "image_targets": 80,
+      "entity_link_rate_pct": 100.0,
+      "entity_links": 160,
+      "entity_links_total": 160
+    }
+  },
+  "exp3": {
+    "indexed_p50_ms": 0.94,
+    "indexed_p95_ms": 1.41,
+    "indexed_mean_ms": 1.0,
+    "live_4table_join_p50_ms": 2.67,
+    "live_4table_join_p95_ms": 3.39,
+    "provenance_4mod_citation_pct": 100.0,
+    "provenance_verified_count": 30,
+    "total_queries": 30,
+    "sample_citations": [
+      {
+        "qid": "Q01",
+        "case_id": "NC-CASE-001",
+        "question": "For NC-CASE-001 (AST-0001), verify the visual defect tag on the inspection plate, the worst Page-2 PDF tolerance deviation, and whether ERP claim CLM-2026-0001 exceeds its policy cap.",
+        "citations": {
+          "pdf": "case_001_report.pdf#page=2,row=2",
+          "image": "case_001_inspection.png#bbox=[407, 343, 581, 472],tag=CRITICAL_HOTSPOT",
+          "table": "case_001_telemetry.csv#row=7",
+          "sql": "erp_warranty_claims.claim_id=CLM-2026-0001"
+        }
+      },
+      {
+        "qid": "Q02",
+        "case_id": "NC-CASE-002",
+        "question": "For NC-CASE-002 (AST-0002), verify the visual defect tag on the inspection plate, the worst Page-2 PDF tolerance deviation, and whether ERP claim CLM-2026-0002 exceeds its policy cap.",
+        "citations": {
+          "pdf": "case_002_report.pdf#page=2,row=2",
+          "image": "case_002_inspection.png#bbox=[456, 266, 599, 409],tag=CRITICAL_CRACK",
+          "table": "case_002_telemetry.csv#row=21",
+          "sql": "erp_warranty_claims.claim_id=CLM-2026-0002"
+        }
+      },
+      {
+        "qid": "Q03",
+        "case_id": "NC-CASE-003",
+        "question": "For NC-CASE-003 (AST-0003), verify the visual defect tag on the inspection plate, the worst Page-2 PDF tolerance deviation, and whether ERP claim CLM-2026-0003 exceeds its policy cap.",
+        "citations": {
+          "pdf": "case_003_report.pdf#page=2,row=2",
+          "image": "case_003_inspection.png#bbox=[295, 369, 468, 481],tag=CRITICAL_HOTSPOT",
+          "table": "case_003_telemetry.csv#row=6",
+          "sql": "erp_warranty_claims.claim_id=CLM-2026-0003"
+        }
+      }
+    ]
+  }
+}
