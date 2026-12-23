@@ -1,0 +1,44 @@
+[
+  {
+    "carrier_code": "CR-ALPINE",
+    "contract_tier": "Platinum",
+    "penalty_per_excursion_usd": 1850.0,
+    "max_transit_hours": 36.0,
+    "active_since": "2023-01-01"
+  },
+  {
+    "carrier_code": "CR-FROSTLINE",
+    "contract_tier": "Gold",
+    "penalty_per_excursion_usd": 1400.0,
+    "max_transit_hours": 42.0,
+    "active_since": "2023-04-15"
+  },
+  {
+    "carrier_code": "CR-NORTHSTAR",
+    "contract_tier": "Platinum",
+    "penalty_per_excursion_usd": 2100.0,
+    "max_transit_hours": 32.0,
+    "active_since": "2022-09-01"
+  },
+  {
+    "carrier_code": "CR-POLARIS",
+    "contract_tier": "Silver",
+    "penalty_per_excursion_usd": 950.0,
+    "max_transit_hours": 48.0,
+    "active_since": "2024-01-10"
+  },
+  {
+    "carrier_code": "CR-GLACIER",
+    "contract_tier": "Gold",
+    "penalty_per_excursion_usd": 1550.0,
+    "max_transit_hours": 40.0,
+    "active_since": "2023-07-01"
+  },
+  {
+    "carrier_code": "CR-SUMMIT",
+    "contract_tier": "Silver",
+    "penalty_per_excursion_usd": 1100.0,
+    "max_transit_hours": 50.0,
+    "active_since": "2024-03-01"
+  }
+]

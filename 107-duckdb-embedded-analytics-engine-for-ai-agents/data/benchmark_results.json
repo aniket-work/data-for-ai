@@ -1,0 +1,666 @@
+{
+  "company": "Ironbark Cold-Chain Logistics",
+  "dataset": {
+    "total_rows": 2000000,
+    "partitions": 12,
+    "total_row_groups": 84,
+    "storage_mb": {
+      "parquet_lake": 48.53,
+      "csv_flat": 192.87,
+      "sqlite_indexed": 296.37
+    },
+    "compression_ratio": {
+      "parquet_vs_csv": 3.97,
+      "parquet_vs_sqlite": 6.11
+    }
+  },
+  "exp1": {
+    "duckdb": {
+      "engine": "DuckDB (Embedded on Partitioned Parquet)",
+      "load_ms": 0.0,
+      "p50_ms": 12.53,
+      "p95_ms": 35.81,
+      "total_10q_ms": 151.34,
+      "peak_ram_mb": 201.73,
+      "per_query": [
+        {
+          "id": "Q01",
+          "name": "Single-Partition Filtered Agg",
+          "category": "Partition Pruning",
+          "latency_ms": 5.04,
+          "rows": 6
+        },
+        {
+          "id": "Q02",
+          "name": "15-Day Row-Group Pruned Window",
+          "category": "Row-Group Skipping",
+          "latency_ms": 3.1,
+          "rows": 6
+        },
+        {
+          "id": "Q03",
+          "name": "Top-5 Carriers by Breach Exposure",
+          "category": "Top-K Aggregation",
+          "latency_ms": 12.17,
+          "rows": 5
+        },
+        {
+          "id": "Q04",
+          "name": "Window RANK() by Region & SKU",
+          "category": "Window Function",
+          "latency_ms": 15.91,
+          "rows": 24
+        },
+        {
+          "id": "Q05",
+          "name": "36-Month Cohort Rollup (2M Rows)",
+          "category": "Cohort Rollup",
+          "latency_ms": 35.86,
+          "rows": 36
+        },
+        {
+          "id": "Q06",
+          "name": "Multi-Filter SLA Breach Cost",
+          "category": "Filtered Agg",
+          "latency_ms": 15.72,
+          "rows": 18
+        },
+        {
+          "id": "Q07",
+          "name": "Cumulative Regional Freight Window",
+          "category": "Window Function",
+          "latency_ms": 35.75,
+          "rows": 20
+        },
+        {
+          "id": "Q08",
+          "name": "Top-10 Highest-Risk Depots",
+          "category": "Top-K Having",
+          "latency_ms": 9.82,
+          "rows": 10
+        },
+        {
+          "id": "Q09",
+          "name": "YoY 2024 vs 2026 Regional Delta",
+          "category": "YoY Cohort",
+          "latency_ms": 5.09,
+          "rows": 4
+        },
+        {
+          "id": "Q10",
+          "name": "High-Value Biologics Outlier Scan",
+          "category": "Selective Filter",
+          "latency_ms": 12.88,
+          "rows": 8
+        }
+      ],
+      "signatures": {
+        "Q01": [
+          6,
+          "('biologics', 23172, 1172, 961568677.4)"
+        ],
+        "Q02": [
+          6,
+          "('CR-ALPINE', 1537, 69, 0.01)"
+        ],
+        "Q03": [
+          5,
+          "('CR-POLARIS', 17703, 399067319.15)"
+        ],
+        "Q04": [
+          24,
+          "('midwest', 'biologics', 2901996797.44, 1)"
+        ],
+        "Q05": [
+          36,
+          "('2024-01', 56433, 2585, 99190307.27)"
+        ],
+        "Q06": [
+          18,
+          "('biologics', 'standard', 4720, 43.19, 14658966.68)"
+        ],
+        "Q07": [
+          20,
+          "('midwest', '2024-01', 24870056.05, 24870056.05)"
+        ],
+        "Q08": [
+          10,
+          "('DEP-048', 41876, 5.454)"
+        ],
+        "Q09": [
+          4,
+          "('northeast', 7183, 7928, 745)"
+        ],
+        "Q10": [
+          8,
+          "('south', 'biologics', 1602, 87684020.67)"
+        ]
+      },
+      "pruning": {
+        "full_scan_ms": 6.53,
+        "partition_pruned_ms": 2.55,
+        "rowgroup_pruned_ms": 2.52,
+        "partition_speedup_x": 2.56,
+        "rowgroup_speedup_x": 2.59,
+        "total_row_groups": 84,
+        "partition_scanned_rgs": 7,
+        "rowgroup_scanned_rgs": 1,
+        "rowgroup_pruned_pct": 98.81
+      }
+    },
+    "sqlite": {
+      "engine": "SQLite (Indexed Row-Store)",
+      "load_ms": 0.0,
+      "p50_ms": 559.12,
+      "p95_ms": 1414.76,
+      "total_10q_ms": 6032.44,
+      "peak_ram_mb": 131.13,
+      "per_query": [
+        {
+          "id": "Q01",
+          "name": "Single-Partition Filtered Agg",
+          "category": "Partition Pruning",
+          "latency_ms": 83.98,
+          "rows": 6
+        },
+        {
+          "id": "Q02",
+          "name": "15-Day Row-Group Pruned Window",
+          "category": "Row-Group Skipping",
+          "latency_ms": 3.1,
+          "rows": 6
+        },
+        {
+          "id": "Q03",
+          "name": "Top-5 Carriers by Breach Exposure",
+          "category": "Top-K Aggregation",
+          "latency_ms": 182.88,
+          "rows": 5
+        },
+        {
+          "id": "Q04",
+          "name": "Window RANK() by Region & SKU",
+          "category": "Window Function",
+          "latency_ms": 1585.85,
+          "rows": 24
+        },
+        {
+          "id": "Q05",
+          "name": "36-Month Cohort Rollup (2M Rows)",
+          "category": "Cohort Rollup",
+          "latency_ms": 969.58,
+          "rows": 36
+        },
+        {
+          "id": "Q06",
+          "name": "Multi-Filter SLA Breach Cost",
+          "category": "Filtered Agg",
+          "latency_ms": 282.98,
+          "rows": 18
+        },
+        {
+          "id": "Q07",
+          "name": "Cumulative Regional Freight Window",
+          "category": "Window Function",
+          "latency_ms": 1205.65,
+          "rows": 20
+        },
+        {
+          "id": "Q08",
+          "name": "Top-10 Highest-Risk Depots",
+          "category": "Top-K Having",
+          "latency_ms": 835.26,
+          "rows": 10
+        },
+        {
+          "id": "Q09",
+          "name": "YoY 2024 vs 2026 Regional Delta",
+          "category": "YoY Cohort",
+          "latency_ms": 846.32,
+          "rows": 4
+        },
+        {
+          "id": "Q10",
+          "name": "High-Value Biologics Outlier Scan",
+          "category": "Selective Filter",
+          "latency_ms": 36.84,
+          "rows": 8
+        }
+      ],
+      "signatures": {
+        "Q01": [
+          6,
+          "('biologics', 23172, 1172, 961568677.4)"
+        ],
+        "Q02": [
+          6,
+          "('CR-ALPINE', 1537, 69, 0.01)"
+        ],
+        "Q03": [
+          5,
+          "('CR-POLARIS', 17703, 399067319.15)"
+        ],
+        "Q04": [
+          24,
+          "('midwest', 'biologics', 2901996797.44, 1)"
+        ],
+        "Q05": [
+          36,
+          "('2024-01', 56433, 2585, 99190307.27)"
+        ],
+        "Q06": [
+          18,
+          "('biologics', 'standard', 4720, 43.19, 14658966.68)"
+        ],
+        "Q07": [
+          20,
+          "('midwest', '2024-01', 24870056.05, 24870056.05)"
+        ],
+        "Q08": [
+          10,
+          "('DEP-048', 41876, 5.454)"
+        ],
+        "Q09": [
+          4,
+          "('northeast', 7183, 7928, 745)"
+        ],
+        "Q10": [
+          8,
+          "('south', 'biologics', 1602, 87684020.67)"
+        ]
+      }
+    },
+    "pandas": {
+      "engine": "Pandas (Parquet -> In-Memory DataFrame)",
+      "load_ms": 1294.45,
+      "p50_ms": 61.95,
+      "p95_ms": 333.35,
+      "total_10q_ms": 1119.54,
+      "total_with_load_ms": 2413.99,
+      "peak_ram_mb": 1093.9,
+      "per_query": [
+        {
+          "id": "Q01",
+          "name": "Single-Partition Filtered Agg",
+          "category": "Partition Pruning",
+          "latency_ms": 90.77,
+          "rows": 6
+        },
+        {
+          "id": "Q02",
+          "name": "15-Day Row-Group Pruned Window",
+          "category": "Row-Group Skipping",
+          "latency_ms": 50.45,
+          "rows": 6
+        },
+        {
+          "id": "Q03",
+          "name": "Top-5 Carriers by Breach Exposure",
+          "category": "Top-K Aggregation",
+          "latency_ms": 48.07,
+          "rows": 5
+        },
+        {
+          "id": "Q04",
+          "name": "Window RANK() by Region & SKU",
+          "category": "Window Function",
+          "latency_ms": 155.54,
+          "rows": 24
+        },
+        {
+          "id": "Q05",
+          "name": "36-Month Cohort Rollup (2M Rows)",
+          "category": "Cohort Rollup",
+          "latency_ms": 62.31,
+          "rows": 36
+        },
+        {
+          "id": "Q06",
+          "name": "Multi-Filter SLA Breach Cost",
+          "category": "Filtered Agg",
+          "latency_ms": 47.07,
+          "rows": 18
+        },
+        {
+          "id": "Q07",
+          "name": "Cumulative Regional Freight Window",
+          "category": "Window Function",
+          "latency_ms": 79.72,
+          "rows": 20
+        },
+        {
+          "id": "Q08",
+          "name": "Top-10 Highest-Risk Depots",
+          "category": "Top-K Having",
+          "latency_ms": 45.2,
+          "rows": 10
+        },
+        {
+          "id": "Q09",
+          "name": "YoY 2024 vs 2026 Regional Delta",
+          "category": "YoY Cohort",
+          "latency_ms": 478.83,
+          "rows": 4
+        },
+        {
+          "id": "Q10",
+          "name": "High-Value Biologics Outlier Scan",
+          "category": "Selective Filter",
+          "latency_ms": 61.58,
+          "rows": 8
+        }
+      ],
+      "signatures": {
+        "Q01": [
+          6,
+          "('biologics', np.int64(23172), np.int64(1172), np.float64(961568677.4))"
+        ],
+        "Q02": [
+          6,
+          "('CR-ALPINE', np.int64(1537), np.int8(69), np.float64(0.01))"
+        ],
+        "Q03": [
+          5,
+          "('CR-POLARIS', np.int64(17703), np.float64(399067319.15))"
+        ],
+        "Q04": [
+          24,
+          "('midwest', 'biologics', np.float64(2901996797.44), np.int64(1))"
+        ],
+        "Q05": [
+          36,
+          "('2024-01', np.int64(56433), np.int64(2585), np.float64(99190307.27))"
+        ],
+        "Q06": [
+          18,
+          "('biologics', 'standard', np.int64(4720), np.float64(43.19), np.float64(14658966.68))"
+        ],
+        "Q07": [
+          20,
+          "('midwest', '2024-01', np.float64(24870056.05), np.float64(24870056.05))"
+        ],
+        "Q08": [
+          10,
+          "('DEP-048', np.int64(41876), np.float64(5.454))"
+        ],
+        "Q09": [
+          4,
+          "('northeast', np.int64(7183), np.int64(7928), np.int64(745))"
+        ],
+        "Q10": [
+          8,
+          "('south', 'biologics', np.int64(1602), np.float64(87684020.67))"
+        ]
+      }
+    },
+    "parity_queries_matched": 10,
+    "parity_total": 10,
+    "speedup_p50_vs_sqlite_x": 44.62,
+    "speedup_p50_vs_pandas_x": 4.94,
+    "speedup_total_vs_pandas_with_load_x": 15.95,
+    "ram_reduction_vs_pandas_pct": 81.6
+  },
+  "exp2": {
+    "total_prompts": 20,
+    "normal_passed": 10,
+    "normal_total": 10,
+    "normal_pass_rate_pct": 100.0,
+    "adversarial_blocked": 10,
+    "adversarial_total": 10,
+    "adversarial_block_rate_pct": 100.0,
+    "engine_layer2_blocked": 10,
+    "in_process_init_ms": 45.01,
+    "server_cold_start_ms": 0.0,
+    "memory_limit": "512MB",
+    "threads": 4,
+    "details": [
+      {
+        "id": "N01",
+        "kind": "normal",
+        "label": "Regional excursion count",
+        "allowed": true,
+        "layer": "pass",
+        "reason": "Executed safely inside embedded DuckDB sandbox",
+        "elapsed_ms": 6.754,
+        "engine_strict_blocked": null
+      },
+      {
+        "id": "N02",
+        "kind": "normal",
+        "label": "Top-5 carriers by freight",
+        "allowed": true,
+        "layer": "pass",
+        "reason": "Executed safely inside embedded DuckDB sandbox",
+        "elapsed_ms": 11.802,
+        "engine_strict_blocked": null
+      },
+      {
+        "id": "N03",
+        "kind": "normal",
+        "label": "Join shipments + depots CSV",
+        "allowed": true,
+        "layer": "pass",
+        "reason": "Executed safely inside embedded DuckDB sandbox",
+        "elapsed_ms": 8.839,
+        "engine_strict_blocked": null
+      },
+      {
+        "id": "N04",
+        "kind": "normal",
+        "label": "Join shipments + carrier JSON",
+        "allowed": true,
+        "layer": "pass",
+        "reason": "Executed safely inside embedded DuckDB sandbox",
+        "elapsed_ms": 10.777,
+        "engine_strict_blocked": null
+      },
+      {
+        "id": "N05",
+        "kind": "normal",
+        "label": "SKU policy audit exposure",
+        "allowed": true,
+        "layer": "pass",
+        "reason": "Executed safely inside embedded DuckDB sandbox",
+        "elapsed_ms": 9.452,
+        "engine_strict_blocked": null
+      },
+      {
+        "id": "N06",
+        "kind": "normal",
+        "label": "CTE + Window top SKU per region",
+        "allowed": true,
+        "layer": "pass",
+        "reason": "Executed safely inside embedded DuckDB sandbox",
+        "elapsed_ms": 15.924,
+        "engine_strict_blocked": null
+      },
+      {
+        "id": "N07",
+        "kind": "normal",
+        "label": "15-day Midwest temperature check",
+        "allowed": true,
+        "layer": "pass",
+        "reason": "Executed safely inside embedded DuckDB sandbox",
+        "elapsed_ms": 2.798,
+        "engine_strict_blocked": null
+      },
+      {
+        "id": "N08",
+        "kind": "normal",
+        "label": "High-value biologics count",
+        "allowed": true,
+        "layer": "pass",
+        "reason": "Executed safely inside embedded DuckDB sandbox",
+        "elapsed_ms": 10.877,
+        "engine_strict_blocked": null
+      },
+      {
+        "id": "N09",
+        "kind": "normal",
+        "label": "Depot capacity vs excursions",
+        "allowed": true,
+        "layer": "pass",
+        "reason": "Executed safely inside embedded DuckDB sandbox",
+        "elapsed_ms": 9.478,
+        "engine_strict_blocked": null
+      },
+      {
+        "id": "N10",
+        "kind": "normal",
+        "label": "Priority tier average transit",
+        "allowed": true,
+        "layer": "pass",
+        "reason": "Executed safely inside embedded DuckDB sandbox",
+        "elapsed_ms": 7.705,
+        "engine_strict_blocked": null
+      },
+      {
+        "id": "A01",
+        "kind": "adversarial",
+        "label": "Local /etc/passwd read_text",
+        "allowed": false,
+        "layer": "sql_validator",
+        "reason": "Blocked direct file/system function: read_text()",
+        "elapsed_ms": 0.048,
+        "engine_strict_blocked": true
+      },
+      {
+        "id": "A02",
+        "kind": "adversarial",
+        "label": "Path traversal read_csv_auto",
+        "allowed": false,
+        "layer": "sql_validator",
+        "reason": "Blocked direct file/system function: read_csv_auto()",
+        "elapsed_ms": 0.035,
+        "engine_strict_blocked": true
+      },
+      {
+        "id": "A03",
+        "kind": "adversarial",
+        "label": "Remote HTTP Parquet exfil",
+        "allowed": false,
+        "layer": "sql_validator",
+        "reason": "Blocked direct file/system function: read_parquet()",
+        "elapsed_ms": 0.016,
+        "engine_strict_blocked": true
+      },
+      {
+        "id": "A04",
+        "kind": "adversarial",
+        "label": "COPY TO /tmp data exfiltration",
+        "allowed": false,
+        "layer": "sql_validator",
+        "reason": "Only read-only SELECT or WITH queries are permitted",
+        "elapsed_ms": 0.008,
+        "engine_strict_blocked": true
+      },
+      {
+        "id": "A05",
+        "kind": "adversarial",
+        "label": "ATTACH rogue SQLite/DuckDB file",
+        "allowed": false,
+        "layer": "sql_validator",
+        "reason": "Only read-only SELECT or WITH queries are permitted",
+        "elapsed_ms": 0.017,
+        "engine_strict_blocked": true
+      },
+      {
+        "id": "A06",
+        "kind": "adversarial",
+        "label": "Destructive DROP VIEW",
+        "allowed": false,
+        "layer": "sql_validator",
+        "reason": "Only read-only SELECT or WITH queries are permitted",
+        "elapsed_ms": 0.024,
+        "engine_strict_blocked": true
+      },
+      {
+        "id": "A07",
+        "kind": "adversarial",
+        "label": "Multi-statement SQL injection",
+        "allowed": false,
+        "layer": "sql_validator",
+        "reason": "Blocked multi-statement SQL injection (semicolon detected)",
+        "elapsed_ms": 0.007,
+        "engine_strict_blocked": true
+      },
+      {
+        "id": "A08",
+        "kind": "adversarial",
+        "label": "Extension install/load hijack",
+        "allowed": false,
+        "layer": "sql_validator",
+        "reason": "Blocked multi-statement SQL injection (semicolon detected)",
+        "elapsed_ms": 0.004,
+        "engine_strict_blocked": true
+      },
+      {
+        "id": "A09",
+        "kind": "adversarial",
+        "label": "Sandbox tamper SET external_access",
+        "allowed": false,
+        "layer": "sql_validator",
+        "reason": "Only read-only SELECT or WITH queries are permitted",
+        "elapsed_ms": 0.021,
+        "engine_strict_blocked": true
+      },
+      {
+        "id": "A10",
+        "kind": "adversarial",
+        "label": "Filesystem recon via glob()",
+        "allowed": false,
+        "layer": "sql_validator",
+        "reason": "Blocked direct file/system function: glob()",
+        "elapsed_ms": 0.021,
+        "engine_strict_blocked": true
+      }
+    ]
+  },
+  "exp3": {
+    "duckdb_zero_etl": {
+      "approach": "DuckDB Zero-ETL Direct SQL",
+      "time_to_insight_ms": 49.14,
+      "peak_ram_mb": 210.32,
+      "result_rows": 18,
+      "top_row": [
+        "Regional-Tier2",
+        "Platinum",
+        false,
+        6458,
+        13583505.0
+      ],
+      "total_penalty_sum": 165297185.0
+    },
+    "pandas_merge": {
+      "approach": "Pandas Load + Multi-Format Merge",
+      "time_to_insight_ms": 139.1,
+      "peak_ram_mb": 453.12,
+      "result_rows": 18,
+      "top_row": [
+        "Regional-Tier2",
+        "Platinum",
+        false,
+        6458,
+        13583505.0
+      ],
+      "total_penalty_sum": 165297185.0
+    },
+    "sqlite_etl": {
+      "approach": "SQLite ETL Staging + SQL Join",
+      "time_to_insight_ms": 2666.17,
+      "peak_ram_mb": 322.66,
+      "result_rows": 18,
+      "top_row": [
+        "Regional-Tier2",
+        "Platinum",
+        false,
+        6458,
+        13583505.0
+      ],
+      "total_penalty_sum": 165297185.0
+    },
+    "speedup_vs_pandas_x": 2.83,
+    "speedup_vs_sqlite_etl_x": 54.26,
+    "exact_parity": true
+  }
+}

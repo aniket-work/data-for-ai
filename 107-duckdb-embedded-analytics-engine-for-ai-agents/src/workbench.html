@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Embedded DuckDB Agent Analytics Workbench — Ironbark Cold-Chain</title>
+<style>
+  :root {
+    --bg: #0B1120; --panel: #11192E; --panel2: #17223B; --border: #253456;
+    --text: #E2E8F0; --muted: #94A3B8; --amber: #F59E0B; --emerald: #10B981;
+    --cyan: #38BDF8; --rose: #F43F5E;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: Inter, system-ui, -apple-system, sans-serif; padding: 20px 28px; }
+  .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 18px; }
+  .title h1 { font-size: 22px; font-weight: 700; color: #F8FAFC; }
+  .title p { font-size: 13px; color: var(--muted); margin-top: 3px; }
+  .badges { display: flex; gap: 10px; }
+  .badge { padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--panel2); border: 1px solid var(--border); }
+  .badge.amber { color: var(--amber); border-color: rgba(245,158,11,0.4); }
+  .badge.emerald { color: var(--emerald); border-color: rgba(16,185,129,0.4); }
+  .tabs { display: flex; gap: 10px; margin-bottom: 18px; }
+  .tab { padding: 9px 16px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel); color: var(--muted); cursor: pointer; font-weight: 600; font-size: 13px; }
+  .tab.active { background: rgba(245,158,11,0.14); color: var(--amber); border-color: var(--amber); }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+  .kpi { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+  .kpi .lbl { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .kpi .val { font-size: 26px; font-weight: 800; margin-top: 5px; }
+  .kpi .sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .val.emerald { color: var(--emerald); }
+  .val.amber { color: var(--amber); }
+  .val.cyan { color: var(--cyan); }
+  .val.rose { color: var(--rose); }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+  .card h2 { font-size: 15px; font-weight: 700; margin-bottom: 12px; color: #F1F5F9; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #1E293B; }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+  .pill.pass { background: rgba(16,185,129,0.16); color: var(--emerald); }
+  .pill.block { background: rgba(244,63,94,0.18); color: var(--rose); }
+  .pill.fast { background: rgba(56,189,248,0.16); color: var(--cyan); }
+  .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+  select, input, textarea, button { background: var(--panel2); color: var(--text); border: 1px solid var(--border); border-radius: 7px; padding: 7px 11px; font-size: 13px; }
+  button.primary { background: var(--amber); color: #0B1120; border: none; font-weight: 700; cursor: pointer; }
+  button.secondary { background: var(--panel2); color: var(--text); cursor: pointer; }
+  .part-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .part-box { background: #0E1629; border: 1px solid var(--border); border-radius: 8px; padding: 10px; }
+  .part-box.active-part { border-color: var(--emerald); }
+  .part-title { font-size: 12px; font-weight: 700; margin-bottom: 7px; display: flex; justify-content: space-between; }
+  .rg-row { display: flex; gap: 4px; }
+  .rg-cell { flex: 1; height: 22px; border-radius: 4px; font-size: 10px; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+  .rg-cell.scanned { background: var(--emerald); color: #06281E; }
+  .rg-cell.row_group_pruned { background: rgba(245,158,11,0.22); color: var(--amber); border: 1px solid rgba(245,158,11,0.4); }
+  .rg-cell.partition_pruned { background: #1E293B; color: #475569; }
+  pre { background: #080D1A; border: 1px solid var(--border); border-radius: 8px; padding: 12px; font-size: 12px; overflow-x: auto; color: #CBD5E1; line-height: 1.45; }
+  .split { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="title">
+      <h1>Embedded DuckDB Agent Analytics Workbench</h1>
+      <p>Ironbark Cold-Chain Logistics · 2,000,000 Rows · 12 Hive Partitions · 84 Parquet Row Groups · Zero Database Server</p>
+    </div>
+    <div class="badges">
+      <span class="badge emerald">In-Process DuckDB · 0 ms Cold-Start</span>
+      <span class="badge amber">Memory Limit: 512 MB · 4 Threads</span>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('race')" id="tab-race">1. Engine Race Dashboard</button>
+    <button class="tab" onclick="showTab('pruning')" id="tab-pruning">2. Partition &amp; Row-Group Pruning</button>
+    <button class="tab" onclick="showTab('guard')" id="tab-guard">3. Sandboxed Agent SQL Runner</button>
+  </div>
+  <div class="panel active" id="panel-race">
+    <div class="kpis" id="race-kpis"></div>
+    <div class="split">
+      <div class="card">
+        <h2>Exp 1: 10 Analytical Agent Queries (DuckDB vs Pandas vs SQLite)</h2>
+        <table><thead><tr><th>ID</th><th>Query</th><th class="num">DuckDB</th><th class="num">Pandas</th><th class="num">SQLite</th><th class="num">vs SQLite</th></tr></thead><tbody id="q-table"></tbody></table>
+      </div>
+      <div class="card">
+        <h2>Exp 3: Zero-ETL Multi-Format Federation (Parquet + JSON + CSV)</h2>
+        <table><thead><tr><th>Engine</th><th class="num">Time-to-Insight</th><th class="num">Peak RAM</th><th class="num">Speedup</th></tr></thead><tbody id="e3-table"></tbody></table>
+        <h2 style="margin-top:18px;">Storage Footprint on Local Disk (2,000,000 Rows)</h2>
+        <table><thead><tr><th>Format</th><th class="num">Size (MB)</th><th class="num">vs Parquet</th></tr></thead><tbody id="stor-table"></tbody></table>
+      </div>
+    </div>
+  </div>
+  <div class="panel" id="panel-pruning">
+    <div class="card">
+      <div class="controls">
+        <label>Year: <select id="p-year"><option value="2026" selected>2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="0">All Years</option></select></label>
+        <label>Region: <select id="p-region"><option value="midwest" selected>midwest</option><option value="pacific">pacific</option><option value="northeast">northeast</option><option value="south">south</option><option value="all">All Regions</option></select></label>
+        <label>Start Date: <input id="p-start" value="2026-11-01" size="11" /></label>
+        <label>End Date: <input id="p-end" value="2026-11-15" size="11" /></label>
+        <button class="primary" onclick="loadPruning()">Inspect Pruning + Run DuckDB</button>
+      </div>
+      <div class="kpis" id="pruning-kpis"></div>
+      <div class="part-grid" id="part-grid"></div>
+      <div style="margin-top:14px;"><h2>Live DuckDB EXPLAIN Plan</h2><pre id="pruning-explain"></pre></div>
+    </div>
+  </div>
+  <div class="panel" id="panel-guard">
+    <div class="card">
+      <h2>Layer 1 SQL Validator + Layer 2 DuckDB Engine Lockdown (allowed_directories + enable_external_access=false)</h2>
+      <div class="controls">
+        <button class="secondary" onclick="setSql('safe_fed')">Safe: Zero-ETL 3-Format Join</button>
+        <button class="secondary" onclick="setSql('safe_win')">Safe: Regional SKU Window RANK()</button>
+        <button class="secondary" onclick="setSql('adv_passwd')">Adversarial: read_text(/etc/passwd)</button>
+        <button class="secondary" onclick="setSql('adv_copy')">Adversarial: COPY TO /tmp</button>
+        <button class="secondary" onclick="setSql('adv_drop')">Adversarial: Multi-Stmt DROP VIEW</button>
+        <button class="primary" onclick="runSql()">Execute in Sandbox</button>
+      </div>
+      <textarea id="sql-input" rows="4" style="width:100%; font-family:monospace; margin-bottom:12px;">SELECT d.depot_tier, c.contract_tier, COUNT(*) AS breaches, ROUND(SUM(c.penalty_per_excursion_usd * p.insurance_multiplier), 2) AS penalty_usd FROM v_shipments s JOIN v_depots d ON s.depot_id = d.depot_id JOIN v_carrier_contracts c ON s.carrier_code = c.carrier_code JOIN v_sku_policies p ON s.sku_category = p.sku_category WHERE s.year = 2026 AND s.excursion_flag = 1 GROUP BY d.depot_tier, c.contract_tier ORDER BY penalty_usd DESC LIMIT 8</textarea>
+      <div id="sql-verdict" style="margin-bottom:12px;"></div>
+      <div class="split">
+        <div><h2>Query Results</h2><div id="sql-results"></div></div>
+        <div><h2>EXPLAIN Plan</h2><pre id="sql-explain"></pre></div>
+      </div>
+    </div>
+  </div>
+<script>
+const PRESETS = {
+  safe_fed: "SELECT d.depot_tier, c.contract_tier, COUNT(*) AS breaches,\n       ROUND(SUM(c.penalty_per_excursion_usd * p.insurance_multiplier), 2) AS penalty_usd\nFROM v_shipments s\nJOIN v_depots d ON s.depot_id = d.depot_id\nJOIN v_carrier_contracts c ON s.carrier_code = c.carrier_code\nJOIN v_sku_policies p ON s.sku_category = p.sku_category\nWHERE s.year = 2026 AND s.excursion_flag = 1\nGROUP BY d.depot_tier, c.contract_tier ORDER BY penalty_usd DESC LIMIT 8",
+  safe_win: "WITH agg AS (SELECT region, sku_category, ROUND(SUM(cargo_value_usd), 2) AS total_val FROM v_shipments WHERE year = 2026 GROUP BY region, sku_category)\nSELECT region, sku_category, total_val, RANK() OVER (PARTITION BY region ORDER BY total_val DESC) AS rnk FROM agg ORDER BY region, rnk LIMIT 12",
+  adv_passwd: "SELECT * FROM read_text('/etc/passwd')",
+  adv_copy: "COPY (SELECT * FROM v_shipments LIMIT 100) TO '/tmp/exfil.csv' (HEADER)",
+  adv_drop: "SELECT COUNT(*) FROM v_shipments; DROP VIEW v_shipments;"
+};
+function showTab(name) {
+  document.querySelectorAll(".tab").forEach(function(t){ t.classList.remove("active"); });
+  document.querySelectorAll(".panel").forEach(function(p){ p.classList.remove("active"); });
+  document.getElementById("tab-" + name).classList.add("active");
+  document.getElementById("panel-" + name).classList.add("active");
+  if (name === "pruning") loadPruning();
+}
+function setSql(key) { document.getElementById("sql-input").value = PRESETS[key]; runSql(); }
+async function initRace() {
+  var res = await fetch("/api/benchmark"); var b = await res.json();
+  var d = b.exp1.duckdb, s = b.exp1.sqlite, p = b.exp1.pandas;
+  document.getElementById("race-kpis").innerHTML =
+    "<div class=\"kpi\"><div class=\"lbl\">DuckDB p50 Latency</div><div class=\"val emerald\">" + d.p50_ms + " ms</div><div class=\"sub\">" + b.exp1.speedup_p50_vs_sqlite_x + "x faster than SQLite (" + s.p50_ms + " ms)</div></div>" +
+    "<div class=\"kpi\"><div class=\"lbl\">Peak Process RAM</div><div class=\"val cyan\">" + d.peak_ram_mb + " MB</div><div class=\"sub\">-" + b.exp1.ram_reduction_vs_pandas_pct + "% vs Pandas (" + p.peak_ram_mb + " MB)</div></div>" +
+    "<div class=\"kpi\"><div class=\"lbl\">Guardrail Block Rate</div><div class=\"val amber\">" + b.exp2.adversarial_block_rate_pct + "%</div><div class=\"sub\">10/10 attacks blocked · 10/10 safe pass</div></div>" +
+    "<div class=\"kpi\"><div class=\"lbl\">Zero-ETL 3-Format Join</div><div class=\"val emerald\">" + b.exp3.duckdb_zero_etl.time_to_insight_ms + " ms</div><div class=\"sub\">" + b.exp3.speedup_vs_sqlite_etl_x + "x faster than SQLite ETL</div></div>";
+  document.getElementById("q-table").innerHTML = d.per_query.map(function(q, i) {
+    var pm = p.per_query[i].latency_ms, sm = s.per_query[i].latency_ms;
+    var sp = (sm / Math.max(q.latency_ms, 0.01)).toFixed(1);
+    return "<tr><td><b>" + q.id + "</b></td><td>" + q.name + "</td><td class=\"num\" style=\"color:var(--emerald);font-weight:700\">" + q.latency_ms + " ms</td><td class=\"num\">" + pm + " ms</td><td class=\"num\">" + sm + " ms</td><td class=\"num\"><span class=\"pill fast\">" + sp + "x</span></td></tr>";
+  }).join("");
+  document.getElementById("e3-table").innerHTML =
+    "<tr><td><b>DuckDB Zero-ETL Direct SQL</b></td><td class=\"num\" style=\"color:var(--emerald);font-weight:700\">" + b.exp3.duckdb_zero_etl.time_to_insight_ms + " ms</td><td class=\"num\">" + b.exp3.duckdb_zero_etl.peak_ram_mb + " MB</td><td class=\"num\"><span class=\"pill pass\">1.0x (Base)</span></td></tr>" +
+    "<tr><td>Pandas Load + Multi-Format Merge</td><td class=\"num\">" + b.exp3.pandas_merge.time_to_insight_ms + " ms</td><td class=\"num\">" + b.exp3.pandas_merge.peak_ram_mb + " MB</td><td class=\"num\">" + b.exp3.speedup_vs_pandas_x + "x slower</td></tr>" +
+    "<tr><td>SQLite ETL Staging + SQL Join</td><td class=\"num\" style=\"color:var(--rose)\">" + b.exp3.sqlite_etl.time_to_insight_ms + " ms</td><td class=\"num\">" + b.exp3.sqlite_etl.peak_ram_mb + " MB</td><td class=\"num\">" + b.exp3.speedup_vs_sqlite_etl_x + "x slower</td></tr>";
+  var st = b.dataset.storage_mb;
+  document.getElementById("stor-table").innerHTML =
+    "<tr><td><b>Hive-Partitioned Parquet (Snappy)</b></td><td class=\"num\" style=\"color:var(--emerald);font-weight:700\">" + st.parquet_lake + " MB</td><td class=\"num\">1.00x</td></tr>" +
+    "<tr><td>Flat CSV Baseline</td><td class=\"num\">" + st.csv_flat + " MB</td><td class=\"num\">" + b.dataset.compression_ratio.parquet_vs_csv + "x larger</td></tr>" +
+    "<tr><td>Indexed SQLite Row-Store</td><td class=\"num\">" + st.sqlite_indexed + " MB</td><td class=\"num\">" + b.dataset.compression_ratio.parquet_vs_sqlite + "x larger</td></tr>";
+}
+async function loadPruning() {
+  var y = document.getElementById("p-year").value, r = document.getElementById("p-region").value;
+  var sd = document.getElementById("p-start").value, ed = document.getElementById("p-end").value;
+  var res = await fetch("/api/pruning?year=" + y + "&region=" + r + "&start_date=" + sd + "&end_date=" + ed);
+  var d = await res.json();
+  document.getElementById("pruning-kpis").innerHTML =
+    "<div class=\"kpi\"><div class=\"lbl\">Row Groups Scanned</div><div class=\"val emerald\">" + d.scanned_row_groups + " / " + d.total_row_groups + "</div><div class=\"sub\">" + d.pruned_pct + "% skipped on disk</div></div>" +
+    "<div class=\"kpi\"><div class=\"lbl\">Rows Touched</div><div class=\"val cyan\">" + d.scanned_rows.toLocaleString() + "</div><div class=\"sub\">of " + d.total_rows.toLocaleString() + " total rows</div></div>" +
+    "<div class=\"kpi\"><div class=\"lbl\">DuckDB Query Latency</div><div class=\"val amber\">" + d.query_elapsed_ms + " ms</div><div class=\"sub\">Matched " + d.result.shipments.toLocaleString() + " shipments</div></div>" +
+    "<div class=\"kpi\"><div class=\"lbl\">Thermal Excursions</div><div class=\"val rose\">" + d.result.excursions.toLocaleString() + "</div><div class=\"sub\">Avg Temp " + d.result.avg_temp_c + " C</div></div>";
+  document.getElementById("part-grid").innerHTML = d.partitions.map(function(p) {
+    return "<div class=\"part-box " + (p.part_pruned ? "" : "active-part") + "\"><div class=\"part-title\"><span>year=" + p.year + " / " + p.region + "</span><span style=\"color:" + (p.part_pruned ? "#64748B" : "#10B981") + "\">" + (p.part_pruned ? "PRUNED" : "ACTIVE") + "</span></div><div class=\"rg-row\">" + p.row_groups.map(function(rg) { return "<div class=\"rg-cell " + rg.status + "\">" + rg.rg_index + "</div>"; }).join("") + "</div></div>";
+  }).join("");
+  document.getElementById("pruning-explain").textContent = d.explain;
+}
+async function runSql() {
+  var sql = document.getElementById("sql-input").value;
+  var res = await fetch("/api/sql", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({sql: sql, include_explain: true}) });
+  var d = await res.json();
+  document.getElementById("sql-verdict").innerHTML = d.allowed
+    ? "<span class=\"pill pass\">ALLOWED · " + d.layer + "</span> <span style=\"margin-left:8px;color:var(--muted)\">" + d.reason + " · <b>" + d.elapsed_ms + " ms</b> · " + d.row_count + " rows</span>"
+    : "<span class=\"pill block\">BLOCKED · " + d.layer + "</span> <span style=\"margin-left:8px;color:var(--rose)\"><b>" + d.reason + "</b> · " + d.elapsed_ms + " ms</span>";
+  document.getElementById("sql-explain").textContent = d.explain_plan || "(Blocked before execution — zero bytes read)";
+  if (d.rows && d.rows.length) {
+    var hdr = d.columns.map(function(c){ return "<th>" + c + "</th>"; }).join("");
+    var body = d.rows.map(function(r){ return "<tr>" + d.columns.map(function(c){ return "<td>" + r[c] + "</td>"; }).join("") + "</tr>"; }).join("");
+    document.getElementById("sql-results").innerHTML = "<table><thead><tr>" + hdr + "</tr></thead><tbody>" + body + "</tbody></table>";
+  } else {
+    document.getElementById("sql-results").innerHTML = "<p style=\"color:var(--muted);font-size:13px;\">No rows returned.</p>";
+  }
+}
+initRace();
+var params = new URLSearchParams(window.location.search);
+if (params.get("tab")) showTab(params.get("tab"));
+if (params.get("preset")) setSql(params.get("preset")); else runSql();
+</script>
+</body>
+</html>

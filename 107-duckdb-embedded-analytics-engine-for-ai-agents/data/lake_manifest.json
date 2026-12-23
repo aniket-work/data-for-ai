@@ -1,0 +1,119 @@
+{
+  "company": "Ironbark Cold-Chain Logistics",
+  "total_rows": 2000000,
+  "partitions": 12,
+  "total_row_groups": 84,
+  "row_group_size": 25000,
+  "storage_mb": {
+    "parquet_lake": 48.53,
+    "csv_flat": 192.87,
+    "sqlite_indexed": 296.37
+  },
+  "compression_ratio": {
+    "parquet_vs_csv": 3.97,
+    "parquet_vs_sqlite": 6.11
+  },
+  "build_sec": {
+    "parquet_lake": 1.99,
+    "csv_export": 0.46,
+    "sqlite_build": 9.11
+  },
+  "partition_stats": [
+    {
+      "year": 2024,
+      "region": "midwest",
+      "rows": 166667,
+      "row_groups": 7,
+      "size_mb": 4.041,
+      "path": "data/parquet_lake/year=2024/region=midwest/part-000.parquet"
+    },
+    {
+      "year": 2024,
+      "region": "northeast",
+      "rows": 166667,
+      "row_groups": 7,
+      "size_mb": 4.043,
+      "path": "data/parquet_lake/year=2024/region=northeast/part-000.parquet"
+    },
+    {
+      "year": 2024,
+      "region": "pacific",
+      "rows": 166667,
+      "row_groups": 7,
+      "size_mb": 4.045,
+      "path": "data/parquet_lake/year=2024/region=pacific/part-000.parquet"
+    },
+    {
+      "year": 2024,
+      "region": "south",
+      "rows": 166667,
+      "row_groups": 7,
+      "size_mb": 4.047,
+      "path": "data/parquet_lake/year=2024/region=south/part-000.parquet"
+    },
+    {
+      "year": 2025,
+      "region": "midwest",
+      "rows": 166667,
+      "row_groups": 7,
+      "size_mb": 4.041,
+      "path": "data/parquet_lake/year=2025/region=midwest/part-000.parquet"
+    },
+    {
+      "year": 2025,
+      "region": "northeast",
+      "rows": 166667,
+      "row_groups": 7,
+      "size_mb": 4.043,
+      "path": "data/parquet_lake/year=2025/region=northeast/part-000.parquet"
+    },
+    {
+      "year": 2025,
+      "region": "pacific",
+      "rows": 166667,
+      "row_groups": 7,
+      "size_mb": 4.046,
+      "path": "data/parquet_lake/year=2025/region=pacific/part-000.parquet"
+    },
+    {
+      "year": 2025,
+      "region": "south",
+      "rows": 166667,
+      "row_groups": 7,
+      "size_mb": 4.048,
+      "path": "data/parquet_lake/year=2025/region=south/part-000.parquet"
+    },
+    {
+      "year": 2026,
+      "region": "midwest",
+      "rows": 166666,
+      "row_groups": 7,
+      "size_mb": 4.043,
+      "path": "data/parquet_lake/year=2026/region=midwest/part-000.parquet"
+    },
+    {
+      "year": 2026,
+      "region": "northeast",
+      "rows": 166666,
+      "row_groups": 7,
+      "size_mb": 4.044,
+      "path": "data/parquet_lake/year=2026/region=northeast/part-000.parquet"
+    },
+    {
+      "year": 2026,
+      "region": "pacific",
+      "rows": 166666,
+      "row_groups": 7,
+      "size_mb": 4.045,
+      "path": "data/parquet_lake/year=2026/region=pacific/part-000.parquet"
+    },
+    {
+      "year": 2026,
+      "region": "south",
+      "rows": 166666,
+      "row_groups": 7,
+      "size_mb": 4.048,
+      "path": "data/parquet_lake/year=2026/region=south/part-000.parquet"
+    }
+  ]
+}

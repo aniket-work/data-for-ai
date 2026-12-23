@@ -1,0 +1,38 @@
+[
+  {
+    "sku_category": "biologics",
+    "temp_band": "2C_to_4C",
+    "insurance_multiplier": 1.35,
+    "audit_required": true
+  },
+  {
+    "sku_category": "vaccines",
+    "temp_band": "-20C_to_-15C",
+    "insurance_multiplier": 1.5,
+    "audit_required": true
+  },
+  {
+    "sku_category": "seafood",
+    "temp_band": "-1C_to_1C",
+    "insurance_multiplier": 1.15,
+    "audit_required": false
+  },
+  {
+    "sku_category": "dairy",
+    "temp_band": "1C_to_4.5C",
+    "insurance_multiplier": 1.05,
+    "audit_required": false
+  },
+  {
+    "sku_category": "produce",
+    "temp_band": "2C_to_6C",
+    "insurance_multiplier": 1.0,
+    "audit_required": false
+  },
+  {
+    "sku_category": "reagents",
+    "temp_band": "0C_to_2C",
+    "insurance_multiplier": 1.25,
+    "audit_required": true
+  }
+]

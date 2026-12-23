@@ -1,0 +1,49 @@
+depot_id,depot_name,region,city,state,cold_capacity_pallets,depot_tier,cert_level
+DEP-001,Ironbark Chicago Cold Depot #1,midwest,Chicago,IL,1375,Regional-Tier2,ISO-ColdChain
+DEP-002,Ironbark Minneapolis Cold Depot #2,midwest,Minneapolis,MN,1550,Spoke-Tier3,HACCP-Food
+DEP-003,Ironbark Detroit Cold Depot #3,midwest,Detroit,MI,1725,Hub-Tier1,GDP-Pharma
+DEP-004,Ironbark Columbus Cold Depot #1,midwest,Columbus,OH,1900,Regional-Tier2,ISO-ColdChain
+DEP-005,Ironbark Chicago Cold Depot #2,midwest,Chicago,IL,2075,Spoke-Tier3,HACCP-Food
+DEP-006,Ironbark Minneapolis Cold Depot #3,midwest,Minneapolis,MN,2250,Hub-Tier1,GDP-Pharma
+DEP-007,Ironbark Detroit Cold Depot #1,midwest,Detroit,MI,2425,Regional-Tier2,ISO-ColdChain
+DEP-008,Ironbark Columbus Cold Depot #2,midwest,Columbus,OH,2600,Spoke-Tier3,HACCP-Food
+DEP-009,Ironbark Chicago Cold Depot #3,midwest,Chicago,IL,2775,Hub-Tier1,GDP-Pharma
+DEP-010,Ironbark Minneapolis Cold Depot #1,midwest,Minneapolis,MN,2950,Regional-Tier2,ISO-ColdChain
+DEP-011,Ironbark Detroit Cold Depot #2,midwest,Detroit,MI,3125,Spoke-Tier3,HACCP-Food
+DEP-012,Ironbark Columbus Cold Depot #3,midwest,Columbus,OH,3300,Hub-Tier1,GDP-Pharma
+DEP-013,Ironbark Newark Cold Depot #1,northeast,Newark,NJ,3475,Regional-Tier2,ISO-ColdChain
+DEP-014,Ironbark Boston Cold Depot #2,northeast,Boston,MA,3650,Spoke-Tier3,HACCP-Food
+DEP-015,Ironbark Philadelphia Cold Depot #3,northeast,Philadelphia,PA,3825,Hub-Tier1,GDP-Pharma
+DEP-016,Ironbark Albany Cold Depot #1,northeast,Albany,NY,4000,Regional-Tier2,ISO-ColdChain
+DEP-017,Ironbark Newark Cold Depot #2,northeast,Newark,NJ,4175,Spoke-Tier3,HACCP-Food
+DEP-018,Ironbark Boston Cold Depot #3,northeast,Boston,MA,4350,Hub-Tier1,GDP-Pharma
+DEP-019,Ironbark Philadelphia Cold Depot #1,northeast,Philadelphia,PA,4525,Regional-Tier2,ISO-ColdChain
+DEP-020,Ironbark Albany Cold Depot #2,northeast,Albany,NY,4700,Spoke-Tier3,HACCP-Food
+DEP-021,Ironbark Newark Cold Depot #3,northeast,Newark,NJ,4875,Hub-Tier1,GDP-Pharma
+DEP-022,Ironbark Boston Cold Depot #1,northeast,Boston,MA,5050,Regional-Tier2,ISO-ColdChain
+DEP-023,Ironbark Philadelphia Cold Depot #2,northeast,Philadelphia,PA,5225,Spoke-Tier3,HACCP-Food
+DEP-024,Ironbark Albany Cold Depot #3,northeast,Albany,NY,5400,Hub-Tier1,GDP-Pharma
+DEP-025,Ironbark Seattle Cold Depot #1,pacific,Seattle,WA,5575,Regional-Tier2,ISO-ColdChain
+DEP-026,Ironbark Portland Cold Depot #2,pacific,Portland,OR,5750,Spoke-Tier3,HACCP-Food
+DEP-027,Ironbark Oakland Cold Depot #3,pacific,Oakland,CA,5925,Hub-Tier1,GDP-Pharma
+DEP-028,Ironbark San Diego Cold Depot #1,pacific,San Diego,CA,1300,Regional-Tier2,ISO-ColdChain
+DEP-029,Ironbark Seattle Cold Depot #2,pacific,Seattle,WA,1475,Spoke-Tier3,HACCP-Food
+DEP-030,Ironbark Portland Cold Depot #3,pacific,Portland,OR,1650,Hub-Tier1,GDP-Pharma
+DEP-031,Ironbark Oakland Cold Depot #1,pacific,Oakland,CA,1825,Regional-Tier2,ISO-ColdChain
+DEP-032,Ironbark San Diego Cold Depot #2,pacific,San Diego,CA,2000,Spoke-Tier3,HACCP-Food
+DEP-033,Ironbark Seattle Cold Depot #3,pacific,Seattle,WA,2175,Hub-Tier1,GDP-Pharma
+DEP-034,Ironbark Portland Cold Depot #1,pacific,Portland,OR,2350,Regional-Tier2,ISO-ColdChain
+DEP-035,Ironbark Oakland Cold Depot #2,pacific,Oakland,CA,2525,Spoke-Tier3,HACCP-Food
+DEP-036,Ironbark San Diego Cold Depot #3,pacific,San Diego,CA,2700,Hub-Tier1,GDP-Pharma
+DEP-037,Ironbark Dallas Cold Depot #1,south,Dallas,TX,2875,Regional-Tier2,ISO-ColdChain
+DEP-038,Ironbark Atlanta Cold Depot #2,south,Atlanta,GA,3050,Spoke-Tier3,HACCP-Food
+DEP-039,Ironbark Houston Cold Depot #3,south,Houston,TX,3225,Hub-Tier1,GDP-Pharma
+DEP-040,Ironbark Charlotte Cold Depot #1,south,Charlotte,NC,3400,Regional-Tier2,ISO-ColdChain
+DEP-041,Ironbark Dallas Cold Depot #2,south,Dallas,TX,3575,Spoke-Tier3,HACCP-Food
+DEP-042,Ironbark Atlanta Cold Depot #3,south,Atlanta,GA,3750,Hub-Tier1,GDP-Pharma
+DEP-043,Ironbark Houston Cold Depot #1,south,Houston,TX,3925,Regional-Tier2,ISO-ColdChain
+DEP-044,Ironbark Charlotte Cold Depot #2,south,Charlotte,NC,4100,Spoke-Tier3,HACCP-Food
+DEP-045,Ironbark Dallas Cold Depot #3,south,Dallas,TX,4275,Hub-Tier1,GDP-Pharma
+DEP-046,Ironbark Atlanta Cold Depot #1,south,Atlanta,GA,4450,Regional-Tier2,ISO-ColdChain
+DEP-047,Ironbark Houston Cold Depot #2,south,Houston,TX,4625,Spoke-Tier3,HACCP-Food
+DEP-048,Ironbark Charlotte Cold Depot #3,south,Charlotte,NC,4800,Hub-Tier1,GDP-Pharma
