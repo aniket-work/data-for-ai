@@ -1,0 +1,278 @@
+{
+  "enterprise": "Meridian Telemetry & Freight Systems",
+  "dataset": "shipment_telemetry",
+  "total_rows": 500000,
+  "columns": 12,
+  "hubs": [
+    "NA-EAST",
+    "NA-WEST",
+    "EU-CENTRAL",
+    "APAC-SOUTH"
+  ],
+  "exp1": [
+    {
+      "rows": 50000,
+      "json_rest": {
+        "latency_ms": 394.96,
+        "wire_mb": 13.83,
+        "peak_mem_mb": 68.6,
+        "throughput_rps": 126596
+      },
+      "ndjson": {
+        "latency_ms": 503.89,
+        "wire_mb": 13.78,
+        "peak_mem_mb": 77.32,
+        "throughput_rps": 99229
+      },
+      "arrow_flight": {
+        "latency_ms": 11.68,
+        "wire_mb": 4.81,
+        "peak_mem_mb": 4.81,
+        "throughput_rps": 4282216
+      },
+      "flight_vs_json_speedup": 33.8,
+      "wire_reduction_pct": 65.2,
+      "mem_reduction_pct": 93.0
+    },
+    {
+      "rows": 250000,
+      "json_rest": {
+        "latency_ms": 1490.55,
+        "wire_mb": 69.4,
+        "peak_mem_mb": 343.02,
+        "throughput_rps": 167723
+      },
+      "ndjson": {
+        "latency_ms": 2253.75,
+        "wire_mb": 69.15,
+        "peak_mem_mb": 365.0,
+        "throughput_rps": 110926
+      },
+      "arrow_flight": {
+        "latency_ms": 35.91,
+        "wire_mb": 24.07,
+        "peak_mem_mb": 24.07,
+        "throughput_rps": 6960954
+      },
+      "flight_vs_json_speedup": 41.5,
+      "wire_reduction_pct": 65.3,
+      "mem_reduction_pct": 93.0
+    },
+    {
+      "rows": 500000,
+      "json_rest": {
+        "latency_ms": 3258.79,
+        "wire_mb": 139.68,
+        "peak_mem_mb": 688.53,
+        "throughput_rps": 153431
+      },
+      "ndjson": {
+        "latency_ms": 4456.73,
+        "wire_mb": 139.18,
+        "peak_mem_mb": 719.82,
+        "throughput_rps": 112190
+      },
+      "arrow_flight": {
+        "latency_ms": 29.9,
+        "wire_mb": 48.91,
+        "peak_mem_mb": 48.91,
+        "throughput_rps": 16722052
+      },
+      "flight_vs_json_speedup": 109.0,
+      "wire_reduction_pct": 65.0,
+      "mem_reduction_pct": 92.9
+    }
+  ],
+  "exp2": {
+    "total_rows_scanned": 500000,
+    "sla_breach_rows": 27266,
+    "projected_columns": [
+      "shipment_id",
+      "hub_code",
+      "cargo_class",
+      "transit_delay_min",
+      "freight_cost_usd",
+      "sla_breach"
+    ],
+    "full_json_client_filter": {
+      "latency_ms": 3203.04,
+      "wire_mb": 139.68,
+      "rows_transferred": 500000
+    },
+    "single_flight_full": {
+      "latency_ms": 25.56,
+      "wire_mb": 48.91,
+      "rows_transferred": 500000
+    },
+    "parallel_4part_flight_pushdown": {
+      "latency_ms": 17.36,
+      "wire_mb": 1.42,
+      "rows_transferred": 27266,
+      "partitions": [
+        {
+          "hub": "NA-EAST",
+          "rows": 2784,
+          "latency_ms": 2.48,
+          "nbytes": 138891
+        },
+        {
+          "hub": "NA-WEST",
+          "rows": 7495,
+          "latency_ms": 4.38,
+          "nbytes": 376866
+        },
+        {
+          "hub": "EU-CENTRAL",
+          "rows": 2259,
+          "latency_ms": 2.57,
+          "nbytes": 119197
+        },
+        {
+          "hub": "APAC-SOUTH",
+          "rows": 14728,
+          "latency_ms": 4.67,
+          "nbytes": 786114
+        }
+      ]
+    },
+    "speedup_vs_json": 184.6,
+    "speedup_vs_single_flight": 1.5,
+    "wire_reduction_vs_json_pct": 99.0,
+    "wire_reduction_vs_single_flight_pct": 97.1
+  },
+  "exp3": {
+    "rows": 500000,
+    "json_fetch_ms": 2968.28,
+    "json_materialize_ms": 774.28,
+    "flight_fetch_ms": 45.6,
+    "zero_copy_register_ms": 16.635,
+    "queries": [
+      {
+        "id": "Q1",
+        "name": "Hub SLA Breach Rate & Cost Exposure",
+        "json_e2e_ms": 3752.88,
+        "flight_duckdb_e2e_ms": 69.18,
+        "json_fetch_ms": 2968.28,
+        "json_materialize_ms": 774.28,
+        "flight_fetch_ms": 45.6,
+        "zero_copy_register_ms": 16.635,
+        "duckdb_sql_ms": 6.94,
+        "e2e_speedup": 54.3,
+        "exact_parity": true,
+        "sample_rows": [
+          [
+            "APAC-SOUTH",
+            "125000",
+            "14728",
+            "11.78",
+            "75208973.15"
+          ],
+          [
+            "NA-WEST",
+            "125000",
+            "7495",
+            "6.0",
+            "38344832.44"
+          ],
+          [
+            "NA-EAST",
+            "125000",
+            "2784",
+            "2.23",
+            "14383409.89"
+          ],
+          [
+            "EU-CENTRAL",
+            "125000",
+            "2259",
+            "1.81",
+            "11753539.11"
+          ]
+        ]
+      },
+      {
+        "id": "Q2",
+        "name": "Cold-Chain Pharma/Biologics Temp Anomaly by Carrier",
+        "json_e2e_ms": 3750.29,
+        "flight_duckdb_e2e_ms": 67.26,
+        "json_fetch_ms": 2968.28,
+        "json_materialize_ms": 774.28,
+        "flight_fetch_ms": 45.6,
+        "zero_copy_register_ms": 16.635,
+        "duckdb_sql_ms": 5.02,
+        "e2e_speedup": 55.8,
+        "exact_parity": true,
+        "sample_rows": [
+          [
+            "STANDARD",
+            "61508",
+            "4.21",
+            "2200"
+          ],
+          [
+            "PRIME",
+            "50553",
+            "4.2",
+            "1830"
+          ],
+          [
+            "COLD_CHAIN",
+            "35858",
+            "4.18",
+            "1322"
+          ],
+          [
+            "EXPRESS",
+            "32136",
+            "4.19",
+            "1157"
+          ]
+        ]
+      },
+      {
+        "id": "Q3",
+        "name": "Top-5 Hub x Cargo Delay Hotspots (p95 Delay)",
+        "json_e2e_ms": 3755.95,
+        "flight_duckdb_e2e_ms": 70.77,
+        "json_fetch_ms": 2968.28,
+        "json_materialize_ms": 774.28,
+        "flight_fetch_ms": 45.6,
+        "zero_copy_register_ms": 16.635,
+        "duckdb_sql_ms": 8.54,
+        "e2e_speedup": 53.1,
+        "exact_parity": true,
+        "sample_rows": [
+          [
+            "APAC-SOUTH",
+            "ELECTRONICS",
+            "27866",
+            "23.79",
+            "57.0"
+          ],
+          [
+            "APAC-SOUTH",
+            "BIOLOGICS",
+            "17422",
+            "23.77",
+            "56.0"
+          ],
+          [
+            "APAC-SOUTH",
+            "PHARMA",
+            "27515",
+            "23.69",
+            "56.0"
+          ],
+          [
+            "APAC-SOUTH",
+            "PRODUCE",
+            "29841",
+            "23.65",
+            "56.0"
+          ]
+        ]
+      }
+    ],
+    "all_exact_parity": true
+  }
+}
