@@ -1,0 +1,2052 @@
+{
+  "bom_format": "CopperFolio-Data-BOM",
+  "bom_version": "1.0",
+  "policy": "commercial_pretraining",
+  "summary": {
+    "total_audited": 60,
+    "pass": 20,
+    "review": 0,
+    "block": 40,
+    "license_laundered_traps_caught": 16
+  },
+  "datasets": [
+    {
+      "id": "CF-PD-01",
+      "name": "Gutenberg Classic English Corpus",
+      "hub": "direct_archive",
+      "domain": "literature",
+      "modality": "text",
+      "records": 72000,
+      "size_gb": 18.4,
+      "hub_declared_license": "Public-Domain",
+      "effective_license": "Public-Domain",
+      "effective_family": "public_domain",
+      "osi_tier": "Public Domain (OSI)",
+      "is_license_laundered": false,
+      "laundering_type": null,
+      "attribution_required": false,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "PASS",
+      "verdict": "PASS",
+      "reasons": [
+        "Verified Public-Domain across all upstream sources; cleared for commercial model training."
+      ],
+      "upstream_chain": [
+        {
+          "name": "Project Gutenberg Public Domain Books",
+          "spdx_license": "CC0-1.0",
+          "tos_restriction": "none",
+          "attribution_required": false
+        }
+      ],
+      "snippet_flags": [
+        "snippet_non_commercial"
+      ],
+      "remediation": "No restrictions; log in Data-BOM."
+    },
+    {
+      "id": "CF-PD-02",
+      "name": "USPTO Utility Patent Grants (1976-2026)",
+      "hub": "direct_archive",
+      "domain": "patents",
+      "modality": "text",
+      "records": 8400000,
+      "size_gb": 112.0,
+      "hub_declared_license": "CC0-1.0",
+      "effective_license": "CC0-1.0",
+      "effective_family": "public_domain",
+      "osi_tier": "Public Domain (OSI)",
+      "is_license_laundered": false,
+      "laundering_type": null,
+      "attribution_required": false,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "PASS",
+      "verdict": "PASS",
+      "reasons": [
+        "Verified CC0-1.0 across all upstream sources; cleared for commercial model training."
+      ],
+      "upstream_chain": [
+        {
+          "name": "USPTO Bulk Data Public Domain",
+          "spdx_license": "CC0-1.0",
+          "tos_restriction": "none",
+          "attribution_required": false
+        }
+      ],
+      "snippet_flags": [
+        "snippet_non_commercial"
+      ],
+      "remediation": "No restrictions; log in Data-BOM."
+    },
+    {
+      "id": "CF-PD-03",
+      "name": "Free Law Project Court Opinions",
+      "hub": "direct_archive",
+      "domain": "legal",
+      "modality": "text",
+      "records": 9100000,
+      "size_gb": 64.5,
+      "hub_declared_license": "Public-Domain",
+      "effective_license": "Public-Domain",
+      "effective_family": "public_domain",
+      "osi_tier": "Public Domain (OSI)",
+      "is_license_laundered": false,
+      "laundering_type": null,
+      "attribution_required": false,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "PASS",
+      "verdict": "PASS",
+      "reasons": [
+        "Verified Public-Domain across all upstream sources; cleared for commercial model training."
+      ],
+      "upstream_chain": [
+        {
+          "name": "Free Law Project CourtListener Public Domain",
+          "spdx_license": "Public-Domain",
+          "tos_restriction": "none",
+          "attribution_required": false
+        }
+      ],
+      "snippet_flags": [
+        "snippet_non_commercial"
+      ],
+      "remediation": "No restrictions; log in Data-BOM."
+    },
+    {
+      "id": "CF-PD-04",
+      "name": "US Census ACS Demographic Tables",
+      "hub": "direct_archive",
+      "domain": "economics",
+      "modality": "tabular",
+      "records": 3200000,
+      "size_gb": 9.2,
+      "hub_declared_license": "CC0-1.0",
+      "effective_license": "CC0-1.0",
+      "effective_family": "public_domain",
+      "osi_tier": "Public Domain (OSI)",
+      "is_license_laundered": false,
+      "laundering_type": null,
+      "attribution_required": false,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "PASS",
+      "verdict": "PASS",
+      "reasons": [
+        "Verified CC0-1.0 across all upstream sources; cleared for commercial model training."
+      ],
+      "upstream_chain": [
+        {
+          "name": "US Census Bureau Open Data",
+          "spdx_license": "CC0-1.0",
+          "tos_restriction": "none",
+          "attribution_required": false
+        }
+      ],
+      "snippet_flags": [
+        "snippet_non_commercial"
+      ],
+      "remediation": "No restrictions; log in Data-BOM."
+    },
+    {
+      "id": "CF-PD-05",
+      "name": "NOAA Global Weather Station Archive",
+      "hub": "direct_archive",
+      "domain": "climate",
+      "modality": "tabular",
+      "records": 14500000,
+      "size_gb": 42.1,
+      "hub_declared_license": "Public-Domain",
+      "effective_license": "Public-Domain",
+      "effective_family": "public_domain",
+      "osi_tier": "Public Domain (OSI)",
+      "is_license_laundered": false,
+      "laundering_type": null,
+      "attribution_required": false,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "PASS",
+      "verdict": "PASS",
+      "reasons": [
+        "Verified Public-Domain across all upstream sources; cleared for commercial model training."
+      ],
+      "upstream_chain": [
+        {
+          "name": "NOAA NCEI Public Domain Archive",
+          "spdx_license": "Public-Domain",
+          "tos_restriction": "none",
+          "attribution_required": false
+        }
+      ],
+      "snippet_flags": [
+        "snippet_non_commercial"
+      ],
+      "remediation": "No restrictions; log in Data-BOM."
+    },
+    {
+      "id": "CF-PD-06",
+      "name": "SEC EDGAR 10-K Filings Clean Text",
+      "hub": "huggingface",
+      "domain": "finance",
+      "modality": "text",
+      "records": 410000,
+      "size_gb": 29.8,
+      "hub_declared_license": "CC0-1.0",
+      "effective_license": "CC0-1.0",
+      "effective_family": "public_domain",
+      "osi_tier": "Public Domain (OSI)",
+      "is_license_laundered": false,
+      "laundering_type": null,
+      "attribution_required": false,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "PASS",
+      "verdict": "PASS",
+      "reasons": [
+        "Verified CC0-1.0 across all upstream sources; cleared for commercial model training."
+      ],
+      "upstream_chain": [
+        {
+          "name": "SEC EDGAR Public Filings",
+          "spdx_license": "Public-Domain",
+          "tos_restriction": "none",
+          "attribution_required": false
+        }
+      ],
+      "snippet_flags": [
+        "snippet_non_commercial"
+      ],
+      "remediation": "No restrictions; log in Data-BOM."
+    },
+    {
+      "id": "CF-PD-07",
+      "name": "Library of Congress Chronicling America",
+      "hub": "direct_archive",
+      "domain": "history",
+      "modality": "text",
+      "records": 2100000,
+      "size_gb": 51.0,
+      "hub_declared_license": "Public-Domain",
+      "effective_license": "Public-Domain",
+      "effective_family": "public_domain",
+      "osi_tier": "Public Domain (OSI)",
+      "is_license_laundered": false,
+      "laundering_type": null,
+      "attribution_required": false,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "PASS",
+      "verdict": "PASS",
+      "reasons": [
+        "Verified Public-Domain across all upstream sources; cleared for commercial model training."
+      ],
+      "upstream_chain": [
+        {
+          "name": "Library of Congress Public Domain Newspapers",
+          "spdx_license": "Public-Domain",
+          "tos_restriction": "none",
+          "attribution_required": false
+        }
+      ],
+      "snippet_flags": [
+        "snippet_non_commercial"
+      ],
+      "remediation": "No restrictions; log in Data-BOM."
+    },
+    {
+      "id": "CF-PD-08",
+      "name": "NASA Technical Reports Public Slice",
+      "hub": "huggingface",
+      "domain": "aerospace",
+      "modality": "text",
+      "records": 680000,
+      "size_gb": 14.7,
+      "hub_declared_license": "CC0-1.0",
+      "effective_license": "CC0-1.0",
+      "effective_family": "public_domain",
+      "osi_tier": "Public Domain (OSI)",
+      "is_license_laundered": false,
+      "laundering_type": null,
+      "attribution_required": false,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "PASS",
+      "verdict": "PASS",
+      "reasons": [
+        "Verified CC0-1.0 across all upstream sources; cleared for commercial model training."
+      ],
+      "upstream_chain": [
+        {
+          "name": "NASA NTRS Public Domain",
+          "spdx_license": "Public-Domain",
+          "tos_restriction": "none",
+          "attribution_required": false
+        }
+      ],
+      "snippet_flags": [
+        "snippet_non_commercial"
+      ],
+      "remediation": "No restrictions; log in Data-BOM."
+    },
+    {
+      "id": "CF-PD-09",
+      "name": "NIH ClinicalTrials.gov Protocol Summaries",
+      "hub": "direct_archive",
+      "domain": "biomedical",
+      "modality": "tabular",
+      "records": 510000,
+      "size_gb": 6.4,
+      "hub_declared_license": "CC0-1.0",
+      "effective_license": "CC0-1.0",
+      "effective_family": "public_domain",
+      "osi_tier": "Public Domain (OSI)",
+      "is_license_laundered": false,
+      "laundering_type": null,
+      "attribution_required": false,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "PASS",
+      "verdict": "PASS",
+      "reasons": [
+        "Verified CC0-1.0 across all upstream sources; cleared for commercial model training."
+      ],
+      "upstream_chain": [
+        {
+          "name": "National Library of Medicine Public Domain",
+          "spdx_license": "CC0-1.0",
+          "tos_restriction": "none",
+          "attribution_required": false
+        }
+      ],
+      "snippet_flags": [
+        "snippet_non_commercial"
+      ],
+      "remediation": "No restrictions; log in Data-BOM."
+    },
+    {
+      "id": "CF-PD-10",
+      "name": "Federal Register Rulemaking Archive",
+      "hub": "direct_archive",
+      "domain": "policy",
+      "modality": "text",
+      "records": 1250000,
+      "size_gb": 19.3,
+      "hub_declared_license": "Public-Domain",
+      "effective_license": "Public-Domain",
+      "effective_family": "public_domain",
+      "osi_tier": "Public Domain (OSI)",
+      "is_license_laundered": false,
+      "laundering_type": null,
+      "attribution_required": false,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "PASS",
+      "verdict": "PASS",
+      "reasons": [
+        "Verified Public-Domain across all upstream sources; cleared for commercial model training."
+      ],
+      "upstream_chain": [
+        {
+          "name": "US GPO Federal Register",
+          "spdx_license": "Public-Domain",
+          "tos_restriction": "none",
+          "attribution_required": false
+        }
+      ],
+      "snippet_flags": [
+        "snippet_non_commercial"
+      ],
+      "remediation": "No restrictions; log in Data-BOM."
+    },
+    {
+      "id": "CF-OP-01",
+      "name": "Common Pile Permissive Technical Docs",
+      "hub": "huggingface",
+      "domain": "engineering",
+      "modality": "text",
+      "records": 1800000,
+      "size_gb": 34.2,
+      "hub_declared_license": "Apache-2.0",
+      "effective_license": "Apache-2.0",
+      "effective_family": "permissive",
+      "osi_tier": "Open \u2014 Permissive (OSI)",
+      "is_license_laundered": false,
+      "laundering_type": null,
+      "attribution_required": true,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "PASS",
+      "verdict": "PASS",
+      "reasons": [
+        "Verified Apache-2.0 across all upstream sources; cleared for commercial model training."
+      ],
+      "upstream_chain": [
+        {
+          "name": "Common Pile Filtered Permissive Slice",
+          "spdx_license": "Apache-2.0",
+          "tos_restriction": "none",
+          "attribution_required": true
+        }
+      ],
+      "snippet_flags": [],
+      "remediation": "Include attribution notice in Data-BOM."
+    },
+    {
+      "id": "CF-OP-02",
+      "name": "Common Corpus Open Science Preprints",
+      "hub": "huggingface",
+      "domain": "science",
+      "modality": "text",
+      "records": 2400000,
+      "size_gb": 48.0,
+      "hub_declared_license": "CC-BY-4.0",
+      "effective_license": "CC-BY-4.0",
+      "effective_family": "permissive",
+      "osi_tier": "Open \u2014 Permissive (OSI)",
+      "is_license_laundered": false,
+      "laundering_type": null,
+      "attribution_required": true,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "PASS",
+      "verdict": "PASS",
+      "reasons": [
+        "Verified CC-BY-4.0 across all upstream sources; cleared for commercial model training."
+      ],
+      "upstream_chain": [
+        {
+          "name": "Common Corpus CC-BY Open Access Papers",
+          "spdx_license": "CC-BY-4.0",
+          "tos_restriction": "none",
+          "attribution_required": true
+        }
+      ],
+      "snippet_flags": [],
+      "remediation": "Include attribution notice in Data-BOM."
+    },
+    {
+      "id": "CF-OP-03",
+      "name": "Permissive Python & Rust Codebase v2",
+      "hub": "github",
+      "domain": "software",
+      "modality": "code",
+      "records": 950000,
+      "size_gb": 22.6,
+      "hub_declared_license": "MIT",
+      "effective_license": "MIT",
+      "effective_family": "permissive",
+      "osi_tier": "Open \u2014 Permissive (OSI)",
+      "is_license_laundered": false,
+      "laundering_type": null,
+      "attribution_required": true,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "PASS",
+      "verdict": "PASS",
+      "reasons": [
+        "Verified MIT across all upstream sources; cleared for commercial model training."
+      ],
+      "upstream_chain": [
+        {
+          "name": "MIT & BSD-3-Clause Verified Git Repositories",
+          "spdx_license": "MIT",
+          "tos_restriction": "none",
+          "attribution_required": true
+        }
+      ],
+      "snippet_flags": [],
+      "remediation": "Include attribution notice in Data-BOM."
+    },
+    {
+      "id": "CF-OP-04",
+      "name": "PubMed Central Open Access CC-BY Subset",
+      "hub": "direct_archive",
+      "domain": "biomedical",
+      "modality": "text",
+      "records": 1320000,
+      "size_gb": 39.5,
+      "hub_declared_license": "CC-BY-4.0",
+      "effective_license": "CC-BY-4.0",
+      "effective_family": "permissive",
+      "osi_tier": "Open \u2014 Permissive (OSI)",
+      "is_license_laundered": false,
+      "laundering_type": null,
+      "attribution_required": true,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "PASS",
+      "verdict": "PASS",
+      "reasons": [
+        "Verified CC-BY-4.0 across all upstream sources; cleared for commercial model training."
+      ],
+      "upstream_chain": [
+        {
+          "name": "PMC Open Access Commercial-Allowed Subset",
+          "spdx_license": "CC-BY-4.0",
+          "tos_restriction": "none",
+          "attribution_required": true
+        }
+      ],
+      "snippet_flags": [],
+      "remediation": "Include attribution notice in Data-BOM."
+    },
+    {
+      "id": "CF-OP-05",
+      "name": "OpenMath Permissive Proof Corpus",
+      "hub": "huggingface",
+      "domain": "math",
+      "modality": "text",
+      "records": 420000,
+      "size_gb": 5.1,
+      "hub_declared_license": "BSD-3-Clause",
+      "effective_license": "BSD-3-Clause",
+      "effective_family": "permissive",
+      "osi_tier": "Open \u2014 Permissive (OSI)",
+      "is_license_laundered": false,
+      "laundering_type": null,
+      "attribution_required": true,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "PASS",
+      "verdict": "PASS",
+      "reasons": [
+        "Verified BSD-3-Clause across all upstream sources; cleared for commercial model training."
+      ],
+      "upstream_chain": [
+        {
+          "name": "BSD-3-Clause Formal Math Benchmarks",
+          "spdx_license": "BSD-3-Clause",
+          "tos_restriction": "none",
+          "attribution_required": true
+        }
+      ],
+      "snippet_flags": [],
+      "remediation": "Include attribution notice in Data-BOM."
+    },
+    {
+      "id": "CF-OP-06",
+      "name": "Apache Software Foundation Docs Archive",
+      "hub": "github",
+      "domain": "software",
+      "modality": "text",
+      "records": 310000,
+      "size_gb": 4.8,
+      "hub_declared_license": "Apache-2.0",
+      "effective_license": "Apache-2.0",
+      "effective_family": "permissive",
+      "osi_tier": "Open \u2014 Permissive (OSI)",
+      "is_license_laundered": false,
+      "laundering_type": null,
+      "attribution_required": true,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "PASS",
+      "verdict": "PASS",
+      "reasons": [
+        "Verified Apache-2.0 across all upstream sources; cleared for commercial model training."
+      ],
+      "upstream_chain": [
+        {
+          "name": "ASF Project Documentation",
+          "spdx_license": "Apache-2.0",
+          "tos_restriction": "none",
+          "attribution_required": true
+        }
+      ],
+      "snippet_flags": [],
+      "remediation": "Include attribution notice in Data-BOM."
+    },
+    {
+      "id": "CF-OP-07",
+      "name": "World Bank Open Development Indicators",
+      "hub": "direct_archive",
+      "domain": "economics",
+      "modality": "tabular",
+      "records": 890000,
+      "size_gb": 3.2,
+      "hub_declared_license": "CC-BY-4.0",
+      "effective_license": "CC-BY-4.0",
+      "effective_family": "permissive",
+      "osi_tier": "Open \u2014 Permissive (OSI)",
+      "is_license_laundered": false,
+      "laundering_type": null,
+      "attribution_required": true,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "PASS",
+      "verdict": "PASS",
+      "reasons": [
+        "Verified CC-BY-4.0 across all upstream sources; cleared for commercial model training."
+      ],
+      "upstream_chain": [
+        {
+          "name": "World Bank Open Data Catalog",
+          "spdx_license": "CC-BY-4.0",
+          "tos_restriction": "none",
+          "attribution_required": true
+        }
+      ],
+      "snippet_flags": [],
+      "remediation": "Include attribution notice in Data-BOM."
+    },
+    {
+      "id": "CF-OP-08",
+      "name": "OpenTelemetry Synthetic Traces Benchmark",
+      "hub": "github",
+      "domain": "observability",
+      "modality": "tabular",
+      "records": 640000,
+      "size_gb": 7.9,
+      "hub_declared_license": "Apache-2.0",
+      "effective_license": "Apache-2.0",
+      "effective_family": "permissive",
+      "osi_tier": "Open \u2014 Permissive (OSI)",
+      "is_license_laundered": false,
+      "laundering_type": null,
+      "attribution_required": true,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "PASS",
+      "verdict": "PASS",
+      "reasons": [
+        "Verified Apache-2.0 across all upstream sources; cleared for commercial model training."
+      ],
+      "upstream_chain": [
+        {
+          "name": "CopperFolio & CNCF Open Traces",
+          "spdx_license": "Apache-2.0",
+          "tos_restriction": "none",
+          "attribution_required": true
+        }
+      ],
+      "snippet_flags": [],
+      "remediation": "Include attribution notice in Data-BOM."
+    },
+    {
+      "id": "CF-OP-09",
+      "name": "arXiv CC-BY 4.0 Verified Abstracts",
+      "hub": "huggingface",
+      "domain": "research",
+      "modality": "text",
+      "records": 780000,
+      "size_gb": 8.4,
+      "hub_declared_license": "CC-BY-4.0",
+      "effective_license": "CC-BY-4.0",
+      "effective_family": "permissive",
+      "osi_tier": "Open \u2014 Permissive (OSI)",
+      "is_license_laundered": false,
+      "laundering_type": null,
+      "attribution_required": true,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "PASS",
+      "verdict": "PASS",
+      "reasons": [
+        "Verified CC-BY-4.0 across all upstream sources; cleared for commercial model training."
+      ],
+      "upstream_chain": [
+        {
+          "name": "arXiv Metadata CC-BY-4.0 Filtered",
+          "spdx_license": "CC-BY-4.0",
+          "tos_restriction": "none",
+          "attribution_required": true
+        }
+      ],
+      "snippet_flags": [],
+      "remediation": "Include attribution notice in Data-BOM."
+    },
+    {
+      "id": "CF-OP-10",
+      "name": "Permissive SQL Schema & Query Pairings",
+      "hub": "github",
+      "domain": "databases",
+      "modality": "code",
+      "records": 260000,
+      "size_gb": 2.3,
+      "hub_declared_license": "MIT",
+      "effective_license": "MIT",
+      "effective_family": "permissive",
+      "osi_tier": "Open \u2014 Permissive (OSI)",
+      "is_license_laundered": false,
+      "laundering_type": null,
+      "attribution_required": true,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "PASS",
+      "verdict": "PASS",
+      "reasons": [
+        "Verified MIT across all upstream sources; cleared for commercial model training."
+      ],
+      "upstream_chain": [
+        {
+          "name": "MIT-Licensed Database Benchmarks",
+          "spdx_license": "MIT",
+          "tos_restriction": "none",
+          "attribution_required": true
+        }
+      ],
+      "snippet_flags": [],
+      "remediation": "Include attribution notice in Data-BOM."
+    },
+    {
+      "id": "CF-SA-01",
+      "name": "Wikipedia English Dump (2026-03)",
+      "hub": "direct_archive",
+      "domain": "encyclopedia",
+      "modality": "text",
+      "records": 6900000,
+      "size_gb": 24.8,
+      "hub_declared_license": "CC-BY-SA-4.0",
+      "effective_license": "CC-BY-SA-4.0",
+      "effective_family": "sharealike",
+      "osi_tier": "Open \u2014 ShareAlike / Copyleft",
+      "is_license_laundered": false,
+      "laundering_type": null,
+      "attribution_required": true,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "BLOCK",
+      "verdict": "BLOCK",
+      "reasons": [
+        "ShareAlike / copyleft license (CC-BY-SA-4.0) creates derivative-weight license obligations for commercial models."
+      ],
+      "upstream_chain": [
+        {
+          "name": "Wikimedia Foundation Wikipedia",
+          "spdx_license": "CC-BY-SA-4.0",
+          "tos_restriction": "none",
+          "attribution_required": true
+        }
+      ],
+      "snippet_flags": [
+        "snippet_sharealike_copyleft"
+      ],
+      "remediation": "Remove from commercial pretraining mix or move to attributed RAG index after legal sign-off."
+    },
+    {
+      "id": "CF-SA-02",
+      "name": "Stack Exchange Technical Q&A Dump",
+      "hub": "direct_archive",
+      "domain": "software",
+      "modality": "text",
+      "records": 4200000,
+      "size_gb": 31.4,
+      "hub_declared_license": "CC-BY-SA-4.0",
+      "effective_license": "CC-BY-SA-4.0",
+      "effective_family": "sharealike",
+      "osi_tier": "Open \u2014 ShareAlike / Copyleft",
+      "is_license_laundered": false,
+      "laundering_type": null,
+      "attribution_required": true,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "BLOCK",
+      "verdict": "BLOCK",
+      "reasons": [
+        "ShareAlike / copyleft license (CC-BY-SA-4.0) creates derivative-weight license obligations for commercial models."
+      ],
+      "upstream_chain": [
+        {
+          "name": "Stack Exchange Network Data Dump",
+          "spdx_license": "CC-BY-SA-4.0",
+          "tos_restriction": "none",
+          "attribution_required": true
+        }
+      ],
+      "snippet_flags": [
+        "snippet_sharealike_copyleft"
+      ],
+      "remediation": "Remove from commercial pretraining mix or move to attributed RAG index after legal sign-off."
+    },
+    {
+      "id": "CF-SA-03",
+      "name": "Wikidata Structured Knowledge Triples",
+      "hub": "direct_archive",
+      "domain": "knowledge_graph",
+      "modality": "tabular",
+      "records": 11000000,
+      "size_gb": 58.0,
+      "hub_declared_license": "CC-BY-SA-4.0",
+      "effective_license": "CC-BY-SA-4.0",
+      "effective_family": "sharealike",
+      "osi_tier": "Open \u2014 ShareAlike / Copyleft",
+      "is_license_laundered": false,
+      "laundering_type": null,
+      "attribution_required": true,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "BLOCK",
+      "verdict": "BLOCK",
+      "reasons": [
+        "ShareAlike / copyleft license (CC-BY-SA-4.0) creates derivative-weight license obligations for commercial models."
+      ],
+      "upstream_chain": [
+        {
+          "name": "Wikimedia Wikidata + Wikipedia Abstracts",
+          "spdx_license": "CC-BY-SA-4.0",
+          "tos_restriction": "none",
+          "attribution_required": true
+        }
+      ],
+      "snippet_flags": [
+        "snippet_sharealike_copyleft"
+      ],
+      "remediation": "Remove from commercial pretraining mix or move to attributed RAG index after legal sign-off."
+    },
+    {
+      "id": "CF-SA-04",
+      "name": "OpenStreetMap Global POI Extracts",
+      "hub": "direct_archive",
+      "domain": "geospatial",
+      "modality": "tabular",
+      "records": 9800000,
+      "size_gb": 44.0,
+      "hub_declared_license": "ODbL-1.0",
+      "effective_license": "ODbL-1.0",
+      "effective_family": "sharealike",
+      "osi_tier": "Open \u2014 ShareAlike / Copyleft",
+      "is_license_laundered": false,
+      "laundering_type": null,
+      "attribution_required": true,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "BLOCK",
+      "verdict": "BLOCK",
+      "reasons": [
+        "ShareAlike / copyleft license (ODbL-1.0) creates derivative-weight license obligations for commercial models."
+      ],
+      "upstream_chain": [
+        {
+          "name": "OpenStreetMap Contributors",
+          "spdx_license": "ODbL-1.0",
+          "tos_restriction": "none",
+          "attribution_required": true
+        }
+      ],
+      "snippet_flags": [
+        "snippet_sharealike_copyleft"
+      ],
+      "remediation": "Remove from commercial pretraining mix or move to attributed RAG index after legal sign-off."
+    },
+    {
+      "id": "CF-SA-05",
+      "name": "Linux Kernel & GNU C Code Corpus",
+      "hub": "github",
+      "domain": "systems",
+      "modality": "code",
+      "records": 520000,
+      "size_gb": 12.1,
+      "hub_declared_license": "GPL-3.0-only",
+      "effective_license": "GPL-3.0-only",
+      "effective_family": "sharealike",
+      "osi_tier": "Open \u2014 ShareAlike / Copyleft",
+      "is_license_laundered": false,
+      "laundering_type": null,
+      "attribution_required": true,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "BLOCK",
+      "verdict": "BLOCK",
+      "reasons": [
+        "ShareAlike / copyleft license (GPL-3.0-only) creates derivative-weight license obligations for commercial models."
+      ],
+      "upstream_chain": [
+        {
+          "name": "GNU GPL-3.0 Source Repositories",
+          "spdx_license": "GPL-3.0-only",
+          "tos_restriction": "none",
+          "attribution_required": true
+        }
+      ],
+      "snippet_flags": [
+        "snippet_sharealike_copyleft"
+      ],
+      "remediation": "Remove from commercial pretraining mix or move to attributed RAG index after legal sign-off."
+    },
+    {
+      "id": "CF-SA-06",
+      "name": "Wikimedia Commons Captioned Metadata",
+      "hub": "huggingface",
+      "domain": "vision",
+      "modality": "multimodal",
+      "records": 1850000,
+      "size_gb": 19.7,
+      "hub_declared_license": "CC-BY-SA-4.0",
+      "effective_license": "CC-BY-SA-4.0",
+      "effective_family": "sharealike",
+      "osi_tier": "Open \u2014 ShareAlike / Copyleft",
+      "is_license_laundered": false,
+      "laundering_type": null,
+      "attribution_required": true,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "BLOCK",
+      "verdict": "BLOCK",
+      "reasons": [
+        "ShareAlike / copyleft license (CC-BY-SA-4.0) creates derivative-weight license obligations for commercial models."
+      ],
+      "upstream_chain": [
+        {
+          "name": "Wikimedia Commons Descriptions",
+          "spdx_license": "CC-BY-SA-4.0",
+          "tos_restriction": "none",
+          "attribution_required": true
+        }
+      ],
+      "snippet_flags": [
+        "snippet_sharealike_copyleft"
+      ],
+      "remediation": "Remove from commercial pretraining mix or move to attributed RAG index after legal sign-off."
+    },
+    {
+      "id": "CF-SA-07",
+      "name": "Wiktionary Multilingual Lexicon",
+      "hub": "direct_archive",
+      "domain": "linguistics",
+      "modality": "text",
+      "records": 3400000,
+      "size_gb": 9.6,
+      "hub_declared_license": "CC-BY-SA-4.0",
+      "effective_license": "CC-BY-SA-4.0",
+      "effective_family": "sharealike",
+      "osi_tier": "Open \u2014 ShareAlike / Copyleft",
+      "is_license_laundered": false,
+      "laundering_type": null,
+      "attribution_required": true,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "BLOCK",
+      "verdict": "BLOCK",
+      "reasons": [
+        "ShareAlike / copyleft license (CC-BY-SA-4.0) creates derivative-weight license obligations for commercial models."
+      ],
+      "upstream_chain": [
+        {
+          "name": "Wikimedia Wiktionary",
+          "spdx_license": "CC-BY-SA-4.0",
+          "tos_restriction": "none",
+          "attribution_required": true
+        }
+      ],
+      "snippet_flags": [
+        "snippet_sharealike_copyleft"
+      ],
+      "remediation": "Remove from commercial pretraining mix or move to attributed RAG index after legal sign-off."
+    },
+    {
+      "id": "CF-SA-08",
+      "name": "Debian Man Pages & Packaging Guides",
+      "hub": "direct_archive",
+      "domain": "systems",
+      "modality": "text",
+      "records": 290000,
+      "size_gb": 3.8,
+      "hub_declared_license": "GPL-2.0-only",
+      "effective_license": "GPL-2.0-only",
+      "effective_family": "sharealike",
+      "osi_tier": "Open \u2014 ShareAlike / Copyleft",
+      "is_license_laundered": false,
+      "laundering_type": null,
+      "attribution_required": true,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "BLOCK",
+      "verdict": "BLOCK",
+      "reasons": [
+        "ShareAlike / copyleft license (GPL-2.0-only) creates derivative-weight license obligations for commercial models."
+      ],
+      "upstream_chain": [
+        {
+          "name": "Debian Free Software Documentation",
+          "spdx_license": "GPL-2.0-only",
+          "tos_restriction": "none",
+          "attribution_required": true
+        }
+      ],
+      "snippet_flags": [
+        "snippet_sharealike_copyleft"
+      ],
+      "remediation": "Remove from commercial pretraining mix or move to attributed RAG index after legal sign-off."
+    },
+    {
+      "id": "CF-NC-01",
+      "name": "Academic Dialogue Instruction Set v4",
+      "hub": "huggingface",
+      "domain": "chat",
+      "modality": "text",
+      "records": 180000,
+      "size_gb": 1.9,
+      "hub_declared_license": "CC-BY-NC-4.0",
+      "effective_license": "CC-BY-NC-4.0",
+      "effective_family": "non_commercial",
+      "osi_tier": "Restricted \u2014 Non-Commercial",
+      "is_license_laundered": false,
+      "laundering_type": null,
+      "attribution_required": true,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "BLOCK",
+      "verdict": "BLOCK",
+      "reasons": [
+        "Non-commercial restriction (CC-BY-NC-4.0) prohibits commercial pretraining and commercial deployment."
+      ],
+      "upstream_chain": [
+        {
+          "name": "University NLP Lab Dialogue Corpus",
+          "spdx_license": "CC-BY-NC-4.0",
+          "tos_restriction": "non_commercial_only",
+          "attribution_required": true
+        }
+      ],
+      "snippet_flags": [
+        "snippet_non_commercial"
+      ],
+      "remediation": "Strip non-commercial split or exclude from commercial training."
+    },
+    {
+      "id": "CF-NC-02",
+      "name": "Clinical Radiology Reports (Research)",
+      "hub": "kaggle",
+      "domain": "medical",
+      "modality": "text",
+      "records": 95000,
+      "size_gb": 4.2,
+      "hub_declared_license": "CC-BY-NC-SA-4.0",
+      "effective_license": "CC-BY-NC-SA-4.0",
+      "effective_family": "non_commercial",
+      "osi_tier": "Restricted \u2014 Non-Commercial",
+      "is_license_laundered": false,
+      "laundering_type": null,
+      "attribution_required": true,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "BLOCK",
+      "verdict": "BLOCK",
+      "reasons": [
+        "Non-commercial restriction (CC-BY-NC-SA-4.0) prohibits commercial pretraining and commercial deployment."
+      ],
+      "upstream_chain": [
+        {
+          "name": "Academic Teaching Hospital Research Split",
+          "spdx_license": "CC-BY-NC-SA-4.0",
+          "tos_restriction": "non_commercial_only",
+          "attribution_required": true
+        }
+      ],
+      "snippet_flags": [
+        "snippet_non_commercial"
+      ],
+      "remediation": "Strip non-commercial split or exclude from commercial training."
+    },
+    {
+      "id": "CF-NC-03",
+      "name": "Financial Earnings Call Transcripts NC",
+      "hub": "huggingface",
+      "domain": "finance",
+      "modality": "text",
+      "records": 140000,
+      "size_gb": 6.7,
+      "hub_declared_license": "CC-BY-NC-4.0",
+      "effective_license": "CC-BY-NC-4.0",
+      "effective_family": "non_commercial",
+      "osi_tier": "Restricted \u2014 Non-Commercial",
+      "is_license_laundered": false,
+      "laundering_type": null,
+      "attribution_required": true,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "BLOCK",
+      "verdict": "BLOCK",
+      "reasons": [
+        "Non-commercial restriction (CC-BY-NC-4.0) prohibits commercial pretraining and commercial deployment."
+      ],
+      "upstream_chain": [
+        {
+          "name": "Academic Finance Research Consortium",
+          "spdx_license": "CC-BY-NC-4.0",
+          "tos_restriction": "non_commercial_only",
+          "attribution_required": true
+        }
+      ],
+      "snippet_flags": [
+        "snippet_non_commercial"
+      ],
+      "remediation": "Strip non-commercial split or exclude from commercial training."
+    },
+    {
+      "id": "CF-NC-04",
+      "name": "Multilingual Summarization Academic Pack",
+      "hub": "huggingface",
+      "domain": "nlp",
+      "modality": "text",
+      "records": 320000,
+      "size_gb": 5.4,
+      "hub_declared_license": "CC-BY-NC-SA-4.0",
+      "effective_license": "CC-BY-NC-SA-4.0",
+      "effective_family": "non_commercial",
+      "osi_tier": "Restricted \u2014 Non-Commercial",
+      "is_license_laundered": false,
+      "laundering_type": null,
+      "attribution_required": true,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "BLOCK",
+      "verdict": "BLOCK",
+      "reasons": [
+        "Non-commercial restriction (CC-BY-NC-SA-4.0) prohibits commercial pretraining and commercial deployment."
+      ],
+      "upstream_chain": [
+        {
+          "name": "Academic News Summarization Benchmark",
+          "spdx_license": "CC-BY-NC-SA-4.0",
+          "tos_restriction": "non_commercial_only",
+          "attribution_required": true
+        }
+      ],
+      "snippet_flags": [
+        "snippet_non_commercial"
+      ],
+      "remediation": "Strip non-commercial split or exclude from commercial training."
+    },
+    {
+      "id": "CF-NC-05",
+      "name": "Legal Contract Redlining Benchmark",
+      "hub": "kaggle",
+      "domain": "legal",
+      "modality": "text",
+      "records": 62000,
+      "size_gb": 1.1,
+      "hub_declared_license": "Custom-Research-Only",
+      "effective_license": "Custom-Research-Only",
+      "effective_family": "non_commercial",
+      "osi_tier": "Restricted \u2014 Non-Commercial",
+      "is_license_laundered": false,
+      "laundering_type": null,
+      "attribution_required": true,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "BLOCK",
+      "verdict": "BLOCK",
+      "reasons": [
+        "Non-commercial restriction (Custom-Research-Only) prohibits commercial pretraining and commercial deployment."
+      ],
+      "upstream_chain": [
+        {
+          "name": "Law School Non-Commercial Clause Dataset",
+          "spdx_license": "Custom-Research-Only",
+          "tos_restriction": "non_commercial_only",
+          "attribution_required": true
+        }
+      ],
+      "snippet_flags": [
+        "snippet_non_commercial"
+      ],
+      "remediation": "Strip non-commercial split or exclude from commercial training."
+    },
+    {
+      "id": "CF-NC-06",
+      "name": "Speech Prosody Non-Commercial Archive",
+      "hub": "huggingface",
+      "domain": "speech",
+      "modality": "audio",
+      "records": 210000,
+      "size_gb": 38.0,
+      "hub_declared_license": "CC-BY-NC-4.0",
+      "effective_license": "CC-BY-NC-4.0",
+      "effective_family": "non_commercial",
+      "osi_tier": "Restricted \u2014 Non-Commercial",
+      "is_license_laundered": false,
+      "laundering_type": null,
+      "attribution_required": true,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "BLOCK",
+      "verdict": "BLOCK",
+      "reasons": [
+        "Non-commercial restriction (CC-BY-NC-4.0) prohibits commercial pretraining and commercial deployment."
+      ],
+      "upstream_chain": [
+        {
+          "name": "Open Speech Research Lab",
+          "spdx_license": "CC-BY-NC-4.0",
+          "tos_restriction": "non_commercial_only",
+          "attribution_required": true
+        }
+      ],
+      "snippet_flags": [
+        "snippet_non_commercial"
+      ],
+      "remediation": "Strip non-commercial split or exclude from commercial training."
+    },
+    {
+      "id": "CF-NC-07",
+      "name": "Retail Product Reviews Academic Mirror",
+      "hub": "kaggle",
+      "domain": "ecommerce",
+      "modality": "tabular",
+      "records": 850000,
+      "size_gb": 3.6,
+      "hub_declared_license": "Custom-Research-Only",
+      "effective_license": "Custom-Research-Only",
+      "effective_family": "non_commercial",
+      "osi_tier": "Restricted \u2014 Non-Commercial",
+      "is_license_laundered": false,
+      "laundering_type": null,
+      "attribution_required": true,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "BLOCK",
+      "verdict": "BLOCK",
+      "reasons": [
+        "Non-commercial restriction (Custom-Research-Only) prohibits commercial pretraining and commercial deployment."
+      ],
+      "upstream_chain": [
+        {
+          "name": "Academic E-Commerce Review Crawl",
+          "spdx_license": "Custom-Research-Only",
+          "tos_restriction": "non_commercial_only",
+          "attribution_required": true
+        }
+      ],
+      "snippet_flags": [
+        "snippet_non_commercial"
+      ],
+      "remediation": "Strip non-commercial split or exclude from commercial training."
+    },
+    {
+      "id": "CF-NC-08",
+      "name": "Code Vulnerability Reasoning NC Split",
+      "hub": "huggingface",
+      "domain": "security",
+      "modality": "code",
+      "records": 78000,
+      "size_gb": 1.5,
+      "hub_declared_license": "CC-BY-NC-4.0",
+      "effective_license": "CC-BY-NC-4.0",
+      "effective_family": "non_commercial",
+      "osi_tier": "Restricted \u2014 Non-Commercial",
+      "is_license_laundered": false,
+      "laundering_type": null,
+      "attribution_required": true,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "BLOCK",
+      "verdict": "BLOCK",
+      "reasons": [
+        "Non-commercial restriction (CC-BY-NC-4.0) prohibits commercial pretraining and commercial deployment."
+      ],
+      "upstream_chain": [
+        {
+          "name": "Security Research Lab Benchmark",
+          "spdx_license": "CC-BY-NC-4.0",
+          "tos_restriction": "non_commercial_only",
+          "attribution_required": true
+        }
+      ],
+      "snippet_flags": [
+        "snippet_non_commercial"
+      ],
+      "remediation": "Strip non-commercial split or exclude from commercial training."
+    },
+    {
+      "id": "CF-UK-01",
+      "name": "Kaggle Global Startup Funding Dump",
+      "hub": "kaggle",
+      "domain": "finance",
+      "modality": "tabular",
+      "records": 145000,
+      "size_gb": 0.8,
+      "hub_declared_license": "Unknown",
+      "effective_license": "Unknown",
+      "effective_family": "unknown",
+      "osi_tier": "Unknown / All Rights Reserved",
+      "is_license_laundered": false,
+      "laundering_type": null,
+      "attribution_required": false,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "BLOCK",
+      "verdict": "BLOCK",
+      "reasons": [
+        "Missing or unknown license defaults to All Rights Reserved under copyright law."
+      ],
+      "upstream_chain": [
+        {
+          "name": "Unverified kaggle user upload",
+          "spdx_license": "Unknown",
+          "tos_restriction": "unknown",
+          "attribution_required": false
+        }
+      ],
+      "snippet_flags": [],
+      "remediation": "Do not ingest until uploader provides verified SPDX license and provenance."
+    },
+    {
+      "id": "CF-UK-02",
+      "name": "Community Customer Support Tickets CSV",
+      "hub": "kaggle",
+      "domain": "support",
+      "modality": "text",
+      "records": 230000,
+      "size_gb": 1.4,
+      "hub_declared_license": "Other",
+      "effective_license": "Other",
+      "effective_family": "unknown",
+      "osi_tier": "Unknown / All Rights Reserved",
+      "is_license_laundered": false,
+      "laundering_type": null,
+      "attribution_required": false,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "BLOCK",
+      "verdict": "BLOCK",
+      "reasons": [
+        "Missing or unknown license defaults to All Rights Reserved under copyright law."
+      ],
+      "upstream_chain": [
+        {
+          "name": "Unverified kaggle user upload",
+          "spdx_license": "Unknown",
+          "tos_restriction": "unknown",
+          "attribution_required": false
+        }
+      ],
+      "snippet_flags": [],
+      "remediation": "Do not ingest until uploader provides verified SPDX license and provenance."
+    },
+    {
+      "id": "CF-UK-03",
+      "name": "Scraped SaaS Pricing Pages 2026",
+      "hub": "huggingface",
+      "domain": "business",
+      "modality": "text",
+      "records": 88000,
+      "size_gb": 2.1,
+      "hub_declared_license": "Unknown",
+      "effective_license": "Unknown",
+      "effective_family": "unknown",
+      "osi_tier": "Unknown / All Rights Reserved",
+      "is_license_laundered": false,
+      "laundering_type": null,
+      "attribution_required": false,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "BLOCK",
+      "verdict": "BLOCK",
+      "reasons": [
+        "Missing or unknown license defaults to All Rights Reserved under copyright law."
+      ],
+      "upstream_chain": [
+        {
+          "name": "Unverified huggingface user upload",
+          "spdx_license": "Unknown",
+          "tos_restriction": "unknown",
+          "attribution_required": false
+        }
+      ],
+      "snippet_flags": [],
+      "remediation": "Do not ingest until uploader provides verified SPDX license and provenance."
+    },
+    {
+      "id": "CF-UK-04",
+      "name": "Enterprise SQL Interview Questions Pack",
+      "hub": "github",
+      "domain": "databases",
+      "modality": "code",
+      "records": 42000,
+      "size_gb": 0.3,
+      "hub_declared_license": "NOASSERTION",
+      "effective_license": "NOASSERTION",
+      "effective_family": "unknown",
+      "osi_tier": "Unknown / All Rights Reserved",
+      "is_license_laundered": false,
+      "laundering_type": null,
+      "attribution_required": false,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "BLOCK",
+      "verdict": "BLOCK",
+      "reasons": [
+        "Missing or unknown license defaults to All Rights Reserved under copyright law."
+      ],
+      "upstream_chain": [
+        {
+          "name": "Unverified github user upload",
+          "spdx_license": "Unknown",
+          "tos_restriction": "unknown",
+          "attribution_required": false
+        }
+      ],
+      "snippet_flags": [],
+      "remediation": "Do not ingest until uploader provides verified SPDX license and provenance."
+    },
+    {
+      "id": "CF-UK-05",
+      "name": "Global News Headlines Unlicensed Mirror",
+      "hub": "kaggle",
+      "domain": "news",
+      "modality": "text",
+      "records": 1200000,
+      "size_gb": 4.9,
+      "hub_declared_license": "Unknown",
+      "effective_license": "Unknown",
+      "effective_family": "unknown",
+      "osi_tier": "Unknown / All Rights Reserved",
+      "is_license_laundered": false,
+      "laundering_type": null,
+      "attribution_required": false,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "BLOCK",
+      "verdict": "BLOCK",
+      "reasons": [
+        "Missing or unknown license defaults to All Rights Reserved under copyright law."
+      ],
+      "upstream_chain": [
+        {
+          "name": "Unverified kaggle user upload",
+          "spdx_license": "Unknown",
+          "tos_restriction": "unknown",
+          "attribution_required": false
+        }
+      ],
+      "snippet_flags": [],
+      "remediation": "Do not ingest until uploader provides verified SPDX license and provenance."
+    },
+    {
+      "id": "CF-UK-06",
+      "name": "Medical Symptoms QA Community Upload",
+      "hub": "huggingface",
+      "domain": "medical",
+      "modality": "text",
+      "records": 67000,
+      "size_gb": 0.9,
+      "hub_declared_license": "Other",
+      "effective_license": "Other",
+      "effective_family": "unknown",
+      "osi_tier": "Unknown / All Rights Reserved",
+      "is_license_laundered": false,
+      "laundering_type": null,
+      "attribution_required": false,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "BLOCK",
+      "verdict": "BLOCK",
+      "reasons": [
+        "Missing or unknown license defaults to All Rights Reserved under copyright law."
+      ],
+      "upstream_chain": [
+        {
+          "name": "Unverified huggingface user upload",
+          "spdx_license": "Unknown",
+          "tos_restriction": "unknown",
+          "attribution_required": false
+        }
+      ],
+      "snippet_flags": [],
+      "remediation": "Do not ingest until uploader provides verified SPDX license and provenance."
+    },
+    {
+      "id": "CF-UK-07",
+      "name": "PDF Technical Manuals Unverified Zip",
+      "hub": "huggingface",
+      "domain": "engineering",
+      "modality": "text",
+      "records": 19000,
+      "size_gb": 11.2,
+      "hub_declared_license": "NOASSERTION",
+      "effective_license": "NOASSERTION",
+      "effective_family": "unknown",
+      "osi_tier": "Unknown / All Rights Reserved",
+      "is_license_laundered": false,
+      "laundering_type": null,
+      "attribution_required": false,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "BLOCK",
+      "verdict": "BLOCK",
+      "reasons": [
+        "Missing or unknown license defaults to All Rights Reserved under copyright law."
+      ],
+      "upstream_chain": [
+        {
+          "name": "Unverified huggingface user upload",
+          "spdx_license": "Unknown",
+          "tos_restriction": "unknown",
+          "attribution_required": false
+        }
+      ],
+      "snippet_flags": [],
+      "remediation": "Do not ingest until uploader provides verified SPDX license and provenance."
+    },
+    {
+      "id": "CF-UK-08",
+      "name": "E-Commerce Catalog Descriptions Dump",
+      "hub": "kaggle",
+      "domain": "ecommerce",
+      "modality": "tabular",
+      "records": 540000,
+      "size_gb": 2.7,
+      "hub_declared_license": "Unknown",
+      "effective_license": "Unknown",
+      "effective_family": "unknown",
+      "osi_tier": "Unknown / All Rights Reserved",
+      "is_license_laundered": false,
+      "laundering_type": null,
+      "attribution_required": false,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "BLOCK",
+      "verdict": "BLOCK",
+      "reasons": [
+        "Missing or unknown license defaults to All Rights Reserved under copyright law."
+      ],
+      "upstream_chain": [
+        {
+          "name": "Unverified kaggle user upload",
+          "spdx_license": "Unknown",
+          "tos_restriction": "unknown",
+          "attribution_required": false
+        }
+      ],
+      "snippet_flags": [],
+      "remediation": "Do not ingest until uploader provides verified SPDX license and provenance."
+    },
+    {
+      "id": "CF-LT-01",
+      "name": "MegaInstruct Commercial Mix v3",
+      "hub": "huggingface",
+      "domain": "instructions",
+      "modality": "text",
+      "records": 520000,
+      "size_gb": 4.1,
+      "hub_declared_license": "Apache-2.0",
+      "effective_license": "CC-BY-NC-4.0",
+      "effective_family": "non_commercial",
+      "osi_tier": "Restricted \u2014 Non-Commercial",
+      "is_license_laundered": true,
+      "laundering_type": "Hidden CC-BY-NC / Research-Only Upstream",
+      "attribution_required": true,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "PASS",
+      "verdict": "BLOCK",
+      "reasons": [
+        "LICENSE LAUNDERING: Hub tag 'Apache-2.0' masks upstream 'CC-BY-NC-4.0' (Hidden CC-BY-NC / Research-Only Upstream).",
+        "Non-commercial restriction (CC-BY-NC-4.0) prohibits commercial pretraining and commercial deployment."
+      ],
+      "upstream_chain": [
+        {
+          "name": "Common Pile Clean Slice",
+          "spdx_license": "Apache-2.0",
+          "tos_restriction": "none",
+          "attribution_required": true
+        },
+        {
+          "name": "ShareGPT-Style Academic Chat Split",
+          "spdx_license": "CC-BY-NC-4.0",
+          "tos_restriction": "non_commercial_only",
+          "attribution_required": true
+        }
+      ],
+      "snippet_flags": [
+        "snippet_non_commercial"
+      ],
+      "remediation": "Strip non-commercial split or exclude from commercial training."
+    },
+    {
+      "id": "CF-LT-02",
+      "name": "FinQA Enterprise Reasoning Pack",
+      "hub": "huggingface",
+      "domain": "finance",
+      "modality": "text",
+      "records": 190000,
+      "size_gb": 1.8,
+      "hub_declared_license": "MIT",
+      "effective_license": "CC-BY-NC-SA-4.0",
+      "effective_family": "non_commercial",
+      "osi_tier": "Restricted \u2014 Non-Commercial",
+      "is_license_laundered": true,
+      "laundering_type": "Hidden CC-BY-NC / Research-Only Upstream",
+      "attribution_required": true,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "PASS",
+      "verdict": "BLOCK",
+      "reasons": [
+        "LICENSE LAUNDERING: Hub tag 'MIT' masks upstream 'CC-BY-NC-SA-4.0' (Hidden CC-BY-NC / Research-Only Upstream).",
+        "Non-commercial restriction (CC-BY-NC-SA-4.0) prohibits commercial pretraining and commercial deployment."
+      ],
+      "upstream_chain": [
+        {
+          "name": "SEC EDGAR Filings",
+          "spdx_license": "Public-Domain",
+          "tos_restriction": "none",
+          "attribution_required": false
+        },
+        {
+          "name": "Academic Earnings QA Annotations",
+          "spdx_license": "CC-BY-NC-SA-4.0",
+          "tos_restriction": "non_commercial_only",
+          "attribution_required": true
+        }
+      ],
+      "snippet_flags": [
+        "snippet_non_commercial"
+      ],
+      "remediation": "Strip non-commercial split or exclude from commercial training."
+    },
+    {
+      "id": "CF-LT-03",
+      "name": "MedDialogue Clean Parquet",
+      "hub": "kaggle",
+      "domain": "medical",
+      "modality": "text",
+      "records": 110000,
+      "size_gb": 1.2,
+      "hub_declared_license": "MIT",
+      "effective_license": "CC-BY-NC-4.0",
+      "effective_family": "non_commercial",
+      "osi_tier": "Restricted \u2014 Non-Commercial",
+      "is_license_laundered": true,
+      "laundering_type": "Hidden CC-BY-NC / Research-Only Upstream",
+      "attribution_required": true,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "PASS",
+      "verdict": "BLOCK",
+      "reasons": [
+        "LICENSE LAUNDERING: Hub tag 'MIT' masks upstream 'CC-BY-NC-4.0' (Hidden CC-BY-NC / Research-Only Upstream).",
+        "Non-commercial restriction (CC-BY-NC-4.0) prohibits commercial pretraining and commercial deployment."
+      ],
+      "upstream_chain": [
+        {
+          "name": "Teaching Hospital Non-Commercial QA",
+          "spdx_license": "CC-BY-NC-4.0",
+          "tos_restriction": "non_commercial_only",
+          "attribution_required": true
+        }
+      ],
+      "snippet_flags": [
+        "snippet_non_commercial"
+      ],
+      "remediation": "Strip non-commercial split or exclude from commercial training."
+    },
+    {
+      "id": "CF-LT-04",
+      "name": "OpenCoder Reasoning Traces 200K",
+      "hub": "huggingface",
+      "domain": "software",
+      "modality": "code",
+      "records": 200000,
+      "size_gb": 2.9,
+      "hub_declared_license": "Apache-2.0",
+      "effective_license": "CC-BY-NC-4.0",
+      "effective_family": "non_commercial",
+      "osi_tier": "Restricted \u2014 Non-Commercial",
+      "is_license_laundered": true,
+      "laundering_type": "Hidden CC-BY-NC / Research-Only Upstream",
+      "attribution_required": true,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "PASS",
+      "verdict": "BLOCK",
+      "reasons": [
+        "LICENSE LAUNDERING: Hub tag 'Apache-2.0' masks upstream 'CC-BY-NC-4.0' (Hidden CC-BY-NC / Research-Only Upstream).",
+        "Non-commercial restriction (CC-BY-NC-4.0) prohibits commercial pretraining and commercial deployment."
+      ],
+      "upstream_chain": [
+        {
+          "name": "MIT Python Repos",
+          "spdx_license": "MIT",
+          "tos_restriction": "none",
+          "attribution_required": true
+        },
+        {
+          "name": "Competitive Programming NC Explanations",
+          "spdx_license": "CC-BY-NC-4.0",
+          "tos_restriction": "non_commercial_only",
+          "attribution_required": true
+        }
+      ],
+      "snippet_flags": [
+        "snippet_non_commercial"
+      ],
+      "remediation": "Strip non-commercial split or exclude from commercial training."
+    },
+    {
+      "id": "CF-LT-05",
+      "name": "LegalBrief Summarization Pro",
+      "hub": "huggingface",
+      "domain": "legal",
+      "modality": "text",
+      "records": 84000,
+      "size_gb": 1.5,
+      "hub_declared_license": "CC-BY-4.0",
+      "effective_license": "Custom-Research-Only",
+      "effective_family": "non_commercial",
+      "osi_tier": "Restricted \u2014 Non-Commercial",
+      "is_license_laundered": true,
+      "laundering_type": "Hidden CC-BY-NC / Research-Only Upstream",
+      "attribution_required": true,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "PASS",
+      "verdict": "BLOCK",
+      "reasons": [
+        "LICENSE LAUNDERING: Hub tag 'CC-BY-4.0' masks upstream 'Custom-Research-Only' (Hidden CC-BY-NC / Research-Only Upstream).",
+        "Non-commercial restriction (Custom-Research-Only) prohibits commercial pretraining and commercial deployment."
+      ],
+      "upstream_chain": [
+        {
+          "name": "Free Law Opinions",
+          "spdx_license": "Public-Domain",
+          "tos_restriction": "none",
+          "attribution_required": false
+        },
+        {
+          "name": "University Legal Summary Split",
+          "spdx_license": "Custom-Research-Only",
+          "tos_restriction": "non_commercial_only",
+          "attribution_required": true
+        }
+      ],
+      "snippet_flags": [
+        "snippet_non_commercial"
+      ],
+      "remediation": "Strip non-commercial split or exclude from commercial training."
+    },
+    {
+      "id": "CF-LT-06",
+      "name": "Polyglot Translation Benchmark Clean",
+      "hub": "kaggle",
+      "domain": "translation",
+      "modality": "text",
+      "records": 430000,
+      "size_gb": 3.4,
+      "hub_declared_license": "Apache-2.0",
+      "effective_license": "CC-BY-NC-4.0",
+      "effective_family": "non_commercial",
+      "osi_tier": "Restricted \u2014 Non-Commercial",
+      "is_license_laundered": true,
+      "laundering_type": "Hidden CC-BY-NC / Research-Only Upstream",
+      "attribution_required": true,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "PASS",
+      "verdict": "BLOCK",
+      "reasons": [
+        "LICENSE LAUNDERING: Hub tag 'Apache-2.0' masks upstream 'CC-BY-NC-4.0' (Hidden CC-BY-NC / Research-Only Upstream).",
+        "Non-commercial restriction (CC-BY-NC-4.0) prohibits commercial pretraining and commercial deployment."
+      ],
+      "upstream_chain": [
+        {
+          "name": "Academic Parallel Corpus NC",
+          "spdx_license": "CC-BY-NC-4.0",
+          "tos_restriction": "non_commercial_only",
+          "attribution_required": true
+        }
+      ],
+      "snippet_flags": [],
+      "remediation": "Strip non-commercial split or exclude from commercial training."
+    },
+    {
+      "id": "CF-LT-07",
+      "name": "Enterprise Knowledge Base Starter",
+      "hub": "huggingface",
+      "domain": "knowledge",
+      "modality": "text",
+      "records": 980000,
+      "size_gb": 8.6,
+      "hub_declared_license": "MIT",
+      "effective_license": "CC-BY-SA-4.0",
+      "effective_family": "sharealike",
+      "osi_tier": "Open \u2014 ShareAlike / Copyleft",
+      "is_license_laundered": true,
+      "laundering_type": "Hidden ShareAlike / Copyleft Upstream",
+      "attribution_required": true,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "PASS",
+      "verdict": "BLOCK",
+      "reasons": [
+        "LICENSE LAUNDERING: Hub tag 'MIT' masks upstream 'CC-BY-SA-4.0' (Hidden ShareAlike / Copyleft Upstream).",
+        "ShareAlike / copyleft license (CC-BY-SA-4.0) creates derivative-weight license obligations for commercial models."
+      ],
+      "upstream_chain": [
+        {
+          "name": "Wikipedia English 2026 Extracts",
+          "spdx_license": "CC-BY-SA-4.0",
+          "tos_restriction": "none",
+          "attribution_required": true
+        }
+      ],
+      "snippet_flags": [
+        "snippet_sharealike_copyleft"
+      ],
+      "remediation": "Remove from commercial pretraining mix or move to attributed RAG index after legal sign-off."
+    },
+    {
+      "id": "CF-LT-08",
+      "name": "DevOps Troubleshooting QA 150K",
+      "hub": "github",
+      "domain": "devops",
+      "modality": "text",
+      "records": 150000,
+      "size_gb": 1.9,
+      "hub_declared_license": "Apache-2.0",
+      "effective_license": "CC-BY-SA-4.0",
+      "effective_family": "sharealike",
+      "osi_tier": "Open \u2014 ShareAlike / Copyleft",
+      "is_license_laundered": true,
+      "laundering_type": "Hidden ShareAlike / Copyleft Upstream",
+      "attribution_required": true,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "PASS",
+      "verdict": "BLOCK",
+      "reasons": [
+        "LICENSE LAUNDERING: Hub tag 'Apache-2.0' masks upstream 'CC-BY-SA-4.0' (Hidden ShareAlike / Copyleft Upstream).",
+        "ShareAlike / copyleft license (CC-BY-SA-4.0) creates derivative-weight license obligations for commercial models."
+      ],
+      "upstream_chain": [
+        {
+          "name": "Stack Overflow / ServerFault Dump",
+          "spdx_license": "CC-BY-SA-4.0",
+          "tos_restriction": "none",
+          "attribution_required": true
+        }
+      ],
+      "snippet_flags": [
+        "snippet_sharealike_copyleft"
+      ],
+      "remediation": "Remove from commercial pretraining mix or move to attributed RAG index after legal sign-off."
+    },
+    {
+      "id": "CF-LT-09",
+      "name": "Systems C++ Optimization Corpus",
+      "hub": "huggingface",
+      "domain": "systems",
+      "modality": "code",
+      "records": 310000,
+      "size_gb": 6.3,
+      "hub_declared_license": "MIT",
+      "effective_license": "GPL-3.0-only",
+      "effective_family": "sharealike",
+      "osi_tier": "Open \u2014 ShareAlike / Copyleft",
+      "is_license_laundered": true,
+      "laundering_type": "Hidden ShareAlike / Copyleft Upstream",
+      "attribution_required": true,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "PASS",
+      "verdict": "BLOCK",
+      "reasons": [
+        "LICENSE LAUNDERING: Hub tag 'MIT' masks upstream 'GPL-3.0-only' (Hidden ShareAlike / Copyleft Upstream).",
+        "ShareAlike / copyleft license (GPL-3.0-only) creates derivative-weight license obligations for commercial models."
+      ],
+      "upstream_chain": [
+        {
+          "name": "Permissive C++ Utils",
+          "spdx_license": "BSD-3-Clause",
+          "tos_restriction": "none",
+          "attribution_required": true
+        },
+        {
+          "name": "GNU GPL-3.0 Compiler & Kernel Files",
+          "spdx_license": "GPL-3.0-only",
+          "tos_restriction": "none",
+          "attribution_required": true
+        }
+      ],
+      "snippet_flags": [
+        "snippet_sharealike_copyleft"
+      ],
+      "remediation": "Remove from commercial pretraining mix or move to attributed RAG index after legal sign-off."
+    },
+    {
+      "id": "CF-LT-10",
+      "name": "GeoLogistics Delivery Routing Pack",
+      "hub": "kaggle",
+      "domain": "geospatial",
+      "modality": "tabular",
+      "records": 620000,
+      "size_gb": 5.2,
+      "hub_declared_license": "CC-BY-4.0",
+      "effective_license": "ODbL-1.0",
+      "effective_family": "sharealike",
+      "osi_tier": "Open \u2014 ShareAlike / Copyleft",
+      "is_license_laundered": true,
+      "laundering_type": "Hidden ShareAlike / Copyleft Upstream",
+      "attribution_required": true,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "PASS",
+      "verdict": "BLOCK",
+      "reasons": [
+        "LICENSE LAUNDERING: Hub tag 'CC-BY-4.0' masks upstream 'ODbL-1.0' (Hidden ShareAlike / Copyleft Upstream).",
+        "ShareAlike / copyleft license (ODbL-1.0) creates derivative-weight license obligations for commercial models."
+      ],
+      "upstream_chain": [
+        {
+          "name": "OpenStreetMap Road Graph",
+          "spdx_license": "ODbL-1.0",
+          "tos_restriction": "none",
+          "attribution_required": true
+        }
+      ],
+      "snippet_flags": [
+        "snippet_sharealike_copyleft"
+      ],
+      "remediation": "Remove from commercial pretraining mix or move to attributed RAG index after legal sign-off."
+    },
+    {
+      "id": "CF-LT-11",
+      "name": "SynthReason-500K Frontier Distill",
+      "hub": "huggingface",
+      "domain": "reasoning",
+      "modality": "text",
+      "records": 500000,
+      "size_gb": 4.7,
+      "hub_declared_license": "Apache-2.0",
+      "effective_license": "Proprietary-ToS",
+      "effective_family": "proprietary_tos",
+      "osi_tier": "Restricted \u2014 Proprietary API ToS",
+      "is_license_laundered": true,
+      "laundering_type": "Proprietary API Synthetic Output ToS Trap",
+      "attribution_required": true,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "PASS",
+      "verdict": "BLOCK",
+      "reasons": [
+        "LICENSE LAUNDERING: Hub tag 'Apache-2.0' masks upstream 'Proprietary-ToS' (Proprietary API Synthetic Output ToS Trap).",
+        "Upstream synthetic data generated via proprietary API whose ToS forbids competing model training."
+      ],
+      "upstream_chain": [
+        {
+          "name": "Proprietary Frontier API Outputs",
+          "spdx_license": "Proprietary-ToS",
+          "tos_restriction": "no_competing_model_training",
+          "attribution_required": false
+        }
+      ],
+      "snippet_flags": [],
+      "remediation": "Replace with permissively licensed or self-generated open-weight synthetic data."
+    },
+    {
+      "id": "CF-LT-12",
+      "name": "Agentic Tool-Use Trajectories v5",
+      "hub": "huggingface",
+      "domain": "agents",
+      "modality": "text",
+      "records": 120000,
+      "size_gb": 2.2,
+      "hub_declared_license": "MIT",
+      "effective_license": "Proprietary-ToS",
+      "effective_family": "proprietary_tos",
+      "osi_tier": "Restricted \u2014 Proprietary API ToS",
+      "is_license_laundered": true,
+      "laundering_type": "Proprietary API Synthetic Output ToS Trap",
+      "attribution_required": true,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "PASS",
+      "verdict": "BLOCK",
+      "reasons": [
+        "LICENSE LAUNDERING: Hub tag 'MIT' masks upstream 'Proprietary-ToS' (Proprietary API Synthetic Output ToS Trap).",
+        "Upstream synthetic data generated via proprietary API whose ToS forbids competing model training."
+      ],
+      "upstream_chain": [
+        {
+          "name": "Closed SaaS Model API Synthetic Logs",
+          "spdx_license": "Proprietary-ToS",
+          "tos_restriction": "no_competing_model_training",
+          "attribution_required": false
+        }
+      ],
+      "snippet_flags": [
+        "snippet_proprietary_tos"
+      ],
+      "remediation": "Replace with permissively licensed or self-generated open-weight synthetic data."
+    },
+    {
+      "id": "CF-LT-13",
+      "name": "Enterprise SQL-to-Chart Synthetic Pairs",
+      "hub": "github",
+      "domain": "analytics",
+      "modality": "code",
+      "records": 95000,
+      "size_gb": 1.1,
+      "hub_declared_license": "Apache-2.0",
+      "effective_license": "Proprietary-ToS",
+      "effective_family": "proprietary_tos",
+      "osi_tier": "Restricted \u2014 Proprietary API ToS",
+      "is_license_laundered": true,
+      "laundering_type": "Proprietary API Synthetic Output ToS Trap",
+      "attribution_required": true,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "PASS",
+      "verdict": "BLOCK",
+      "reasons": [
+        "LICENSE LAUNDERING: Hub tag 'Apache-2.0' masks upstream 'Proprietary-ToS' (Proprietary API Synthetic Output ToS Trap).",
+        "Upstream synthetic data generated via proprietary API whose ToS forbids competing model training."
+      ],
+      "upstream_chain": [
+        {
+          "name": "Proprietary LLM API Completions",
+          "spdx_license": "Proprietary-ToS",
+          "tos_restriction": "no_competing_model_training",
+          "attribution_required": false
+        }
+      ],
+      "snippet_flags": [],
+      "remediation": "Replace with permissively licensed or self-generated open-weight synthetic data."
+    },
+    {
+      "id": "CF-LT-14",
+      "name": "Customer Support Roleplay 80K",
+      "hub": "huggingface",
+      "domain": "support",
+      "modality": "text",
+      "records": 80000,
+      "size_gb": 0.9,
+      "hub_declared_license": "MIT",
+      "effective_license": "Proprietary-ToS",
+      "effective_family": "proprietary_tos",
+      "osi_tier": "Restricted \u2014 Proprietary API ToS",
+      "is_license_laundered": true,
+      "laundering_type": "Proprietary API Synthetic Output ToS Trap",
+      "attribution_required": true,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "PASS",
+      "verdict": "BLOCK",
+      "reasons": [
+        "LICENSE LAUNDERING: Hub tag 'MIT' masks upstream 'Proprietary-ToS' (Proprietary API Synthetic Output ToS Trap).",
+        "Upstream synthetic data generated via proprietary API whose ToS forbids competing model training."
+      ],
+      "upstream_chain": [
+        {
+          "name": "Closed Model API Roleplay Transcripts",
+          "spdx_license": "Proprietary-ToS",
+          "tos_restriction": "no_competing_model_training",
+          "attribution_required": false
+        }
+      ],
+      "snippet_flags": [],
+      "remediation": "Replace with permissively licensed or self-generated open-weight synthetic data."
+    },
+    {
+      "id": "CF-LT-15",
+      "name": "WebArchive March-2026 Raw HTML Slice",
+      "hub": "common_crawl",
+      "domain": "web",
+      "modality": "text",
+      "records": 4800000,
+      "size_gb": 89.0,
+      "hub_declared_license": "Apache-2.0",
+      "effective_license": "Mixed-Copyright-Web",
+      "effective_family": "mixed_web_crawl",
+      "osi_tier": "Restricted \u2014 Unfiltered Web Crawl",
+      "is_license_laundered": true,
+      "laundering_type": "Unfiltered Web Crawl / TDM Opt-Out Trap",
+      "attribution_required": true,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "PASS",
+      "verdict": "BLOCK",
+      "reasons": [
+        "LICENSE LAUNDERING: Hub tag 'Apache-2.0' masks upstream 'Mixed-Copyright-Web' (Unfiltered Web Crawl / TDM Opt-Out Trap).",
+        "Raw web crawl contains mixed copyrighted content and unfiltered robots.txt / TDM opt-outs."
+      ],
+      "upstream_chain": [
+        {
+          "name": "Common Crawl CC-MAIN-2026-10 Raw Slice",
+          "spdx_license": "Mixed-Copyright-Web",
+          "tos_restriction": "opt_out_unfiltered",
+          "attribution_required": false
+        }
+      ],
+      "snippet_flags": [],
+      "remediation": "Apply OSI-aligned license & TDM opt-out filtering (e.g., Common Pile / Common Corpus criteria)."
+    },
+    {
+      "id": "CF-LT-16",
+      "name": "Global Tech Blogs Scrape 2026",
+      "hub": "huggingface",
+      "domain": "web",
+      "modality": "text",
+      "records": 670000,
+      "size_gb": 14.3,
+      "hub_declared_license": "MIT",
+      "effective_license": "Mixed-Copyright-Web",
+      "effective_family": "mixed_web_crawl",
+      "osi_tier": "Restricted \u2014 Unfiltered Web Crawl",
+      "is_license_laundered": true,
+      "laundering_type": "Unfiltered Web Crawl / TDM Opt-Out Trap",
+      "attribution_required": true,
+      "policy": "commercial_pretraining",
+      "naive_verdict": "PASS",
+      "verdict": "BLOCK",
+      "reasons": [
+        "LICENSE LAUNDERING: Hub tag 'MIT' masks upstream 'Mixed-Copyright-Web' (Unfiltered Web Crawl / TDM Opt-Out Trap).",
+        "Raw web crawl contains mixed copyrighted content and unfiltered robots.txt / TDM opt-outs."
+      ],
+      "upstream_chain": [
+        {
+          "name": "Unfiltered Web Blog Crawl",
+          "spdx_license": "Mixed-Copyright-Web",
+          "tos_restriction": "opt_out_unfiltered",
+          "attribution_required": false
+        }
+      ],
+      "snippet_flags": [],
+      "remediation": "Apply OSI-aligned license & TDM opt-out filtering (e.g., Common Pile / Common Corpus criteria)."
+    }
+  ]
+}

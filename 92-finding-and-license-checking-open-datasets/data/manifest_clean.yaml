@@ -1,0 +1,11 @@
+pipeline_name: copperfolio-commercial-v2-clean
+target_policy: commercial_pretraining
+selected_dataset_ids:
+- CF-PD-01
+- CF-PD-02
+- CF-PD-03
+- CF-PD-06
+- CF-OP-01
+- CF-OP-02
+- CF-OP-03
+- CF-OP-06

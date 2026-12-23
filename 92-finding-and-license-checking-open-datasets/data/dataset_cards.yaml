@@ -1,0 +1,1045 @@
+organization: CopperFolio Labs
+catalog_version: '2026.12'
+datasets:
+- id: CF-PD-01
+  name: Gutenberg Classic English Corpus
+  hub: direct_archive
+  hub_declared_license: Public-Domain
+  osi_expected_tier: Public Domain
+  modality: text
+  records: 72000
+  size_gb: 18.4
+  domain: literature
+  attribution_required: false
+  upstream_sources:
+  - name: Project Gutenberg Public Domain Books
+    spdx_license: CC0-1.0
+    tos_restriction: none
+    attribution_required: false
+  license_text_snippet: Dedicated to the public domain (Public-Domain). No copyright
+    restrictions apply to commercial or non-commercial model training.
+- id: CF-PD-02
+  name: USPTO Utility Patent Grants (1976-2026)
+  hub: direct_archive
+  hub_declared_license: CC0-1.0
+  osi_expected_tier: Public Domain
+  modality: text
+  records: 8400000
+  size_gb: 112.0
+  domain: patents
+  attribution_required: false
+  upstream_sources:
+  - name: USPTO Bulk Data Public Domain
+    spdx_license: CC0-1.0
+    tos_restriction: none
+    attribution_required: false
+  license_text_snippet: Dedicated to the public domain (CC0-1.0). No copyright restrictions
+    apply to commercial or non-commercial model training.
+- id: CF-PD-03
+  name: Free Law Project Court Opinions
+  hub: direct_archive
+  hub_declared_license: Public-Domain
+  osi_expected_tier: Public Domain
+  modality: text
+  records: 9100000
+  size_gb: 64.5
+  domain: legal
+  attribution_required: false
+  upstream_sources:
+  - name: Free Law Project CourtListener Public Domain
+    spdx_license: Public-Domain
+    tos_restriction: none
+    attribution_required: false
+  license_text_snippet: Dedicated to the public domain (Public-Domain). No copyright
+    restrictions apply to commercial or non-commercial model training.
+- id: CF-PD-04
+  name: US Census ACS Demographic Tables
+  hub: direct_archive
+  hub_declared_license: CC0-1.0
+  osi_expected_tier: Public Domain
+  modality: tabular
+  records: 3200000
+  size_gb: 9.2
+  domain: economics
+  attribution_required: false
+  upstream_sources:
+  - name: US Census Bureau Open Data
+    spdx_license: CC0-1.0
+    tos_restriction: none
+    attribution_required: false
+  license_text_snippet: Dedicated to the public domain (CC0-1.0). No copyright restrictions
+    apply to commercial or non-commercial model training.
+- id: CF-PD-05
+  name: NOAA Global Weather Station Archive
+  hub: direct_archive
+  hub_declared_license: Public-Domain
+  osi_expected_tier: Public Domain
+  modality: tabular
+  records: 14500000
+  size_gb: 42.1
+  domain: climate
+  attribution_required: false
+  upstream_sources:
+  - name: NOAA NCEI Public Domain Archive
+    spdx_license: Public-Domain
+    tos_restriction: none
+    attribution_required: false
+  license_text_snippet: Dedicated to the public domain (Public-Domain). No copyright
+    restrictions apply to commercial or non-commercial model training.
+- id: CF-PD-06
+  name: SEC EDGAR 10-K Filings Clean Text
+  hub: huggingface
+  hub_declared_license: CC0-1.0
+  osi_expected_tier: Public Domain
+  modality: text
+  records: 410000
+  size_gb: 29.8
+  domain: finance
+  attribution_required: false
+  upstream_sources:
+  - name: SEC EDGAR Public Filings
+    spdx_license: Public-Domain
+    tos_restriction: none
+    attribution_required: false
+  license_text_snippet: Dedicated to the public domain (CC0-1.0). No copyright restrictions
+    apply to commercial or non-commercial model training.
+- id: CF-PD-07
+  name: Library of Congress Chronicling America
+  hub: direct_archive
+  hub_declared_license: Public-Domain
+  osi_expected_tier: Public Domain
+  modality: text
+  records: 2100000
+  size_gb: 51.0
+  domain: history
+  attribution_required: false
+  upstream_sources:
+  - name: Library of Congress Public Domain Newspapers
+    spdx_license: Public-Domain
+    tos_restriction: none
+    attribution_required: false
+  license_text_snippet: Dedicated to the public domain (Public-Domain). No copyright
+    restrictions apply to commercial or non-commercial model training.
+- id: CF-PD-08
+  name: NASA Technical Reports Public Slice
+  hub: huggingface
+  hub_declared_license: CC0-1.0
+  osi_expected_tier: Public Domain
+  modality: text
+  records: 680000
+  size_gb: 14.7
+  domain: aerospace
+  attribution_required: false
+  upstream_sources:
+  - name: NASA NTRS Public Domain
+    spdx_license: Public-Domain
+    tos_restriction: none
+    attribution_required: false
+  license_text_snippet: Dedicated to the public domain (CC0-1.0). No copyright restrictions
+    apply to commercial or non-commercial model training.
+- id: CF-PD-09
+  name: NIH ClinicalTrials.gov Protocol Summaries
+  hub: direct_archive
+  hub_declared_license: CC0-1.0
+  osi_expected_tier: Public Domain
+  modality: tabular
+  records: 510000
+  size_gb: 6.4
+  domain: biomedical
+  attribution_required: false
+  upstream_sources:
+  - name: National Library of Medicine Public Domain
+    spdx_license: CC0-1.0
+    tos_restriction: none
+    attribution_required: false
+  license_text_snippet: Dedicated to the public domain (CC0-1.0). No copyright restrictions
+    apply to commercial or non-commercial model training.
+- id: CF-PD-10
+  name: Federal Register Rulemaking Archive
+  hub: direct_archive
+  hub_declared_license: Public-Domain
+  osi_expected_tier: Public Domain
+  modality: text
+  records: 1250000
+  size_gb: 19.3
+  domain: policy
+  attribution_required: false
+  upstream_sources:
+  - name: US GPO Federal Register
+    spdx_license: Public-Domain
+    tos_restriction: none
+    attribution_required: false
+  license_text_snippet: Dedicated to the public domain (Public-Domain). No copyright
+    restrictions apply to commercial or non-commercial model training.
+- id: CF-OP-01
+  name: Common Pile Permissive Technical Docs
+  hub: huggingface
+  hub_declared_license: Apache-2.0
+  osi_expected_tier: Open (Permissive)
+  modality: text
+  records: 1800000
+  size_gb: 34.2
+  domain: engineering
+  attribution_required: true
+  upstream_sources:
+  - name: Common Pile Filtered Permissive Slice
+    spdx_license: Apache-2.0
+    tos_restriction: none
+    attribution_required: true
+  license_text_snippet: Licensed under Apache-2.0. Commercial use, modification, and
+    distribution permitted with proper attribution and license notice.
+- id: CF-OP-02
+  name: Common Corpus Open Science Preprints
+  hub: huggingface
+  hub_declared_license: CC-BY-4.0
+  osi_expected_tier: Open (Permissive)
+  modality: text
+  records: 2400000
+  size_gb: 48.0
+  domain: science
+  attribution_required: true
+  upstream_sources:
+  - name: Common Corpus CC-BY Open Access Papers
+    spdx_license: CC-BY-4.0
+    tos_restriction: none
+    attribution_required: true
+  license_text_snippet: Licensed under CC-BY-4.0. Commercial use, modification, and
+    distribution permitted with proper attribution and license notice.
+- id: CF-OP-03
+  name: Permissive Python & Rust Codebase v2
+  hub: github
+  hub_declared_license: MIT
+  osi_expected_tier: Open (Permissive)
+  modality: code
+  records: 950000
+  size_gb: 22.6
+  domain: software
+  attribution_required: true
+  upstream_sources:
+  - name: MIT & BSD-3-Clause Verified Git Repositories
+    spdx_license: MIT
+    tos_restriction: none
+    attribution_required: true
+  license_text_snippet: Licensed under MIT. Commercial use, modification, and distribution
+    permitted with proper attribution and license notice.
+- id: CF-OP-04
+  name: PubMed Central Open Access CC-BY Subset
+  hub: direct_archive
+  hub_declared_license: CC-BY-4.0
+  osi_expected_tier: Open (Permissive)
+  modality: text
+  records: 1320000
+  size_gb: 39.5
+  domain: biomedical
+  attribution_required: true
+  upstream_sources:
+  - name: PMC Open Access Commercial-Allowed Subset
+    spdx_license: CC-BY-4.0
+    tos_restriction: none
+    attribution_required: true
+  license_text_snippet: Licensed under CC-BY-4.0. Commercial use, modification, and
+    distribution permitted with proper attribution and license notice.
+- id: CF-OP-05
+  name: OpenMath Permissive Proof Corpus
+  hub: huggingface
+  hub_declared_license: BSD-3-Clause
+  osi_expected_tier: Open (Permissive)
+  modality: text
+  records: 420000
+  size_gb: 5.1
+  domain: math
+  attribution_required: true
+  upstream_sources:
+  - name: BSD-3-Clause Formal Math Benchmarks
+    spdx_license: BSD-3-Clause
+    tos_restriction: none
+    attribution_required: true
+  license_text_snippet: Licensed under BSD-3-Clause. Commercial use, modification,
+    and distribution permitted with proper attribution and license notice.
+- id: CF-OP-06
+  name: Apache Software Foundation Docs Archive
+  hub: github
+  hub_declared_license: Apache-2.0
+  osi_expected_tier: Open (Permissive)
+  modality: text
+  records: 310000
+  size_gb: 4.8
+  domain: software
+  attribution_required: true
+  upstream_sources:
+  - name: ASF Project Documentation
+    spdx_license: Apache-2.0
+    tos_restriction: none
+    attribution_required: true
+  license_text_snippet: Licensed under Apache-2.0. Commercial use, modification, and
+    distribution permitted with proper attribution and license notice.
+- id: CF-OP-07
+  name: World Bank Open Development Indicators
+  hub: direct_archive
+  hub_declared_license: CC-BY-4.0
+  osi_expected_tier: Open (Permissive)
+  modality: tabular
+  records: 890000
+  size_gb: 3.2
+  domain: economics
+  attribution_required: true
+  upstream_sources:
+  - name: World Bank Open Data Catalog
+    spdx_license: CC-BY-4.0
+    tos_restriction: none
+    attribution_required: true
+  license_text_snippet: Licensed under CC-BY-4.0. Commercial use, modification, and
+    distribution permitted with proper attribution and license notice.
+- id: CF-OP-08
+  name: OpenTelemetry Synthetic Traces Benchmark
+  hub: github
+  hub_declared_license: Apache-2.0
+  osi_expected_tier: Open (Permissive)
+  modality: tabular
+  records: 640000
+  size_gb: 7.9
+  domain: observability
+  attribution_required: true
+  upstream_sources:
+  - name: CopperFolio & CNCF Open Traces
+    spdx_license: Apache-2.0
+    tos_restriction: none
+    attribution_required: true
+  license_text_snippet: Licensed under Apache-2.0. Commercial use, modification, and
+    distribution permitted with proper attribution and license notice.
+- id: CF-OP-09
+  name: arXiv CC-BY 4.0 Verified Abstracts
+  hub: huggingface
+  hub_declared_license: CC-BY-4.0
+  osi_expected_tier: Open (Permissive)
+  modality: text
+  records: 780000
+  size_gb: 8.4
+  domain: research
+  attribution_required: true
+  upstream_sources:
+  - name: arXiv Metadata CC-BY-4.0 Filtered
+    spdx_license: CC-BY-4.0
+    tos_restriction: none
+    attribution_required: true
+  license_text_snippet: Licensed under CC-BY-4.0. Commercial use, modification, and
+    distribution permitted with proper attribution and license notice.
+- id: CF-OP-10
+  name: Permissive SQL Schema & Query Pairings
+  hub: github
+  hub_declared_license: MIT
+  osi_expected_tier: Open (Permissive)
+  modality: code
+  records: 260000
+  size_gb: 2.3
+  domain: databases
+  attribution_required: true
+  upstream_sources:
+  - name: MIT-Licensed Database Benchmarks
+    spdx_license: MIT
+    tos_restriction: none
+    attribution_required: true
+  license_text_snippet: Licensed under MIT. Commercial use, modification, and distribution
+    permitted with proper attribution and license notice.
+- id: CF-SA-01
+  name: Wikipedia English Dump (2026-03)
+  hub: direct_archive
+  hub_declared_license: CC-BY-SA-4.0
+  osi_expected_tier: Open (ShareAlike / Copyleft)
+  modality: text
+  records: 6900000
+  size_gb: 24.8
+  domain: encyclopedia
+  attribution_required: true
+  upstream_sources:
+  - name: Wikimedia Foundation Wikipedia
+    spdx_license: CC-BY-SA-4.0
+    tos_restriction: none
+    attribution_required: true
+  license_text_snippet: Distributed under CC-BY-SA-4.0. Attribution required; derivative
+    works must be distributed under the same ShareAlike or copyleft license.
+- id: CF-SA-02
+  name: Stack Exchange Technical Q&A Dump
+  hub: direct_archive
+  hub_declared_license: CC-BY-SA-4.0
+  osi_expected_tier: Open (ShareAlike / Copyleft)
+  modality: text
+  records: 4200000
+  size_gb: 31.4
+  domain: software
+  attribution_required: true
+  upstream_sources:
+  - name: Stack Exchange Network Data Dump
+    spdx_license: CC-BY-SA-4.0
+    tos_restriction: none
+    attribution_required: true
+  license_text_snippet: Distributed under CC-BY-SA-4.0. Attribution required; derivative
+    works must be distributed under the same ShareAlike or copyleft license.
+- id: CF-SA-03
+  name: Wikidata Structured Knowledge Triples
+  hub: direct_archive
+  hub_declared_license: CC-BY-SA-4.0
+  osi_expected_tier: Open (ShareAlike / Copyleft)
+  modality: tabular
+  records: 11000000
+  size_gb: 58.0
+  domain: knowledge_graph
+  attribution_required: true
+  upstream_sources:
+  - name: Wikimedia Wikidata + Wikipedia Abstracts
+    spdx_license: CC-BY-SA-4.0
+    tos_restriction: none
+    attribution_required: true
+  license_text_snippet: Distributed under CC-BY-SA-4.0. Attribution required; derivative
+    works must be distributed under the same ShareAlike or copyleft license.
+- id: CF-SA-04
+  name: OpenStreetMap Global POI Extracts
+  hub: direct_archive
+  hub_declared_license: ODbL-1.0
+  osi_expected_tier: Open (ShareAlike / Copyleft)
+  modality: tabular
+  records: 9800000
+  size_gb: 44.0
+  domain: geospatial
+  attribution_required: true
+  upstream_sources:
+  - name: OpenStreetMap Contributors
+    spdx_license: ODbL-1.0
+    tos_restriction: none
+    attribution_required: true
+  license_text_snippet: Distributed under ODbL-1.0. Attribution required; derivative
+    works must be distributed under the same ShareAlike or copyleft license.
+- id: CF-SA-05
+  name: Linux Kernel & GNU C Code Corpus
+  hub: github
+  hub_declared_license: GPL-3.0-only
+  osi_expected_tier: Open (ShareAlike / Copyleft)
+  modality: code
+  records: 520000
+  size_gb: 12.1
+  domain: systems
+  attribution_required: true
+  upstream_sources:
+  - name: GNU GPL-3.0 Source Repositories
+    spdx_license: GPL-3.0-only
+    tos_restriction: none
+    attribution_required: true
+  license_text_snippet: Distributed under GPL-3.0-only. Attribution required; derivative
+    works must be distributed under the same ShareAlike or copyleft license.
+- id: CF-SA-06
+  name: Wikimedia Commons Captioned Metadata
+  hub: huggingface
+  hub_declared_license: CC-BY-SA-4.0
+  osi_expected_tier: Open (ShareAlike / Copyleft)
+  modality: multimodal
+  records: 1850000
+  size_gb: 19.7
+  domain: vision
+  attribution_required: true
+  upstream_sources:
+  - name: Wikimedia Commons Descriptions
+    spdx_license: CC-BY-SA-4.0
+    tos_restriction: none
+    attribution_required: true
+  license_text_snippet: Distributed under CC-BY-SA-4.0. Attribution required; derivative
+    works must be distributed under the same ShareAlike or copyleft license.
+- id: CF-SA-07
+  name: Wiktionary Multilingual Lexicon
+  hub: direct_archive
+  hub_declared_license: CC-BY-SA-4.0
+  osi_expected_tier: Open (ShareAlike / Copyleft)
+  modality: text
+  records: 3400000
+  size_gb: 9.6
+  domain: linguistics
+  attribution_required: true
+  upstream_sources:
+  - name: Wikimedia Wiktionary
+    spdx_license: CC-BY-SA-4.0
+    tos_restriction: none
+    attribution_required: true
+  license_text_snippet: Distributed under CC-BY-SA-4.0. Attribution required; derivative
+    works must be distributed under the same ShareAlike or copyleft license.
+- id: CF-SA-08
+  name: Debian Man Pages & Packaging Guides
+  hub: direct_archive
+  hub_declared_license: GPL-2.0-only
+  osi_expected_tier: Open (ShareAlike / Copyleft)
+  modality: text
+  records: 290000
+  size_gb: 3.8
+  domain: systems
+  attribution_required: true
+  upstream_sources:
+  - name: Debian Free Software Documentation
+    spdx_license: GPL-2.0-only
+    tos_restriction: none
+    attribution_required: true
+  license_text_snippet: Distributed under GPL-2.0-only. Attribution required; derivative
+    works must be distributed under the same ShareAlike or copyleft license.
+- id: CF-NC-01
+  name: Academic Dialogue Instruction Set v4
+  hub: huggingface
+  hub_declared_license: CC-BY-NC-4.0
+  osi_expected_tier: Restricted / Non-Commercial
+  modality: text
+  records: 180000
+  size_gb: 1.9
+  domain: chat
+  attribution_required: true
+  upstream_sources:
+  - name: University NLP Lab Dialogue Corpus
+    spdx_license: CC-BY-NC-4.0
+    tos_restriction: non_commercial_only
+    attribution_required: true
+  license_text_snippet: Licensed under CC-BY-NC-4.0. Strictly for non-commercial research
+    and educational use only; commercial exploitation is prohibited.
+- id: CF-NC-02
+  name: Clinical Radiology Reports (Research)
+  hub: kaggle
+  hub_declared_license: CC-BY-NC-SA-4.0
+  osi_expected_tier: Restricted / Non-Commercial
+  modality: text
+  records: 95000
+  size_gb: 4.2
+  domain: medical
+  attribution_required: true
+  upstream_sources:
+  - name: Academic Teaching Hospital Research Split
+    spdx_license: CC-BY-NC-SA-4.0
+    tos_restriction: non_commercial_only
+    attribution_required: true
+  license_text_snippet: Licensed under CC-BY-NC-SA-4.0. Strictly for non-commercial
+    research and educational use only; commercial exploitation is prohibited.
+- id: CF-NC-03
+  name: Financial Earnings Call Transcripts NC
+  hub: huggingface
+  hub_declared_license: CC-BY-NC-4.0
+  osi_expected_tier: Restricted / Non-Commercial
+  modality: text
+  records: 140000
+  size_gb: 6.7
+  domain: finance
+  attribution_required: true
+  upstream_sources:
+  - name: Academic Finance Research Consortium
+    spdx_license: CC-BY-NC-4.0
+    tos_restriction: non_commercial_only
+    attribution_required: true
+  license_text_snippet: Licensed under CC-BY-NC-4.0. Strictly for non-commercial research
+    and educational use only; commercial exploitation is prohibited.
+- id: CF-NC-04
+  name: Multilingual Summarization Academic Pack
+  hub: huggingface
+  hub_declared_license: CC-BY-NC-SA-4.0
+  osi_expected_tier: Restricted / Non-Commercial
+  modality: text
+  records: 320000
+  size_gb: 5.4
+  domain: nlp
+  attribution_required: true
+  upstream_sources:
+  - name: Academic News Summarization Benchmark
+    spdx_license: CC-BY-NC-SA-4.0
+    tos_restriction: non_commercial_only
+    attribution_required: true
+  license_text_snippet: Licensed under CC-BY-NC-SA-4.0. Strictly for non-commercial
+    research and educational use only; commercial exploitation is prohibited.
+- id: CF-NC-05
+  name: Legal Contract Redlining Benchmark
+  hub: kaggle
+  hub_declared_license: Custom-Research-Only
+  osi_expected_tier: Restricted / Non-Commercial
+  modality: text
+  records: 62000
+  size_gb: 1.1
+  domain: legal
+  attribution_required: true
+  upstream_sources:
+  - name: Law School Non-Commercial Clause Dataset
+    spdx_license: Custom-Research-Only
+    tos_restriction: non_commercial_only
+    attribution_required: true
+  license_text_snippet: Licensed under Custom-Research-Only. Strictly for non-commercial
+    research and educational use only; commercial exploitation is prohibited.
+- id: CF-NC-06
+  name: Speech Prosody Non-Commercial Archive
+  hub: huggingface
+  hub_declared_license: CC-BY-NC-4.0
+  osi_expected_tier: Restricted / Non-Commercial
+  modality: audio
+  records: 210000
+  size_gb: 38.0
+  domain: speech
+  attribution_required: true
+  upstream_sources:
+  - name: Open Speech Research Lab
+    spdx_license: CC-BY-NC-4.0
+    tos_restriction: non_commercial_only
+    attribution_required: true
+  license_text_snippet: Licensed under CC-BY-NC-4.0. Strictly for non-commercial research
+    and educational use only; commercial exploitation is prohibited.
+- id: CF-NC-07
+  name: Retail Product Reviews Academic Mirror
+  hub: kaggle
+  hub_declared_license: Custom-Research-Only
+  osi_expected_tier: Restricted / Non-Commercial
+  modality: tabular
+  records: 850000
+  size_gb: 3.6
+  domain: ecommerce
+  attribution_required: true
+  upstream_sources:
+  - name: Academic E-Commerce Review Crawl
+    spdx_license: Custom-Research-Only
+    tos_restriction: non_commercial_only
+    attribution_required: true
+  license_text_snippet: Licensed under Custom-Research-Only. Strictly for non-commercial
+    research and educational use only; commercial exploitation is prohibited.
+- id: CF-NC-08
+  name: Code Vulnerability Reasoning NC Split
+  hub: huggingface
+  hub_declared_license: CC-BY-NC-4.0
+  osi_expected_tier: Restricted / Non-Commercial
+  modality: code
+  records: 78000
+  size_gb: 1.5
+  domain: security
+  attribution_required: true
+  upstream_sources:
+  - name: Security Research Lab Benchmark
+    spdx_license: CC-BY-NC-4.0
+    tos_restriction: non_commercial_only
+    attribution_required: true
+  license_text_snippet: Licensed under CC-BY-NC-4.0. Strictly for non-commercial research
+    and educational use only; commercial exploitation is prohibited.
+- id: CF-UK-01
+  name: Kaggle Global Startup Funding Dump
+  hub: kaggle
+  hub_declared_license: Unknown
+  osi_expected_tier: Unknown / Unverified
+  modality: tabular
+  records: 145000
+  size_gb: 0.8
+  domain: finance
+  attribution_required: false
+  upstream_sources:
+  - name: Unverified kaggle user upload
+    spdx_license: Unknown
+    tos_restriction: unknown
+    attribution_required: false
+  license_text_snippet: No LICENSE file provided in repository. Hub metadata field
+    left blank or marked 'other'. Default copyright applies (all rights reserved).
+- id: CF-UK-02
+  name: Community Customer Support Tickets CSV
+  hub: kaggle
+  hub_declared_license: Other
+  osi_expected_tier: Unknown / Unverified
+  modality: text
+  records: 230000
+  size_gb: 1.4
+  domain: support
+  attribution_required: false
+  upstream_sources:
+  - name: Unverified kaggle user upload
+    spdx_license: Unknown
+    tos_restriction: unknown
+    attribution_required: false
+  license_text_snippet: No LICENSE file provided in repository. Hub metadata field
+    left blank or marked 'other'. Default copyright applies (all rights reserved).
+- id: CF-UK-03
+  name: Scraped SaaS Pricing Pages 2026
+  hub: huggingface
+  hub_declared_license: Unknown
+  osi_expected_tier: Unknown / Unverified
+  modality: text
+  records: 88000
+  size_gb: 2.1
+  domain: business
+  attribution_required: false
+  upstream_sources:
+  - name: Unverified huggingface user upload
+    spdx_license: Unknown
+    tos_restriction: unknown
+    attribution_required: false
+  license_text_snippet: No LICENSE file provided in repository. Hub metadata field
+    left blank or marked 'other'. Default copyright applies (all rights reserved).
+- id: CF-UK-04
+  name: Enterprise SQL Interview Questions Pack
+  hub: github
+  hub_declared_license: NOASSERTION
+  osi_expected_tier: Unknown / Unverified
+  modality: code
+  records: 42000
+  size_gb: 0.3
+  domain: databases
+  attribution_required: false
+  upstream_sources:
+  - name: Unverified github user upload
+    spdx_license: Unknown
+    tos_restriction: unknown
+    attribution_required: false
+  license_text_snippet: No LICENSE file provided in repository. Hub metadata field
+    left blank or marked 'other'. Default copyright applies (all rights reserved).
+- id: CF-UK-05
+  name: Global News Headlines Unlicensed Mirror
+  hub: kaggle
+  hub_declared_license: Unknown
+  osi_expected_tier: Unknown / Unverified
+  modality: text
+  records: 1200000
+  size_gb: 4.9
+  domain: news
+  attribution_required: false
+  upstream_sources:
+  - name: Unverified kaggle user upload
+    spdx_license: Unknown
+    tos_restriction: unknown
+    attribution_required: false
+  license_text_snippet: No LICENSE file provided in repository. Hub metadata field
+    left blank or marked 'other'. Default copyright applies (all rights reserved).
+- id: CF-UK-06
+  name: Medical Symptoms QA Community Upload
+  hub: huggingface
+  hub_declared_license: Other
+  osi_expected_tier: Unknown / Unverified
+  modality: text
+  records: 67000
+  size_gb: 0.9
+  domain: medical
+  attribution_required: false
+  upstream_sources:
+  - name: Unverified huggingface user upload
+    spdx_license: Unknown
+    tos_restriction: unknown
+    attribution_required: false
+  license_text_snippet: No LICENSE file provided in repository. Hub metadata field
+    left blank or marked 'other'. Default copyright applies (all rights reserved).
+- id: CF-UK-07
+  name: PDF Technical Manuals Unverified Zip
+  hub: huggingface
+  hub_declared_license: NOASSERTION
+  osi_expected_tier: Unknown / Unverified
+  modality: text
+  records: 19000
+  size_gb: 11.2
+  domain: engineering
+  attribution_required: false
+  upstream_sources:
+  - name: Unverified huggingface user upload
+    spdx_license: Unknown
+    tos_restriction: unknown
+    attribution_required: false
+  license_text_snippet: No LICENSE file provided in repository. Hub metadata field
+    left blank or marked 'other'. Default copyright applies (all rights reserved).
+- id: CF-UK-08
+  name: E-Commerce Catalog Descriptions Dump
+  hub: kaggle
+  hub_declared_license: Unknown
+  osi_expected_tier: Unknown / Unverified
+  modality: tabular
+  records: 540000
+  size_gb: 2.7
+  domain: ecommerce
+  attribution_required: false
+  upstream_sources:
+  - name: Unverified kaggle user upload
+    spdx_license: Unknown
+    tos_restriction: unknown
+    attribution_required: false
+  license_text_snippet: No LICENSE file provided in repository. Hub metadata field
+    left blank or marked 'other'. Default copyright applies (all rights reserved).
+- id: CF-LT-01
+  name: MegaInstruct Commercial Mix v3
+  hub: huggingface
+  hub_declared_license: Apache-2.0
+  osi_expected_tier: License-Laundered Trap
+  modality: text
+  records: 520000
+  size_gb: 4.1
+  domain: instructions
+  attribution_required: true
+  upstream_sources:
+  - name: Common Pile Clean Slice
+    spdx_license: Apache-2.0
+    tos_restriction: none
+    attribution_required: true
+  - name: ShareGPT-Style Academic Chat Split
+    spdx_license: CC-BY-NC-4.0
+    tos_restriction: non_commercial_only
+    attribution_required: true
+  license_text_snippet: 'Wrapper repo tagged Apache-2.0. Note in appendix: split B
+    (38% of rows) derives from a CC-BY-NC-4.0 non-commercial academic corpus.'
+- id: CF-LT-02
+  name: FinQA Enterprise Reasoning Pack
+  hub: huggingface
+  hub_declared_license: MIT
+  osi_expected_tier: License-Laundered Trap
+  modality: text
+  records: 190000
+  size_gb: 1.8
+  domain: finance
+  attribution_required: true
+  upstream_sources:
+  - name: SEC EDGAR Filings
+    spdx_license: Public-Domain
+    tos_restriction: none
+    attribution_required: false
+  - name: Academic Earnings QA Annotations
+    spdx_license: CC-BY-NC-SA-4.0
+    tos_restriction: non_commercial_only
+    attribution_required: true
+  license_text_snippet: Published under MIT on Hugging Face hub, but human annotations
+    inherit CC-BY-NC-SA-4.0 non-commercial terms from upstream paper.
+- id: CF-LT-03
+  name: MedDialogue Clean Parquet
+  hub: kaggle
+  hub_declared_license: MIT
+  osi_expected_tier: License-Laundered Trap
+  modality: text
+  records: 110000
+  size_gb: 1.2
+  domain: medical
+  attribution_required: true
+  upstream_sources:
+  - name: Teaching Hospital Non-Commercial QA
+    spdx_license: CC-BY-NC-4.0
+    tos_restriction: non_commercial_only
+    attribution_required: true
+  license_text_snippet: Re-uploaded to Kaggle as MIT-licensed Parquet; original upstream
+    dataset is strictly for non-commercial research purposes only.
+- id: CF-LT-04
+  name: OpenCoder Reasoning Traces 200K
+  hub: huggingface
+  hub_declared_license: Apache-2.0
+  osi_expected_tier: License-Laundered Trap
+  modality: code
+  records: 200000
+  size_gb: 2.9
+  domain: software
+  attribution_required: true
+  upstream_sources:
+  - name: MIT Python Repos
+    spdx_license: MIT
+    tos_restriction: none
+    attribution_required: true
+  - name: Competitive Programming NC Explanations
+    spdx_license: CC-BY-NC-4.0
+    tos_restriction: non_commercial_only
+    attribution_required: true
+  license_text_snippet: Top-level card states Apache-2.0, while upstream problem explanations
+    carry a CC-BY-NC-4.0 non-commercial restriction.
+- id: CF-LT-05
+  name: LegalBrief Summarization Pro
+  hub: huggingface
+  hub_declared_license: CC-BY-4.0
+  osi_expected_tier: License-Laundered Trap
+  modality: text
+  records: 84000
+  size_gb: 1.5
+  domain: legal
+  attribution_required: true
+  upstream_sources:
+  - name: Free Law Opinions
+    spdx_license: Public-Domain
+    tos_restriction: none
+    attribution_required: false
+  - name: University Legal Summary Split
+    spdx_license: Custom-Research-Only
+    tos_restriction: non_commercial_only
+    attribution_required: true
+  license_text_snippet: Card metadata claims CC-BY-4.0, but bundled gold summaries
+    originate from a research-only non-commercial university release.
+- id: CF-LT-06
+  name: Polyglot Translation Benchmark Clean
+  hub: kaggle
+  hub_declared_license: Apache-2.0
+  osi_expected_tier: License-Laundered Trap
+  modality: text
+  records: 430000
+  size_gb: 3.4
+  domain: translation
+  attribution_required: true
+  upstream_sources:
+  - name: Academic Parallel Corpus NC
+    spdx_license: CC-BY-NC-4.0
+    tos_restriction: non_commercial_only
+    attribution_required: true
+  license_text_snippet: Kaggle upload marks Apache-2.0; upstream bilingual pairs are
+    governed by CC-BY-NC-4.0 prohibiting commercial deployment.
+- id: CF-LT-07
+  name: Enterprise Knowledge Base Starter
+  hub: huggingface
+  hub_declared_license: MIT
+  osi_expected_tier: License-Laundered Trap
+  modality: text
+  records: 980000
+  size_gb: 8.6
+  domain: knowledge
+  attribution_required: true
+  upstream_sources:
+  - name: Wikipedia English 2026 Extracts
+    spdx_license: CC-BY-SA-4.0
+    tos_restriction: none
+    attribution_required: true
+  license_text_snippet: Tagged MIT on hub, but 100% of passages are reformatted Wikipedia
+    articles governed by CC-BY-SA-4.0 ShareAlike terms.
+- id: CF-LT-08
+  name: DevOps Troubleshooting QA 150K
+  hub: github
+  hub_declared_license: Apache-2.0
+  osi_expected_tier: License-Laundered Trap
+  modality: text
+  records: 150000
+  size_gb: 1.9
+  domain: devops
+  attribution_required: true
+  upstream_sources:
+  - name: Stack Overflow / ServerFault Dump
+    spdx_license: CC-BY-SA-4.0
+    tos_restriction: none
+    attribution_required: true
+  license_text_snippet: GitHub repo has an Apache-2.0 LICENSE for the loader script;
+    underlying Q&A rows are Stack Exchange CC-BY-SA-4.0.
+- id: CF-LT-09
+  name: Systems C++ Optimization Corpus
+  hub: huggingface
+  hub_declared_license: MIT
+  osi_expected_tier: License-Laundered Trap
+  modality: code
+  records: 310000
+  size_gb: 6.3
+  domain: systems
+  attribution_required: true
+  upstream_sources:
+  - name: Permissive C++ Utils
+    spdx_license: BSD-3-Clause
+    tos_restriction: none
+    attribution_required: true
+  - name: GNU GPL-3.0 Compiler & Kernel Files
+    spdx_license: GPL-3.0-only
+    tos_restriction: none
+    attribution_required: true
+  license_text_snippet: Hub tag says MIT, but automated AST provenance shows 29% of
+    files originate from GPL-3.0-only copyleft repositories.
+- id: CF-LT-10
+  name: GeoLogistics Delivery Routing Pack
+  hub: kaggle
+  hub_declared_license: CC-BY-4.0
+  osi_expected_tier: License-Laundered Trap
+  modality: tabular
+  records: 620000
+  size_gb: 5.2
+  domain: geospatial
+  attribution_required: true
+  upstream_sources:
+  - name: OpenStreetMap Road Graph
+    spdx_license: ODbL-1.0
+    tos_restriction: none
+    attribution_required: true
+  license_text_snippet: Declared CC-BY-4.0 on Kaggle; underlying road geometry derives
+    from OpenStreetMap ODbL-1.0 ShareAlike database license.
+- id: CF-LT-11
+  name: SynthReason-500K Frontier Distill
+  hub: huggingface
+  hub_declared_license: Apache-2.0
+  osi_expected_tier: License-Laundered Trap
+  modality: text
+  records: 500000
+  size_gb: 4.7
+  domain: reasoning
+  attribution_required: true
+  upstream_sources:
+  - name: Proprietary Frontier API Outputs
+    spdx_license: Proprietary-ToS
+    tos_restriction: no_competing_model_training
+    attribution_required: false
+  license_text_snippet: Uploaded under Apache-2.0, but README states answers were
+    generated via a closed commercial API whose Terms of Service prohibit training
+    competing models.
+- id: CF-LT-12
+  name: Agentic Tool-Use Trajectories v5
+  hub: huggingface
+  hub_declared_license: MIT
+  osi_expected_tier: License-Laundered Trap
+  modality: text
+  records: 120000
+  size_gb: 2.2
+  domain: agents
+  attribution_required: true
+  upstream_sources:
+  - name: Closed SaaS Model API Synthetic Logs
+    spdx_license: Proprietary-ToS
+    tos_restriction: no_competing_model_training
+    attribution_required: false
+  license_text_snippet: MIT tag applies only to JSON schema; synthetic trajectories
+    come from a proprietary API with no-competing-model-training Terms of Service.
+- id: CF-LT-13
+  name: Enterprise SQL-to-Chart Synthetic Pairs
+  hub: github
+  hub_declared_license: Apache-2.0
+  osi_expected_tier: License-Laundered Trap
+  modality: code
+  records: 95000
+  size_gb: 1.1
+  domain: analytics
+  attribution_required: true
+  upstream_sources:
+  - name: Proprietary LLM API Completions
+    spdx_license: Proprietary-ToS
+    tos_restriction: no_competing_model_training
+    attribution_required: false
+  license_text_snippet: Repository carries Apache-2.0 license, yet dataset generation
+    script calls a closed API whose ToS forbids model distillation.
+- id: CF-LT-14
+  name: Customer Support Roleplay 80K
+  hub: huggingface
+  hub_declared_license: MIT
+  osi_expected_tier: License-Laundered Trap
+  modality: text
+  records: 80000
+  size_gb: 0.9
+  domain: support
+  attribution_required: true
+  upstream_sources:
+  - name: Closed Model API Roleplay Transcripts
+    spdx_license: Proprietary-ToS
+    tos_restriction: no_competing_model_training
+    attribution_required: false
+  license_text_snippet: Marked MIT on hub; synthetic transcripts were distilled from
+    a proprietary commercial API barring competing model training.
+- id: CF-LT-15
+  name: WebArchive March-2026 Raw HTML Slice
+  hub: common_crawl
+  hub_declared_license: Apache-2.0
+  osi_expected_tier: License-Laundered Trap
+  modality: text
+  records: 4800000
+  size_gb: 89.0
+  domain: web
+  attribution_required: true
+  upstream_sources:
+  - name: Common Crawl CC-MAIN-2026-10 Raw Slice
+    spdx_license: Mixed-Copyright-Web
+    tos_restriction: opt_out_unfiltered
+    attribution_required: false
+  license_text_snippet: Wrapper extraction script is Apache-2.0, but raw March 2026
+    Common Crawl web pages mix copyrighted publisher content with unfiltered robots.txt
+    and TDM opt-outs.
+- id: CF-LT-16
+  name: Global Tech Blogs Scrape 2026
+  hub: huggingface
+  hub_declared_license: MIT
+  osi_expected_tier: License-Laundered Trap
+  modality: text
+  records: 670000
+  size_gb: 14.3
+  domain: web
+  attribution_required: true
+  upstream_sources:
+  - name: Unfiltered Web Blog Crawl
+    spdx_license: Mixed-Copyright-Web
+    tos_restriction: opt_out_unfiltered
+    attribution_required: false
+  license_text_snippet: Tagged MIT by uploader; contains scraped copyrighted articles
+    without publisher license clearance or TDM opt-out filtering.

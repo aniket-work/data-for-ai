@@ -1,0 +1,158 @@
+{
+  "organization": "CopperFolio Labs",
+  "experiment_1_hub_vs_auditor": {
+    "total_datasets": 60,
+    "true_compliant_count": 20,
+    "true_non_compliant_count": 40,
+    "naive_hub_tag": {
+      "approved_count": 36,
+      "false_passes_slipped_through": 16,
+      "contamination_rate_pct": 44.44,
+      "violation_catch_rate_pct": 60.0,
+      "laundered_traps_caught": 0
+    },
+    "automated_auditor": {
+      "approved_count": 20,
+      "false_passes_slipped_through": 0,
+      "contamination_rate_pct": 0.0,
+      "violation_catch_rate_pct": 100.0,
+      "laundered_traps_caught": 16,
+      "laundered_traps_total": 16,
+      "avg_full_catalog_scan_ms": 1.058
+    },
+    "laundering_breakdown": {
+      "Hidden CC-BY-NC / Research-Only Upstream": 6,
+      "Hidden ShareAlike / Copyleft Upstream": 4,
+      "Proprietary API Synthetic Output ToS Trap": 4,
+      "Unfiltered Web Crawl / TDM Opt-Out Trap": 2
+    }
+  },
+  "experiment_2_policy_matrix": {
+    "commercial_pretraining": {
+      "label": "Commercial Pretraining / Fine-Tuning",
+      "pass": 20,
+      "review": 0,
+      "block": 40,
+      "total_records_passed": 49992000,
+      "total_gb_passed": 543.4
+    },
+    "commercial_rag": {
+      "label": "Commercial RAG / Retrieval Index",
+      "pass": 20,
+      "review": 12,
+      "block": 28,
+      "total_records_passed": 49992000,
+      "total_gb_passed": 543.4
+    },
+    "non_commercial_research": {
+      "label": "Non-Commercial Research / Portfolio",
+      "pass": 46,
+      "review": 6,
+      "block": 8,
+      "total_records_passed": 93481000,
+      "total_gb_passed": 846.1
+    }
+  },
+  "experiment_3_ci_gate": {
+    "clean_pr": {
+      "pipeline_name": "copperfolio-commercial-v2-clean",
+      "target_policy": "commercial_pretraining",
+      "gate_status": "PASS_BUILD",
+      "total_datasets": 8,
+      "passed": 8,
+      "review": 0,
+      "blocked": 0,
+      "violations": [],
+      "attributions_required": [
+        {
+          "id": "CF-OP-01",
+          "name": "Common Pile Permissive Technical Docs",
+          "spdx": "Apache-2.0"
+        },
+        {
+          "id": "CF-OP-02",
+          "name": "Common Corpus Open Science Preprints",
+          "spdx": "CC-BY-4.0"
+        },
+        {
+          "id": "CF-OP-03",
+          "name": "Permissive Python & Rust Codebase v2",
+          "spdx": "MIT"
+        },
+        {
+          "id": "CF-OP-06",
+          "name": "Apache Software Foundation Docs Archive",
+          "spdx": "Apache-2.0"
+        }
+      ]
+    },
+    "contaminated_pr": {
+      "pipeline_name": "copperfolio-commercial-v2-pr412",
+      "target_policy": "commercial_pretraining",
+      "gate_status": "BLOCK_BUILD",
+      "total_datasets": 8,
+      "passed": 4,
+      "review": 0,
+      "blocked": 4,
+      "violations": [
+        {
+          "id": "CF-LT-01",
+          "name": "MegaInstruct Commercial Mix v3",
+          "hub_declared_license": "Apache-2.0",
+          "effective_license": "CC-BY-NC-4.0",
+          "is_license_laundered": true,
+          "reason": "LICENSE LAUNDERING: Hub tag 'Apache-2.0' masks upstream 'CC-BY-NC-4.0' (Hidden CC-BY-NC / Research-Only Upstream).",
+          "remediation": "Strip non-commercial split or exclude from commercial training."
+        },
+        {
+          "id": "CF-LT-11",
+          "name": "SynthReason-500K Frontier Distill",
+          "hub_declared_license": "Apache-2.0",
+          "effective_license": "Proprietary-ToS",
+          "is_license_laundered": true,
+          "reason": "LICENSE LAUNDERING: Hub tag 'Apache-2.0' masks upstream 'Proprietary-ToS' (Proprietary API Synthetic Output ToS Trap).",
+          "remediation": "Replace with permissively licensed or self-generated open-weight synthetic data."
+        },
+        {
+          "id": "CF-UK-01",
+          "name": "Kaggle Global Startup Funding Dump",
+          "hub_declared_license": "Unknown",
+          "effective_license": "Unknown",
+          "is_license_laundered": false,
+          "reason": "Missing or unknown license defaults to All Rights Reserved under copyright law.",
+          "remediation": "Do not ingest until uploader provides verified SPDX license and provenance."
+        },
+        {
+          "id": "CF-SA-01",
+          "name": "Wikipedia English Dump (2026-03)",
+          "hub_declared_license": "CC-BY-SA-4.0",
+          "effective_license": "CC-BY-SA-4.0",
+          "is_license_laundered": false,
+          "reason": "ShareAlike / copyleft license (CC-BY-SA-4.0) creates derivative-weight license obligations for commercial models.",
+          "remediation": "Remove from commercial pretraining mix or move to attributed RAG index after legal sign-off."
+        }
+      ],
+      "attributions_required": [
+        {
+          "id": "CF-OP-01",
+          "name": "Common Pile Permissive Technical Docs",
+          "spdx": "Apache-2.0"
+        },
+        {
+          "id": "CF-OP-03",
+          "name": "Permissive Python & Rust Codebase v2",
+          "spdx": "MIT"
+        }
+      ]
+    }
+  },
+  "osi_tier_distribution": {
+    "Public Domain (OSI)": 10,
+    "Open \u2014 Permissive (OSI)": 10,
+    "Open \u2014 ShareAlike / Copyleft": 12,
+    "Restricted \u2014 Non-Commercial": 14,
+    "Unknown / All Rights Reserved": 8,
+    "Restricted \u2014 Proprietary API ToS": 4,
+    "Restricted \u2014 Unfiltered Web Crawl": 2
+  }
+}
