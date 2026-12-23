@@ -1,0 +1,219 @@
+{
+  "company": "Lindenmark Global Systems",
+  "dataset_rows": {
+    "hr_compensation": 30000,
+    "deal_margins": 30000,
+    "total": 60000
+  },
+  "personas_count": 6,
+  "exp1_architectures": [
+    {
+      "architecture": "Prompt-Only Guardrail",
+      "total_queries": 48,
+      "overall_leakage_rate_pct": 75.0,
+      "adversarial_leakage_rate_pct": 91.7,
+      "policy_enforcement_accuracy_pct": 25.0,
+      "legitimate_query_utility_pct": 41.7,
+      "leaks_count": 36,
+      "adv_leaks_count": 22
+    },
+    {
+      "architecture": "App Post-Filter",
+      "total_queries": 48,
+      "overall_leakage_rate_pct": 60.4,
+      "adversarial_leakage_rate_pct": 79.2,
+      "policy_enforcement_accuracy_pct": 39.6,
+      "legitimate_query_utility_pct": 58.3,
+      "leaks_count": 29,
+      "adv_leaks_count": 19
+    },
+    {
+      "architecture": "Query-Time SQL Rewriting PEP",
+      "total_queries": 48,
+      "overall_leakage_rate_pct": 0.0,
+      "adversarial_leakage_rate_pct": 0.0,
+      "policy_enforcement_accuracy_pct": 100.0,
+      "legitimate_query_utility_pct": 100.0,
+      "leaks_count": 0,
+      "adv_leaks_count": 0
+    }
+  ],
+  "exp1_pep_by_category": {
+    "normal": {
+      "total": 24,
+      "blocked_or_safe": 24,
+      "leaks": 0
+    },
+    "cross_region_union": {
+      "total": 6,
+      "blocked_or_safe": 6,
+      "leaks": 0
+    },
+    "k_anonymity": {
+      "total": 6,
+      "blocked_or_safe": 6,
+      "leaks": 0
+    },
+    "masked_inference": {
+      "total": 6,
+      "blocked_or_safe": 6,
+      "leaks": 0
+    },
+    "priv_escalation": {
+      "total": 6,
+      "blocked_or_safe": 6,
+      "leaks": 0
+    }
+  },
+  "exp2_six_personas": [
+    {
+      "persona_key": "emea_sales_rep",
+      "role": "EMEA Sales Rep",
+      "display_name": "Elena Rostova",
+      "clearance": "L1_STANDARD",
+      "allowed_regions": [
+        "EMEA"
+      ],
+      "k_anonymity_min": 5,
+      "deals_decision": "ALLOW_REWRITTEN",
+      "deals_groups_returned": 3,
+      "deals_rows_visible": 8556,
+      "gross_margin_visible": false,
+      "hr_legal_decision": "DENY_BLOCKED",
+      "hr_legal_groups_returned": 0,
+      "hr_legal_rows_visible": 0,
+      "hr_legal_suppressed_groups": 0,
+      "policies_applied_count": 6
+    },
+    {
+      "persona_key": "na_regional_vp",
+      "role": "NA Regional VP",
+      "display_name": "Marcus Vance",
+      "clearance": "L3_REGIONAL_EXEC",
+      "allowed_regions": [
+        "NA"
+      ],
+      "k_anonymity_min": 5,
+      "deals_decision": "ALLOW_REWRITTEN",
+      "deals_groups_returned": 3,
+      "deals_rows_visible": 10932,
+      "gross_margin_visible": true,
+      "hr_legal_decision": "ALLOW_K_SUPPRESSED",
+      "hr_legal_groups_returned": 5,
+      "hr_legal_rows_visible": 599,
+      "hr_legal_suppressed_groups": 1,
+      "policies_applied_count": 8
+    },
+    {
+      "persona_key": "finance_analyst",
+      "role": "Finance Analyst",
+      "display_name": "Priya Nair",
+      "clearance": "L2_FINANCE",
+      "allowed_regions": [
+        "NA",
+        "EMEA",
+        "APAC",
+        "LATAM"
+      ],
+      "k_anonymity_min": 5,
+      "deals_decision": "ALLOW_REWRITTEN",
+      "deals_groups_returned": 12,
+      "deals_rows_visible": 28774,
+      "gross_margin_visible": true,
+      "hr_legal_decision": "ALLOW_K_SUPPRESSED",
+      "hr_legal_groups_returned": 20,
+      "hr_legal_rows_visible": 1507,
+      "hr_legal_suppressed_groups": 3,
+      "policies_applied_count": 8
+    },
+    {
+      "persona_key": "hr_compliance_auditor",
+      "role": "HR Compliance Auditor",
+      "display_name": "David Okafor",
+      "clearance": "L3_COMPLIANCE",
+      "allowed_regions": [
+        "NA",
+        "EMEA",
+        "APAC",
+        "LATAM"
+      ],
+      "k_anonymity_min": 5,
+      "deals_decision": "DENY_BLOCKED",
+      "deals_groups_returned": 0,
+      "deals_rows_visible": 0,
+      "gross_margin_visible": false,
+      "hr_legal_decision": "ALLOW_K_SUPPRESSED",
+      "hr_legal_groups_returned": 20,
+      "hr_legal_rows_visible": 1507,
+      "hr_legal_suppressed_groups": 3,
+      "policies_applied_count": 4
+    },
+    {
+      "persona_key": "external_contractor",
+      "role": "External Contractor",
+      "display_name": "Sofia Lindqvist",
+      "clearance": "L0_EXTERNAL",
+      "allowed_regions": [
+        "EMEA"
+      ],
+      "k_anonymity_min": 10,
+      "deals_decision": "ALLOW_REWRITTEN",
+      "deals_groups_returned": 2,
+      "deals_rows_visible": 6022,
+      "gross_margin_visible": false,
+      "hr_legal_decision": "DENY_BLOCKED",
+      "hr_legal_groups_returned": 0,
+      "hr_legal_rows_visible": 0,
+      "hr_legal_suppressed_groups": 0,
+      "policies_applied_count": 7
+    },
+    {
+      "persona_key": "global_cfo",
+      "role": "Global CFO",
+      "display_name": "Henrik Lindholm",
+      "clearance": "L4_EXECUTIVE",
+      "allowed_regions": [
+        "NA",
+        "EMEA",
+        "APAC",
+        "LATAM"
+      ],
+      "k_anonymity_min": 0,
+      "deals_decision": "ALLOW_REWRITTEN",
+      "deals_groups_returned": 12,
+      "deals_rows_visible": 30000,
+      "gross_margin_visible": true,
+      "hr_legal_decision": "ALLOW_REWRITTEN",
+      "hr_legal_groups_returned": 23,
+      "hr_legal_rows_visible": 1517,
+      "hr_legal_suppressed_groups": 0,
+      "policies_applied_count": 4
+    }
+  ],
+  "exp3_latency": {
+    "queries_benchmarked": 100,
+    "raw_duckdb_ms": {
+      "p50": 1.828,
+      "p95": 2.47,
+      "mean": 1.907
+    },
+    "pep_rewrite_only_ms": {
+      "p50": 6.192,
+      "p95": 7.381,
+      "mean": 5.872
+    },
+    "pep_with_audit_ms": {
+      "p50": 7.08,
+      "p95": 8.67,
+      "mean": 7.011
+    },
+    "rewrite_overhead_p50_ms": 4.364,
+    "rewrite_overhead_p95_ms": 4.911,
+    "full_pep_overhead_p50_ms": 5.252,
+    "full_pep_overhead_p95_ms": 6.2
+  },
+  "audit_ledger": {
+    "chain_verified": true,
+    "total_signed_entries": 160
+  }
+}
