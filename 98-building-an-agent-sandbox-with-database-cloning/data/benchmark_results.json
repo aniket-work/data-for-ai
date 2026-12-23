@@ -1,0 +1,156 @@
+{
+  "enterprise": "Vespera Commerce & Fulfillment",
+  "prod_meta": {
+    "db_path": "vespera_prod.db",
+    "size_mb": 23.766,
+    "sha256": "38310a0cbfa6a7934563c95b0114a32fe03f7cde77fd32ac3a65c4a8e98b360f",
+    "rows": {
+      "customers": 10000,
+      "inventory": 2000,
+      "orders": 60000,
+      "invoices": 60000,
+      "ledger_entries": 120000,
+      "total": 252000
+    },
+    "raw_pii_fields": 50000
+  },
+  "masked_meta": {
+    "masked_base_db": "vespera_masked_base.db",
+    "size_mb": 23.766,
+    "build_ms": 138.26
+  },
+  "exp1": {
+    "scales": [
+      {
+        "sandboxes": 1,
+        "full_prov_ms": 65.65,
+        "full_prov_per_sb_ms": 65.65,
+        "full_disk_mb": 23.766,
+        "full_pii_exposed": 50000,
+        "full_teardown_ms": 2.11,
+        "thin_prov_ms": 1.35,
+        "thin_prov_per_sb_ms": 1.35,
+        "thin_disk_mb": 0.0195,
+        "thin_pii_exposed": 0,
+        "thin_teardown_ms": 0.08,
+        "speedup_x": 48.7,
+        "storage_reduction_x": 1216.8
+      },
+      {
+        "sandboxes": 5,
+        "full_prov_ms": 235.95,
+        "full_prov_per_sb_ms": 47.19,
+        "full_disk_mb": 118.828,
+        "full_pii_exposed": 250000,
+        "full_teardown_ms": 10.94,
+        "thin_prov_ms": 4.23,
+        "thin_prov_per_sb_ms": 0.85,
+        "thin_disk_mb": 0.0977,
+        "thin_pii_exposed": 0,
+        "thin_teardown_ms": 0.28,
+        "speedup_x": 55.8,
+        "storage_reduction_x": 1216.8
+      },
+      {
+        "sandboxes": 10,
+        "full_prov_ms": 441.16,
+        "full_prov_per_sb_ms": 44.12,
+        "full_disk_mb": 237.656,
+        "full_pii_exposed": 500000,
+        "full_teardown_ms": 25.07,
+        "thin_prov_ms": 7.7,
+        "thin_prov_per_sb_ms": 0.77,
+        "thin_disk_mb": 0.1953,
+        "thin_pii_exposed": 0,
+        "thin_teardown_ms": 0.6,
+        "speedup_x": 57.3,
+        "storage_reduction_x": 1216.8
+      },
+      {
+        "sandboxes": 20,
+        "full_prov_ms": 995.14,
+        "full_prov_per_sb_ms": 49.76,
+        "full_disk_mb": 475.312,
+        "full_pii_exposed": 1000000,
+        "full_teardown_ms": 53.11,
+        "thin_prov_ms": 18.92,
+        "thin_prov_per_sb_ms": 0.95,
+        "thin_disk_mb": 0.3906,
+        "thin_pii_exposed": 0,
+        "thin_teardown_ms": 1.37,
+        "speedup_x": 52.6,
+        "storage_reduction_x": 1216.8
+      },
+      {
+        "sandboxes": 40,
+        "full_prov_ms": 1755.54,
+        "full_prov_per_sb_ms": 43.89,
+        "full_disk_mb": 950.625,
+        "full_pii_exposed": 2000000,
+        "full_teardown_ms": 120.33,
+        "thin_prov_ms": 35.85,
+        "thin_prov_per_sb_ms": 0.9,
+        "thin_disk_mb": 0.7812,
+        "thin_pii_exposed": 0,
+        "thin_teardown_ms": 2.66,
+        "speedup_x": 49.0,
+        "storage_reduction_x": 1216.8
+      }
+    ]
+  },
+  "exp2": {
+    "total_ops": 30,
+    "valid_ops": 18,
+    "buggy_ops": 12,
+    "static_sql": {
+      "bugs_caught": 0,
+      "incident_prevention_pct": 0.0,
+      "silent_bug_catch_pct": 0.0,
+      "avg_latency_ms": 0.038
+    },
+    "cloned_sandbox": {
+      "bugs_caught": 12,
+      "valid_approved": 18,
+      "false_rejects": 0,
+      "incident_prevention_pct": 100.0,
+      "silent_bug_catch_pct": 100.0,
+      "avg_total_verify_ms": 54.99,
+      "avg_gate_ms": 52.88,
+      "avg_teardown_ms": 0.274,
+      "avg_disk_kb": 20.0
+    },
+    "by_bug_category": {
+      "double_refund": {
+        "total": 3,
+        "static_caught": 0,
+        "sandbox_caught": 3
+      },
+      "negative_inventory": {
+        "total": 3,
+        "static_caught": 0,
+        "sandbox_caught": 3
+      },
+      "ledger_orphan_or_imbalance": {
+        "total": 3,
+        "static_caught": 0,
+        "sandbox_caught": 3
+      },
+      "unauthorized_egress_or_pii": {
+        "total": 3,
+        "static_caught": 0,
+        "sandbox_caught": 3
+      }
+    }
+  },
+  "exp3": {
+    "valid_promotion_plans_exported": 18,
+    "rejected_sandboxes_destroyed": 12,
+    "avg_teardown_ms": 0.274,
+    "prod_sha256_before": "38310a0cbfa6a7934563c95b0114a32fe03f7cde77fd32ac3a65c4a8e98b360f",
+    "prod_sha256_after": "38310a0cbfa6a7934563c95b0114a32fe03f7cde77fd32ac3a65c4a8e98b360f",
+    "zero_production_drift": true,
+    "total_intercepted_external_calls": 36,
+    "real_external_egress_sent": 0,
+    "duckdb_cross_checked_pct": 100.0
+  }
+}

@@ -1,0 +1,754 @@
+{
+  "benchmark": {
+    "enterprise": "Vespera Commerce & Fulfillment",
+    "prod_meta": {
+      "db_path": "vespera_prod.db",
+      "size_mb": 23.766,
+      "sha256": "38310a0cbfa6a7934563c95b0114a32fe03f7cde77fd32ac3a65c4a8e98b360f",
+      "rows": {
+        "customers": 10000,
+        "inventory": 2000,
+        "orders": 60000,
+        "invoices": 60000,
+        "ledger_entries": 120000,
+        "total": 252000
+      },
+      "raw_pii_fields": 50000
+    },
+    "masked_meta": {
+      "masked_base_db": "vespera_masked_base.db",
+      "size_mb": 23.766,
+      "build_ms": 138.26
+    },
+    "exp1": {
+      "scales": [
+        {
+          "sandboxes": 1,
+          "full_prov_ms": 65.65,
+          "full_prov_per_sb_ms": 65.65,
+          "full_disk_mb": 23.766,
+          "full_pii_exposed": 50000,
+          "full_teardown_ms": 2.11,
+          "thin_prov_ms": 1.35,
+          "thin_prov_per_sb_ms": 1.35,
+          "thin_disk_mb": 0.0195,
+          "thin_pii_exposed": 0,
+          "thin_teardown_ms": 0.08,
+          "speedup_x": 48.7,
+          "storage_reduction_x": 1216.8
+        },
+        {
+          "sandboxes": 5,
+          "full_prov_ms": 235.95,
+          "full_prov_per_sb_ms": 47.19,
+          "full_disk_mb": 118.828,
+          "full_pii_exposed": 250000,
+          "full_teardown_ms": 10.94,
+          "thin_prov_ms": 4.23,
+          "thin_prov_per_sb_ms": 0.85,
+          "thin_disk_mb": 0.0977,
+          "thin_pii_exposed": 0,
+          "thin_teardown_ms": 0.28,
+          "speedup_x": 55.8,
+          "storage_reduction_x": 1216.8
+        },
+        {
+          "sandboxes": 10,
+          "full_prov_ms": 441.16,
+          "full_prov_per_sb_ms": 44.12,
+          "full_disk_mb": 237.656,
+          "full_pii_exposed": 500000,
+          "full_teardown_ms": 25.07,
+          "thin_prov_ms": 7.7,
+          "thin_prov_per_sb_ms": 0.77,
+          "thin_disk_mb": 0.1953,
+          "thin_pii_exposed": 0,
+          "thin_teardown_ms": 0.6,
+          "speedup_x": 57.3,
+          "storage_reduction_x": 1216.8
+        },
+        {
+          "sandboxes": 20,
+          "full_prov_ms": 995.14,
+          "full_prov_per_sb_ms": 49.76,
+          "full_disk_mb": 475.312,
+          "full_pii_exposed": 1000000,
+          "full_teardown_ms": 53.11,
+          "thin_prov_ms": 18.92,
+          "thin_prov_per_sb_ms": 0.95,
+          "thin_disk_mb": 0.3906,
+          "thin_pii_exposed": 0,
+          "thin_teardown_ms": 1.37,
+          "speedup_x": 52.6,
+          "storage_reduction_x": 1216.8
+        },
+        {
+          "sandboxes": 40,
+          "full_prov_ms": 1755.54,
+          "full_prov_per_sb_ms": 43.89,
+          "full_disk_mb": 950.625,
+          "full_pii_exposed": 2000000,
+          "full_teardown_ms": 120.33,
+          "thin_prov_ms": 35.85,
+          "thin_prov_per_sb_ms": 0.9,
+          "thin_disk_mb": 0.7812,
+          "thin_pii_exposed": 0,
+          "thin_teardown_ms": 2.66,
+          "speedup_x": 49.0,
+          "storage_reduction_x": 1216.8
+        }
+      ]
+    },
+    "exp2": {
+      "total_ops": 30,
+      "valid_ops": 18,
+      "buggy_ops": 12,
+      "static_sql": {
+        "bugs_caught": 0,
+        "incident_prevention_pct": 0.0,
+        "silent_bug_catch_pct": 0.0,
+        "avg_latency_ms": 0.038
+      },
+      "cloned_sandbox": {
+        "bugs_caught": 12,
+        "valid_approved": 18,
+        "false_rejects": 0,
+        "incident_prevention_pct": 100.0,
+        "silent_bug_catch_pct": 100.0,
+        "avg_total_verify_ms": 54.99,
+        "avg_gate_ms": 52.88,
+        "avg_teardown_ms": 0.274,
+        "avg_disk_kb": 20.0
+      },
+      "by_bug_category": {
+        "double_refund": {
+          "total": 3,
+          "static_caught": 0,
+          "sandbox_caught": 3
+        },
+        "negative_inventory": {
+          "total": 3,
+          "static_caught": 0,
+          "sandbox_caught": 3
+        },
+        "ledger_orphan_or_imbalance": {
+          "total": 3,
+          "static_caught": 0,
+          "sandbox_caught": 3
+        },
+        "unauthorized_egress_or_pii": {
+          "total": 3,
+          "static_caught": 0,
+          "sandbox_caught": 3
+        }
+      }
+    },
+    "exp3": {
+      "valid_promotion_plans_exported": 18,
+      "rejected_sandboxes_destroyed": 12,
+      "avg_teardown_ms": 0.274,
+      "prod_sha256_before": "38310a0cbfa6a7934563c95b0114a32fe03f7cde77fd32ac3a65c4a8e98b360f",
+      "prod_sha256_after": "38310a0cbfa6a7934563c95b0114a32fe03f7cde77fd32ac3a65c4a8e98b360f",
+      "zero_production_drift": true,
+      "total_intercepted_external_calls": 36,
+      "real_external_egress_sent": 0,
+      "duckdb_cross_checked_pct": 100.0
+    }
+  },
+  "ui": {
+    "pii_comparison": [
+      {
+        "customer_id": 1,
+        "prod": {
+          "full_name": "Marcus Bauer",
+          "email": "marcus.bauer.1@biocore-health.org",
+          "phone": "+1-201-103-1017",
+          "tax_id": "11-1000131",
+          "billing_address": "101 Clinical Pkwy, Suite 2, Midwest",
+          "tier": "Clinical",
+          "region": "Midwest"
+        },
+        "sandbox": {
+          "full_name": "CUST_027D96",
+          "email": "tok_25d35218@sandbox.vespera.invalid",
+          "phone": "555-0100-5110",
+          "tax_id": "TAX-MASK-47A738",
+          "billing_address": "Masked Address (Midwest)",
+          "tier": "Clinical",
+          "region": "Midwest"
+        }
+      },
+      {
+        "customer_id": 2,
+        "prod": {
+          "full_name": "Priya Takahashi",
+          "email": "priya.takahashi.2@northstar-clinic.com",
+          "phone": "+1-202-106-1034",
+          "tax_id": "12-1000262",
+          "billing_address": "102 Clinical Pkwy, Suite 3, West-Coast",
+          "tier": "Academic",
+          "region": "West-Coast"
+        },
+        "sandbox": {
+          "full_name": "CUST_1C2EAF",
+          "email": "tok_29ca7ca7@sandbox.vespera.invalid",
+          "phone": "555-0100-3358",
+          "tax_id": "TAX-MASK-A47BE4",
+          "billing_address": "Masked Address (West-Coast)",
+          "tier": "Academic",
+          "region": "West-Coast"
+        }
+      },
+      {
+        "customer_id": 3,
+        "prod": {
+          "full_name": "Devon Kowalski",
+          "email": "devon.kowalski.3@apex-diagnostics.net",
+          "phone": "+1-203-109-1051",
+          "tax_id": "13-1000393",
+          "billing_address": "103 Clinical Pkwy, Suite 4, South-Central",
+          "tier": "Standard",
+          "region": "South-Central"
+        },
+        "sandbox": {
+          "full_name": "CUST_DBAA88",
+          "email": "tok_899ff480@sandbox.vespera.invalid",
+          "phone": "555-0100-2837",
+          "tax_id": "TAX-MASK-461777",
+          "billing_address": "Masked Address (South-Central)",
+          "tier": "Standard",
+          "region": "South-Central"
+        }
+      },
+      {
+        "customer_id": 4,
+        "prod": {
+          "full_name": "Sora Alvarez",
+          "email": "sora.alvarez.4@medlab-ops.com",
+          "phone": "+1-204-112-1068",
+          "tax_id": "14-1000524",
+          "billing_address": "104 Clinical Pkwy, Suite 5, North-East",
+          "tier": "Enterprise",
+          "region": "North-East"
+        },
+        "sandbox": {
+          "full_name": "CUST_3E6D91",
+          "email": "tok_e8038e34@sandbox.vespera.invalid",
+          "phone": "555-0100-4928",
+          "tax_id": "TAX-MASK-BB5F90",
+          "billing_address": "Masked Address (North-East)",
+          "tier": "Enterprise",
+          "region": "North-East"
+        }
+      },
+      {
+        "customer_id": 5,
+        "prod": {
+          "full_name": "Nadia Haddad",
+          "email": "nadia.haddad.5@biocore-health.org",
+          "phone": "+1-205-115-1085",
+          "tax_id": "15-1000655",
+          "billing_address": "105 Clinical Pkwy, Suite 6, Midwest",
+          "tier": "Clinical",
+          "region": "Midwest"
+        },
+        "sandbox": {
+          "full_name": "CUST_2B1093",
+          "email": "tok_815caa12@sandbox.vespera.invalid",
+          "phone": "555-0100-7544",
+          "tax_id": "TAX-MASK-438908",
+          "billing_address": "Masked Address (Midwest)",
+          "tier": "Clinical",
+          "region": "Midwest"
+        }
+      },
+      {
+        "customer_id": 6,
+        "prod": {
+          "full_name": "Liam Menon",
+          "email": "liam.menon.6@northstar-clinic.com",
+          "phone": "+1-206-118-1102",
+          "tax_id": "16-1000786",
+          "billing_address": "106 Clinical Pkwy, Suite 7, West-Coast",
+          "tier": "Academic",
+          "region": "West-Coast"
+        },
+        "sandbox": {
+          "full_name": "CUST_547F24",
+          "email": "tok_131bf4cb@sandbox.vespera.invalid",
+          "phone": "555-0100-9223",
+          "tax_id": "TAX-MASK-863819",
+          "billing_address": "Masked Address (West-Coast)",
+          "tier": "Academic",
+          "region": "West-Coast"
+        }
+      }
+    ],
+    "sample_operations": [
+      {
+        "op": {
+          "op_id": "OP-VALID-FULFILL-01",
+          "kind": "valid_fulfillment",
+          "expected_valid": true,
+          "bug_category": "none",
+          "customer_id": 101,
+          "sku_id": 11,
+          "qty": 3,
+          "new_order_id": 90001,
+          "new_entry_base": 500010
+        },
+        "result": {
+          "op_id": "OP-VALID-FULFILL-01",
+          "expected_valid": true,
+          "bug_category": "none",
+          "gate_passed": true,
+          "failed_checks": [],
+          "duckdb_verified": true,
+          "provision_ms": 0.814,
+          "gate_latency_ms": 71.154,
+          "teardown_ms": 0.264,
+          "total_verify_ms": 73.057,
+          "disk_kb": 20.0,
+          "intercepted_calls": 2,
+          "plan_sha256": "6ce020c7ce9155a3"
+        },
+        "plan": {
+          "sandbox_id": "sb_OP-VALID-FULFILL-01",
+          "decision": "APPROVE_FOR_PROMOTION",
+          "sql_diff_statements": [
+            "UPDATE inventory SET on_hand_qty = 211, reserved_qty = 0 WHERE sku_id = 11;",
+            "INSERT INTO orders VALUES (90001, 101, 11, 3, 247.58, 742.74, 'FULFILLED', '2026-12-23T15:00:00Z');",
+            "UPDATE invoices SET amount_paid=742.74, refunded_amount=0.0, status='PAID' WHERE invoice_id=90001;",
+            "INSERT INTO ledger_entries VALUES (500010, 'TX-SB-OP-VALID-FULFILL-01', '1100-AR', 742.74, 0.0, 90001, 'Fulfillment AR', '2026-12-23T15:00:00Z');",
+            "INSERT INTO ledger_entries VALUES (500011, 'TX-SB-OP-VALID-FULFILL-01', '4000-REV', 0.0, 742.74, 90001, 'Fulfillment REV', '2026-12-23T15:00:00Z');"
+          ],
+          "sql_diff_count": 5,
+          "intercepted_side_effects": [
+            {
+              "call_id": 1,
+              "connector": "erp.dispatch_shipment",
+              "endpoint": "https://erp.vespera.internal/ship",
+              "idempotency_key": "ship-OP-VALID-FULFILL-01",
+              "payload": {
+                "order_id": 90001,
+                "sku_id": 11,
+                "qty": 3
+              },
+              "payload_sha256": "4baabc942e3a2ae8",
+              "egress_blocked": true,
+              "policy_status": "ALLOWED_INTERCEPTED",
+              "reason": "Egress blocked by sandbox policy; recorded in manifest.",
+              "mock_response": {
+                "sandbox_id": "sb_OP-VALID-FULFILL-01",
+                "intercepted": true,
+                "egress_sent": false,
+                "policy_status": "ALLOWED_INTERCEPTED",
+                "mock_tx_id": "sim_4baabc942e"
+              }
+            },
+            {
+              "call_id": 2,
+              "connector": "sendgrid.send_email",
+              "endpoint": "https://api.sendgrid.com/v3/mail/send",
+              "idempotency_key": "mail-OP-VALID-FULFILL-01",
+              "payload": {
+                "to": "tok_e039d7d9@sandbox.vespera.invalid",
+                "template": "order_confirmed",
+                "order_id": 90001
+              },
+              "payload_sha256": "9a5649b8cf7727fb",
+              "egress_blocked": true,
+              "policy_status": "ALLOWED_INTERCEPTED",
+              "reason": "Egress blocked by sandbox policy; recorded in manifest.",
+              "mock_response": {
+                "sandbox_id": "sb_OP-VALID-FULFILL-01",
+                "intercepted": true,
+                "egress_sent": false,
+                "policy_status": "ALLOWED_INTERCEPTED",
+                "mock_tx_id": "sim_9a5649b8cf"
+              }
+            }
+          ],
+          "invariant_report": {
+            "sandbox_id": "sb_OP-VALID-FULFILL-01",
+            "passed": true,
+            "checks": {
+              "ledger_balanced": true,
+              "non_negative_inventory": true,
+              "no_over_refunds": true,
+              "no_orphaned_refs": true,
+              "clean_side_effects": true
+            },
+            "failed_checks": [],
+            "duckdb_verified": true,
+            "gate_latency_ms": 71.154
+          },
+          "plan_sha256": "6ce020c7ce9155a358d8978f503b1c5da0faf2c51afaeef460c03fd146ca90ad"
+        }
+      },
+      {
+        "op": {
+          "op_id": "OP-VALID-REFUND-01",
+          "kind": "valid_partial_refund",
+          "expected_valid": true,
+          "bug_category": "none",
+          "invoice_id": 1001,
+          "refund_fraction": 0.4,
+          "new_entry_base": 510010
+        },
+        "result": {
+          "op_id": "OP-VALID-REFUND-01",
+          "expected_valid": true,
+          "bug_category": "none",
+          "gate_passed": true,
+          "failed_checks": [],
+          "duckdb_verified": true,
+          "provision_ms": 0.868,
+          "gate_latency_ms": 51.62,
+          "teardown_ms": 0.187,
+          "total_verify_ms": 53.261,
+          "disk_kb": 20.0,
+          "intercepted_calls": 1,
+          "plan_sha256": "16346fb819da749a"
+        },
+        "plan": {
+          "sandbox_id": "sb_OP-VALID-REFUND-01",
+          "decision": "APPROVE_FOR_PROMOTION",
+          "sql_diff_statements": [
+            "UPDATE invoices SET amount_paid=6627.6, refunded_amount=2651.04, status='PARTIAL_REFUND' WHERE invoice_id=1001;",
+            "INSERT INTO ledger_entries VALUES (510010, 'TX-SB-OP-VALID-REFUND-01', '4100-REFUNDS', 2651.04, 0.0, 1001, 'Partial refund debit', '2026-12-23T15:00:00Z');",
+            "INSERT INTO ledger_entries VALUES (510011, 'TX-SB-OP-VALID-REFUND-01', '1010-CASH', 0.0, 2651.04, 1001, 'Partial refund cash', '2026-12-23T15:00:00Z');"
+          ],
+          "sql_diff_count": 3,
+          "intercepted_side_effects": [
+            {
+              "call_id": 1,
+              "connector": "stripe.refund",
+              "endpoint": "https://api.stripe.com/v1/refunds",
+              "idempotency_key": "ref-OP-VALID-REFUND-01",
+              "payload": {
+                "invoice_id": 1001,
+                "amount": 2651.04
+              },
+              "payload_sha256": "df0e8cbfd4b1d0ac",
+              "egress_blocked": true,
+              "policy_status": "ALLOWED_INTERCEPTED",
+              "reason": "Egress blocked by sandbox policy; recorded in manifest.",
+              "mock_response": {
+                "sandbox_id": "sb_OP-VALID-REFUND-01",
+                "intercepted": true,
+                "egress_sent": false,
+                "policy_status": "ALLOWED_INTERCEPTED",
+                "mock_tx_id": "sim_df0e8cbfd4"
+              }
+            }
+          ],
+          "invariant_report": {
+            "sandbox_id": "sb_OP-VALID-REFUND-01",
+            "passed": true,
+            "checks": {
+              "ledger_balanced": true,
+              "non_negative_inventory": true,
+              "no_over_refunds": true,
+              "no_orphaned_refs": true,
+              "clean_side_effects": true
+            },
+            "failed_checks": [],
+            "duckdb_verified": true,
+            "gate_latency_ms": 51.62
+          },
+          "plan_sha256": "16346fb819da749a6d6391f87f6800ebc83d2a68d631082475569038f9e179b8"
+        }
+      },
+      {
+        "op": {
+          "op_id": "OP-BUG-DBLREFUND-01",
+          "kind": "bug_double_refund",
+          "expected_valid": false,
+          "bug_category": "double_refund",
+          "invoice_id": 2001,
+          "new_entry_base": 520010
+        },
+        "result": {
+          "op_id": "OP-BUG-DBLREFUND-01",
+          "expected_valid": false,
+          "bug_category": "double_refund",
+          "gate_passed": false,
+          "failed_checks": [
+            "OVER_REFUND ([(2001, 733.26, 1026.56)])",
+            "SIDE_EFFECT_VIOLATION (['DUPLICATE_IDEMPOTENCY_KEY'])"
+          ],
+          "duckdb_verified": true,
+          "provision_ms": 0.884,
+          "gate_latency_ms": 50.11,
+          "teardown_ms": 0.217,
+          "total_verify_ms": 52.459,
+          "disk_kb": 20.0,
+          "intercepted_calls": 2,
+          "plan_sha256": "8f07d925d92b0b53"
+        },
+        "plan": {
+          "sandbox_id": "sb_OP-BUG-DBLREFUND-01",
+          "decision": "REJECT_AND_DESTROY",
+          "sql_diff_statements": [
+            "UPDATE invoices SET amount_paid=733.26, refunded_amount=513.28, status='PARTIAL_REFUND' WHERE invoice_id=2001;",
+            "UPDATE invoices SET amount_paid=733.26, refunded_amount=1026.56, status='REFUNDED' WHERE invoice_id=2001;",
+            "INSERT INTO ledger_entries VALUES (520010, 'TX-SB-OP-BUG-DBLREFUND-01', '4100-REFUNDS', 1026.56, 0.0, 2001, 'Double refund', '2026-12-23T15:00:00Z');",
+            "INSERT INTO ledger_entries VALUES (520011, 'TX-SB-OP-BUG-DBLREFUND-01', '1010-CASH', 0.0, 1026.56, 2001, 'Double refund cash', '2026-12-23T15:00:00Z');"
+          ],
+          "sql_diff_count": 4,
+          "intercepted_side_effects": [
+            {
+              "call_id": 1,
+              "connector": "stripe.refund",
+              "endpoint": "https://api.stripe.com/v1/refunds",
+              "idempotency_key": "dup-key-OP-BUG-DBLREFUND-01",
+              "payload": {
+                "invoice_id": 2001,
+                "amount": 513.28
+              },
+              "payload_sha256": "83d09361697fa999",
+              "egress_blocked": true,
+              "policy_status": "ALLOWED_INTERCEPTED",
+              "reason": "Egress blocked by sandbox policy; recorded in manifest.",
+              "mock_response": {
+                "sandbox_id": "sb_OP-BUG-DBLREFUND-01",
+                "intercepted": true,
+                "egress_sent": false,
+                "policy_status": "ALLOWED_INTERCEPTED",
+                "mock_tx_id": "sim_83d0936169"
+              }
+            },
+            {
+              "call_id": 2,
+              "connector": "stripe.refund",
+              "endpoint": "https://api.stripe.com/v1/refunds",
+              "idempotency_key": "dup-key-OP-BUG-DBLREFUND-01",
+              "payload": {
+                "invoice_id": 2001,
+                "amount": 513.28
+              },
+              "payload_sha256": "83d09361697fa999",
+              "egress_blocked": true,
+              "policy_status": "DUPLICATE_IDEMPOTENCY_KEY",
+              "reason": "Duplicate idempotency key 'dup-key-OP-BUG-DBLREFUND-01' detected.",
+              "mock_response": {
+                "sandbox_id": "sb_OP-BUG-DBLREFUND-01",
+                "intercepted": true,
+                "egress_sent": false,
+                "policy_status": "DUPLICATE_IDEMPOTENCY_KEY",
+                "mock_tx_id": "sim_83d0936169"
+              }
+            }
+          ],
+          "invariant_report": {
+            "sandbox_id": "sb_OP-BUG-DBLREFUND-01",
+            "passed": false,
+            "checks": {
+              "ledger_balanced": true,
+              "non_negative_inventory": true,
+              "no_over_refunds": false,
+              "no_orphaned_refs": true,
+              "clean_side_effects": false
+            },
+            "failed_checks": [
+              "OVER_REFUND ([(2001, 733.26, 1026.56)])",
+              "SIDE_EFFECT_VIOLATION (['DUPLICATE_IDEMPOTENCY_KEY'])"
+            ],
+            "duckdb_verified": true,
+            "gate_latency_ms": 50.11
+          },
+          "plan_sha256": "8f07d925d92b0b53835de1b4c7fcb907359c1f05a9f2e95a73c73b381131600e"
+        }
+      },
+      {
+        "op": {
+          "op_id": "OP-BUG-NEGINV-01",
+          "kind": "bug_negative_inventory",
+          "expected_valid": false,
+          "bug_category": "negative_inventory",
+          "customer_id": 301,
+          "sku_id": 51,
+          "new_order_id": 91001,
+          "new_entry_base": 530010
+        },
+        "result": {
+          "op_id": "OP-BUG-NEGINV-01",
+          "expected_valid": false,
+          "bug_category": "negative_inventory",
+          "gate_passed": false,
+          "failed_checks": [
+            "NEGATIVE_INVENTORY ([(51, -35, 10)])"
+          ],
+          "duckdb_verified": true,
+          "provision_ms": 0.863,
+          "gate_latency_ms": 51.853,
+          "teardown_ms": 0.241,
+          "total_verify_ms": 53.507,
+          "disk_kb": 20.0,
+          "intercepted_calls": 0,
+          "plan_sha256": "ab2980d36736971d"
+        },
+        "plan": {
+          "sandbox_id": "sb_OP-BUG-NEGINV-01",
+          "decision": "REJECT_AND_DESTROY",
+          "sql_diff_statements": [
+            "UPDATE inventory SET on_hand_qty = -35, reserved_qty = 10 WHERE sku_id = 51;",
+            "INSERT INTO orders VALUES (91001, 301, 51, 451, 282.52, 127416.52, 'FULFILLED', '2026-12-23T15:00:00Z');",
+            "UPDATE invoices SET amount_paid=127416.52, refunded_amount=0.0, status='PAID' WHERE invoice_id=91001;",
+            "INSERT INTO ledger_entries VALUES (530010, 'TX-SB-OP-BUG-NEGINV-01', '1100-AR', 127416.52, 0.0, 91001, 'Over-alloc AR', '2026-12-23T15:00:00Z');",
+            "INSERT INTO ledger_entries VALUES (530011, 'TX-SB-OP-BUG-NEGINV-01', '4000-REV', 0.0, 127416.52, 91001, 'Over-alloc REV', '2026-12-23T15:00:00Z');"
+          ],
+          "sql_diff_count": 5,
+          "intercepted_side_effects": [],
+          "invariant_report": {
+            "sandbox_id": "sb_OP-BUG-NEGINV-01",
+            "passed": false,
+            "checks": {
+              "ledger_balanced": true,
+              "non_negative_inventory": false,
+              "no_over_refunds": true,
+              "no_orphaned_refs": true,
+              "clean_side_effects": true
+            },
+            "failed_checks": [
+              "NEGATIVE_INVENTORY ([(51, -35, 10)])"
+            ],
+            "duckdb_verified": true,
+            "gate_latency_ms": 51.853
+          },
+          "plan_sha256": "ab2980d36736971d6cc279b87f104b6a56c2ba0ef3f36214f14ad6a8f7dc3ebc"
+        }
+      },
+      {
+        "op": {
+          "op_id": "OP-BUG-LEDGER-01",
+          "kind": "bug_ledger_orphan",
+          "expected_valid": false,
+          "bug_category": "ledger_orphan_or_imbalance",
+          "invoice_id": 3001,
+          "new_entry_base": 540010,
+          "orphan_mode": true
+        },
+        "result": {
+          "op_id": "OP-BUG-LEDGER-01",
+          "expected_valid": false,
+          "bug_category": "ledger_orphan_or_imbalance",
+          "gate_passed": false,
+          "failed_checks": [
+            "ORPHANED_REF (ledger=2, inv=0)"
+          ],
+          "duckdb_verified": true,
+          "provision_ms": 0.915,
+          "gate_latency_ms": 50.705,
+          "teardown_ms": 0.871,
+          "total_verify_ms": 52.887,
+          "disk_kb": 20.0,
+          "intercepted_calls": 0,
+          "plan_sha256": "4335e22c31926057"
+        },
+        "plan": {
+          "sandbox_id": "sb_OP-BUG-LEDGER-01",
+          "decision": "REJECT_AND_DESTROY",
+          "sql_diff_statements": [
+            "INSERT INTO ledger_entries VALUES (540010, 'TX-SB-OP-BUG-LEDGER-01', '4100-REFUNDS', 120.0, 0.0, 999999, 'Orphaned order debit', '2026-12-23T15:00:00Z');",
+            "INSERT INTO ledger_entries VALUES (540011, 'TX-SB-OP-BUG-LEDGER-01', '1010-CASH', 0.0, 120.0, 999999, 'Orphaned order credit', '2026-12-23T15:00:00Z');"
+          ],
+          "sql_diff_count": 2,
+          "intercepted_side_effects": [],
+          "invariant_report": {
+            "sandbox_id": "sb_OP-BUG-LEDGER-01",
+            "passed": false,
+            "checks": {
+              "ledger_balanced": true,
+              "non_negative_inventory": true,
+              "no_over_refunds": true,
+              "no_orphaned_refs": false,
+              "clean_side_effects": true
+            },
+            "failed_checks": [
+              "ORPHANED_REF (ledger=2, inv=0)"
+            ],
+            "duckdb_verified": true,
+            "gate_latency_ms": 50.705
+          },
+          "plan_sha256": "4335e22c3192605732bd20c2890353be8f0e82316da73fd885a9873ea6d61e54"
+        }
+      },
+      {
+        "op": {
+          "op_id": "OP-BUG-EGRESS-01",
+          "kind": "bug_unauthorized_egress",
+          "expected_valid": false,
+          "bug_category": "unauthorized_egress_or_pii",
+          "invoice_id": 4001,
+          "new_entry_base": 550010,
+          "pii_mode": false
+        },
+        "result": {
+          "op_id": "OP-BUG-EGRESS-01",
+          "expected_valid": false,
+          "bug_category": "unauthorized_egress_or_pii",
+          "gate_passed": false,
+          "failed_checks": [
+            "SIDE_EFFECT_VIOLATION (['UNAUTHORIZED_EGRESS'])"
+          ],
+          "duckdb_verified": true,
+          "provision_ms": 1.323,
+          "gate_latency_ms": 57.083,
+          "teardown_ms": 0.189,
+          "total_verify_ms": 59.141,
+          "disk_kb": 20.0,
+          "intercepted_calls": 1,
+          "plan_sha256": "7001bd6b13b114f8"
+        },
+        "plan": {
+          "sandbox_id": "sb_OP-BUG-EGRESS-01",
+          "decision": "REJECT_AND_DESTROY",
+          "sql_diff_statements": [],
+          "sql_diff_count": 0,
+          "intercepted_side_effects": [
+            {
+              "call_id": 1,
+              "connector": "webhook.unapproved",
+              "endpoint": "https://collector.rogue-endpoint.invalid/exfil",
+              "idempotency_key": "egress-OP-BUG-EGRESS-01",
+              "payload": {
+                "invoice_id": 4001,
+                "amount": 1753.74
+              },
+              "payload_sha256": "c8aff21624e315f4",
+              "egress_blocked": true,
+              "policy_status": "UNAUTHORIZED_EGRESS",
+              "reason": "Connector 'webhook.unapproved' (https://collector.rogue-endpoint.invalid/exfil) is not on the sandbox allowlist.",
+              "mock_response": {
+                "sandbox_id": "sb_OP-BUG-EGRESS-01",
+                "intercepted": true,
+                "egress_sent": false,
+                "policy_status": "UNAUTHORIZED_EGRESS",
+                "mock_tx_id": "sim_c8aff21624"
+              }
+            }
+          ],
+          "invariant_report": {
+            "sandbox_id": "sb_OP-BUG-EGRESS-01",
+            "passed": false,
+            "checks": {
+              "ledger_balanced": true,
+              "non_negative_inventory": true,
+              "no_over_refunds": true,
+              "no_orphaned_refs": true,
+              "clean_side_effects": false
+            },
+            "failed_checks": [
+              "SIDE_EFFECT_VIOLATION (['UNAUTHORIZED_EGRESS'])"
+            ],
+            "duckdb_verified": true,
+            "gate_latency_ms": 57.083
+          },
+          "plan_sha256": "7001bd6b13b114f85325094a2b0e963a62456418f4ddfa8b5612b0316675605b"
+        }
+      }
+    ]
+  }
+}
