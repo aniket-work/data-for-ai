@@ -1,0 +1,131 @@
+{
+  "exp1": {
+    "dataset_stats": {
+      "entities": 103,
+      "total_edges": 448,
+      "active_belief_edges": 302,
+      "superseded_audit_edges": 146,
+      "restatement_edges": 18
+    },
+    "systems": {
+      "Flat Vector RAG": {
+        "point_in_time_acc": 0.0,
+        "evolution_diff_acc": 0.0,
+        "retroactive_audit_acc": 0.0,
+        "overall_acc": 0.0,
+        "anachronism_error_rate": 100.0,
+        "correct_count": 0,
+        "total_queries": 36
+      },
+      "Static Overwrite KG": {
+        "point_in_time_acc": 8.3,
+        "evolution_diff_acc": 0.0,
+        "retroactive_audit_acc": 0.0,
+        "overall_acc": 2.8,
+        "anachronism_error_rate": 97.2,
+        "correct_count": 1,
+        "total_queries": 36
+      },
+      "Valid-Time KG": {
+        "point_in_time_acc": 100.0,
+        "evolution_diff_acc": 100.0,
+        "retroactive_audit_acc": 0.0,
+        "overall_acc": 66.7,
+        "anachronism_error_rate": 33.3,
+        "correct_count": 24,
+        "total_queries": 36
+      },
+      "Bi-Temporal KG": {
+        "point_in_time_acc": 100.0,
+        "evolution_diff_acc": 100.0,
+        "retroactive_audit_acc": 100.0,
+        "overall_acc": 100.0,
+        "anachronism_error_rate": 0.0,
+        "correct_count": 36,
+        "total_queries": 36
+      }
+    }
+  },
+  "exp2": {
+    "scaling": [
+      {
+        "edges": 500,
+        "indexed_p95_ms": 0.21,
+        "fullscan_p95_ms": 1.43,
+        "speedup_x": 6.8,
+        "indexed_avg_tokens": 71,
+        "fullscan_avg_tokens": 7406,
+        "token_reduction_pct": 99.0
+      },
+      {
+        "edges": 2000,
+        "indexed_p95_ms": 0.66,
+        "fullscan_p95_ms": 5.95,
+        "speedup_x": 9.0,
+        "indexed_avg_tokens": 925,
+        "fullscan_avg_tokens": 72407,
+        "token_reduction_pct": 98.7
+      },
+      {
+        "edges": 5000,
+        "indexed_p95_ms": 0.89,
+        "fullscan_p95_ms": 12.57,
+        "speedup_x": 14.2,
+        "indexed_avg_tokens": 1042,
+        "fullscan_avg_tokens": 100771,
+        "token_reduction_pct": 99.0
+      },
+      {
+        "edges": 10000,
+        "indexed_p95_ms": 0.86,
+        "fullscan_p95_ms": 21.63,
+        "speedup_x": 25.1,
+        "indexed_avg_tokens": 877,
+        "fullscan_avg_tokens": 108410,
+        "token_reduction_pct": 99.2
+      },
+      {
+        "edges": 20000,
+        "indexed_p95_ms": 1.02,
+        "fullscan_p95_ms": 41.3,
+        "speedup_x": 40.7,
+        "indexed_avg_tokens": 932,
+        "fullscan_avg_tokens": 119118,
+        "token_reduction_pct": 99.2
+      }
+    ]
+  },
+  "exp3": {
+    "total_write_ops": 170,
+    "strategies": {
+      "Naive Append": {
+        "overlapping_pairs": 320,
+        "entity_corruption_rate_pct": 100.0,
+        "audit_lineage_preserved_pct": 0.0,
+        "contradictions_blocked": 0
+      },
+      "Destructive Overwrite": {
+        "overlapping_pairs": 0,
+        "entity_corruption_rate_pct": 0.0,
+        "audit_lineage_preserved_pct": 0.0,
+        "contradictions_blocked": 0
+      },
+      "Bi-Temporal Write Gate": {
+        "overlapping_pairs": 0,
+        "entity_corruption_rate_pct": 0.0,
+        "audit_lineage_preserved_pct": 100.0,
+        "contradictions_blocked": 20,
+        "intervals_auto_closed": 90,
+        "edges_superseded": 120,
+        "p95_write_ms": 0.04,
+        "final_stats": {
+          "entities": 0,
+          "total_edges": 240,
+          "active_belief_edges": 120,
+          "superseded_audit_edges": 120,
+          "restatement_edges": 30
+        }
+      }
+    }
+  }
+}
