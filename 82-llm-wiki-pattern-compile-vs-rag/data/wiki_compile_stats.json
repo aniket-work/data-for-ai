@@ -1,0 +1,492 @@
+{
+  "mode": "local",
+  "compile_ms": 4.84,
+  "raw_docs_total": 96,
+  "wiki_pages_count": 21,
+  "index_chars": 4535,
+  "index_tokens_est": 1133,
+  "total_wiki_chars": 30505,
+  "total_raw_chars": 87273,
+  "pages": [
+    {
+      "slug": "vehicle-nautilus-iv",
+      "title": "Nautilus-IV \u2014 Compiled Platform Page",
+      "category": "vehicle",
+      "summary": "Deep-trench bathymetry AUV; current depth 5400m (was 6000m), thermal 52C (was 58C), uses AbyssLink-v3, LFP-Subsea-900, DNV-AUV-Class-B, Boreal Subsea Forge.",
+      "sources": [
+        "001_nautilus-iv_baseline_spec_2025.md",
+        "005_nautilus-iv_depth_bulletin_2026.md",
+        "009_nautilus-iv_thermal_advisory_2026.md",
+        "029_inc_22_nautilus_fec.md",
+        "030_nautilus-iv_sonar-calibration.md",
+        "034_nautilus-iv_ballast-trim.md",
+        "038_nautilus-iv_battery-cycling.md",
+        "042_nautilus-iv_pressure-seal.md",
+        "046_nautilus-iv_ins-alignment.md",
+        "050_nautilus-iv_acoustic-multipath.md",
+        "054_nautilus-iv_thruster-cavitation.md",
+        "058_nautilus-iv_firmware-watchdog.md",
+        "062_nautilus-iv_deck-recovery.md",
+        "066_nautilus-iv_cable-tracker.md",
+        "070_nautilus-iv_thermal-sink.md",
+        "074_nautilus-iv_corrosion-anode.md",
+        "078_nautilus-iv_optic-window.md",
+        "082_nautilus-iv_mission-planner.md",
+        "086_nautilus-iv_spare-inventory.md",
+        "090_nautilus-iv_post-dive-qa.md"
+      ],
+      "links": [
+        "compliance-dnv-auv-class-b",
+        "fleet-overview",
+        "incident-inc_22_nautilus_fec",
+        "protocol-abysslink-v3",
+        "superseding-advisories",
+        "vendor-boreal-subsea-forge"
+      ],
+      "contradictions": [
+        "Depth rating superseded: 6000m (2025-03-14) -> **5400m** (2026-02-18). Reason: Acoustic bulkhead micro-fatigue observed during TrenchRunner-X Incident #19.",
+        "Thermal ceiling superseded: 58C (2025-04-10) -> **52C** (2026-03-05). Reason: Firmware Advisory FA-2026-04 lowered continuous cell ceiling to extend cycle life by 40%."
+      ],
+      "chars": 2374
+    },
+    {
+      "slug": "vehicle-pelagos-7",
+      "title": "Pelagos-7 \u2014 Compiled Platform Page",
+      "category": "vehicle",
+      "summary": "Continental shelf cable-inspection AUV; current depth 2800m (was 3200m), thermal 54C (was 60C), uses HydroPulse-2, NMC-Marine-650, ICPC-Rec-14, Nordic Buoyancy Works.",
+      "sources": [
+        "002_pelagos-7_baseline_spec_2025.md",
+        "006_pelagos-7_depth_bulletin_2026.md",
+        "010_pelagos-7_thermal_advisory_2026.md",
+        "027_inc_20_pelagos_foam.md",
+        "031_pelagos-7_sonar-calibration.md",
+        "035_pelagos-7_ballast-trim.md",
+        "039_pelagos-7_battery-cycling.md",
+        "043_pelagos-7_pressure-seal.md",
+        "047_pelagos-7_ins-alignment.md",
+        "051_pelagos-7_acoustic-multipath.md",
+        "055_pelagos-7_thruster-cavitation.md",
+        "059_pelagos-7_firmware-watchdog.md",
+        "063_pelagos-7_deck-recovery.md",
+        "067_pelagos-7_cable-tracker.md",
+        "071_pelagos-7_thermal-sink.md",
+        "075_pelagos-7_corrosion-anode.md",
+        "079_pelagos-7_optic-window.md",
+        "083_pelagos-7_mission-planner.md",
+        "087_pelagos-7_spare-inventory.md",
+        "091_pelagos-7_post-dive-qa.md"
+      ],
+      "links": [
+        "compliance-icpc-rec-14",
+        "fleet-overview",
+        "incident-inc_20_pelagos_foam",
+        "protocol-hydropulse-2",
+        "superseding-advisories",
+        "vendor-nordic-buoyancy-works"
+      ],
+      "contradictions": [
+        "Depth rating superseded: 3200m (2025-02-20) -> **2800m** (2026-01-29). Reason: Syntactic foam water-ingress margin tightened after North Sea winter deployment.",
+        "Thermal ceiling superseded: 60C (2025-05-02) -> **54C** (2026-02-25). Reason: NMC-Marine-650 separator drift mitigation bulletin EB-2026-11."
+      ],
+      "chars": 2335
+    },
+    {
+      "slug": "vehicle-trenchrunner-x",
+      "title": "TrenchRunner-X \u2014 Compiled Platform Page",
+      "category": "vehicle",
+      "summary": "Hadal-zone autonomous cable-repair AUV; current depth 8800m (was 9500m), thermal 49C (was 55C), uses AbyssLink-v3, LFP-Subsea-900, IMO-Subsea-2025, Kuroshio Precision Ceramics.",
+      "sources": [
+        "003_trenchrunner-x_baseline_spec_2025.md",
+        "007_trenchrunner-x_depth_bulletin_2026.md",
+        "011_trenchrunner-x_thermal_advisory_2026.md",
+        "026_inc_19_trenchrunner.md",
+        "032_trenchrunner-x_sonar-calibration.md",
+        "036_trenchrunner-x_ballast-trim.md",
+        "040_trenchrunner-x_battery-cycling.md",
+        "044_trenchrunner-x_pressure-seal.md",
+        "048_trenchrunner-x_ins-alignment.md",
+        "052_trenchrunner-x_acoustic-multipath.md",
+        "056_trenchrunner-x_thruster-cavitation.md",
+        "060_trenchrunner-x_firmware-watchdog.md",
+        "064_trenchrunner-x_deck-recovery.md",
+        "068_trenchrunner-x_cable-tracker.md",
+        "072_trenchrunner-x_thermal-sink.md",
+        "076_trenchrunner-x_corrosion-anode.md",
+        "080_trenchrunner-x_optic-window.md",
+        "084_trenchrunner-x_mission-planner.md",
+        "088_trenchrunner-x_spare-inventory.md",
+        "092_trenchrunner-x_post-dive-qa.md"
+      ],
+      "links": [
+        "compliance-imo-subsea-2025",
+        "fleet-overview",
+        "incident-inc_19_trenchrunner",
+        "protocol-abysslink-v3",
+        "superseding-advisories",
+        "vendor-kuroshio-precision-ceramics"
+      ],
+      "contradictions": [
+        "Depth rating superseded: 9500m (2025-01-19) -> **8800m** (2026-02-18). Reason: Incident #19 pressure-cycling audit reduced operational safety ceiling by 700 meters.",
+        "Thermal ceiling superseded: 55C (2025-06-12) -> **49C** (2026-03-19). Reason: Ceramic hull lower thermal conductivity required stricter thermal derating (FA-2026-07)."
+      ],
+      "chars": 2457
+    },
+    {
+      "slug": "vehicle-siren-2",
+      "title": "Siren-2 \u2014 Compiled Platform Page",
+      "category": "vehicle",
+      "summary": "High-speed optical telemetry relay glider; current depth 1800m (was 1800m), thermal 56C (was 62C), uses LumenPipe-400G, SolidState-Ocean-420, ICPC-Rec-14, Solstice Photonics Lab.",
+      "sources": [
+        "004_siren-2_baseline_spec_2025.md",
+        "008_siren-2_depth_bulletin_2026.md",
+        "012_siren-2_thermal_advisory_2026.md",
+        "028_inc_21_siren_laser.md",
+        "033_siren-2_sonar-calibration.md",
+        "037_siren-2_ballast-trim.md",
+        "041_siren-2_battery-cycling.md",
+        "045_siren-2_pressure-seal.md",
+        "049_siren-2_ins-alignment.md",
+        "053_siren-2_acoustic-multipath.md",
+        "057_siren-2_thruster-cavitation.md",
+        "061_siren-2_firmware-watchdog.md",
+        "065_siren-2_deck-recovery.md",
+        "069_siren-2_cable-tracker.md",
+        "073_siren-2_thermal-sink.md",
+        "077_siren-2_corrosion-anode.md",
+        "081_siren-2_optic-window.md",
+        "085_siren-2_mission-planner.md",
+        "089_siren-2_spare-inventory.md",
+        "093_siren-2_post-dive-qa.md"
+      ],
+      "links": [
+        "compliance-icpc-rec-14",
+        "fleet-overview",
+        "incident-inc_21_siren_laser",
+        "protocol-lumenpipe-400g",
+        "superseding-advisories",
+        "vendor-solstice-photonics-lab"
+      ],
+      "contradictions": [
+        "Thermal ceiling superseded: 62C (2025-08-15) -> **56C** (2026-03-22). Reason: Optical laser transceiver drift above 56C prompted FA-2026-09."
+      ],
+      "chars": 2111
+    },
+    {
+      "slug": "protocol-abysslink-v3",
+      "title": "AbyssLink-v3 \u2014 Telemetry Protocol",
+      "category": "protocol",
+      "summary": "Low-frequency acoustic modem (8-14 kHz); revised 2026 throughput 3.6 kbps (was 4.8 kbps), range 12.5 km, used by Nautilus-IV, TrenchRunner-X.",
+      "sources": [
+        "013_abysslink-v3_spec_2025.md",
+        "014_abysslink-v3_revision_2026.md"
+      ],
+      "links": [
+        "fleet-overview",
+        "superseding-advisories",
+        "vehicle-nautilus-iv",
+        "vehicle-trenchrunner-x"
+      ],
+      "contradictions": [
+        "Throughput superseded: 4.8 kbps (2025-03-01) -> **3.6 kbps** (2026-02-10). Reason: Forward error correction overhead raised from 15% to 35% to eliminate multipath packet drops."
+      ],
+      "chars": 1068
+    },
+    {
+      "slug": "protocol-hydropulse-2",
+      "title": "HydroPulse-2 \u2014 Telemetry Protocol",
+      "category": "protocol",
+      "summary": "Mid-frequency chirp acoustic telemetry (24-36 kHz); revised 2026 throughput 14.4 kbps (was 18.0 kbps), range 4.2 km, used by Pelagos-7.",
+      "sources": [
+        "015_hydropulse-2_spec_2025.md",
+        "016_hydropulse-2_revision_2026.md"
+      ],
+      "links": [
+        "fleet-overview",
+        "superseding-advisories",
+        "vehicle-pelagos-7"
+      ],
+      "contradictions": [
+        "Throughput superseded: 18.0 kbps (2025-04-18) -> **14.4 kbps** (2026-03-02). Reason: Shipping-lane ambient noise floor increased guard interval in Firmware 2.4."
+      ],
+      "chars": 991
+    },
+    {
+      "slug": "protocol-lumenpipe-400g",
+      "title": "LumenPipe-400G \u2014 Telemetry Protocol",
+      "category": "protocol",
+      "summary": "Blue-green 450nm free-space subsea optical link; revised 2026 throughput 280 Mbps (was 400 Mbps), range 0.12 km, used by Siren-2.",
+      "sources": [
+        "017_lumenpipe-400g_spec_2025.md",
+        "018_lumenpipe-400g_revision_2026.md"
+      ],
+      "links": [
+        "fleet-overview",
+        "superseding-advisories",
+        "vehicle-siren-2"
+      ],
+      "contradictions": [
+        "Throughput superseded: 400 Mbps (2025-06-05) -> **280 Mbps** (2026-03-15). Reason: Turbidity adaptive modulation capped nominal throughput at 280 Mbps in coastal waters."
+      ],
+      "chars": 1019
+    },
+    {
+      "slug": "compliance-dnv-auv-class-b",
+      "title": "DNV-AUV-Class-B \u2014 Compliance Standard",
+      "category": "compliance",
+      "summary": "Audit every 180 days; covers Nautilus-IV; rule: Mandatory ultrasonic bulkhead weld scan every 25 dives beyond 4,000 meters.",
+      "sources": [
+        "019_std_dnv-auv-class-b.md"
+      ],
+      "links": [
+        "fleet-overview",
+        "knowledge-governance",
+        "vehicle-nautilus-iv"
+      ],
+      "contradictions": [],
+      "chars": 659
+    },
+    {
+      "slug": "compliance-icpc-rec-14",
+      "title": "ICPC-Rec-14 \u2014 Compliance Standard",
+      "category": "compliance",
+      "summary": "Audit every 90 days; covers Pelagos-7, Siren-2; rule: Minimum 2.5 meter horizontal standoff from energized repeaters during autonomous inspection.",
+      "sources": [
+        "020_std_icpc-rec-14.md"
+      ],
+      "links": [
+        "fleet-overview",
+        "knowledge-governance",
+        "vehicle-pelagos-7",
+        "vehicle-siren-2"
+      ],
+      "contradictions": [],
+      "chars": 675
+    },
+    {
+      "slug": "compliance-imo-subsea-2025",
+      "title": "IMO-Subsea-2025 \u2014 Compliance Standard",
+      "category": "compliance",
+      "summary": "Audit every 120 days; covers TrenchRunner-X; rule: Dual independent burn-wire drop weights triggered automatically on 180-second watchdog timeout.",
+      "sources": [
+        "021_std_imo-subsea-2025.md"
+      ],
+      "links": [
+        "fleet-overview",
+        "knowledge-governance",
+        "vehicle-trenchrunner-x"
+      ],
+      "contradictions": [],
+      "chars": 691
+    },
+    {
+      "slug": "vendor-boreal-subsea-forge",
+      "title": "Boreal Subsea Forge \u2014 Tier-1 Supplier",
+      "category": "vendor",
+      "summary": "Supplies Ti-6Al-4V Titanium Sphere for Nautilus-IV; lead time 45 days, SLA 120 PPM.",
+      "sources": [
+        "022_vendor_boreal-subsea-forge.md"
+      ],
+      "links": [
+        "fleet-overview",
+        "vehicle-nautilus-iv"
+      ],
+      "contradictions": [],
+      "chars": 560
+    },
+    {
+      "slug": "vendor-nordic-buoyancy-works",
+      "title": "Nordic Buoyancy Works \u2014 Tier-1 Supplier",
+      "category": "vendor",
+      "summary": "Supplies Syntactic Foam SF-850 Composite for Pelagos-7; lead time 28 days, SLA 250 PPM.",
+      "sources": [
+        "023_vendor_nordic-buoyancy-works.md"
+      ],
+      "links": [
+        "fleet-overview",
+        "vehicle-pelagos-7"
+      ],
+      "contradictions": [],
+      "chars": 570
+    },
+    {
+      "slug": "vendor-kuroshio-precision-ceramics",
+      "title": "Kuroshio Precision Ceramics \u2014 Tier-1 Supplier",
+      "category": "vendor",
+      "summary": "Supplies Ceramic Sphere CS-9 Alumina for TrenchRunner-X; lead time 62 days, SLA 85 PPM.",
+      "sources": [
+        "024_vendor_kuroshio-precision-ceramics.md"
+      ],
+      "links": [
+        "fleet-overview",
+        "vehicle-trenchrunner-x"
+      ],
+      "contradictions": [],
+      "chars": 610
+    },
+    {
+      "slug": "vendor-solstice-photonics-lab",
+      "title": "Solstice Photonics Lab \u2014 Tier-1 Supplier",
+      "category": "vendor",
+      "summary": "Supplies 450nm Blue-Green Optical Transceiver for Siren-2; lead time 34 days, SLA 140 PPM.",
+      "sources": [
+        "025_vendor_solstice-photonics-lab.md"
+      ],
+      "links": [
+        "fleet-overview",
+        "vehicle-siren-2"
+      ],
+      "contradictions": [],
+      "chars": 574
+    },
+    {
+      "slug": "incident-inc_19_trenchrunner",
+      "title": "Incident #19: TrenchRunner-X Bulkhead Micro-Fatigue",
+      "category": "incident",
+      "summary": "Field incident on trenchrunner-x; linked to superseding 2026 advisories and vendor root-cause.",
+      "sources": [
+        "026_inc_19_trenchrunner.md"
+      ],
+      "links": [
+        "compliance-imo-subsea-2025",
+        "fleet-overview",
+        "superseding-advisories",
+        "vehicle-nautilus-iv",
+        "vehicle-trenchrunner-x",
+        "vendor-kuroshio-precision-ceramics"
+      ],
+      "contradictions": [],
+      "chars": 963
+    },
+    {
+      "slug": "incident-inc_20_pelagos_foam",
+      "title": "Incident #20: Pelagos-7 Syntactic Foam Moisture Drift",
+      "category": "incident",
+      "summary": "Field incident on pelagos-7; linked to superseding 2026 advisories and vendor root-cause.",
+      "sources": [
+        "027_inc_20_pelagos_foam.md"
+      ],
+      "links": [
+        "fleet-overview",
+        "protocol-hydropulse-2",
+        "superseding-advisories",
+        "vehicle-pelagos-7",
+        "vendor-nordic-buoyancy-works"
+      ],
+      "contradictions": [],
+      "chars": 858
+    },
+    {
+      "slug": "incident-inc_21_siren_laser",
+      "title": "Incident #21: Siren-2 Optical Laser Wavelength Drift",
+      "category": "incident",
+      "summary": "Field incident on siren-2; linked to superseding 2026 advisories and vendor root-cause.",
+      "sources": [
+        "028_inc_21_siren_laser.md"
+      ],
+      "links": [
+        "fleet-overview",
+        "protocol-lumenpipe-400g",
+        "superseding-advisories",
+        "vehicle-siren-2",
+        "vendor-solstice-photonics-lab"
+      ],
+      "contradictions": [],
+      "chars": 799
+    },
+    {
+      "slug": "incident-inc_22_nautilus_fec",
+      "title": "Incident #22: Nautilus-IV Multipath Acoustic Dropouts",
+      "category": "incident",
+      "summary": "Field incident on nautilus-iv; linked to superseding 2026 advisories and vendor root-cause.",
+      "sources": [
+        "029_inc_22_nautilus_fec.md"
+      ],
+      "links": [
+        "fleet-overview",
+        "protocol-abysslink-v3",
+        "superseding-advisories",
+        "vehicle-nautilus-iv"
+      ],
+      "contradictions": [],
+      "chars": 744
+    },
+    {
+      "slug": "fleet-overview",
+      "title": "Vespera Fleet Overview & Cross-Reference Matrix",
+      "category": "synthesis",
+      "summary": "Master cross-reference of all 4 AUVs, shared batteries (LFP-Subsea-900), shared protocols (AbyssLink-v3), compliance, and endurance rankings.",
+      "sources": [
+        "094_fleet_cross_reference_matrix.md"
+      ],
+      "links": [
+        "compliance-dnv-auv-class-b",
+        "compliance-icpc-rec-14",
+        "compliance-imo-subsea-2025",
+        "protocol-abysslink-v3",
+        "protocol-hydropulse-2",
+        "protocol-lumenpipe-400g",
+        "vehicle-nautilus-iv",
+        "vehicle-pelagos-7",
+        "vehicle-siren-2",
+        "vehicle-trenchrunner-x",
+        "vendor-boreal-subsea-forge",
+        "vendor-kuroshio-precision-ceramics",
+        "vendor-nordic-buoyancy-works",
+        "vendor-solstice-photonics-lab"
+      ],
+      "contradictions": [],
+      "chars": 2280
+    },
+    {
+      "slug": "superseding-advisories",
+      "title": "2026 Superseding Engineering Advisories Ledger",
+      "category": "synthesis",
+      "summary": "Complete ledger of all 10 reconciled 2026 depth, thermal, and protocol throughput changes superseding 2025 raw baselines.",
+      "sources": [
+        "005_nautilus-iv_depth_bulletin_2026.md",
+        "006_pelagos-7_depth_bulletin_2026.md",
+        "007_trenchrunner-x_depth_bulletin_2026.md",
+        "008_siren-2_depth_bulletin_2026.md",
+        "009_nautilus-iv_thermal_advisory_2026.md",
+        "010_pelagos-7_thermal_advisory_2026.md",
+        "011_trenchrunner-x_thermal_advisory_2026.md",
+        "012_siren-2_thermal_advisory_2026.md",
+        "014_abysslink-v3_revision_2026.md",
+        "016_hydropulse-2_revision_2026.md",
+        "018_lumenpipe-400g_revision_2026.md"
+      ],
+      "links": [
+        "fleet-overview",
+        "incident-inc_19_trenchrunner",
+        "incident-inc_20_pelagos_foam",
+        "incident-inc_21_siren_laser",
+        "incident-inc_22_nautilus_fec",
+        "protocol-abysslink-v3",
+        "protocol-hydropulse-2",
+        "protocol-lumenpipe-400g",
+        "vehicle-nautilus-iv",
+        "vehicle-pelagos-7",
+        "vehicle-siren-2",
+        "vehicle-trenchrunner-x"
+      ],
+      "contradictions": [],
+      "chars": 2901
+    },
+    {
+      "slug": "knowledge-governance",
+      "title": "Engineering Knowledge Ops & Lint Policy",
+      "category": "governance",
+      "summary": "Defines the immutable raw/, compiled wiki/, and weekly lint governance policy.",
+      "sources": [
+        "095_maritime_ai_knowledge_ops.md"
+      ],
+      "links": [
+        "fleet-overview",
+        "superseding-advisories",
+        "wikilinks"
+      ],
+      "contradictions": [],
+      "chars": 731
+    }
+  ]
+}

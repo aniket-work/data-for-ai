@@ -1,0 +1,71 @@
+{
+  "lint_date": "2026-04-15",
+  "raw_sources_checked": 96,
+  "wiki_pages_checked": 21,
+  "reconciled_contradictions_count": 10,
+  "reconciled_contradictions": [
+    {
+      "wiki_page": "protocol-abysslink-v3",
+      "detail": "Throughput superseded: 4.8 kbps (2025-03-01) -> **3.6 kbps** (2026-02-10). Reason: Forward error correction overhead raised from 15% to 35% to eliminate multipath packet drops."
+    },
+    {
+      "wiki_page": "protocol-hydropulse-2",
+      "detail": "Throughput superseded: 18.0 kbps (2025-04-18) -> **14.4 kbps** (2026-03-02). Reason: Shipping-lane ambient noise floor increased guard interval in Firmware 2.4."
+    },
+    {
+      "wiki_page": "protocol-lumenpipe-400g",
+      "detail": "Throughput superseded: 400 Mbps (2025-06-05) -> **280 Mbps** (2026-03-15). Reason: Turbidity adaptive modulation capped nominal throughput at 280 Mbps in coastal waters."
+    },
+    {
+      "wiki_page": "vehicle-nautilus-iv",
+      "detail": "Depth rating superseded: 6000m (2025-03-14) -> **5400m** (2026-02-18). Reason: Acoustic bulkhead micro-fatigue observed during TrenchRunner-X Incident #19."
+    },
+    {
+      "wiki_page": "vehicle-nautilus-iv",
+      "detail": "Thermal ceiling superseded: 58C (2025-04-10) -> **52C** (2026-03-05). Reason: Firmware Advisory FA-2026-04 lowered continuous cell ceiling to extend cycle life by 40%."
+    },
+    {
+      "wiki_page": "vehicle-pelagos-7",
+      "detail": "Depth rating superseded: 3200m (2025-02-20) -> **2800m** (2026-01-29). Reason: Syntactic foam water-ingress margin tightened after North Sea winter deployment."
+    },
+    {
+      "wiki_page": "vehicle-pelagos-7",
+      "detail": "Thermal ceiling superseded: 60C (2025-05-02) -> **54C** (2026-02-25). Reason: NMC-Marine-650 separator drift mitigation bulletin EB-2026-11."
+    },
+    {
+      "wiki_page": "vehicle-siren-2",
+      "detail": "Thermal ceiling superseded: 62C (2025-08-15) -> **56C** (2026-03-22). Reason: Optical laser transceiver drift above 56C prompted FA-2026-09."
+    },
+    {
+      "wiki_page": "vehicle-trenchrunner-x",
+      "detail": "Depth rating superseded: 9500m (2025-01-19) -> **8800m** (2026-02-18). Reason: Incident #19 pressure-cycling audit reduced operational safety ceiling by 700 meters."
+    },
+    {
+      "wiki_page": "vehicle-trenchrunner-x",
+      "detail": "Thermal ceiling superseded: 55C (2025-06-12) -> **49C** (2026-03-19). Reason: Ceramic hull lower thermal conductivity required stricter thermal derating (FA-2026-07)."
+    }
+  ],
+  "orphan_raw_sources_count": 1,
+  "orphan_raw_sources": [
+    {
+      "raw_file": "096_orphan_field_memo_arctic_drift.md",
+      "title": "Unlinked Field Memo: Arctic Ice-Keel Acoustic Scatter Observation",
+      "date": "2026-04-14",
+      "recommendation": "Run ingest on raw/096_orphan_field_memo_arctic_drift.md and link from wiki/index.md"
+    }
+  ],
+  "orphan_wiki_pages_count": 0,
+  "orphan_wiki_pages": [],
+  "broken_wikilinks_count": 0,
+  "broken_wikilinks": [],
+  "stale_pages_count": 1,
+  "stale_pages": [
+    {
+      "wiki_page": "vehicle-nautilus-iv",
+      "last_compiled": "2026-04-05",
+      "newer_raw_source": "090_nautilus-iv_post-dive-qa.md",
+      "raw_date": "2026-04-12",
+      "recommendation": "Re-ingest raw/090_nautilus-iv_post-dive-qa.md into wiki/vehicle-nautilus-iv.md"
+    }
+  ]
+}

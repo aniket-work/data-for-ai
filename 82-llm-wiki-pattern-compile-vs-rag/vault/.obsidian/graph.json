@@ -1,0 +1,37 @@
+{
+  "collapse-filter": false,
+  "showTags": true,
+  "showAttachments": false,
+  "hideUnresolved": false,
+  "showOrphans": true,
+  "colorGroups": [
+    {
+      "query": "path:wiki/vehicle",
+      "color": {
+        "a": 1,
+        "rgb": 16096779
+      }
+    },
+    {
+      "query": "path:wiki/protocol",
+      "color": {
+        "a": 1,
+        "rgb": 10980346
+      }
+    },
+    {
+      "query": "path:wiki/incident",
+      "color": {
+        "a": 1,
+        "rgb": 16478597
+      }
+    },
+    {
+      "query": "path:wiki/compliance",
+      "color": {
+        "a": 1,
+        "rgb": 1096065
+      }
+    }
+  ]
+}

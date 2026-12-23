@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vespera Maritime — LLM Wiki Obsidian Explorer</title>
+<style>
+  :root {
+    --bg: #0B1120; --panel: #111A2E; --panel2: #16213A; --border: #1E293B;
+    --amber: #F59E0B; --violet: #A78BFA; --emerald: #10B981; --coral: #FB7185;
+    --text: #F8FAFC; --muted: #94A3B8; --body: #E2E8F0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Inter', 'DejaVu Sans', system-ui, sans-serif; line-height: 1.5; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; background: var(--panel); border-bottom: 2px solid var(--border); }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .badge { white-space: nowrap; background: var(--amber); color: #0B1120; font-weight: 800; font-size: 12px; padding: 4px 10px; border-radius: 999px; letter-spacing: 0.5px; }
+  .brand h1 { font-size: 18px; font-weight: 700; }
+  .brand span.sub { color: var(--muted); font-size: 13px; margin-left: 8px; }
+  .tabs { display: flex; gap: 8px; }
+  .tab { white-space: nowrap; background: transparent; border: 1px solid var(--border); color: var(--muted); padding: 8px 16px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 13px; }
+  .tab.active { background: rgba(245, 158, 11, 0.14); border-color: var(--amber); color: var(--amber); }
+  .wrap { max-width: 1400px; margin: 0 auto; padding: 20px 24px; }
+  .kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-bottom: 20px; }
+  .kpi { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+  .kpi .lbl { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; }
+  .kpi .val { font-size: 25px; font-weight: 800; margin-top: 4px; }
+  .kpi .sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .amber { color: var(--amber); } .violet { color: var(--violet); } .emerald { color: var(--emerald); } .coral { color: var(--coral); }
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+  .grid-2 { display: grid; grid-template-columns: 310px 1fr; gap: 18px; }
+  .grid-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .section-title { font-size: 15px; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
+  .tree-cat { font-size: 11px; text-transform: uppercase; color: var(--muted); letter-spacing: 0.8px; margin: 12px 0 6px; font-weight: 700; }
+  .tree-item { display: flex; align-items: center; justify-content: space-between; padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 13px; color: var(--body); margin-bottom: 2px; }
+  .tree-item:hover, .tree-item.active { background: var(--panel2); color: var(--amber); }
+  .pill { font-size: 11px; padding: 2px 7px; border-radius: 999px; background: var(--panel2); color: var(--muted); }
+  .pill.warn { background: rgba(251, 113, 133, 0.16); color: var(--coral); }
+  .pill.ok { background: rgba(16, 185, 129, 0.16); color: var(--emerald); }
+  .pill.amb { background: rgba(245, 158, 11, 0.16); color: var(--amber); }
+  .view { display: none; } .view.active { display: block; }
+  svg#graphSvg { width: 100%; height: 530px; background: #080D19; border-radius: 12px; border: 1px solid var(--border); }
+  .md-body { font-size: 14px; color: var(--body); }
+  .md-body h1 { font-size: 21px; color: var(--text); margin-bottom: 10px; }
+  .md-body h2 { font-size: 15px; color: var(--amber); margin: 14px 0 8px; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+  .md-body ul { padding-left: 20px; margin-bottom: 10px; }
+  .md-body li { margin-bottom: 4px; }
+  .md-body table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 13px; }
+  .md-body th, .md-body td { border: 1px solid var(--border); padding: 7px 10px; text-align: left; }
+  .md-body th { background: var(--panel2); color: var(--amber); }
+  .callout { background: rgba(245, 158, 11, 0.1); border-left: 4px solid var(--amber); padding: 10px 14px; border-radius: 8px; margin: 8px 0; font-size: 13px; }
+  .wlink { color: var(--violet); background: rgba(167, 139, 250, 0.12); padding: 1px 6px; border-radius: 5px; cursor: pointer; font-weight: 600; text-decoration: none; }
+  .lint-card { background: var(--panel2); border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; margin-bottom: 9px; font-size: 13px; }
+  .lint-card.coral { border-left: 4px solid var(--coral); }
+  .lint-card.amber { border-left: 4px solid var(--amber); }
+  .lint-card.emerald { border-left: 4px solid var(--emerald); }
+  .query-bar { display: flex; gap: 10px; margin-bottom: 14px; }
+  .query-bar input { flex: 1; background: var(--panel2); border: 1px solid var(--border); color: var(--text); padding: 10px 14px; border-radius: 10px; font-size: 14px; }
+  .query-bar button { background: var(--amber); color: #0B1120; border: none; padding: 10px 20px; border-radius: 10px; font-weight: 800; cursor: pointer; font-size: 13px; }
+  table.bench { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 6px; }
+  table.bench th, table.bench td { border-bottom: 1px solid var(--border); padding: 8px 9px; text-align: left; }
+  table.bench th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; }
+  pre.codebox { background: #080D19; border: 1px solid var(--border); border-radius: 10px; padding: 10px; font-family: 'DejaVu Sans Mono', monospace; font-size: 11.5px; color: var(--body); white-space: pre-wrap; max-height: 220px; overflow-y: auto; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand">
+    <span class="badge">OBSIDIAN VAULT · LESSON 82</span>
+    <h1>Vespera Maritime Systems <span class="sub">3-Folder LLM Wiki Pattern (raw/ → wiki/ → outputs/)</span></h1>
+  </div>
+  <div class="tabs">
+    <button class="tab active" data-tab="graph" onclick="switchTab('graph')">1. Vault &amp; Graph</button>
+    <button class="tab" data-tab="reader" onclick="switchTab('reader')">2. Wiki Reader &amp; Backlinks</button>
+    <button class="tab" data-tab="lint" onclick="switchTab('lint')">3. Lint Audit</button>
+    <button class="tab" data-tab="bench" onclick="switchTab('bench')">4. Wiki vs RAG Benchmark</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="kpis" id="kpiBar"></div>
+
+  <div id="view-graph" class="view active">
+    <div class="grid-2">
+      <div class="panel">
+        <div class="section-title">Obsidian Vault Structure <span class="pill amb">Zero Vector DB</span></div>
+        <div class="tree-cat">vault/raw/ (Immutable Sources)</div>
+        <div class="tree-item"><span>001..096 Markdown Articles</span><span class="pill">96 files</span></div>
+        <div class="tree-cat">vault/wiki/ (Compiled Pages)</div>
+        <div id="graphSidebarList"></div>
+        <div class="tree-cat">vault/outputs/ (Filed Reports)</div>
+        <div class="tree-item" onclick="switchTab('lint')"><span>lint_report.md</span><span class="pill warn">2 actions</span></div>
+      </div>
+      <div class="panel">
+        <div class="section-title">
+          <span>Interactive [[wikilinks]] Knowledge Graph</span>
+          <span style="font-size:12px;color:var(--muted)">Amber: Vehicle · Violet: Protocol · Coral: Incident · Emerald: Compliance · Sky: Vendor</span>
+        </div>
+        <svg id="graphSvg" viewBox="0 0 980 530"></svg>
+      </div>
+    </div>
+  </div>
+
+  <div id="view-reader" class="view">
+    <div class="grid-2">
+      <div class="panel">
+        <div class="section-title">Compiled Wiki Pages <span class="pill">21 pages</span></div>
+        <div id="readerList"></div>
+      </div>
+      <div class="panel">
+        <div class="section-title">
+          <span id="pageTitle">Loading...</span>
+          <span id="pageMeta" class="pill amb"></span>
+        </div>
+        <div id="pageBody" class="md-body"></div>
+        <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--border)">
+          <div class="tree-cat" style="margin-top:0">Incoming Backlinks (Obsidian Graph)</div>
+          <div id="backlinksBox" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="view-lint" class="view">
+    <div class="grid-eq">
+      <div class="panel">
+        <div class="section-title">Actionable Lint Findings <span class="pill warn">Automated Hygiene Check</span></div>
+        <div id="lintActions"></div>
+      </div>
+      <div class="panel">
+        <div class="section-title">Reconciled Contradictions (2025 vs 2026) <span class="pill ok">10 Reconciled</span></div>
+        <div id="lintContras"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="view-bench" class="view">
+    <div class="panel" style="margin-bottom:16px">
+      <div class="section-title">Live Side-by-Side Query Tester: LLM Wiki vs Qdrant Vector RAG <span class="pill amb">100% Local CPU</span></div>
+      <div class="query-bar">
+        <input id="qInput" value="Which vendor supplies the hull for the vehicle involved in Incident #19, and what is that vendor's lead time and compliance standard?" />
+        <button onclick="runCompare()">Run Both Engines</button>
+      </div>
+      <div class="grid-eq" id="compareOut"></div>
+    </div>
+    <div class="grid-eq">
+      <div class="panel">
+        <div class="section-title">Regime 1: Bounded Corpus (96 Articles, 36 Queries) <span class="pill amb">LLM Wiki Wins</span></div>
+        <table class="bench" id="r1Table"></table>
+      </div>
+      <div class="panel">
+        <div class="section-title">Regime 2: Scaling &amp; Churn Crossover (100 → 10,000 Docs) <span class="pill warn">RAG Wins at Scale</span></div>
+        <table class="bench" id="r2Table"></table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+var DATA = null;
+var CAT_COLOR = { vehicle: '#F59E0B', protocol: '#A78BFA', incident: '#FB7185', compliance: '#10B981', vendor: '#38BDF8', synthesis: '#FDE047', governance: '#94A3B8' };
+
+function switchTab(name) {
+  document.querySelectorAll('.tab').forEach(function(b) { b.classList.toggle('active', b.dataset.tab === name); });
+  document.querySelectorAll('.view').forEach(function(v) { v.classList.toggle('active', v.id === 'view-' + name); });
+}
+
+function renderMd(md) {
+  var h = md.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  h = h.replace(/^&gt; \[!warning\] (.+)\n&gt; (.+)$/gm, '<div class="callout"><strong>$1</strong><br/>$2</div>');
+  h = h.replace(/^## (.+)$/gm, '<h2>$1</h2>');
+  h = h.replace(/^# (.+)$/gm, '<h1>$1</h1>');
+  h = h.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  h = h.replace(/`([^`]+)`/g, '<code style="background:#1E293B;padding:1px 5px;border-radius:4px;font-size:12px">$1</code>');
+  h = h.replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, '<a class="wlink" data-slug="$1" onclick="openPage(this.dataset.slug)">[[$2]]</a>');
+  h = h.replace(/\[\[([^\]]+)\]\]/g, '<a class="wlink" data-slug="$1" onclick="openPage(this.dataset.slug)">[[$1]]</a>');
+  h = h.replace(/((?:\|.+\|\n)+)/g, function(block) {
+    var rows = block.trim().split('\n').filter(function(r) { return !r.match(/^\|[\s\-|]+\|$/); });
+    var t = '<table>';
+    rows.forEach(function(r, i) {
+      var cells = r.split('|').slice(1, -1).map(function(c) { return c.trim(); });
+      var tag = i === 0 ? 'th' : 'td';
+      t += '<tr>' + cells.map(function(c) { return '<' + tag + '>' + c + '</' + tag + '>'; }).join('') + '</tr>';
+    });
+    return t + '</table>';
+  });
+  h = h.replace(/^- (.+)$/gm, '<li>$1</li>');
+  h = h.replace(/(<li>.*<\/li>\n?)+/g, function(m) { return '<ul>' + m + '</ul>'; });
+  h = h.replace(/\n\n/g, '<br/>');
+  return h;
+}
+
+async function openPage(slug) {
+  switchTab('reader');
+  var res = await fetch('/api/page/' + slug);
+  if (!res.ok) return;
+  var p = await res.json();
+  document.getElementById('pageTitle').textContent = p.meta.title || slug;
+  document.getElementById('pageMeta').textContent = 'compiled ' + (p.meta.last_compiled || '') + ' · ' + (p.meta.sources_count || 0) + ' raw sources';
+  document.getElementById('pageBody').innerHTML = renderMd(p.body);
+  document.getElementById('backlinksBox').innerHTML = p.backlinks.map(function(b) {
+    return '<a class="wlink" data-slug="' + b + '" onclick="openPage(this.dataset.slug)">[[' + b + ']]</a>';
+  }).join('') || '<span style="color:var(--muted)">No incoming links</span>';
+  document.querySelectorAll('#readerList .tree-item').forEach(function(el) { el.classList.toggle('active', el.dataset.slug === slug); });
+}
+
+function drawGraph(graph) {
+  var svg = document.getElementById('graphSvg');
+  var W = 980, H = 530, cx = W / 2, cy = H / 2;
+  var pos = {};
+  var groups = {};
+  graph.nodes.forEach(function(n) { (groups[n.category] = groups[n.category] || []).push(n); });
+  var hubs = (groups['synthesis'] || []).concat(groups['governance'] || []);
+  hubs.forEach(function(n, i) {
+    var a = (i / Math.max(1, hubs.length)) * Math.PI * 2 - Math.PI / 2;
+    pos[n.id] = { x: cx + Math.cos(a) * 95, y: cy + Math.sin(a) * 75 };
+  });
+  var outer = graph.nodes.filter(function(n) { return !pos[n.id]; });
+  outer.forEach(function(n, i) {
+    var a = (i / outer.length) * Math.PI * 2 - Math.PI / 2;
+    var rx = (i % 2 === 0) ? 385 : 300;
+    var ry = (i % 2 === 0) ? 215 : 172;
+    pos[n.id] = { x: cx + Math.cos(a) * rx, y: cy + Math.sin(a) * ry };
+  });
+
+  var html = '';
+  graph.edges.forEach(function(e) {
+    var a = pos[e.source], b = pos[e.target];
+    if (!a || !b) return;
+    html += '<line x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '" stroke="#334155" stroke-width="1.3" stroke-opacity="0.65" />';
+  });
+  graph.nodes.forEach(function(n) {
+    var p = pos[n.id];
+    var col = CAT_COLOR[n.category] || '#94A3B8';
+    var r = n.category === 'synthesis' ? 14 : (n.category === 'vehicle' ? 12 : 9);
+    var shortLbl = n.id.replace(/^(vehicle|protocol|compliance|vendor|incident)-/, '');
+    html += '<g style="cursor:pointer" data-slug="' + n.id + '" onclick="openPage(this.dataset.slug)">' +
+      '<circle cx="' + p.x + '" cy="' + p.y + '" r="' + (r + 4) + '" fill="' + col + '" fill-opacity="0.18" />' +
+      '<circle cx="' + p.x + '" cy="' + p.y + '" r="' + r + '" fill="' + col + '" stroke="#0B1120" stroke-width="2" />' +
+      '<text x="' + p.x + '" y="' + (p.y + r + 14) + '" fill="#E2E8F0" font-size="11" font-weight="600" text-anchor="middle">' + shortLbl + '</text>' +
+      '</g>';
+  });
+  svg.innerHTML = html;
+}
+
+async function runCompare() {
+  var q = document.getElementById('qInput').value.trim();
+  if (!q) return;
+  var res = await fetch('/api/compare?q=' + encodeURIComponent(q));
+  var d = await res.json();
+  var wPages = d.wiki.selected_pages.map(function(s) { return '<span class="wlink">[[' + s + ']]</span>'; }).join(' ');
+  var rFiles = d.rag.chunks.map(function(c) { return c.file + ' (' + c.score + ')'; }).join(', ');
+  var rSnips = d.rag.chunks.map(function(c) { return '[' + c.file + ' | score=' + c.score + ']\n' + c.snippet; }).join('\n\n').replace(/</g, '&lt;');
+  document.getElementById('compareOut').innerHTML =
+    '<div style="background:var(--panel2);border:1px solid var(--amber);border-radius:12px;padding:13px">' +
+      '<div class="section-title"><span class="amber">LLM Wiki (index.md + [[wikilinks]])</span><span class="pill amb">' + d.wiki.latency_ms + ' ms · ' + d.wiki.input_tokens + ' tok</span></div>' +
+      '<div style="margin-bottom:8px;font-size:12px;color:var(--muted)">Pages loaded: ' + wPages + '</div>' +
+      '<pre class="codebox">' + d.wiki.excerpt.replace(/</g, '&lt;') + '</pre>' +
+    '</div>' +
+    '<div style="background:var(--panel2);border:1px solid var(--violet);border-radius:12px;padding:13px">' +
+      '<div class="section-title"><span class="violet">Vector RAG (Qdrant + bge-small, Top-5)</span><span class="pill">' + d.rag.latency_ms + ' ms · ' + d.rag.input_tokens + ' tok</span></div>' +
+      '<div style="margin-bottom:8px;font-size:12px;color:var(--muted)">Top chunks: ' + rFiles + '</div>' +
+      '<pre class="codebox">' + rSnips + '</pre>' +
+    '</div>';
+}
+
+async function init() {
+  var res = await fetch('/api/overview');
+  DATA = await res.json();
+  var r1 = DATA.benchmark.regime_1_bounded;
+  var r2 = DATA.benchmark.regime_2_scaling;
+  var lint = DATA.lint;
+
+  document.getElementById('kpiBar').innerHTML =
+    '<div class="kpi"><div class="lbl">Curated Raw Vault</div><div class="val">' + DATA.stats.raw_docs_total + '</div><div class="sub">Compiled into ' + DATA.stats.wiki_pages_count + ' wiki pages</div></div>' +
+    '<div class="kpi"><div class="lbl">Multi-Hop Completeness</div><div class="val amber">' + (r1.llm_wiki.by_bucket.multi_hop.completeness*100).toFixed(1) + '%</div><div class="sub">vs ' + (r1.vector_rag.by_bucket.multi_hop.completeness*100).toFixed(1) + '% Vector RAG</div></div>' +
+    '<div class="kpi"><div class="lbl">Overall Completeness</div><div class="val emerald">' + (r1.llm_wiki.overall_completeness*100).toFixed(1) + '%</div><div class="sub">vs ' + (r1.vector_rag.overall_completeness*100).toFixed(1) + '% Vector RAG</div></div>' +
+    '<div class="kpi"><div class="lbl">Retrieval Latency p50</div><div class="val amber">' + r1.llm_wiki.latency_p50_ms + ' ms</div><div class="sub">vs ' + r1.vector_rag.latency_p50_ms + ' ms Qdrant</div></div>' +
+    '<div class="kpi"><div class="lbl">Lint Hygiene Audit</div><div class="val coral">' + lint.orphan_raw_sources_count + ' Orphan · ' + lint.stale_pages_count + ' Stale</div><div class="sub">' + lint.reconciled_contradictions_count + ' reconciled · ' + lint.broken_wikilinks_count + ' broken</div></div>';
+
+  document.getElementById('graphSidebarList').innerHTML = DATA.stats.pages.slice(0, 12).map(function(p) {
+    return '<div class="tree-item" data-slug="' + p.slug + '" onclick="openPage(this.dataset.slug)"><span>' + p.slug + '.md</span><span class="pill">' + p.links.length + ' links</span></div>';
+  }).join('');
+  document.getElementById('readerList').innerHTML = DATA.stats.pages.map(function(p) {
+    return '<div class="tree-item" data-slug="' + p.slug + '" onclick="openPage(this.dataset.slug)"><span>' + p.slug + '</span><span class="pill">' + p.sources.length + ' src</span></div>';
+  }).join('');
+
+  drawGraph(DATA.graph);
+  await openPage('vehicle-nautilus-iv');
+  switchTab('graph');
+
+  var actHtml = '';
+  lint.orphan_raw_sources.forEach(function(o) {
+    actHtml += '<div class="lint-card coral"><strong>[ORPHAN RAW SOURCE]</strong> <code>' + o.raw_file + '</code> (' + o.date + ')<br/>' + o.title + '<br/><span style="color:var(--muted)">Action: ' + o.recommendation + '</span></div>';
+  });
+  lint.stale_pages.forEach(function(s) {
+    actHtml += '<div class="lint-card amber"><strong>[STALE WIKI PAGE]</strong> <code>wiki/' + s.wiki_page + '.md</code> (compiled ' + s.last_compiled + ')<br/>Newer source found: <code>raw/' + s.newer_raw_source + '</code> (' + s.raw_date + ')<br/><span style="color:var(--muted)">Action: ' + s.recommendation + '</span></div>';
+  });
+  actHtml += '<div class="lint-card emerald"><strong>[WIKILINK INTEGRITY PASS]</strong> 0 broken <code>[[wikilinks]]</code> across ' + lint.wiki_pages_checked + ' compiled pages; 0 orphan wiki pages.</div>';
+  document.getElementById('lintActions').innerHTML = actHtml;
+
+  document.getElementById('lintContras').innerHTML = lint.reconciled_contradictions.slice(0, 7).map(function(c) {
+    return '<div class="lint-card amber"><span class="wlink" data-slug="' + c.wiki_page + '" onclick="openPage(this.dataset.slug)">[[' + c.wiki_page + ']]</span><br/>' + c.detail + '</div>';
+  }).join('');
+
+  var bNames = { single_fact: 'Single-Fact Lookup', multi_hop: 'Multi-Hop Synthesis', contradiction: 'Contradiction Resolution', cross_ref: 'Cross-Reference Summary' };
+  var r1Html = '<tr><th>Query Bucket (9 each)</th><th>Vector RAG</th><th>LLM Wiki</th><th>Delta</th></tr>';
+  Object.keys(bNames).forEach(function(k) {
+    var rv = r1.vector_rag.by_bucket[k].completeness * 100;
+    var wv = r1.llm_wiki.by_bucket[k].completeness * 100;
+    var d = wv - rv;
+    r1Html += '<tr><td><strong>' + bNames[k] + '</strong></td><td class="violet">' + rv.toFixed(1) + '%</td><td class="amber"><strong>' + wv.toFixed(1) + '%</strong></td><td class="emerald">' + (d >= 0 ? '+' : '') + d.toFixed(1) + ' pts</td></tr>';
+  });
+  r1Html += '<tr style="background:var(--panel2)"><td><strong>Overall (36 Queries)</strong></td><td class="violet"><strong>' + (r1.vector_rag.overall_completeness*100).toFixed(1) + '%</strong></td><td class="amber"><strong>' + (r1.llm_wiki.overall_completeness*100).toFixed(1) + '%</strong></td><td class="emerald"><strong>+' + ((r1.llm_wiki.overall_completeness - r1.vector_rag.overall_completeness)*100).toFixed(1) + ' pts</strong></td></tr>';
+  document.getElementById('r1Table').innerHTML = r1Html;
+
+  var r2Html = '<tr><th>Corpus Size</th><th>index.md Tok</th><th>Wiki (2%/mo)</th><th>Wiki (10%/day)</th><th>Vector RAG</th><th>Winner</th></tr>';
+  r2.rows.forEach(function(r) {
+    var cls = r.recommended === 'LLM Wiki' ? 'amb' : (r.recommended.indexOf('Hybrid') === 0 ? '' : 'warn');
+    r2Html += '<tr><td><strong>' + r.docs.toLocaleString() + ' docs</strong></td><td>' + r.index_tokens.toLocaleString() + '</td><td>$' + r.wiki_low_churn_usd_mo + '/mo</td><td class="coral">$' + r.wiki_high_churn_usd_mo + '/mo</td><td class="violet">$' + r.rag_usd_mo + '/mo</td><td><span class="pill ' + cls + '">' + r.recommended + '</span></td></tr>';
+  });
+  document.getElementById('r2Table').innerHTML = r2Html;
+
+  var params = new URLSearchParams(window.location.search);
+  var t = params.get('tab');
+  if (t) switchTab(t);
+  if (t === 'bench') await runCompare();
+}
+
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,462 @@
+{
+  "regime_1_bounded": {
+    "corpus_docs": 96,
+    "rag_chunks": 171,
+    "rag_index_ms": 2502.5,
+    "queries_total": 36,
+    "vector_rag": {
+      "overall_recall": 0.9051,
+      "overall_completeness": 0.7778,
+      "contradiction_accuracy": 1.0,
+      "latency_p50_ms": 4.0,
+      "avg_tokens_in": 588.6,
+      "by_bucket": {
+        "single_fact": {
+          "evidence_recall": 1.0,
+          "completeness": 1.0,
+          "latency_p50_ms": 4.28,
+          "avg_tokens_in": 549.6
+        },
+        "multi_hop": {
+          "evidence_recall": 0.713,
+          "completeness": 0.3333,
+          "latency_p50_ms": 5.45,
+          "avg_tokens_in": 584.6
+        },
+        "contradiction": {
+          "evidence_recall": 1.0,
+          "completeness": 1.0,
+          "latency_p50_ms": 3.41,
+          "avg_tokens_in": 583.4,
+          "contradiction_accuracy": 1.0
+        },
+        "cross_ref": {
+          "evidence_recall": 0.9074,
+          "completeness": 0.7778,
+          "latency_p50_ms": 3.79,
+          "avg_tokens_in": 637.0
+        }
+      }
+    },
+    "llm_wiki": {
+      "overall_recall": 0.9861,
+      "overall_completeness": 0.9444,
+      "contradiction_accuracy": 1.0,
+      "latency_p50_ms": 0.39,
+      "avg_tokens_in": 2644.2,
+      "by_bucket": {
+        "single_fact": {
+          "evidence_recall": 1.0,
+          "completeness": 1.0,
+          "latency_p50_ms": 0.37,
+          "avg_tokens_in": 2054.8
+        },
+        "multi_hop": {
+          "evidence_recall": 0.9722,
+          "completeness": 0.8889,
+          "latency_p50_ms": 0.48,
+          "avg_tokens_in": 3040.1
+        },
+        "contradiction": {
+          "evidence_recall": 1.0,
+          "completeness": 1.0,
+          "latency_p50_ms": 0.35,
+          "avg_tokens_in": 2879.4,
+          "contradiction_accuracy": 1.0
+        },
+        "cross_ref": {
+          "evidence_recall": 0.9722,
+          "completeness": 0.8889,
+          "latency_p50_ms": 0.4,
+          "avg_tokens_in": 2602.4
+        }
+      }
+    },
+    "sample_queries": {
+      "rag": [
+        {
+          "id": "sf-1",
+          "bucket": "single_fact",
+          "q": "What is the mission endurance of Nautilus-IV?",
+          "latency_ms": 5.22,
+          "tokens_in": 668,
+          "top_files": [
+            "001_nautilus-iv_baseline_spec_2025.md",
+            "082_nautilus-iv_mission-planner.md",
+            "082_nautilus-iv_mission-planner.md",
+            "086_nautilus-iv_spare-inventory.md",
+            "054_nautilus-iv_thruster-cavitation.md"
+          ],
+          "recall": 1.0,
+          "complete": 1.0,
+          "contra_ok": null
+        },
+        {
+          "id": "sf-2",
+          "bucket": "single_fact",
+          "q": "Which tier-1 supplier manufactures the Ceramic Sphere CS-9 Alumina hull?",
+          "latency_ms": 5.13,
+          "tokens_in": 612,
+          "top_files": [
+            "024_vendor_kuroshio-precision-ceramics.md",
+            "007_trenchrunner-x_depth_bulletin_2026.md",
+            "036_trenchrunner-x_ballast-trim.md",
+            "084_trenchrunner-x_mission-planner.md",
+            "088_trenchrunner-x_spare-inventory.md"
+          ],
+          "recall": 1.0,
+          "complete": 1.0,
+          "contra_ok": null
+        },
+        {
+          "id": "sf-3",
+          "bucket": "single_fact",
+          "q": "What is the audit interval in days for compliance standard ICPC-Rec-14?",
+          "latency_ms": 4.28,
+          "tokens_in": 510,
+          "top_files": [
+            "020_std_icpc-rec-14.md",
+            "039_pelagos-7_battery-cycling.md",
+            "061_siren-2_firmware-watchdog.md",
+            "083_pelagos-7_mission-planner.md",
+            "067_pelagos-7_cable-tracker.md"
+          ],
+          "recall": 1.0,
+          "complete": 1.0,
+          "contra_ok": null
+        },
+        {
+          "id": "sf-4",
+          "bucket": "single_fact",
+          "q": "What encryption scheme secures AbyssLink-v3 frames?",
+          "latency_ms": 3.38,
+          "tokens_in": 377,
+          "top_files": [
+            "013_abysslink-v3_spec_2025.md",
+            "009_nautilus-iv_thermal_advisory_2026.md",
+            "011_trenchrunner-x_thermal_advisory_2026.md",
+            "014_abysslink-v3_revision_2026.md",
+            "001_nautilus-iv_baseline_spec_2025.md"
+          ],
+          "recall": 1.0,
+          "complete": 1.0,
+          "contra_ok": null
+        },
+        {
+          "id": "mh-1",
+          "bucket": "multi_hop",
+          "q": "Which vendor supplies the hull for the vehicle involved in Incident #19, and what is that vendor's lead time and compliance standard?",
+          "latency_ms": 4.99,
+          "tokens_in": 597,
+          "top_files": [
+            "019_std_dnv-auv-class-b.md",
+            "021_std_imo-subsea-2025.md",
+            "020_std_icpc-rec-14.md",
+            "005_nautilus-iv_depth_bulletin_2026.md",
+            "084_trenchrunner-x_mission-planner.md"
+          ],
+          "recall": 0.5,
+          "complete": 0.0,
+          "contra_ok": null
+        },
+        {
+          "id": "mh-2",
+          "bucket": "multi_hop",
+          "q": "After Incident #20 on Pelagos-7, what is its revised depth rating, who supplies the affected syntactic foam, and what telemetry protocol flagged the pitch trim issue?",
+          "latency_ms": 6.2,
+          "tokens_in": 673,
+          "top_files": [
+            "027_inc_20_pelagos_foam.md",
+            "006_pelagos-7_depth_bulletin_2026.md",
+            "035_pelagos-7_ballast-trim.md",
+            "091_pelagos-7_post-dive-qa.md",
+            "063_pelagos-7_deck-recovery.md"
+          ],
+          "recall": 1.0,
+          "complete": 1.0,
+          "contra_ok": null
+        },
+        {
+          "id": "ct-1",
+          "bucket": "contradiction",
+          "q": "What is the maximum rated dive depth of Nautilus-IV?",
+          "latency_ms": 3.52,
+          "tokens_in": 622,
+          "top_files": [
+            "005_nautilus-iv_depth_bulletin_2026.md",
+            "001_nautilus-iv_baseline_spec_2025.md",
+            "090_nautilus-iv_post-dive-qa.md",
+            "090_nautilus-iv_post-dive-qa.md",
+            "062_nautilus-iv_deck-recovery.md"
+          ],
+          "recall": 1.0,
+          "complete": 1.0,
+          "contra_ok": 1.0
+        },
+        {
+          "id": "ct-2",
+          "bucket": "contradiction",
+          "q": "What is the continuous battery thermal ceiling for Nautilus-IV?",
+          "latency_ms": 3.69,
+          "tokens_in": 643,
+          "top_files": [
+            "009_nautilus-iv_thermal_advisory_2026.md",
+            "001_nautilus-iv_baseline_spec_2025.md",
+            "010_pelagos-7_thermal_advisory_2026.md",
+            "002_pelagos-7_baseline_spec_2025.md",
+            "038_nautilus-iv_battery-cycling.md"
+          ],
+          "recall": 1.0,
+          "complete": 1.0,
+          "contra_ok": 1.0
+        },
+        {
+          "id": "ct-3",
+          "bucket": "contradiction",
+          "q": "What is the maximum rated dive depth for Pelagos-7?",
+          "latency_ms": 3.41,
+          "tokens_in": 716,
+          "top_files": [
+            "006_pelagos-7_depth_bulletin_2026.md",
+            "002_pelagos-7_baseline_spec_2025.md",
+            "091_pelagos-7_post-dive-qa.md",
+            "005_nautilus-iv_depth_bulletin_2026.md",
+            "007_trenchrunner-x_depth_bulletin_2026.md"
+          ],
+          "recall": 1.0,
+          "complete": 1.0,
+          "contra_ok": 1.0
+        }
+      ],
+      "wiki": [
+        {
+          "id": "sf-1",
+          "bucket": "single_fact",
+          "q": "What is the mission endurance of Nautilus-IV?",
+          "latency_ms": 0.745,
+          "tokens_in": 2567,
+          "selected_pages": [
+            "fleet-overview",
+            "vehicle-nautilus-iv",
+            "protocol-abysslink-v3"
+          ],
+          "recall": 1.0,
+          "complete": 1.0,
+          "contra_ok": null
+        },
+        {
+          "id": "sf-2",
+          "bucket": "single_fact",
+          "q": "Which tier-1 supplier manufactures the Ceramic Sphere CS-9 Alumina hull?",
+          "latency_ms": 0.43,
+          "tokens_in": 1572,
+          "selected_pages": [
+            "vendor-kuroshio-precision-ceramics",
+            "vendor-boreal-subsea-forge",
+            "vendor-nordic-buoyancy-works"
+          ],
+          "recall": 1.0,
+          "complete": 1.0,
+          "contra_ok": null
+        },
+        {
+          "id": "sf-3",
+          "bucket": "single_fact",
+          "q": "What is the audit interval in days for compliance standard ICPC-Rec-14?",
+          "latency_ms": 0.369,
+          "tokens_in": 1643,
+          "selected_pages": [
+            "compliance-icpc-rec-14",
+            "compliance-dnv-auv-class-b",
+            "compliance-imo-subsea-2025"
+          ],
+          "recall": 1.0,
+          "complete": 1.0,
+          "contra_ok": null
+        },
+        {
+          "id": "sf-4",
+          "bucket": "single_fact",
+          "q": "What encryption scheme secures AbyssLink-v3 frames?",
+          "latency_ms": 0.379,
+          "tokens_in": 2567,
+          "selected_pages": [
+            "protocol-abysslink-v3",
+            "fleet-overview",
+            "vehicle-nautilus-iv"
+          ],
+          "recall": 1.0,
+          "complete": 1.0,
+          "contra_ok": null
+        },
+        {
+          "id": "mh-1",
+          "bucket": "multi_hop",
+          "q": "Which vendor supplies the hull for the vehicle involved in Incident #19, and what is that vendor's lead time and compliance standard?",
+          "latency_ms": 0.443,
+          "tokens_in": 2871,
+          "selected_pages": [
+            "incident-inc_19_trenchrunner",
+            "vendor-boreal-subsea-forge",
+            "vendor-nordic-buoyancy-works",
+            "vehicle-trenchrunner-x",
+            "vehicle-nautilus-iv"
+          ],
+          "recall": 0.75,
+          "complete": 0.0,
+          "contra_ok": null
+        },
+        {
+          "id": "mh-2",
+          "bucket": "multi_hop",
+          "q": "After Incident #20 on Pelagos-7, what is its revised depth rating, who supplies the affected syntactic foam, and what telemetry protocol flagged the pitch trim issue?",
+          "latency_ms": 0.458,
+          "tokens_in": 3179,
+          "selected_pages": [
+            "incident-inc_20_pelagos_foam",
+            "protocol-hydropulse-2",
+            "superseding-advisories",
+            "vehicle-pelagos-7",
+            "protocol-abysslink-v3"
+          ],
+          "recall": 1.0,
+          "complete": 1.0,
+          "contra_ok": null
+        },
+        {
+          "id": "ct-1",
+          "bucket": "contradiction",
+          "q": "What is the maximum rated dive depth of Nautilus-IV?",
+          "latency_ms": 0.347,
+          "tokens_in": 2620,
+          "selected_pages": [
+            "superseding-advisories",
+            "vehicle-nautilus-iv",
+            "compliance-dnv-auv-class-b"
+          ],
+          "recall": 1.0,
+          "complete": 1.0,
+          "contra_ok": 1.0
+        },
+        {
+          "id": "ct-2",
+          "bucket": "contradiction",
+          "q": "What is the continuous battery thermal ceiling for Nautilus-IV?",
+          "latency_ms": 0.347,
+          "tokens_in": 3039,
+          "selected_pages": [
+            "superseding-advisories",
+            "vehicle-nautilus-iv",
+            "vehicle-pelagos-7"
+          ],
+          "recall": 1.0,
+          "complete": 1.0,
+          "contra_ok": 1.0
+        },
+        {
+          "id": "ct-3",
+          "bucket": "contradiction",
+          "q": "What is the maximum rated dive depth for Pelagos-7?",
+          "latency_ms": 0.364,
+          "tokens_in": 3039,
+          "selected_pages": [
+            "superseding-advisories",
+            "vehicle-pelagos-7",
+            "vehicle-nautilus-iv"
+          ],
+          "recall": 1.0,
+          "complete": 1.0,
+          "contra_ok": 1.0
+        }
+      ]
+    }
+  },
+  "regime_2_scaling": {
+    "assumptions": {
+      "monthly_queries": 1000,
+      "low_churn_rate": "2% docs/month",
+      "high_churn_rate": "10% docs/day",
+      "blended_llm_price_per_1m_tokens_usd": 2.5
+    },
+    "crossover_doc_count": "~250-500 curated docs (low churn); <100 docs under high daily churn",
+    "rows": [
+      {
+        "docs": 100,
+        "wiki_pages": 22,
+        "index_tokens": 1188,
+        "index_pct_32k_ctx": 3.6,
+        "wiki_low_churn_usd_mo": 8.62,
+        "wiki_high_churn_usd_mo": 10.56,
+        "rag_usd_mo": 2.62,
+        "rag_high_churn_usd_mo": 2.63,
+        "recommended": "LLM Wiki"
+      },
+      {
+        "docs": 250,
+        "wiki_pages": 55,
+        "index_tokens": 2970,
+        "index_pct_32k_ctx": 9.1,
+        "wiki_low_churn_usd_mo": 13.29,
+        "wiki_high_churn_usd_mo": 18.16,
+        "rag_usd_mo": 2.62,
+        "rag_high_churn_usd_mo": 2.63,
+        "recommended": "LLM Wiki"
+      },
+      {
+        "docs": 500,
+        "wiki_pages": 110,
+        "index_tokens": 5940,
+        "index_pct_32k_ctx": 18.1,
+        "wiki_low_churn_usd_mo": 21.08,
+        "wiki_high_churn_usd_mo": 30.81,
+        "rag_usd_mo": 2.62,
+        "rag_high_churn_usd_mo": 2.64,
+        "recommended": "Hybrid (Wiki + RAG)"
+      },
+      {
+        "docs": 1000,
+        "wiki_pages": 220,
+        "index_tokens": 11880,
+        "index_pct_32k_ctx": 36.3,
+        "wiki_low_churn_usd_mo": 36.66,
+        "wiki_high_churn_usd_mo": 56.12,
+        "rag_usd_mo": 2.62,
+        "rag_high_churn_usd_mo": 2.66,
+        "recommended": "Vector RAG"
+      },
+      {
+        "docs": 2500,
+        "wiki_pages": 550,
+        "index_tokens": 29700,
+        "index_pct_32k_ctx": 90.6,
+        "wiki_low_churn_usd_mo": 83.39,
+        "wiki_high_churn_usd_mo": 132.06,
+        "rag_usd_mo": 2.62,
+        "rag_high_churn_usd_mo": 2.72,
+        "recommended": "Vector RAG"
+      },
+      {
+        "docs": 5000,
+        "wiki_pages": 1100,
+        "index_tokens": 59400,
+        "index_pct_32k_ctx": 181.3,
+        "wiki_low_churn_usd_mo": 161.28,
+        "wiki_high_churn_usd_mo": 258.62,
+        "rag_usd_mo": 2.62,
+        "rag_high_churn_usd_mo": 2.82,
+        "recommended": "Vector RAG"
+      },
+      {
+        "docs": 10000,
+        "wiki_pages": 2200,
+        "index_tokens": 118800,
+        "index_pct_32k_ctx": 362.5,
+        "wiki_low_churn_usd_mo": 317.05,
+        "wiki_high_churn_usd_mo": 511.75,
+        "rag_usd_mo": 2.62,
+        "rag_high_churn_usd_mo": 3.01,
+        "recommended": "Vector RAG"
+      }
+    ]
+  }
+}

@@ -1,0 +1,1947 @@
+{
+  "company": "Vespera Maritime Systems",
+  "total_raw_articles": 96,
+  "vehicles": [
+    {
+      "id": "nautilus-iv",
+      "name": "Nautilus-IV",
+      "role": "Deep-trench bathymetry AUV",
+      "hull": "Ti-6Al-4V Titanium Sphere",
+      "protocol": "AbyssLink-v3",
+      "battery": "LFP-Subsea-900",
+      "old_depth_m": 6000,
+      "new_depth_m": 5400,
+      "old_depth_date": "2025-03-14",
+      "new_depth_date": "2026-02-18",
+      "depth_reason": "Acoustic bulkhead micro-fatigue observed during TrenchRunner-X Incident #19",
+      "old_thermal_c": 58,
+      "new_thermal_c": 52,
+      "old_thermal_date": "2025-04-10",
+      "new_thermal_date": "2026-03-05",
+      "thermal_reason": "Firmware Advisory FA-2026-04 lowered continuous cell ceiling to extend cycle life by 40%",
+      "compliance": "DNV-AUV-Class-B",
+      "vendor": "Boreal Subsea Forge",
+      "endurance_h": 72
+    },
+    {
+      "id": "pelagos-7",
+      "name": "Pelagos-7",
+      "role": "Continental shelf cable-inspection AUV",
+      "hull": "Syntactic Foam SF-850 Composite",
+      "protocol": "HydroPulse-2",
+      "battery": "NMC-Marine-650",
+      "old_depth_m": 3200,
+      "new_depth_m": 2800,
+      "old_depth_date": "2025-02-20",
+      "new_depth_date": "2026-01-29",
+      "depth_reason": "Syntactic foam water-ingress margin tightened after North Sea winter deployment",
+      "old_thermal_c": 60,
+      "new_thermal_c": 54,
+      "old_thermal_date": "2025-05-02",
+      "new_thermal_date": "2026-02-25",
+      "thermal_reason": "NMC-Marine-650 separator drift mitigation bulletin EB-2026-11",
+      "compliance": "ICPC-Rec-14",
+      "vendor": "Nordic Buoyancy Works",
+      "endurance_h": 48
+    },
+    {
+      "id": "trenchrunner-x",
+      "name": "TrenchRunner-X",
+      "role": "Hadal-zone autonomous cable-repair AUV",
+      "hull": "Ceramic Sphere CS-9 Alumina",
+      "protocol": "AbyssLink-v3",
+      "battery": "LFP-Subsea-900",
+      "old_depth_m": 9500,
+      "new_depth_m": 8800,
+      "old_depth_date": "2025-01-19",
+      "new_depth_date": "2026-02-18",
+      "depth_reason": "Incident #19 pressure-cycling audit reduced operational safety ceiling by 700 meters",
+      "old_thermal_c": 55,
+      "new_thermal_c": 49,
+      "old_thermal_date": "2025-06-12",
+      "new_thermal_date": "2026-03-19",
+      "thermal_reason": "Ceramic hull lower thermal conductivity required stricter thermal derating (FA-2026-07)",
+      "compliance": "IMO-Subsea-2025",
+      "vendor": "Kuroshio Precision Ceramics",
+      "endurance_h": 96
+    },
+    {
+      "id": "siren-2",
+      "name": "Siren-2",
+      "role": "High-speed optical telemetry relay glider",
+      "hull": "Carbon-Epoxy Filament CE-400",
+      "protocol": "LumenPipe-400G",
+      "battery": "SolidState-Ocean-420",
+      "old_depth_m": 1800,
+      "new_depth_m": 1800,
+      "old_depth_date": "2025-07-01",
+      "new_depth_date": "2026-01-10",
+      "depth_reason": "Confirmed unchanged after 2026 hydrostatic requalification",
+      "old_thermal_c": 62,
+      "new_thermal_c": 56,
+      "old_thermal_date": "2025-08-15",
+      "new_thermal_date": "2026-03-22",
+      "thermal_reason": "Optical laser transceiver drift above 56C prompted FA-2026-09",
+      "compliance": "ICPC-Rec-14",
+      "vendor": "Solstice Photonics Lab",
+      "endurance_h": 120
+    }
+  ],
+  "protocols": [
+    {
+      "id": "abysslink-v3",
+      "name": "AbyssLink-v3",
+      "medium": "Low-frequency acoustic modem (8-14 kHz)",
+      "old_rate": "4.8 kbps",
+      "new_rate": "3.6 kbps",
+      "old_date": "2025-03-01",
+      "new_date": "2026-02-10",
+      "reason": "Forward error correction overhead raised from 15% to 35% to eliminate multipath packet drops",
+      "range_km": 12.5,
+      "vehicles": [
+        "Nautilus-IV",
+        "TrenchRunner-X"
+      ],
+      "encryption": "ChaCha20-Poly1305 acoustic frame auth"
+    },
+    {
+      "id": "hydropulse-2",
+      "name": "HydroPulse-2",
+      "medium": "Mid-frequency chirp acoustic telemetry (24-36 kHz)",
+      "old_rate": "18.0 kbps",
+      "new_rate": "14.4 kbps",
+      "old_date": "2025-04-18",
+      "new_date": "2026-03-02",
+      "reason": "Shipping-lane ambient noise floor increased guard interval in Firmware 2.4",
+      "range_km": 4.2,
+      "vehicles": [
+        "Pelagos-7"
+      ],
+      "encryption": "AES-256-GCM"
+    },
+    {
+      "id": "lumenpipe-400g",
+      "name": "LumenPipe-400G",
+      "medium": "Blue-green 450nm free-space subsea optical link",
+      "old_rate": "400 Mbps",
+      "new_rate": "280 Mbps",
+      "old_date": "2025-06-05",
+      "new_date": "2026-03-15",
+      "reason": "Turbidity adaptive modulation capped nominal throughput at 280 Mbps in coastal waters",
+      "range_km": 0.12,
+      "vehicles": [
+        "Siren-2"
+      ],
+      "encryption": "TLS 1.3 over optical MAC"
+    }
+  ],
+  "standards": [
+    {
+      "id": "dnv-auv-class-b",
+      "name": "DNV-AUV-Class-B",
+      "scope": "Deep-ocean unmanned submersible hull integrity and pressure cycling",
+      "vehicles": [
+        "Nautilus-IV"
+      ],
+      "audit_interval_days": 180,
+      "key_rule": "Mandatory ultrasonic bulkhead weld scan every 25 dives beyond 4,000 meters"
+    },
+    {
+      "id": "icpc-rec-14",
+      "name": "ICPC-Rec-14",
+      "scope": "Subsea telecom cable proximity and magnetic disturbance limits",
+      "vehicles": [
+        "Pelagos-7",
+        "Siren-2"
+      ],
+      "audit_interval_days": 90,
+      "key_rule": "Minimum 2.5 meter horizontal standoff from energized repeaters during autonomous inspection"
+    },
+    {
+      "id": "imo-subsea-2025",
+      "name": "IMO-Subsea-2025",
+      "scope": "Hadal-zone autonomous salvage and emergency ballast release certification",
+      "vehicles": [
+        "TrenchRunner-X"
+      ],
+      "audit_interval_days": 120,
+      "key_rule": "Dual independent burn-wire drop weights triggered automatically on 180-second watchdog timeout"
+    }
+  ],
+  "vendors": [
+    {
+      "id": "boreal-subsea-forge",
+      "name": "Boreal Subsea Forge",
+      "part": "Ti-6Al-4V Titanium Sphere",
+      "lead_days": 45,
+      "vehicle": "Nautilus-IV",
+      "sla_defect_ppm": 120
+    },
+    {
+      "id": "nordic-buoyancy-works",
+      "name": "Nordic Buoyancy Works",
+      "part": "Syntactic Foam SF-850 Composite",
+      "lead_days": 28,
+      "vehicle": "Pelagos-7",
+      "sla_defect_ppm": 250
+    },
+    {
+      "id": "kuroshio-precision-ceramics",
+      "name": "Kuroshio Precision Ceramics",
+      "part": "Ceramic Sphere CS-9 Alumina",
+      "lead_days": 62,
+      "vehicle": "TrenchRunner-X",
+      "sla_defect_ppm": 85
+    },
+    {
+      "id": "solstice-photonics-lab",
+      "name": "Solstice Photonics Lab",
+      "part": "450nm Blue-Green Optical Transceiver",
+      "lead_days": 34,
+      "vehicle": "Siren-2",
+      "sla_defect_ppm": 140
+    }
+  ],
+  "articles": [
+    {
+      "file": "001_nautilus-iv_baseline_spec_2025.md",
+      "id": "raw-001",
+      "title": "Nautilus-IV 2025 Baseline Specification",
+      "date": "2025-03-14",
+      "domain": "vehicles",
+      "status": "superseded",
+      "tags": [
+        "nautilus-iv",
+        "spec",
+        "baseline"
+      ],
+      "metadata": {
+        "entity": "nautilus-iv",
+        "metric_depth_m": 6000,
+        "metric_thermal_c": 58
+      },
+      "chars": 895
+    },
+    {
+      "file": "002_pelagos-7_baseline_spec_2025.md",
+      "id": "raw-002",
+      "title": "Pelagos-7 2025 Baseline Specification",
+      "date": "2025-02-20",
+      "domain": "vehicles",
+      "status": "superseded",
+      "tags": [
+        "pelagos-7",
+        "spec",
+        "baseline"
+      ],
+      "metadata": {
+        "entity": "pelagos-7",
+        "metric_depth_m": 3200,
+        "metric_thermal_c": 60
+      },
+      "chars": 901
+    },
+    {
+      "file": "003_trenchrunner-x_baseline_spec_2025.md",
+      "id": "raw-003",
+      "title": "TrenchRunner-X 2025 Baseline Specification",
+      "date": "2025-01-19",
+      "domain": "vehicles",
+      "status": "superseded",
+      "tags": [
+        "trenchrunner-x",
+        "spec",
+        "baseline"
+      ],
+      "metadata": {
+        "entity": "trenchrunner-x",
+        "metric_depth_m": 9500,
+        "metric_thermal_c": 55
+      },
+      "chars": 932
+    },
+    {
+      "file": "004_siren-2_baseline_spec_2025.md",
+      "id": "raw-004",
+      "title": "Siren-2 2025 Baseline Specification",
+      "date": "2025-07-01",
+      "domain": "vehicles",
+      "status": "superseded",
+      "tags": [
+        "siren-2",
+        "spec",
+        "baseline"
+      ],
+      "metadata": {
+        "entity": "siren-2",
+        "metric_depth_m": 1800,
+        "metric_thermal_c": 62
+      },
+      "chars": 901
+    },
+    {
+      "file": "005_nautilus-iv_depth_bulletin_2026.md",
+      "id": "raw-005",
+      "title": "Nautilus-IV 2026 Depth Derating Bulletin",
+      "date": "2026-02-18",
+      "domain": "advisories",
+      "status": "current",
+      "tags": [
+        "nautilus-iv",
+        "advisory",
+        "depth",
+        "superseding"
+      ],
+      "metadata": {
+        "entity": "nautilus-iv",
+        "metric_depth_m": 5400,
+        "supersedes": "nautilus-iv_baseline_spec_2025"
+      },
+      "chars": 867
+    },
+    {
+      "file": "006_pelagos-7_depth_bulletin_2026.md",
+      "id": "raw-006",
+      "title": "Pelagos-7 2026 Depth Derating Bulletin",
+      "date": "2026-01-29",
+      "domain": "advisories",
+      "status": "current",
+      "tags": [
+        "pelagos-7",
+        "advisory",
+        "depth",
+        "superseding"
+      ],
+      "metadata": {
+        "entity": "pelagos-7",
+        "metric_depth_m": 2800,
+        "supersedes": "pelagos-7_baseline_spec_2025"
+      },
+      "chars": 863
+    },
+    {
+      "file": "007_trenchrunner-x_depth_bulletin_2026.md",
+      "id": "raw-007",
+      "title": "TrenchRunner-X 2026 Depth Derating Bulletin",
+      "date": "2026-02-18",
+      "domain": "advisories",
+      "status": "current",
+      "tags": [
+        "trenchrunner-x",
+        "advisory",
+        "depth",
+        "superseding"
+      ],
+      "metadata": {
+        "entity": "trenchrunner-x",
+        "metric_depth_m": 8800,
+        "supersedes": "trenchrunner-x_baseline_spec_2025"
+      },
+      "chars": 904
+    },
+    {
+      "file": "008_siren-2_depth_bulletin_2026.md",
+      "id": "raw-008",
+      "title": "Siren-2 2026 Depth Derating Bulletin",
+      "date": "2026-01-10",
+      "domain": "advisories",
+      "status": "current",
+      "tags": [
+        "siren-2",
+        "advisory",
+        "depth",
+        "superseding"
+      ],
+      "metadata": {
+        "entity": "siren-2",
+        "metric_depth_m": 1800,
+        "supersedes": "siren-2_baseline_spec_2025"
+      },
+      "chars": 828
+    },
+    {
+      "file": "009_nautilus-iv_thermal_advisory_2026.md",
+      "id": "raw-009",
+      "title": "Nautilus-IV 2026 Thermal Ceiling Advisory",
+      "date": "2026-03-05",
+      "domain": "advisories",
+      "status": "current",
+      "tags": [
+        "nautilus-iv",
+        "advisory",
+        "thermal",
+        "superseding"
+      ],
+      "metadata": {
+        "entity": "nautilus-iv",
+        "metric_thermal_c": 52,
+        "supersedes": "nautilus-iv_baseline_spec_2025"
+      },
+      "chars": 787
+    },
+    {
+      "file": "010_pelagos-7_thermal_advisory_2026.md",
+      "id": "raw-010",
+      "title": "Pelagos-7 2026 Thermal Ceiling Advisory",
+      "date": "2026-02-25",
+      "domain": "advisories",
+      "status": "current",
+      "tags": [
+        "pelagos-7",
+        "advisory",
+        "thermal",
+        "superseding"
+      ],
+      "metadata": {
+        "entity": "pelagos-7",
+        "metric_thermal_c": 54,
+        "supersedes": "pelagos-7_baseline_spec_2025"
+      },
+      "chars": 748
+    },
+    {
+      "file": "011_trenchrunner-x_thermal_advisory_2026.md",
+      "id": "raw-011",
+      "title": "TrenchRunner-X 2026 Thermal Ceiling Advisory",
+      "date": "2026-03-19",
+      "domain": "advisories",
+      "status": "current",
+      "tags": [
+        "trenchrunner-x",
+        "advisory",
+        "thermal",
+        "superseding"
+      ],
+      "metadata": {
+        "entity": "trenchrunner-x",
+        "metric_thermal_c": 49,
+        "supersedes": "trenchrunner-x_baseline_spec_2025"
+      },
+      "chars": 804
+    },
+    {
+      "file": "012_siren-2_thermal_advisory_2026.md",
+      "id": "raw-012",
+      "title": "Siren-2 2026 Thermal Ceiling Advisory",
+      "date": "2026-03-22",
+      "domain": "advisories",
+      "status": "current",
+      "tags": [
+        "siren-2",
+        "advisory",
+        "thermal",
+        "superseding"
+      ],
+      "metadata": {
+        "entity": "siren-2",
+        "metric_thermal_c": 56,
+        "supersedes": "siren-2_baseline_spec_2025"
+      },
+      "chars": 744
+    },
+    {
+      "file": "013_abysslink-v3_spec_2025.md",
+      "id": "raw-013",
+      "title": "AbyssLink-v3 2025 Protocol Baseline",
+      "date": "2025-03-01",
+      "domain": "protocols",
+      "status": "superseded",
+      "tags": [
+        "abysslink-v3",
+        "protocol",
+        "baseline"
+      ],
+      "metadata": {
+        "entity": "abysslink-v3",
+        "metric_rate": "\"4.8 kbps\""
+      },
+      "chars": 543
+    },
+    {
+      "file": "014_abysslink-v3_revision_2026.md",
+      "id": "raw-014",
+      "title": "AbyssLink-v3 2026 Throughput Revision",
+      "date": "2026-02-10",
+      "domain": "protocols",
+      "status": "current",
+      "tags": [
+        "abysslink-v3",
+        "protocol",
+        "superseding"
+      ],
+      "metadata": {
+        "entity": "abysslink-v3",
+        "metric_rate": "\"3.6 kbps\"",
+        "supersedes": "abysslink-v3_spec_2025"
+      },
+      "chars": 736
+    },
+    {
+      "file": "015_hydropulse-2_spec_2025.md",
+      "id": "raw-015",
+      "title": "HydroPulse-2 2025 Protocol Baseline",
+      "date": "2025-04-18",
+      "domain": "protocols",
+      "status": "superseded",
+      "tags": [
+        "hydropulse-2",
+        "protocol",
+        "baseline"
+      ],
+      "metadata": {
+        "entity": "hydropulse-2",
+        "metric_rate": "\"18.0 kbps\""
+      },
+      "chars": 511
+    },
+    {
+      "file": "016_hydropulse-2_revision_2026.md",
+      "id": "raw-016",
+      "title": "HydroPulse-2 2026 Throughput Revision",
+      "date": "2026-03-02",
+      "domain": "protocols",
+      "status": "current",
+      "tags": [
+        "hydropulse-2",
+        "protocol",
+        "superseding"
+      ],
+      "metadata": {
+        "entity": "hydropulse-2",
+        "metric_rate": "\"14.4 kbps\"",
+        "supersedes": "hydropulse-2_spec_2025"
+      },
+      "chars": 703
+    },
+    {
+      "file": "017_lumenpipe-400g_spec_2025.md",
+      "id": "raw-017",
+      "title": "LumenPipe-400G 2025 Protocol Baseline",
+      "date": "2025-06-05",
+      "domain": "protocols",
+      "status": "superseded",
+      "tags": [
+        "lumenpipe-400g",
+        "protocol",
+        "baseline"
+      ],
+      "metadata": {
+        "entity": "lumenpipe-400g",
+        "metric_rate": "\"400 Mbps\""
+      },
+      "chars": 528
+    },
+    {
+      "file": "018_lumenpipe-400g_revision_2026.md",
+      "id": "raw-018",
+      "title": "LumenPipe-400G 2026 Throughput Revision",
+      "date": "2026-03-15",
+      "domain": "protocols",
+      "status": "current",
+      "tags": [
+        "lumenpipe-400g",
+        "protocol",
+        "superseding"
+      ],
+      "metadata": {
+        "entity": "lumenpipe-400g",
+        "metric_rate": "\"280 Mbps\"",
+        "supersedes": "lumenpipe-400g_spec_2025"
+      },
+      "chars": 721
+    },
+    {
+      "file": "019_std_dnv-auv-class-b.md",
+      "id": "raw-019",
+      "title": "Compliance Standard DNV-AUV-Class-B",
+      "date": "2025-11-15",
+      "domain": "compliance",
+      "status": "current",
+      "tags": [
+        "dnv-auv-class-b",
+        "compliance"
+      ],
+      "metadata": {
+        "entity": "dnv-auv-class-b",
+        "audit_days": 180
+      },
+      "chars": 671
+    },
+    {
+      "file": "020_std_icpc-rec-14.md",
+      "id": "raw-020",
+      "title": "Compliance Standard ICPC-Rec-14",
+      "date": "2025-11-15",
+      "domain": "compliance",
+      "status": "current",
+      "tags": [
+        "icpc-rec-14",
+        "compliance"
+      ],
+      "metadata": {
+        "entity": "icpc-rec-14",
+        "audit_days": 90
+      },
+      "chars": 664
+    },
+    {
+      "file": "021_std_imo-subsea-2025.md",
+      "id": "raw-021",
+      "title": "Compliance Standard IMO-Subsea-2025",
+      "date": "2025-11-15",
+      "domain": "compliance",
+      "status": "current",
+      "tags": [
+        "imo-subsea-2025",
+        "compliance"
+      ],
+      "metadata": {
+        "entity": "imo-subsea-2025",
+        "audit_days": 120
+      },
+      "chars": 700
+    },
+    {
+      "file": "022_vendor_boreal-subsea-forge.md",
+      "id": "raw-022",
+      "title": "Vendor Profile: Boreal Subsea Forge",
+      "date": "2025-10-08",
+      "domain": "vendors",
+      "status": "current",
+      "tags": [
+        "boreal-subsea-forge",
+        "vendor"
+      ],
+      "metadata": {
+        "entity": "boreal-subsea-forge",
+        "lead_days": 45
+      },
+      "chars": 593
+    },
+    {
+      "file": "023_vendor_nordic-buoyancy-works.md",
+      "id": "raw-023",
+      "title": "Vendor Profile: Nordic Buoyancy Works",
+      "date": "2025-10-08",
+      "domain": "vendors",
+      "status": "current",
+      "tags": [
+        "nordic-buoyancy-works",
+        "vendor"
+      ],
+      "metadata": {
+        "entity": "nordic-buoyancy-works",
+        "lead_days": 28
+      },
+      "chars": 607
+    },
+    {
+      "file": "024_vendor_kuroshio-precision-ceramics.md",
+      "id": "raw-024",
+      "title": "Vendor Profile: Kuroshio Precision Ceramics",
+      "date": "2025-10-08",
+      "domain": "vendors",
+      "status": "current",
+      "tags": [
+        "kuroshio-precision-ceramics",
+        "vendor"
+      ],
+      "metadata": {
+        "entity": "kuroshio-precision-ceramics",
+        "lead_days": 62
+      },
+      "chars": 637
+    },
+    {
+      "file": "025_vendor_solstice-photonics-lab.md",
+      "id": "raw-025",
+      "title": "Vendor Profile: Solstice Photonics Lab",
+      "date": "2025-10-08",
+      "domain": "vendors",
+      "status": "current",
+      "tags": [
+        "solstice-photonics-lab",
+        "vendor"
+      ],
+      "metadata": {
+        "entity": "solstice-photonics-lab",
+        "lead_days": 34
+      },
+      "chars": 615
+    },
+    {
+      "file": "026_inc_19_trenchrunner.md",
+      "id": "raw-026",
+      "title": "Incident #19: TrenchRunner-X Bulkhead Micro-Fatigue",
+      "date": "2026-02-04",
+      "domain": "incidents",
+      "status": "current",
+      "tags": [
+        "trenchrunner-x",
+        "incident",
+        "field-report"
+      ],
+      "metadata": {
+        "entity": "trenchrunner-x",
+        "incident": "inc_19_trenchrunner"
+      },
+      "chars": 677
+    },
+    {
+      "file": "027_inc_20_pelagos_foam.md",
+      "id": "raw-027",
+      "title": "Incident #20: Pelagos-7 Syntactic Foam Moisture Drift",
+      "date": "2026-01-17",
+      "domain": "incidents",
+      "status": "current",
+      "tags": [
+        "pelagos-7",
+        "incident",
+        "field-report"
+      ],
+      "metadata": {
+        "entity": "pelagos-7",
+        "incident": "inc_20_pelagos_foam"
+      },
+      "chars": 603
+    },
+    {
+      "file": "028_inc_21_siren_laser.md",
+      "id": "raw-028",
+      "title": "Incident #21: Siren-2 Optical Laser Wavelength Drift",
+      "date": "2026-03-11",
+      "domain": "incidents",
+      "status": "current",
+      "tags": [
+        "siren-2",
+        "incident",
+        "field-report"
+      ],
+      "metadata": {
+        "entity": "siren-2",
+        "incident": "inc_21_siren_laser"
+      },
+      "chars": 540
+    },
+    {
+      "file": "029_inc_22_nautilus_fec.md",
+      "id": "raw-029",
+      "title": "Incident #22: Nautilus-IV Multipath Acoustic Dropouts",
+      "date": "2026-01-25",
+      "domain": "incidents",
+      "status": "current",
+      "tags": [
+        "nautilus-iv",
+        "incident",
+        "field-report"
+      ],
+      "metadata": {
+        "entity": "nautilus-iv",
+        "incident": "inc_22_nautilus_fec"
+      },
+      "chars": 525
+    },
+    {
+      "file": "030_nautilus-iv_sonar-calibration.md",
+      "id": "raw-030",
+      "title": "Nautilus-IV: Multibeam Sonar Calibration Procedure",
+      "date": "2025-01-01",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "nautilus-iv",
+        "sonar-calibration",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "nautilus-iv",
+        "subsystem": "sonar-calibration"
+      },
+      "chars": 989
+    },
+    {
+      "file": "031_pelagos-7_sonar-calibration.md",
+      "id": "raw-031",
+      "title": "Pelagos-7: Multibeam Sonar Calibration Procedure",
+      "date": "2025-02-06",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "pelagos-7",
+        "sonar-calibration",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "pelagos-7",
+        "subsystem": "sonar-calibration"
+      },
+      "chars": 994
+    },
+    {
+      "file": "032_trenchrunner-x_sonar-calibration.md",
+      "id": "raw-032",
+      "title": "TrenchRunner-X: Multibeam Sonar Calibration Procedure",
+      "date": "2025-03-11",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "trenchrunner-x",
+        "sonar-calibration",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "trenchrunner-x",
+        "subsystem": "sonar-calibration"
+      },
+      "chars": 1030
+    },
+    {
+      "file": "033_siren-2_sonar-calibration.md",
+      "id": "raw-033",
+      "title": "Siren-2: Multibeam Sonar Calibration Procedure",
+      "date": "2025-04-16",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "siren-2",
+        "sonar-calibration",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "siren-2",
+        "subsystem": "sonar-calibration"
+      },
+      "chars": 992
+    },
+    {
+      "file": "034_nautilus-iv_ballast-trim.md",
+      "id": "raw-034",
+      "title": "Nautilus-IV: Syntactic Ballast & Trim Verification",
+      "date": "2025-02-04",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "nautilus-iv",
+        "ballast-trim",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "nautilus-iv",
+        "subsystem": "ballast-trim"
+      },
+      "chars": 980
+    },
+    {
+      "file": "035_pelagos-7_ballast-trim.md",
+      "id": "raw-035",
+      "title": "Pelagos-7: Syntactic Ballast & Trim Verification",
+      "date": "2025-03-09",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "pelagos-7",
+        "ballast-trim",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "pelagos-7",
+        "subsystem": "ballast-trim"
+      },
+      "chars": 984
+    },
+    {
+      "file": "036_trenchrunner-x_ballast-trim.md",
+      "id": "raw-036",
+      "title": "TrenchRunner-X: Syntactic Ballast & Trim Verification",
+      "date": "2025-04-14",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "trenchrunner-x",
+        "ballast-trim",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "trenchrunner-x",
+        "subsystem": "ballast-trim"
+      },
+      "chars": 1020
+    },
+    {
+      "file": "037_siren-2_ballast-trim.md",
+      "id": "raw-037",
+      "title": "Siren-2: Syntactic Ballast & Trim Verification",
+      "date": "2025-05-19",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "siren-2",
+        "ballast-trim",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "siren-2",
+        "subsystem": "ballast-trim"
+      },
+      "chars": 981
+    },
+    {
+      "file": "038_nautilus-iv_battery-cycling.md",
+      "id": "raw-038",
+      "title": "Nautilus-IV: Subsea Battery Pack Conditioning Log",
+      "date": "2025-03-07",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "nautilus-iv",
+        "battery-cycling",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "nautilus-iv",
+        "subsystem": "battery-cycling"
+      },
+      "chars": 982
+    },
+    {
+      "file": "039_pelagos-7_battery-cycling.md",
+      "id": "raw-039",
+      "title": "Pelagos-7: Subsea Battery Pack Conditioning Log",
+      "date": "2025-04-12",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "pelagos-7",
+        "battery-cycling",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "pelagos-7",
+        "subsystem": "battery-cycling"
+      },
+      "chars": 986
+    },
+    {
+      "file": "040_trenchrunner-x_battery-cycling.md",
+      "id": "raw-040",
+      "title": "TrenchRunner-X: Subsea Battery Pack Conditioning Log",
+      "date": "2025-05-17",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "trenchrunner-x",
+        "battery-cycling",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "trenchrunner-x",
+        "subsystem": "battery-cycling"
+      },
+      "chars": 1022
+    },
+    {
+      "file": "041_siren-2_battery-cycling.md",
+      "id": "raw-041",
+      "title": "Siren-2: Subsea Battery Pack Conditioning Log",
+      "date": "2025-06-22",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "siren-2",
+        "battery-cycling",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "siren-2",
+        "subsystem": "battery-cycling"
+      },
+      "chars": 984
+    },
+    {
+      "file": "042_nautilus-iv_pressure-seal.md",
+      "id": "raw-042",
+      "title": "Nautilus-IV: O-Ring & Bulkhead Hydrostatic Proof Test",
+      "date": "2025-04-10",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "nautilus-iv",
+        "pressure-seal",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "nautilus-iv",
+        "subsystem": "pressure-seal"
+      },
+      "chars": 994
+    },
+    {
+      "file": "043_pelagos-7_pressure-seal.md",
+      "id": "raw-043",
+      "title": "Pelagos-7: O-Ring & Bulkhead Hydrostatic Proof Test",
+      "date": "2025-05-15",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "pelagos-7",
+        "pressure-seal",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "pelagos-7",
+        "subsystem": "pressure-seal"
+      },
+      "chars": 998
+    },
+    {
+      "file": "044_trenchrunner-x_pressure-seal.md",
+      "id": "raw-044",
+      "title": "TrenchRunner-X: O-Ring & Bulkhead Hydrostatic Proof Test",
+      "date": "2025-06-20",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "trenchrunner-x",
+        "pressure-seal",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "trenchrunner-x",
+        "subsystem": "pressure-seal"
+      },
+      "chars": 1033
+    },
+    {
+      "file": "045_siren-2_pressure-seal.md",
+      "id": "raw-045",
+      "title": "Siren-2: O-Ring & Bulkhead Hydrostatic Proof Test",
+      "date": "2025-07-25",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "siren-2",
+        "pressure-seal",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "siren-2",
+        "subsystem": "pressure-seal"
+      },
+      "chars": 996
+    },
+    {
+      "file": "046_nautilus-iv_ins-alignment.md",
+      "id": "raw-046",
+      "title": "Nautilus-IV: Inertial Navigation System Gyro Alignment",
+      "date": "2025-05-13",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "nautilus-iv",
+        "ins-alignment",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "nautilus-iv",
+        "subsystem": "ins-alignment"
+      },
+      "chars": 998
+    },
+    {
+      "file": "047_pelagos-7_ins-alignment.md",
+      "id": "raw-047",
+      "title": "Pelagos-7: Inertial Navigation System Gyro Alignment",
+      "date": "2025-06-18",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "pelagos-7",
+        "ins-alignment",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "pelagos-7",
+        "subsystem": "ins-alignment"
+      },
+      "chars": 1002
+    },
+    {
+      "file": "048_trenchrunner-x_ins-alignment.md",
+      "id": "raw-048",
+      "title": "TrenchRunner-X: Inertial Navigation System Gyro Alignment",
+      "date": "2025-07-23",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "trenchrunner-x",
+        "ins-alignment",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "trenchrunner-x",
+        "subsystem": "ins-alignment"
+      },
+      "chars": 1038
+    },
+    {
+      "file": "049_siren-2_ins-alignment.md",
+      "id": "raw-049",
+      "title": "Siren-2: Inertial Navigation System Gyro Alignment",
+      "date": "2025-08-02",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "siren-2",
+        "ins-alignment",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "siren-2",
+        "subsystem": "ins-alignment"
+      },
+      "chars": 1000
+    },
+    {
+      "file": "050_nautilus-iv_acoustic-multipath.md",
+      "id": "raw-050",
+      "title": "Nautilus-IV: Thermocline Acoustic Propagation Study",
+      "date": "2025-06-16",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "nautilus-iv",
+        "acoustic-multipath",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "nautilus-iv",
+        "subsystem": "acoustic-multipath"
+      },
+      "chars": 996
+    },
+    {
+      "file": "051_pelagos-7_acoustic-multipath.md",
+      "id": "raw-051",
+      "title": "Pelagos-7: Thermocline Acoustic Propagation Study",
+      "date": "2025-07-21",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "pelagos-7",
+        "acoustic-multipath",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "pelagos-7",
+        "subsystem": "acoustic-multipath"
+      },
+      "chars": 999
+    },
+    {
+      "file": "052_trenchrunner-x_acoustic-multipath.md",
+      "id": "raw-052",
+      "title": "TrenchRunner-X: Thermocline Acoustic Propagation Study",
+      "date": "2025-08-26",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "trenchrunner-x",
+        "acoustic-multipath",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "trenchrunner-x",
+        "subsystem": "acoustic-multipath"
+      },
+      "chars": 1036
+    },
+    {
+      "file": "053_siren-2_acoustic-multipath.md",
+      "id": "raw-053",
+      "title": "Siren-2: Thermocline Acoustic Propagation Study",
+      "date": "2025-09-05",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "siren-2",
+        "acoustic-multipath",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "siren-2",
+        "subsystem": "acoustic-multipath"
+      },
+      "chars": 998
+    },
+    {
+      "file": "054_nautilus-iv_thruster-cavitation.md",
+      "id": "raw-054",
+      "title": "Nautilus-IV: Rim-Driven Thruster Cavitation Audit",
+      "date": "2025-07-19",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "nautilus-iv",
+        "thruster-cavitation",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "nautilus-iv",
+        "subsystem": "thruster-cavitation"
+      },
+      "chars": 990
+    },
+    {
+      "file": "055_pelagos-7_thruster-cavitation.md",
+      "id": "raw-055",
+      "title": "Pelagos-7: Rim-Driven Thruster Cavitation Audit",
+      "date": "2025-08-24",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "pelagos-7",
+        "thruster-cavitation",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "pelagos-7",
+        "subsystem": "thruster-cavitation"
+      },
+      "chars": 994
+    },
+    {
+      "file": "056_trenchrunner-x_thruster-cavitation.md",
+      "id": "raw-056",
+      "title": "TrenchRunner-X: Rim-Driven Thruster Cavitation Audit",
+      "date": "2025-09-03",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "trenchrunner-x",
+        "thruster-cavitation",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "trenchrunner-x",
+        "subsystem": "thruster-cavitation"
+      },
+      "chars": 1030
+    },
+    {
+      "file": "057_siren-2_thruster-cavitation.md",
+      "id": "raw-057",
+      "title": "Siren-2: Rim-Driven Thruster Cavitation Audit",
+      "date": "2025-10-08",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "siren-2",
+        "thruster-cavitation",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "siren-2",
+        "subsystem": "thruster-cavitation"
+      },
+      "chars": 992
+    },
+    {
+      "file": "058_nautilus-iv_firmware-watchdog.md",
+      "id": "raw-058",
+      "title": "Nautilus-IV: Dual-Core Watchdog & Failsafe Drill",
+      "date": "2025-08-22",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "nautilus-iv",
+        "firmware-watchdog",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "nautilus-iv",
+        "subsystem": "firmware-watchdog"
+      },
+      "chars": 981
+    },
+    {
+      "file": "059_pelagos-7_firmware-watchdog.md",
+      "id": "raw-059",
+      "title": "Pelagos-7: Dual-Core Watchdog & Failsafe Drill",
+      "date": "2025-09-01",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "pelagos-7",
+        "firmware-watchdog",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "pelagos-7",
+        "subsystem": "firmware-watchdog"
+      },
+      "chars": 986
+    },
+    {
+      "file": "060_trenchrunner-x_firmware-watchdog.md",
+      "id": "raw-060",
+      "title": "TrenchRunner-X: Dual-Core Watchdog & Failsafe Drill",
+      "date": "2025-10-06",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "trenchrunner-x",
+        "firmware-watchdog",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "trenchrunner-x",
+        "subsystem": "firmware-watchdog"
+      },
+      "chars": 1022
+    },
+    {
+      "file": "061_siren-2_firmware-watchdog.md",
+      "id": "raw-061",
+      "title": "Siren-2: Dual-Core Watchdog & Failsafe Drill",
+      "date": "2025-11-11",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "siren-2",
+        "firmware-watchdog",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "siren-2",
+        "subsystem": "firmware-watchdog"
+      },
+      "chars": 984
+    },
+    {
+      "file": "062_nautilus-iv_deck-recovery.md",
+      "id": "raw-062",
+      "title": "Nautilus-IV: Sea-State 5 Autonomous Deck Recovery Protocol",
+      "date": "2025-09-25",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "nautilus-iv",
+        "deck-recovery",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "nautilus-iv",
+        "subsystem": "deck-recovery"
+      },
+      "chars": 1014
+    },
+    {
+      "file": "063_pelagos-7_deck-recovery.md",
+      "id": "raw-063",
+      "title": "Pelagos-7: Sea-State 5 Autonomous Deck Recovery Protocol",
+      "date": "2025-10-04",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "pelagos-7",
+        "deck-recovery",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "pelagos-7",
+        "subsystem": "deck-recovery"
+      },
+      "chars": 1018
+    },
+    {
+      "file": "064_trenchrunner-x_deck-recovery.md",
+      "id": "raw-064",
+      "title": "TrenchRunner-X: Sea-State 5 Autonomous Deck Recovery Protocol",
+      "date": "2025-11-09",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "trenchrunner-x",
+        "deck-recovery",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "trenchrunner-x",
+        "subsystem": "deck-recovery"
+      },
+      "chars": 1054
+    },
+    {
+      "file": "065_siren-2_deck-recovery.md",
+      "id": "raw-065",
+      "title": "Siren-2: Sea-State 5 Autonomous Deck Recovery Protocol",
+      "date": "2025-01-14",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "siren-2",
+        "deck-recovery",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "siren-2",
+        "subsystem": "deck-recovery"
+      },
+      "chars": 1015
+    },
+    {
+      "file": "066_nautilus-iv_cable-tracker.md",
+      "id": "raw-066",
+      "title": "Nautilus-IV: Magnetic Cable-Tracking Array Verification",
+      "date": "2025-10-02",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "nautilus-iv",
+        "cable-tracker",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "nautilus-iv",
+        "subsystem": "cable-tracker"
+      },
+      "chars": 1002
+    },
+    {
+      "file": "067_pelagos-7_cable-tracker.md",
+      "id": "raw-067",
+      "title": "Pelagos-7: Magnetic Cable-Tracking Array Verification",
+      "date": "2025-11-07",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "pelagos-7",
+        "cable-tracker",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "pelagos-7",
+        "subsystem": "cable-tracker"
+      },
+      "chars": 1006
+    },
+    {
+      "file": "068_trenchrunner-x_cable-tracker.md",
+      "id": "raw-068",
+      "title": "TrenchRunner-X: Magnetic Cable-Tracking Array Verification",
+      "date": "2025-01-12",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "trenchrunner-x",
+        "cable-tracker",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "trenchrunner-x",
+        "subsystem": "cable-tracker"
+      },
+      "chars": 1042
+    },
+    {
+      "file": "069_siren-2_cable-tracker.md",
+      "id": "raw-069",
+      "title": "Siren-2: Magnetic Cable-Tracking Array Verification",
+      "date": "2025-02-17",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "siren-2",
+        "cable-tracker",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "siren-2",
+        "subsystem": "cable-tracker"
+      },
+      "chars": 1004
+    },
+    {
+      "file": "070_nautilus-iv_thermal-sink.md",
+      "id": "raw-070",
+      "title": "Nautilus-IV: Seawater Cold-Plate Heat Dissipation Test",
+      "date": "2026-02-05",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "nautilus-iv",
+        "thermal-sink",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "nautilus-iv",
+        "subsystem": "thermal-sink"
+      },
+      "chars": 996
+    },
+    {
+      "file": "071_pelagos-7_thermal-sink.md",
+      "id": "raw-071",
+      "title": "Pelagos-7: Seawater Cold-Plate Heat Dissipation Test",
+      "date": "2026-03-10",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "pelagos-7",
+        "thermal-sink",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "pelagos-7",
+        "subsystem": "thermal-sink"
+      },
+      "chars": 1000
+    },
+    {
+      "file": "072_trenchrunner-x_thermal-sink.md",
+      "id": "raw-072",
+      "title": "TrenchRunner-X: Seawater Cold-Plate Heat Dissipation Test",
+      "date": "2026-01-15",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "trenchrunner-x",
+        "thermal-sink",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "trenchrunner-x",
+        "subsystem": "thermal-sink"
+      },
+      "chars": 1035
+    },
+    {
+      "file": "073_siren-2_thermal-sink.md",
+      "id": "raw-073",
+      "title": "Siren-2: Seawater Cold-Plate Heat Dissipation Test",
+      "date": "2026-02-20",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "siren-2",
+        "thermal-sink",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "siren-2",
+        "subsystem": "thermal-sink"
+      },
+      "chars": 998
+    },
+    {
+      "file": "074_nautilus-iv_corrosion-anode.md",
+      "id": "raw-074",
+      "title": "Nautilus-IV: Sacrificial Zinc Anode Depletion Inspection",
+      "date": "2026-03-08",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "nautilus-iv",
+        "corrosion-anode",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "nautilus-iv",
+        "subsystem": "corrosion-anode"
+      },
+      "chars": 1010
+    },
+    {
+      "file": "075_pelagos-7_corrosion-anode.md",
+      "id": "raw-075",
+      "title": "Pelagos-7: Sacrificial Zinc Anode Depletion Inspection",
+      "date": "2026-01-13",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "pelagos-7",
+        "corrosion-anode",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "pelagos-7",
+        "subsystem": "corrosion-anode"
+      },
+      "chars": 1014
+    },
+    {
+      "file": "076_trenchrunner-x_corrosion-anode.md",
+      "id": "raw-076",
+      "title": "TrenchRunner-X: Sacrificial Zinc Anode Depletion Inspection",
+      "date": "2026-02-18",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "trenchrunner-x",
+        "corrosion-anode",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "trenchrunner-x",
+        "subsystem": "corrosion-anode"
+      },
+      "chars": 1050
+    },
+    {
+      "file": "077_siren-2_corrosion-anode.md",
+      "id": "raw-077",
+      "title": "Siren-2: Sacrificial Zinc Anode Depletion Inspection",
+      "date": "2026-03-23",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "siren-2",
+        "corrosion-anode",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "siren-2",
+        "subsystem": "corrosion-anode"
+      },
+      "chars": 1012
+    },
+    {
+      "file": "078_nautilus-iv_optic-window.md",
+      "id": "raw-078",
+      "title": "Nautilus-IV: Sapphire Optical Viewport Biofouling Study",
+      "date": "2026-01-11",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "nautilus-iv",
+        "optic-window",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "nautilus-iv",
+        "subsystem": "optic-window"
+      },
+      "chars": 1000
+    },
+    {
+      "file": "079_pelagos-7_optic-window.md",
+      "id": "raw-079",
+      "title": "Pelagos-7: Sapphire Optical Viewport Biofouling Study",
+      "date": "2026-02-16",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "pelagos-7",
+        "optic-window",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "pelagos-7",
+        "subsystem": "optic-window"
+      },
+      "chars": 1003
+    },
+    {
+      "file": "080_trenchrunner-x_optic-window.md",
+      "id": "raw-080",
+      "title": "TrenchRunner-X: Sapphire Optical Viewport Biofouling Study",
+      "date": "2026-03-21",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "trenchrunner-x",
+        "optic-window",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "trenchrunner-x",
+        "subsystem": "optic-window"
+      },
+      "chars": 1040
+    },
+    {
+      "file": "081_siren-2_optic-window.md",
+      "id": "raw-081",
+      "title": "Siren-2: Sapphire Optical Viewport Biofouling Study",
+      "date": "2026-01-26",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "siren-2",
+        "optic-window",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "siren-2",
+        "subsystem": "optic-window"
+      },
+      "chars": 1002
+    },
+    {
+      "file": "082_nautilus-iv_mission-planner.md",
+      "id": "raw-082",
+      "title": "Nautilus-IV: Autonomous Geofence & Waypoint Validation",
+      "date": "2026-02-14",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "nautilus-iv",
+        "mission-planner",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "nautilus-iv",
+        "subsystem": "mission-planner"
+      },
+      "chars": 1002
+    },
+    {
+      "file": "083_pelagos-7_mission-planner.md",
+      "id": "raw-083",
+      "title": "Pelagos-7: Autonomous Geofence & Waypoint Validation",
+      "date": "2026-03-19",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "pelagos-7",
+        "mission-planner",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "pelagos-7",
+        "subsystem": "mission-planner"
+      },
+      "chars": 1006
+    },
+    {
+      "file": "084_trenchrunner-x_mission-planner.md",
+      "id": "raw-084",
+      "title": "TrenchRunner-X: Autonomous Geofence & Waypoint Validation",
+      "date": "2026-01-24",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "trenchrunner-x",
+        "mission-planner",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "trenchrunner-x",
+        "subsystem": "mission-planner"
+      },
+      "chars": 1042
+    },
+    {
+      "file": "085_siren-2_mission-planner.md",
+      "id": "raw-085",
+      "title": "Siren-2: Autonomous Geofence & Waypoint Validation",
+      "date": "2026-02-03",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "siren-2",
+        "mission-planner",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "siren-2",
+        "subsystem": "mission-planner"
+      },
+      "chars": 1004
+    },
+    {
+      "file": "086_nautilus-iv_spare-inventory.md",
+      "id": "raw-086",
+      "title": "Nautilus-IV: Offshore Vessel Critical Spares Manifest",
+      "date": "2026-03-17",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "nautilus-iv",
+        "spare-inventory",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "nautilus-iv",
+        "subsystem": "spare-inventory"
+      },
+      "chars": 997
+    },
+    {
+      "file": "087_pelagos-7_spare-inventory.md",
+      "id": "raw-087",
+      "title": "Pelagos-7: Offshore Vessel Critical Spares Manifest",
+      "date": "2026-01-22",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "pelagos-7",
+        "spare-inventory",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "pelagos-7",
+        "subsystem": "spare-inventory"
+      },
+      "chars": 1002
+    },
+    {
+      "file": "088_trenchrunner-x_spare-inventory.md",
+      "id": "raw-088",
+      "title": "TrenchRunner-X: Offshore Vessel Critical Spares Manifest",
+      "date": "2026-02-01",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "trenchrunner-x",
+        "spare-inventory",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "trenchrunner-x",
+        "subsystem": "spare-inventory"
+      },
+      "chars": 1038
+    },
+    {
+      "file": "089_siren-2_spare-inventory.md",
+      "id": "raw-089",
+      "title": "Siren-2: Offshore Vessel Critical Spares Manifest",
+      "date": "2026-03-06",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "siren-2",
+        "spare-inventory",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "siren-2",
+        "subsystem": "spare-inventory"
+      },
+      "chars": 1000
+    },
+    {
+      "file": "090_nautilus-iv_post-dive-qa.md",
+      "id": "raw-090",
+      "title": "Nautilus-IV: Post-Dive Telemetry Log Ingestion Checklist",
+      "date": "2026-04-12",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "nautilus-iv",
+        "post-dive-qa",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "nautilus-iv",
+        "subsystem": "post-dive-qa"
+      },
+      "chars": 1004
+    },
+    {
+      "file": "091_pelagos-7_post-dive-qa.md",
+      "id": "raw-091",
+      "title": "Pelagos-7: Post-Dive Telemetry Log Ingestion Checklist",
+      "date": "2026-02-25",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "pelagos-7",
+        "post-dive-qa",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "pelagos-7",
+        "subsystem": "post-dive-qa"
+      },
+      "chars": 1008
+    },
+    {
+      "file": "092_trenchrunner-x_post-dive-qa.md",
+      "id": "raw-092",
+      "title": "TrenchRunner-X: Post-Dive Telemetry Log Ingestion Checklist",
+      "date": "2026-03-04",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "trenchrunner-x",
+        "post-dive-qa",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "trenchrunner-x",
+        "subsystem": "post-dive-qa"
+      },
+      "chars": 1044
+    },
+    {
+      "file": "093_siren-2_post-dive-qa.md",
+      "id": "raw-093",
+      "title": "Siren-2: Post-Dive Telemetry Log Ingestion Checklist",
+      "date": "2026-01-09",
+      "domain": "operations",
+      "status": "current",
+      "tags": [
+        "siren-2",
+        "post-dive-qa",
+        "operations"
+      ],
+      "metadata": {
+        "entity": "siren-2",
+        "subsystem": "post-dive-qa"
+      },
+      "chars": 1005
+    },
+    {
+      "file": "094_fleet_cross_reference_matrix.md",
+      "id": "raw-094",
+      "title": "Vespera Fleet Cross-Reference & Shared Components Summary",
+      "date": "2026-03-28",
+      "domain": "architecture",
+      "status": "current",
+      "tags": [
+        "fleet",
+        "architecture",
+        "matrix"
+      ],
+      "metadata": {
+        "entity": "fleet-overview"
+      },
+      "chars": 890
+    },
+    {
+      "file": "095_maritime_ai_knowledge_ops.md",
+      "id": "raw-095",
+      "title": "Vespera Engineering Knowledge Management Policy",
+      "date": "2026-03-30",
+      "domain": "governance",
+      "status": "current",
+      "tags": [
+        "governance",
+        "knowledge-ops"
+      ],
+      "metadata": {
+        "entity": "knowledge-ops"
+      },
+      "chars": 580
+    },
+    {
+      "file": "096_orphan_field_memo_arctic_drift.md",
+      "id": "raw-096",
+      "title": "Unlinked Field Memo: Arctic Ice-Keel Acoustic Scatter Observation",
+      "date": "2026-04-14",
+      "domain": "field-notes",
+      "status": "draft",
+      "tags": [
+        "orphan-note",
+        "arctic",
+        "acoustic"
+      ],
+      "metadata": {
+        "entity": "orphan-arctic-memo"
+      },
+      "chars": 577
+    }
+  ]
+}
