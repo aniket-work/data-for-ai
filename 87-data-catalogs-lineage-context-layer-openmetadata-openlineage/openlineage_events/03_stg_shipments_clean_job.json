@@ -1,0 +1,581 @@
+{
+  "eventType": "COMPLETE",
+  "eventTime": "2026-12-23T06:09:00Z",
+  "run": {
+    "runId": "9d557b5f-3764-56bf-961b-8d192feba29c"
+  },
+  "job": {
+    "namespace": "helios-airflow-prod",
+    "name": "stg_shipments_clean_job"
+  },
+  "inputs": [
+    {
+      "namespace": "duckdb://helios-coldchain-prod/main",
+      "name": "raw_shipments",
+      "facets": {
+        "schema": {
+          "_producer": "https://github.com/aniket-work/data-for-ai/tree/main/87-data-catalogs-lineage-context-layer-openmetadata-openlineage",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-1-1/SchemaDatasetFacet.json#/$defs/SchemaDatasetFacet",
+          "fields": [
+            {
+              "name": "shipment_id",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "clinic_id",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "lane_id",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "ship_date",
+              "type": "DATE"
+            },
+            {
+              "name": "status",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "freight_usd",
+              "type": "DOUBLE"
+            },
+            {
+              "name": "penalty_usd",
+              "type": "DOUBLE"
+            },
+            {
+              "name": "transit_hours",
+              "type": "DOUBLE"
+            },
+            {
+              "name": "clinic_contact_email",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "driver_phone",
+              "type": "VARCHAR"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "namespace": "duckdb://helios-coldchain-prod/main",
+      "name": "raw_carrier_lanes",
+      "facets": {
+        "schema": {
+          "_producer": "https://github.com/aniket-work/data-for-ai/tree/main/87-data-catalogs-lineage-context-layer-openmetadata-openlineage",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-1-1/SchemaDatasetFacet.json#/$defs/SchemaDatasetFacet",
+          "fields": [
+            {
+              "name": "lane_id",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "carrier_name",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "transport_mode",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "region",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "sla_max_temp_c",
+              "type": "DOUBLE"
+            },
+            {
+              "name": "sla_hours",
+              "type": "INTEGER"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "namespace": "duckdb://helios-coldchain-prod/main",
+      "name": "stg_telemetry_agg",
+      "facets": {
+        "schema": {
+          "_producer": "https://github.com/aniket-work/data-for-ai/tree/main/87-data-catalogs-lineage-context-layer-openmetadata-openlineage",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-1-1/SchemaDatasetFacet.json#/$defs/SchemaDatasetFacet",
+          "fields": [
+            {
+              "name": "shipment_id",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "max_temp_c",
+              "type": "DOUBLE"
+            },
+            {
+              "name": "min_temp_c",
+              "type": "DOUBLE"
+            },
+            {
+              "name": "sensor_readings",
+              "type": "BIGINT"
+            },
+            {
+              "name": "avg_battery_pct",
+              "type": "DOUBLE"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "namespace": "duckdb://helios-coldchain-prod/main",
+      "name": "stg_shipments_clean",
+      "facets": {
+        "schema": {
+          "_producer": "https://github.com/aniket-work/data-for-ai/tree/main/87-data-catalogs-lineage-context-layer-openmetadata-openlineage",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-1-1/SchemaDatasetFacet.json#/$defs/SchemaDatasetFacet",
+          "fields": [
+            {
+              "name": "shipment_id",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "clinic_id",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "lane_id",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "ship_date",
+              "type": "DATE"
+            },
+            {
+              "name": "status",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "freight_usd",
+              "type": "DOUBLE"
+            },
+            {
+              "name": "penalty_usd",
+              "type": "DOUBLE"
+            },
+            {
+              "name": "net_revenue_usd",
+              "type": "DOUBLE"
+            },
+            {
+              "name": "transit_hours",
+              "type": "DOUBLE"
+            },
+            {
+              "name": "carrier_name",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "transport_mode",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "lane_region",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "sla_max_temp_c",
+              "type": "DOUBLE"
+            },
+            {
+              "name": "sla_hours",
+              "type": "INTEGER"
+            },
+            {
+              "name": "max_temp_c",
+              "type": "DOUBLE"
+            },
+            {
+              "name": "min_temp_c",
+              "type": "DOUBLE"
+            },
+            {
+              "name": "sensor_readings",
+              "type": "BIGINT"
+            },
+            {
+              "name": "excursion_flag",
+              "type": "BOOLEAN"
+            },
+            {
+              "name": "delivered_on_time",
+              "type": "BOOLEAN"
+            }
+          ]
+        },
+        "columnLineage": {
+          "_producer": "https://github.com/aniket-work/data-for-ai/tree/main/87-data-catalogs-lineage-context-layer-openmetadata-openlineage",
+          "_schemaURL": "https://openlineage.io/spec/facets/2-0-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+          "fields": {
+            "shipment_id": {
+              "inputFields": [
+                {
+                  "namespace": "duckdb://helios-coldchain-prod/main",
+                  "name": "raw_shipments",
+                  "field": "shipment_id",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY"
+                    }
+                  ]
+                }
+              ]
+            },
+            "clinic_id": {
+              "inputFields": [
+                {
+                  "namespace": "duckdb://helios-coldchain-prod/main",
+                  "name": "raw_shipments",
+                  "field": "clinic_id",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY"
+                    }
+                  ]
+                }
+              ]
+            },
+            "lane_id": {
+              "inputFields": [
+                {
+                  "namespace": "duckdb://helios-coldchain-prod/main",
+                  "name": "raw_shipments",
+                  "field": "lane_id",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY"
+                    }
+                  ]
+                }
+              ]
+            },
+            "ship_date": {
+              "inputFields": [
+                {
+                  "namespace": "duckdb://helios-coldchain-prod/main",
+                  "name": "raw_shipments",
+                  "field": "ship_date",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY"
+                    }
+                  ]
+                }
+              ]
+            },
+            "status": {
+              "inputFields": [
+                {
+                  "namespace": "duckdb://helios-coldchain-prod/main",
+                  "name": "raw_shipments",
+                  "field": "status",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY"
+                    }
+                  ]
+                }
+              ]
+            },
+            "freight_usd": {
+              "inputFields": [
+                {
+                  "namespace": "duckdb://helios-coldchain-prod/main",
+                  "name": "raw_shipments",
+                  "field": "freight_usd",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY"
+                    }
+                  ]
+                }
+              ]
+            },
+            "penalty_usd": {
+              "inputFields": [
+                {
+                  "namespace": "duckdb://helios-coldchain-prod/main",
+                  "name": "raw_shipments",
+                  "field": "penalty_usd",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY"
+                    }
+                  ]
+                }
+              ]
+            },
+            "net_revenue_usd": {
+              "inputFields": [
+                {
+                  "namespace": "duckdb://helios-coldchain-prod/main",
+                  "name": "raw_shipments",
+                  "field": "freight_usd",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "TRANSFORMATION"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "duckdb://helios-coldchain-prod/main",
+                  "name": "raw_shipments",
+                  "field": "penalty_usd",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "TRANSFORMATION"
+                    }
+                  ]
+                }
+              ]
+            },
+            "transit_hours": {
+              "inputFields": [
+                {
+                  "namespace": "duckdb://helios-coldchain-prod/main",
+                  "name": "raw_shipments",
+                  "field": "transit_hours",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY"
+                    }
+                  ]
+                }
+              ]
+            },
+            "carrier_name": {
+              "inputFields": [
+                {
+                  "namespace": "duckdb://helios-coldchain-prod/main",
+                  "name": "raw_carrier_lanes",
+                  "field": "carrier_name",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY"
+                    }
+                  ]
+                }
+              ]
+            },
+            "transport_mode": {
+              "inputFields": [
+                {
+                  "namespace": "duckdb://helios-coldchain-prod/main",
+                  "name": "raw_carrier_lanes",
+                  "field": "transport_mode",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY"
+                    }
+                  ]
+                }
+              ]
+            },
+            "lane_region": {
+              "inputFields": [
+                {
+                  "namespace": "duckdb://helios-coldchain-prod/main",
+                  "name": "raw_carrier_lanes",
+                  "field": "region",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY"
+                    }
+                  ]
+                }
+              ]
+            },
+            "sla_max_temp_c": {
+              "inputFields": [
+                {
+                  "namespace": "duckdb://helios-coldchain-prod/main",
+                  "name": "raw_carrier_lanes",
+                  "field": "sla_max_temp_c",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY"
+                    }
+                  ]
+                }
+              ]
+            },
+            "sla_hours": {
+              "inputFields": [
+                {
+                  "namespace": "duckdb://helios-coldchain-prod/main",
+                  "name": "raw_carrier_lanes",
+                  "field": "sla_hours",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY"
+                    }
+                  ]
+                }
+              ]
+            },
+            "max_temp_c": {
+              "inputFields": [
+                {
+                  "namespace": "duckdb://helios-coldchain-prod/main",
+                  "name": "stg_telemetry_agg",
+                  "field": "max_temp_c",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY"
+                    }
+                  ]
+                }
+              ]
+            },
+            "min_temp_c": {
+              "inputFields": [
+                {
+                  "namespace": "duckdb://helios-coldchain-prod/main",
+                  "name": "stg_telemetry_agg",
+                  "field": "min_temp_c",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY"
+                    }
+                  ]
+                }
+              ]
+            },
+            "sensor_readings": {
+              "inputFields": [
+                {
+                  "namespace": "duckdb://helios-coldchain-prod/main",
+                  "name": "stg_telemetry_agg",
+                  "field": "sensor_readings",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY"
+                    }
+                  ]
+                }
+              ]
+            },
+            "excursion_flag": {
+              "inputFields": [
+                {
+                  "namespace": "duckdb://helios-coldchain-prod/main",
+                  "name": "stg_telemetry_agg",
+                  "field": "max_temp_c",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "TRANSFORMATION"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "duckdb://helios-coldchain-prod/main",
+                  "name": "raw_carrier_lanes",
+                  "field": "sla_max_temp_c",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "TRANSFORMATION"
+                    }
+                  ]
+                }
+              ]
+            },
+            "delivered_on_time": {
+              "inputFields": [
+                {
+                  "namespace": "duckdb://helios-coldchain-prod/main",
+                  "name": "raw_shipments",
+                  "field": "status",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "TRANSFORMATION"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "duckdb://helios-coldchain-prod/main",
+                  "name": "raw_shipments",
+                  "field": "transit_hours",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "TRANSFORMATION"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "duckdb://helios-coldchain-prod/main",
+                  "name": "raw_carrier_lanes",
+                  "field": "sla_hours",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "TRANSFORMATION"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "dataQualityAssertions": {
+          "_producer": "https://github.com/aniket-work/data-for-ai/tree/main/87-data-catalogs-lineage-context-layer-openmetadata-openlineage",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-0-0/DataQualityAssertionsDatasetFacet.json#/$defs/DataQualityAssertionsDatasetFacet",
+          "assertions": [
+            {
+              "assertion": "not_null",
+              "column": "net_revenue_usd",
+              "success": true
+            },
+            {
+              "assertion": "no_canceled_rows",
+              "column": "status",
+              "success": true
+            },
+            {
+              "assertion": "not_null",
+              "column": "excursion_flag",
+              "success": true
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "producer": "https://github.com/aniket-work/data-for-ai/tree/main/87-data-catalogs-lineage-context-layer-openmetadata-openlineage",
+  "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent"
+}

@@ -1,0 +1,181 @@
+{
+  "eventType": "COMPLETE",
+  "eventTime": "2026-12-23T06:30:00Z",
+  "run": {
+    "runId": "2daa3f88-514f-53bb-91ca-59f4fd52fda4"
+  },
+  "job": {
+    "namespace": "helios-bi-ml-prod",
+    "name": "bi_sync_exec_coldchain_overview"
+  },
+  "inputs": [
+    {
+      "namespace": "duckdb://helios-coldchain-prod/main",
+      "name": "bi_exec_coldchain_kpis",
+      "facets": {
+        "schema": {
+          "_producer": "https://github.com/aniket-work/data-for-ai/tree/main/87-data-catalogs-lineage-context-layer-openmetadata-openlineage",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-1-1/SchemaDatasetFacet.json#/$defs/SchemaDatasetFacet",
+          "fields": [
+            {
+              "name": "region",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "tier",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "total_shipments",
+              "type": "BIGINT"
+            },
+            {
+              "name": "net_revenue_usd",
+              "type": "DOUBLE"
+            },
+            {
+              "name": "total_penalty_usd",
+              "type": "DOUBLE"
+            },
+            {
+              "name": "excursion_rate",
+              "type": "DOUBLE"
+            },
+            {
+              "name": "sla_compliance_pct",
+              "type": "DOUBLE"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "namespace": "bi-ml://helios-coldchain-prod",
+      "name": "dashboard.exec_coldchain_overview",
+      "facets": {
+        "schema": {
+          "_producer": "https://github.com/aniket-work/data-for-ai/tree/main/87-data-catalogs-lineage-context-layer-openmetadata-openlineage",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-1-1/SchemaDatasetFacet.json#/$defs/SchemaDatasetFacet",
+          "fields": [
+            {
+              "name": "kpi_net_revenue",
+              "type": "DOUBLE"
+            },
+            {
+              "name": "kpi_excursion_rate",
+              "type": "DOUBLE"
+            },
+            {
+              "name": "kpi_sla_compliance",
+              "type": "DOUBLE"
+            },
+            {
+              "name": "dim_region",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "dim_tier",
+              "type": "VARCHAR"
+            }
+          ]
+        },
+        "columnLineage": {
+          "_producer": "https://github.com/aniket-work/data-for-ai/tree/main/87-data-catalogs-lineage-context-layer-openmetadata-openlineage",
+          "_schemaURL": "https://openlineage.io/spec/facets/2-0-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+          "fields": {
+            "kpi_net_revenue": {
+              "inputFields": [
+                {
+                  "namespace": "duckdb://helios-coldchain-prod/main",
+                  "name": "bi_exec_coldchain_kpis",
+                  "field": "net_revenue_usd",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY"
+                    }
+                  ]
+                }
+              ]
+            },
+            "kpi_excursion_rate": {
+              "inputFields": [
+                {
+                  "namespace": "duckdb://helios-coldchain-prod/main",
+                  "name": "bi_exec_coldchain_kpis",
+                  "field": "excursion_rate",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY"
+                    }
+                  ]
+                }
+              ]
+            },
+            "kpi_sla_compliance": {
+              "inputFields": [
+                {
+                  "namespace": "duckdb://helios-coldchain-prod/main",
+                  "name": "bi_exec_coldchain_kpis",
+                  "field": "sla_compliance_pct",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY"
+                    }
+                  ]
+                }
+              ]
+            },
+            "dim_region": {
+              "inputFields": [
+                {
+                  "namespace": "duckdb://helios-coldchain-prod/main",
+                  "name": "bi_exec_coldchain_kpis",
+                  "field": "region",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY"
+                    }
+                  ]
+                }
+              ]
+            },
+            "dim_tier": {
+              "inputFields": [
+                {
+                  "namespace": "duckdb://helios-coldchain-prod/main",
+                  "name": "bi_exec_coldchain_kpis",
+                  "field": "tier",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "dataQualityAssertions": {
+          "_producer": "https://github.com/aniket-work/data-for-ai/tree/main/87-data-catalogs-lineage-context-layer-openmetadata-openlineage",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-0-0/DataQualityAssertionsDatasetFacet.json#/$defs/DataQualityAssertionsDatasetFacet",
+          "assertions": [
+            {
+              "assertion": "sync_freshness_ok",
+              "column": null,
+              "success": true
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "producer": "https://github.com/aniket-work/data-for-ai/tree/main/87-data-catalogs-lineage-context-layer-openmetadata-openlineage",
+  "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent"
+}

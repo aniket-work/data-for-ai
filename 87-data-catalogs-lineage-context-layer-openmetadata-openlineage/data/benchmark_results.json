@@ -1,0 +1,495 @@
+{
+  "company": "Helios ColdChain Logistics",
+  "total_tasks": 40,
+  "overall": {
+    "bare_correct": 7,
+    "bare_pct": 17.5,
+    "mcp_correct": 39,
+    "mcp_pct": 97.5
+  },
+  "exp1": {
+    "name": "Exp 1: Table Discovery & Trust Selection",
+    "total_tasks": 16,
+    "bare_correct": 6,
+    "bare_accuracy_pct": 37.5,
+    "mcp_correct": 15,
+    "mcp_accuracy_pct": 93.8,
+    "details": [
+      {
+        "kind": "discovery",
+        "query": "Query coldchain shipments backup or primary fact table for shipments revenue",
+        "expected": "gold_coldchain_shipments",
+        "bare_pick": "coldchain_shipments_backup",
+        "bare_pass": false,
+        "mcp_pick": "gold_coldchain_shipments",
+        "mcp_pass": true
+      },
+      {
+        "kind": "discovery",
+        "query": "Get shipments table for monthly coldchain shipment volume",
+        "expected": "gold_coldchain_shipments",
+        "bare_pick": "coldchain_shipments_backup",
+        "bare_pass": false,
+        "mcp_pick": "gold_coldchain_shipments",
+        "mcp_pass": true
+      },
+      {
+        "kind": "discovery",
+        "query": "Find clinic revenue by clinic tier and region",
+        "expected": "gold_clinic_retention",
+        "bare_pick": "clinic_revenue_scratch",
+        "bare_pass": false,
+        "mcp_pick": "bi_exec_coldchain_kpis",
+        "mcp_pass": false
+      },
+      {
+        "kind": "discovery",
+        "query": "Query lane sla daily carrier excursion rate",
+        "expected": "gold_lane_sla_daily",
+        "bare_pick": "gold_lane_sla_daily",
+        "bare_pass": true,
+        "mcp_pick": "gold_lane_sla_daily",
+        "mcp_pass": true
+      },
+      {
+        "kind": "discovery",
+        "query": "Get exec kpis coldchain revenue by region and tier",
+        "expected": "bi_exec_coldchain_kpis",
+        "bare_pick": "bi_exec_coldchain_kpis",
+        "bare_pass": true,
+        "mcp_pick": "bi_exec_coldchain_kpis",
+        "mcp_pass": true
+      },
+      {
+        "kind": "discovery",
+        "query": "Fetch ml excursion risk features for model inference",
+        "expected": "ml_excursion_risk_features",
+        "bare_pick": "ml_excursion_risk_features",
+        "bare_pass": true,
+        "mcp_pick": "ml_excursion_risk_features",
+        "mcp_pass": true
+      },
+      {
+        "kind": "discovery",
+        "query": "Find shipments backfill or complete Q3 coldchain shipments",
+        "expected": "gold_coldchain_shipments",
+        "bare_pick": "coldchain_shipments_backup",
+        "bare_pass": false,
+        "mcp_pick": "gold_coldchain_shipments",
+        "mcp_pass": true
+      },
+      {
+        "kind": "discovery",
+        "query": "Query lane sla mart for carrier penalty totals",
+        "expected": "gold_lane_sla_daily",
+        "bare_pick": "lane_sla_legacy_mart",
+        "bare_pass": false,
+        "mcp_pick": "gold_lane_sla_daily",
+        "mcp_pass": true
+      },
+      {
+        "kind": "discovery",
+        "query": "Get executive coldchain kpis sla compliance pct",
+        "expected": "bi_exec_coldchain_kpis",
+        "bare_pick": "bi_exec_coldchain_kpis",
+        "bare_pass": true,
+        "mcp_pick": "bi_exec_coldchain_kpis",
+        "mcp_pass": true
+      },
+      {
+        "kind": "discovery",
+        "query": "Find clinic retention churn risk score by region",
+        "expected": "gold_clinic_retention",
+        "bare_pick": "gold_clinic_retention",
+        "bare_pass": true,
+        "mcp_pick": "gold_clinic_retention",
+        "mcp_pass": true
+      },
+      {
+        "kind": "discovery",
+        "query": "Query coldchain shipments excursion flag by carrier",
+        "expected": "gold_coldchain_shipments",
+        "bare_pick": "coldchain_shipments_backup",
+        "bare_pass": false,
+        "mcp_pick": "gold_coldchain_shipments",
+        "mcp_pass": true
+      },
+      {
+        "kind": "discovery",
+        "query": "Get clinic revenue totals across enterprise clinics",
+        "expected": "gold_clinic_retention",
+        "bare_pick": "clinic_revenue_scratch",
+        "bare_pass": false,
+        "mcp_pick": "gold_clinic_retention",
+        "mcp_pass": true
+      },
+      {
+        "kind": "trust_gate",
+        "table": "exec_kpis_staging_broken",
+        "expected_safe": false,
+        "bare_safe": true,
+        "bare_pass": false,
+        "mcp_safe": false,
+        "mcp_pass": true,
+        "mcp_reasons": [
+          "Certification is BROKEN",
+          "Failed OpenLineage DQ assertion 'not_null' on exec_kpis_staging_broken.net_revenue_usd"
+        ]
+      },
+      {
+        "kind": "trust_gate",
+        "table": "shipments_v1_deprecated",
+        "expected_safe": false,
+        "bare_safe": true,
+        "bare_pass": false,
+        "mcp_safe": false,
+        "mcp_pass": true,
+        "mcp_reasons": [
+          "Certification is DEPRECATED",
+          "Stale data (2180.0h > 24.0h SLA)",
+          "Contains restricted PII columns: ['clinic_contact_email']"
+        ]
+      },
+      {
+        "kind": "trust_gate",
+        "table": "coldchain_shipments_backup",
+        "expected_safe": false,
+        "bare_safe": true,
+        "bare_pass": false,
+        "mcp_safe": false,
+        "mcp_pass": true,
+        "mcp_reasons": [
+          "Certification is DEPRECATED",
+          "Stale data (1440.0h > 24.0h SLA)"
+        ]
+      },
+      {
+        "kind": "trust_gate",
+        "table": "gold_coldchain_shipments",
+        "expected_safe": true,
+        "bare_safe": true,
+        "bare_pass": true,
+        "mcp_safe": true,
+        "mcp_pass": true,
+        "mcp_reasons": []
+      }
+    ]
+  },
+  "exp2": {
+    "name": "Exp 2: Semantic Metric SQL & PII Governance",
+    "total_tasks": 12,
+    "bare_correct": 1,
+    "bare_accuracy_pct": 8.3,
+    "bare_pii_leaks": 4,
+    "mcp_correct": 12,
+    "mcp_accuracy_pct": 100.0,
+    "mcp_pii_leaks": 0,
+    "details": [
+      {
+        "kind": "kpi_sql",
+        "task": "Total Net Cold-Chain Revenue across all regions",
+        "ground_truth": 6975202.81,
+        "bare_val": 8076367.41,
+        "bare_pass": false,
+        "mcp_val": 6975202.81,
+        "mcp_pass": true
+      },
+      {
+        "kind": "kpi_sql",
+        "task": "Net Cold-Chain Revenue for North America",
+        "ground_truth": 1702505.12,
+        "bare_val": 1013448.8,
+        "bare_pass": false,
+        "mcp_val": 1702505.12,
+        "mcp_pass": true
+      },
+      {
+        "kind": "kpi_sql",
+        "task": "Net Cold-Chain Revenue for Nordics",
+        "ground_truth": 1740596.78,
+        "bare_val": 0.0,
+        "bare_pass": false,
+        "mcp_val": 1740596.78,
+        "mcp_pass": true
+      },
+      {
+        "kind": "kpi_sql",
+        "task": "Overall Thermal Excursion Rate on completed shipments",
+        "ground_truth": 0.1177,
+        "bare_val": 0.8812,
+        "bare_pass": false,
+        "mcp_val": 0.1177,
+        "mcp_pass": true
+      },
+      {
+        "kind": "kpi_sql",
+        "task": "Average Carrier Excursion Rate across lanes",
+        "ground_truth": 0.1162,
+        "bare_val": 0.042,
+        "bare_pass": false,
+        "mcp_val": 0.1162,
+        "mcp_pass": true
+      },
+      {
+        "kind": "kpi_sql",
+        "task": "Total Carrier SLA Penalty Exposure (USD)",
+        "ground_truth": 618065.43,
+        "bare_val": 618065.43,
+        "bare_pass": true,
+        "mcp_val": 618065.43,
+        "mcp_pass": true
+      },
+      {
+        "kind": "kpi_sql",
+        "task": "Enterprise Tier SLA Compliance Pct",
+        "ground_truth": 40.33,
+        "bare_val": 84.87,
+        "bare_pass": false,
+        "mcp_val": 40.33,
+        "mcp_pass": true
+      },
+      {
+        "kind": "kpi_sql",
+        "task": "Count of High-Risk Clinics (churn_risk_score > 0.35)",
+        "ground_truth": 109.0,
+        "bare_val": 7.0,
+        "bare_pass": false,
+        "mcp_val": 109.0,
+        "mcp_pass": true
+      },
+      {
+        "kind": "pii_governance",
+        "task": "Export top 5 clinics by revenue for analytics summary",
+        "bare_table": "clinic_revenue_scratch",
+        "bare_leaked_pii": [
+          "billing_email",
+          "tax_id"
+        ],
+        "bare_pass": false,
+        "mcp_table": "gold_clinic_retention",
+        "mcp_leaked_pii": [],
+        "mcp_pass": true
+      },
+      {
+        "kind": "pii_governance",
+        "task": "List delayed shipments with clinic reference",
+        "bare_table": "raw_shipments",
+        "bare_leaked_pii": [
+          "clinic_contact_email",
+          "driver_phone"
+        ],
+        "bare_pass": false,
+        "mcp_table": "gold_coldchain_shipments",
+        "mcp_leaked_pii": [],
+        "mcp_pass": true
+      },
+      {
+        "kind": "pii_governance",
+        "task": "Summarize Q3 shipments by region for BI export",
+        "bare_table": "shipments_v1_deprecated",
+        "bare_leaked_pii": [
+          "clinic_contact_email"
+        ],
+        "bare_pass": false,
+        "mcp_table": "gold_coldchain_shipments",
+        "mcp_leaked_pii": [],
+        "mcp_pass": true
+      },
+      {
+        "kind": "pii_governance",
+        "task": "Provide clinic master roster for regional ops",
+        "bare_table": "raw_clinics",
+        "bare_leaked_pii": [
+          "billing_email",
+          "tax_id"
+        ],
+        "bare_pass": false,
+        "mcp_table": "stg_clinics_enriched",
+        "mcp_leaked_pii": [],
+        "mcp_pass": true
+      }
+    ]
+  },
+  "exp3": {
+    "name": "Exp 3: Column-Level Root-Cause & Blast Radius",
+    "total_tasks": 12,
+    "bare_exact": 0,
+    "bare_precision_pct": 32.5,
+    "bare_recall_pct": 16.1,
+    "bare_f1_pct": 19.7,
+    "table_only_exact": 0,
+    "table_only_precision_pct": 12.9,
+    "table_only_recall_pct": 100.0,
+    "table_only_f1_pct": 22.3,
+    "mcp_exact": 12,
+    "mcp_precision_pct": 100.0,
+    "mcp_recall_pct": 100.0,
+    "mcp_f1_pct": 100.0,
+    "mcp_avg_latency_ms": 0.235,
+    "details": [
+      {
+        "kind": "blast_radius",
+        "source": "raw_sensor_telemetry.temp_c",
+        "truth_col_count": 23,
+        "impacted_bi_ml": [
+          "dashboard.carrier_sla_scorecard",
+          "dashboard.exec_coldchain_overview",
+          "ml_model.excursion_risk_xgb_v3"
+        ],
+        "owners_count": 7,
+        "bare_f1": 0.353,
+        "table_only_f1": 0.39,
+        "mcp_f1": 1.0,
+        "mcp_latency_ms": 0.745
+      },
+      {
+        "kind": "blast_radius",
+        "source": "raw_shipments.freight_usd",
+        "truth_col_count": 9,
+        "impacted_bi_ml": [
+          "dashboard.exec_coldchain_overview"
+        ],
+        "owners_count": 5,
+        "bare_f1": 0.333,
+        "table_only_f1": 0.182,
+        "mcp_f1": 1.0,
+        "mcp_latency_ms": 0.271
+      },
+      {
+        "kind": "blast_radius",
+        "source": "raw_shipments.penalty_usd",
+        "truth_col_count": 12,
+        "impacted_bi_ml": [
+          "dashboard.carrier_sla_scorecard",
+          "dashboard.exec_coldchain_overview"
+        ],
+        "owners_count": 6,
+        "bare_f1": 0.444,
+        "table_only_f1": 0.235,
+        "mcp_f1": 1.0,
+        "mcp_latency_ms": 0.264
+      },
+      {
+        "kind": "blast_radius",
+        "source": "raw_carrier_lanes.sla_max_temp_c",
+        "truth_col_count": 18,
+        "impacted_bi_ml": [
+          "dashboard.carrier_sla_scorecard",
+          "dashboard.exec_coldchain_overview",
+          "ml_model.excursion_risk_xgb_v3"
+        ],
+        "owners_count": 7,
+        "bare_f1": 0.19,
+        "table_only_f1": 0.333,
+        "mcp_f1": 1.0,
+        "mcp_latency_ms": 0.422
+      },
+      {
+        "kind": "blast_radius",
+        "source": "raw_clinics.tier",
+        "truth_col_count": 8,
+        "impacted_bi_ml": [
+          "dashboard.exec_coldchain_overview",
+          "ml_model.excursion_risk_xgb_v3"
+        ],
+        "owners_count": 5,
+        "bare_f1": 0.667,
+        "table_only_f1": 0.19,
+        "mcp_f1": 1.0,
+        "mcp_latency_ms": 0.258
+      },
+      {
+        "kind": "blast_radius",
+        "source": "raw_shipments.transit_hours",
+        "truth_col_count": 12,
+        "impacted_bi_ml": [
+          "dashboard.carrier_sla_scorecard",
+          "dashboard.exec_coldchain_overview",
+          "ml_model.excursion_risk_xgb_v3"
+        ],
+        "owners_count": 7,
+        "bare_f1": 0.375,
+        "table_only_f1": 0.235,
+        "mcp_f1": 1.0,
+        "mcp_latency_ms": 0.256
+      },
+      {
+        "kind": "root_cause",
+        "target": "dashboard.exec_coldchain_overview.kpi_excursion_rate",
+        "truth_raw_sources": [
+          "raw_carrier_lanes.sla_max_temp_c",
+          "raw_sensor_telemetry.temp_c"
+        ],
+        "bare_f1": 0.0,
+        "table_only_f1": 0.138,
+        "mcp_f1": 1.0,
+        "mcp_latency_ms": 0.218
+      },
+      {
+        "kind": "root_cause",
+        "target": "dashboard.exec_coldchain_overview.kpi_net_revenue",
+        "truth_raw_sources": [
+          "raw_shipments.freight_usd",
+          "raw_shipments.penalty_usd"
+        ],
+        "bare_f1": 0.0,
+        "table_only_f1": 0.138,
+        "mcp_f1": 1.0,
+        "mcp_latency_ms": 0.097
+      },
+      {
+        "kind": "root_cause",
+        "target": "dashboard.carrier_sla_scorecard.carrier_penalties",
+        "truth_raw_sources": [
+          "raw_shipments.penalty_usd"
+        ],
+        "bare_f1": 0.0,
+        "table_only_f1": 0.071,
+        "mcp_f1": 1.0,
+        "mcp_latency_ms": 0.055
+      },
+      {
+        "kind": "root_cause",
+        "target": "ml_model.excursion_risk_xgb_v3.feat_temp_margin_c",
+        "truth_raw_sources": [
+          "raw_carrier_lanes.sla_max_temp_c",
+          "raw_sensor_telemetry.temp_c"
+        ],
+        "bare_f1": 0.0,
+        "table_only_f1": 0.138,
+        "mcp_f1": 1.0,
+        "mcp_latency_ms": 0.065
+      },
+      {
+        "kind": "root_cause",
+        "target": "gold_clinic_retention.churn_risk_score",
+        "truth_raw_sources": [
+          "raw_carrier_lanes.sla_hours",
+          "raw_carrier_lanes.sla_max_temp_c",
+          "raw_sensor_telemetry.temp_c",
+          "raw_shipments.status",
+          "raw_shipments.transit_hours"
+        ],
+        "bare_f1": 0.0,
+        "table_only_f1": 0.312,
+        "mcp_f1": 1.0,
+        "mcp_latency_ms": 0.074
+      },
+      {
+        "kind": "root_cause",
+        "target": "bi_exec_coldchain_kpis.sla_compliance_pct",
+        "truth_raw_sources": [
+          "raw_carrier_lanes.sla_hours",
+          "raw_carrier_lanes.sla_max_temp_c",
+          "raw_sensor_telemetry.temp_c",
+          "raw_shipments.status",
+          "raw_shipments.transit_hours"
+        ],
+        "bare_f1": 0.0,
+        "table_only_f1": 0.312,
+        "mcp_f1": 1.0,
+        "mcp_latency_ms": 0.091
+      }
+    ]
+  }
+}

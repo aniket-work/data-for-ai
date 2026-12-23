@@ -1,0 +1,183 @@
+{
+  "eventType": "COMPLETE",
+  "eventTime": "2026-12-23T06:03:00Z",
+  "run": {
+    "runId": "541fff11-15eb-57b8-96c3-4558964caa44"
+  },
+  "job": {
+    "namespace": "helios-airflow-prod",
+    "name": "stg_telemetry_agg_job"
+  },
+  "inputs": [
+    {
+      "namespace": "duckdb://helios-coldchain-prod/main",
+      "name": "raw_sensor_telemetry",
+      "facets": {
+        "schema": {
+          "_producer": "https://github.com/aniket-work/data-for-ai/tree/main/87-data-catalogs-lineage-context-layer-openmetadata-openlineage",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-1-1/SchemaDatasetFacet.json#/$defs/SchemaDatasetFacet",
+          "fields": [
+            {
+              "name": "reading_id",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "shipment_id",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "temp_c",
+              "type": "DOUBLE"
+            },
+            {
+              "name": "battery_pct",
+              "type": "DOUBLE"
+            },
+            {
+              "name": "recorded_at",
+              "type": "VARCHAR"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "namespace": "duckdb://helios-coldchain-prod/main",
+      "name": "stg_telemetry_agg",
+      "facets": {
+        "schema": {
+          "_producer": "https://github.com/aniket-work/data-for-ai/tree/main/87-data-catalogs-lineage-context-layer-openmetadata-openlineage",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-1-1/SchemaDatasetFacet.json#/$defs/SchemaDatasetFacet",
+          "fields": [
+            {
+              "name": "shipment_id",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "max_temp_c",
+              "type": "DOUBLE"
+            },
+            {
+              "name": "min_temp_c",
+              "type": "DOUBLE"
+            },
+            {
+              "name": "sensor_readings",
+              "type": "BIGINT"
+            },
+            {
+              "name": "avg_battery_pct",
+              "type": "DOUBLE"
+            }
+          ]
+        },
+        "columnLineage": {
+          "_producer": "https://github.com/aniket-work/data-for-ai/tree/main/87-data-catalogs-lineage-context-layer-openmetadata-openlineage",
+          "_schemaURL": "https://openlineage.io/spec/facets/2-0-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+          "fields": {
+            "shipment_id": {
+              "inputFields": [
+                {
+                  "namespace": "duckdb://helios-coldchain-prod/main",
+                  "name": "raw_sensor_telemetry",
+                  "field": "shipment_id",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY"
+                    }
+                  ]
+                }
+              ]
+            },
+            "max_temp_c": {
+              "inputFields": [
+                {
+                  "namespace": "duckdb://helios-coldchain-prod/main",
+                  "name": "raw_sensor_telemetry",
+                  "field": "temp_c",
+                  "transformations": [
+                    {
+                      "type": "AGGREGATION",
+                      "subtype": "TRANSFORMATION"
+                    }
+                  ]
+                }
+              ]
+            },
+            "min_temp_c": {
+              "inputFields": [
+                {
+                  "namespace": "duckdb://helios-coldchain-prod/main",
+                  "name": "raw_sensor_telemetry",
+                  "field": "temp_c",
+                  "transformations": [
+                    {
+                      "type": "AGGREGATION",
+                      "subtype": "TRANSFORMATION"
+                    }
+                  ]
+                }
+              ]
+            },
+            "sensor_readings": {
+              "inputFields": [
+                {
+                  "namespace": "duckdb://helios-coldchain-prod/main",
+                  "name": "raw_sensor_telemetry",
+                  "field": "reading_id",
+                  "transformations": [
+                    {
+                      "type": "AGGREGATION",
+                      "subtype": "TRANSFORMATION"
+                    }
+                  ]
+                }
+              ]
+            },
+            "avg_battery_pct": {
+              "inputFields": [
+                {
+                  "namespace": "duckdb://helios-coldchain-prod/main",
+                  "name": "raw_sensor_telemetry",
+                  "field": "battery_pct",
+                  "transformations": [
+                    {
+                      "type": "AGGREGATION",
+                      "subtype": "TRANSFORMATION"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "dataQualityAssertions": {
+          "_producer": "https://github.com/aniket-work/data-for-ai/tree/main/87-data-catalogs-lineage-context-layer-openmetadata-openlineage",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-0-0/DataQualityAssertionsDatasetFacet.json#/$defs/DataQualityAssertionsDatasetFacet",
+          "assertions": [
+            {
+              "assertion": "not_null",
+              "column": "shipment_id",
+              "success": true
+            },
+            {
+              "assertion": "not_null",
+              "column": "max_temp_c",
+              "success": true
+            },
+            {
+              "assertion": "range_-40_to_40",
+              "column": "max_temp_c",
+              "success": true
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "producer": "https://github.com/aniket-work/data-for-ai/tree/main/87-data-catalogs-lineage-context-layer-openmetadata-openlineage",
+  "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent"
+}

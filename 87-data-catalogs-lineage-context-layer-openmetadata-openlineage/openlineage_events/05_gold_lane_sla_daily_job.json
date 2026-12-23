@@ -1,0 +1,306 @@
+{
+  "eventType": "COMPLETE",
+  "eventTime": "2026-12-23T06:15:00Z",
+  "run": {
+    "runId": "46588142-64f3-5c59-8a2e-ab9dc0859d27"
+  },
+  "job": {
+    "namespace": "helios-airflow-prod",
+    "name": "gold_lane_sla_daily_job"
+  },
+  "inputs": [
+    {
+      "namespace": "duckdb://helios-coldchain-prod/main",
+      "name": "gold_coldchain_shipments",
+      "facets": {
+        "schema": {
+          "_producer": "https://github.com/aniket-work/data-for-ai/tree/main/87-data-catalogs-lineage-context-layer-openmetadata-openlineage",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-1-1/SchemaDatasetFacet.json#/$defs/SchemaDatasetFacet",
+          "fields": [
+            {
+              "name": "shipment_id",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "clinic_id",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "clinic_name",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "tier",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "region",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "lane_id",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "carrier_name",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "transport_mode",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "ship_date",
+              "type": "DATE"
+            },
+            {
+              "name": "status",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "freight_usd",
+              "type": "DOUBLE"
+            },
+            {
+              "name": "penalty_usd",
+              "type": "DOUBLE"
+            },
+            {
+              "name": "net_revenue_usd",
+              "type": "DOUBLE"
+            },
+            {
+              "name": "max_temp_c",
+              "type": "DOUBLE"
+            },
+            {
+              "name": "sla_max_temp_c",
+              "type": "DOUBLE"
+            },
+            {
+              "name": "excursion_flag",
+              "type": "BOOLEAN"
+            },
+            {
+              "name": "delivered_on_time",
+              "type": "BOOLEAN"
+            },
+            {
+              "name": "transit_hours",
+              "type": "DOUBLE"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "namespace": "duckdb://helios-coldchain-prod/main",
+      "name": "gold_lane_sla_daily",
+      "facets": {
+        "schema": {
+          "_producer": "https://github.com/aniket-work/data-for-ai/tree/main/87-data-catalogs-lineage-context-layer-openmetadata-openlineage",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-1-1/SchemaDatasetFacet.json#/$defs/SchemaDatasetFacet",
+          "fields": [
+            {
+              "name": "ship_date",
+              "type": "DATE"
+            },
+            {
+              "name": "lane_id",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "carrier_name",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "region",
+              "type": "VARCHAR"
+            },
+            {
+              "name": "shipment_count",
+              "type": "BIGINT"
+            },
+            {
+              "name": "excursion_rate",
+              "type": "DOUBLE"
+            },
+            {
+              "name": "on_time_rate",
+              "type": "DOUBLE"
+            },
+            {
+              "name": "net_revenue_usd",
+              "type": "DOUBLE"
+            },
+            {
+              "name": "total_penalty_usd",
+              "type": "DOUBLE"
+            }
+          ]
+        },
+        "columnLineage": {
+          "_producer": "https://github.com/aniket-work/data-for-ai/tree/main/87-data-catalogs-lineage-context-layer-openmetadata-openlineage",
+          "_schemaURL": "https://openlineage.io/spec/facets/2-0-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+          "fields": {
+            "ship_date": {
+              "inputFields": [
+                {
+                  "namespace": "duckdb://helios-coldchain-prod/main",
+                  "name": "gold_coldchain_shipments",
+                  "field": "ship_date",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY"
+                    }
+                  ]
+                }
+              ]
+            },
+            "lane_id": {
+              "inputFields": [
+                {
+                  "namespace": "duckdb://helios-coldchain-prod/main",
+                  "name": "gold_coldchain_shipments",
+                  "field": "lane_id",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY"
+                    }
+                  ]
+                }
+              ]
+            },
+            "carrier_name": {
+              "inputFields": [
+                {
+                  "namespace": "duckdb://helios-coldchain-prod/main",
+                  "name": "gold_coldchain_shipments",
+                  "field": "carrier_name",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY"
+                    }
+                  ]
+                }
+              ]
+            },
+            "region": {
+              "inputFields": [
+                {
+                  "namespace": "duckdb://helios-coldchain-prod/main",
+                  "name": "gold_coldchain_shipments",
+                  "field": "region",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY"
+                    }
+                  ]
+                }
+              ]
+            },
+            "shipment_count": {
+              "inputFields": [
+                {
+                  "namespace": "duckdb://helios-coldchain-prod/main",
+                  "name": "gold_coldchain_shipments",
+                  "field": "shipment_id",
+                  "transformations": [
+                    {
+                      "type": "AGGREGATION",
+                      "subtype": "TRANSFORMATION"
+                    }
+                  ]
+                }
+              ]
+            },
+            "excursion_rate": {
+              "inputFields": [
+                {
+                  "namespace": "duckdb://helios-coldchain-prod/main",
+                  "name": "gold_coldchain_shipments",
+                  "field": "excursion_flag",
+                  "transformations": [
+                    {
+                      "type": "AGGREGATION",
+                      "subtype": "TRANSFORMATION"
+                    }
+                  ]
+                }
+              ]
+            },
+            "on_time_rate": {
+              "inputFields": [
+                {
+                  "namespace": "duckdb://helios-coldchain-prod/main",
+                  "name": "gold_coldchain_shipments",
+                  "field": "delivered_on_time",
+                  "transformations": [
+                    {
+                      "type": "AGGREGATION",
+                      "subtype": "TRANSFORMATION"
+                    }
+                  ]
+                }
+              ]
+            },
+            "net_revenue_usd": {
+              "inputFields": [
+                {
+                  "namespace": "duckdb://helios-coldchain-prod/main",
+                  "name": "gold_coldchain_shipments",
+                  "field": "net_revenue_usd",
+                  "transformations": [
+                    {
+                      "type": "AGGREGATION",
+                      "subtype": "TRANSFORMATION"
+                    }
+                  ]
+                }
+              ]
+            },
+            "total_penalty_usd": {
+              "inputFields": [
+                {
+                  "namespace": "duckdb://helios-coldchain-prod/main",
+                  "name": "gold_coldchain_shipments",
+                  "field": "penalty_usd",
+                  "transformations": [
+                    {
+                      "type": "AGGREGATION",
+                      "subtype": "TRANSFORMATION"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "dataQualityAssertions": {
+          "_producer": "https://github.com/aniket-work/data-for-ai/tree/main/87-data-catalogs-lineage-context-layer-openmetadata-openlineage",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-0-0/DataQualityAssertionsDatasetFacet.json#/$defs/DataQualityAssertionsDatasetFacet",
+          "assertions": [
+            {
+              "assertion": "between_0_and_1",
+              "column": "excursion_rate",
+              "success": true
+            },
+            {
+              "assertion": "between_0_and_1",
+              "column": "on_time_rate",
+              "success": true
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "producer": "https://github.com/aniket-work/data-for-ai/tree/main/87-data-catalogs-lineage-context-layer-openmetadata-openlineage",
+  "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent"
+}
