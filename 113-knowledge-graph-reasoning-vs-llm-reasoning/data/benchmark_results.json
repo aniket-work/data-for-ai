@@ -1,0 +1,113 @@
+{
+  "enterprise": "Ardenvale Global Holdings",
+  "graph_stats": {
+    "nodes": 3500,
+    "edges": 11110,
+    "queries": 60,
+    "node_types": {
+      "Component": 1400,
+      "Factory": 550,
+      "HoldingCompany": 15,
+      "Jurisdiction": 40,
+      "ProductLine": 410,
+      "Subsidiary": 185,
+      "Supplier": 900
+    },
+    "edge_types": {
+      "DEPENDS_ON": 2873,
+      "LOCATED_IN": 1650,
+      "MANUFACTURES": 1400,
+      "OWNS": 397,
+      "SUPPLIES": 4790
+    }
+  },
+  "exp1": {
+    "by_depth": {
+      "1": {
+        "queries": 10,
+        "llm_accuracy_pct": 90.0,
+        "kg_accuracy_pct": 100.0,
+        "hybrid_accuracy_pct": 100.0
+      },
+      "2": {
+        "queries": 10,
+        "llm_accuracy_pct": 90.0,
+        "kg_accuracy_pct": 100.0,
+        "hybrid_accuracy_pct": 100.0
+      },
+      "3": {
+        "queries": 10,
+        "llm_accuracy_pct": 40.0,
+        "kg_accuracy_pct": 100.0,
+        "hybrid_accuracy_pct": 100.0
+      },
+      "4": {
+        "queries": 10,
+        "llm_accuracy_pct": 30.0,
+        "kg_accuracy_pct": 100.0,
+        "hybrid_accuracy_pct": 100.0
+      },
+      "5": {
+        "queries": 10,
+        "llm_accuracy_pct": 20.0,
+        "kg_accuracy_pct": 100.0,
+        "hybrid_accuracy_pct": 100.0
+      },
+      "6": {
+        "queries": 10,
+        "llm_accuracy_pct": 20.0,
+        "kg_accuracy_pct": 100.0,
+        "hybrid_accuracy_pct": 100.0
+      }
+    },
+    "overall_accuracy_pct": {
+      "llm_baseline": 48.3,
+      "deterministic_kg": 100.0,
+      "hybrid_neuro_symbolic": 100.0
+    }
+  },
+  "exp2": {
+    "hallucination_rate_pct": {
+      "llm_baseline": 28.3,
+      "deterministic_kg": 0.0,
+      "hybrid_neuro_symbolic": 0.0
+    },
+    "hallucinated_query_counts": {
+      "llm_baseline": 17,
+      "deterministic_kg": 0,
+      "hybrid_neuro_symbolic": 0
+    },
+    "cycle_cascade_recall_pct": {
+      "llm_baseline": 39.1,
+      "deterministic_kg": 100.0,
+      "hybrid_neuro_symbolic": 100.0,
+      "total_positive_cases": 23
+    },
+    "proof_certificate_coverage_pct": {
+      "llm_baseline": 0.0,
+      "deterministic_kg": 100.0,
+      "hybrid_neuro_symbolic": 100.0
+    }
+  },
+  "exp3": {
+    "repeat_run_determinism_pct": {
+      "llm_baseline": 28.3,
+      "deterministic_kg": 100.0,
+      "hybrid_neuro_symbolic": 100.0
+    },
+    "latency_ms": {
+      "llm_baseline": {
+        "p50": 44.364,
+        "p95": 61.277
+      },
+      "deterministic_kg": {
+        "p50": 0.031,
+        "p95": 0.08
+      },
+      "hybrid_neuro_symbolic": {
+        "p50": 0.041,
+        "p95": 0.089
+      }
+    }
+  }
+}

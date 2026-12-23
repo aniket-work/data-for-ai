@@ -1,0 +1,542 @@
+[
+  {
+    "query_id": "Q01",
+    "reasoning_family": "beneficial_ownership",
+    "hop_depth": 1,
+    "source_node": "HOLD_002",
+    "target_node": "SUB_0066",
+    "threshold": 0.25,
+    "nl_question": "Does HOLD_002 hold more than 25% transitive beneficial ownership in SUB_0066 within 1 hops?"
+  },
+  {
+    "query_id": "Q02",
+    "reasoning_family": "beneficial_ownership",
+    "hop_depth": 1,
+    "source_node": "HOLD_003",
+    "target_node": "SUB_0067",
+    "threshold": 0.25,
+    "nl_question": "Does HOLD_003 hold more than 25% transitive beneficial ownership in SUB_0067 within 1 hops?"
+  },
+  {
+    "query_id": "Q03",
+    "reasoning_family": "beneficial_ownership",
+    "hop_depth": 1,
+    "source_node": "HOLD_004",
+    "target_node": "SUB_0068",
+    "threshold": 0.25,
+    "nl_question": "Does HOLD_004 hold more than 25% transitive beneficial ownership in SUB_0068 within 1 hops?"
+  },
+  {
+    "query_id": "Q04",
+    "reasoning_family": "beneficial_ownership",
+    "hop_depth": 1,
+    "source_node": "HOLD_005",
+    "target_node": "SUB_0069",
+    "threshold": 0.25,
+    "nl_question": "Does HOLD_005 hold more than 25% transitive beneficial ownership in SUB_0069 within 1 hops?"
+  },
+  {
+    "query_id": "Q05",
+    "reasoning_family": "beneficial_ownership",
+    "hop_depth": 2,
+    "source_node": "HOLD_003",
+    "target_node": "SUB_0071",
+    "threshold": 0.25,
+    "nl_question": "Does HOLD_003 hold more than 25% transitive beneficial ownership in SUB_0071 within 2 hops?"
+  },
+  {
+    "query_id": "Q06",
+    "reasoning_family": "beneficial_ownership",
+    "hop_depth": 2,
+    "source_node": "HOLD_004",
+    "target_node": "SUB_0073",
+    "threshold": 0.25,
+    "nl_question": "Does HOLD_004 hold more than 25% transitive beneficial ownership in SUB_0073 within 2 hops?"
+  },
+  {
+    "query_id": "Q07",
+    "reasoning_family": "beneficial_ownership",
+    "hop_depth": 2,
+    "source_node": "HOLD_005",
+    "target_node": "SUB_0075",
+    "threshold": 0.25,
+    "nl_question": "Does HOLD_005 hold more than 25% transitive beneficial ownership in SUB_0075 within 2 hops?"
+  },
+  {
+    "query_id": "Q08",
+    "reasoning_family": "beneficial_ownership",
+    "hop_depth": 2,
+    "source_node": "HOLD_006",
+    "target_node": "SUB_0077",
+    "threshold": 0.25,
+    "nl_question": "Does HOLD_006 hold more than 25% transitive beneficial ownership in SUB_0077 within 2 hops?"
+  },
+  {
+    "query_id": "Q09",
+    "reasoning_family": "beneficial_ownership",
+    "hop_depth": 3,
+    "source_node": "HOLD_004",
+    "target_node": "SUB_0080",
+    "threshold": 0.25,
+    "nl_question": "Does HOLD_004 hold more than 25% transitive beneficial ownership in SUB_0080 within 3 hops?"
+  },
+  {
+    "query_id": "Q10",
+    "reasoning_family": "beneficial_ownership",
+    "hop_depth": 3,
+    "source_node": "HOLD_005",
+    "target_node": "SUB_0084",
+    "threshold": 0.25,
+    "nl_question": "Does HOLD_005 hold more than 25% transitive beneficial ownership in SUB_0084 within 3 hops?"
+  },
+  {
+    "query_id": "Q11",
+    "reasoning_family": "beneficial_ownership",
+    "hop_depth": 3,
+    "source_node": "HOLD_006",
+    "target_node": "SUB_0087",
+    "threshold": 0.25,
+    "nl_question": "Does HOLD_006 hold more than 25% transitive beneficial ownership in SUB_0087 within 3 hops?"
+  },
+  {
+    "query_id": "Q12",
+    "reasoning_family": "beneficial_ownership",
+    "hop_depth": 4,
+    "source_node": "HOLD_005",
+    "target_node": "SUB_0092",
+    "threshold": 0.25,
+    "nl_question": "Does HOLD_005 hold more than 25% transitive beneficial ownership in SUB_0092 within 4 hops?"
+  },
+  {
+    "query_id": "Q13",
+    "reasoning_family": "beneficial_ownership",
+    "hop_depth": 4,
+    "source_node": "HOLD_006",
+    "target_node": "SUB_0097",
+    "threshold": 0.25,
+    "nl_question": "Does HOLD_006 hold more than 25% transitive beneficial ownership in SUB_0097 within 4 hops?"
+  },
+  {
+    "query_id": "Q14",
+    "reasoning_family": "beneficial_ownership",
+    "hop_depth": 4,
+    "source_node": "HOLD_007",
+    "target_node": "SUB_0101",
+    "threshold": 0.25,
+    "nl_question": "Does HOLD_007 hold more than 25% transitive beneficial ownership in SUB_0101 within 4 hops?"
+  },
+  {
+    "query_id": "Q15",
+    "reasoning_family": "beneficial_ownership",
+    "hop_depth": 5,
+    "source_node": "HOLD_006",
+    "target_node": "SUB_0107",
+    "threshold": 0.25,
+    "nl_question": "Does HOLD_006 hold more than 25% transitive beneficial ownership in SUB_0107 within 5 hops?"
+  },
+  {
+    "query_id": "Q16",
+    "reasoning_family": "beneficial_ownership",
+    "hop_depth": 5,
+    "source_node": "HOLD_007",
+    "target_node": "SUB_0113",
+    "threshold": 0.25,
+    "nl_question": "Does HOLD_007 hold more than 25% transitive beneficial ownership in SUB_0113 within 5 hops?"
+  },
+  {
+    "query_id": "Q17",
+    "reasoning_family": "beneficial_ownership",
+    "hop_depth": 6,
+    "source_node": "HOLD_007",
+    "target_node": "SUB_0119",
+    "threshold": 0.25,
+    "nl_question": "Does HOLD_007 hold more than 25% transitive beneficial ownership in SUB_0119 within 6 hops?"
+  },
+  {
+    "query_id": "Q18",
+    "reasoning_family": "beneficial_ownership",
+    "hop_depth": 6,
+    "source_node": "HOLD_008",
+    "target_node": "SUB_0126",
+    "threshold": 0.25,
+    "nl_question": "Does HOLD_008 hold more than 25% transitive beneficial ownership in SUB_0126 within 6 hops?"
+  },
+  {
+    "query_id": "Q19",
+    "reasoning_family": "spof_cascade",
+    "hop_depth": 1,
+    "source_node": "SUP_0301",
+    "target_node": "PRD_0101",
+    "threshold": 0.0,
+    "nl_question": "If sole-source supplier SUP_0301 goes offline, which product lines suffer a cascade failure within 1 hops?"
+  },
+  {
+    "query_id": "Q20",
+    "reasoning_family": "spof_cascade",
+    "hop_depth": 1,
+    "source_node": "SUP_0302",
+    "target_node": "PRD_0103",
+    "threshold": 0.0,
+    "nl_question": "If sole-source supplier SUP_0302 goes offline, which product lines suffer a cascade failure within 1 hops?"
+  },
+  {
+    "query_id": "Q21",
+    "reasoning_family": "spof_cascade",
+    "hop_depth": 1,
+    "source_node": "SUP_0303",
+    "target_node": "PRD_0105",
+    "threshold": 0.0,
+    "nl_question": "If sole-source supplier SUP_0303 goes offline, which product lines suffer a cascade failure within 1 hops?"
+  },
+  {
+    "query_id": "Q22",
+    "reasoning_family": "spof_cascade",
+    "hop_depth": 2,
+    "source_node": "SUP_0304",
+    "target_node": "PRD_0107",
+    "threshold": 0.0,
+    "nl_question": "If sole-source supplier SUP_0304 goes offline, which product lines suffer a cascade failure within 2 hops?"
+  },
+  {
+    "query_id": "Q23",
+    "reasoning_family": "spof_cascade",
+    "hop_depth": 2,
+    "source_node": "SUP_0306",
+    "target_node": "PRD_0109",
+    "threshold": 0.0,
+    "nl_question": "If sole-source supplier SUP_0306 goes offline, which product lines suffer a cascade failure within 2 hops?"
+  },
+  {
+    "query_id": "Q24",
+    "reasoning_family": "spof_cascade",
+    "hop_depth": 2,
+    "source_node": "SUP_0308",
+    "target_node": "PRD_0111",
+    "threshold": 0.0,
+    "nl_question": "If sole-source supplier SUP_0308 goes offline, which product lines suffer a cascade failure within 2 hops?"
+  },
+  {
+    "query_id": "Q25",
+    "reasoning_family": "spof_cascade",
+    "hop_depth": 3,
+    "source_node": "SUP_0310",
+    "target_node": "PRD_0113",
+    "threshold": 0.0,
+    "nl_question": "If sole-source supplier SUP_0310 goes offline, which product lines suffer a cascade failure within 3 hops?"
+  },
+  {
+    "query_id": "Q26",
+    "reasoning_family": "spof_cascade",
+    "hop_depth": 3,
+    "source_node": "SUP_0312",
+    "target_node": "PRD_0115",
+    "threshold": 0.0,
+    "nl_question": "If sole-source supplier SUP_0312 goes offline, which product lines suffer a cascade failure within 3 hops?"
+  },
+  {
+    "query_id": "Q27",
+    "reasoning_family": "spof_cascade",
+    "hop_depth": 4,
+    "source_node": "SUP_0314",
+    "target_node": "PRD_0117",
+    "threshold": 0.0,
+    "nl_question": "If sole-source supplier SUP_0314 goes offline, which product lines suffer a cascade failure within 4 hops?"
+  },
+  {
+    "query_id": "Q28",
+    "reasoning_family": "spof_cascade",
+    "hop_depth": 4,
+    "source_node": "SUP_0317",
+    "target_node": "PRD_0119",
+    "threshold": 0.0,
+    "nl_question": "If sole-source supplier SUP_0317 goes offline, which product lines suffer a cascade failure within 4 hops?"
+  },
+  {
+    "query_id": "Q29",
+    "reasoning_family": "spof_cascade",
+    "hop_depth": 5,
+    "source_node": "SUP_0320",
+    "target_node": "PRD_0121",
+    "threshold": 0.0,
+    "nl_question": "If sole-source supplier SUP_0320 goes offline, which product lines suffer a cascade failure within 5 hops?"
+  },
+  {
+    "query_id": "Q30",
+    "reasoning_family": "spof_cascade",
+    "hop_depth": 5,
+    "source_node": "SUP_0323",
+    "target_node": "PRD_0123",
+    "threshold": 0.0,
+    "nl_question": "If sole-source supplier SUP_0323 goes offline, which product lines suffer a cascade failure within 5 hops?"
+  },
+  {
+    "query_id": "Q31",
+    "reasoning_family": "spof_cascade",
+    "hop_depth": 5,
+    "source_node": "SUP_0326",
+    "target_node": "PRD_0125",
+    "threshold": 0.0,
+    "nl_question": "If sole-source supplier SUP_0326 goes offline, which product lines suffer a cascade failure within 5 hops?"
+  },
+  {
+    "query_id": "Q32",
+    "reasoning_family": "spof_cascade",
+    "hop_depth": 6,
+    "source_node": "SUP_0329",
+    "target_node": "PRD_0127",
+    "threshold": 0.0,
+    "nl_question": "If sole-source supplier SUP_0329 goes offline, which product lines suffer a cascade failure within 6 hops?"
+  },
+  {
+    "query_id": "Q33",
+    "reasoning_family": "spof_cascade",
+    "hop_depth": 6,
+    "source_node": "SUP_0333",
+    "target_node": "PRD_0129",
+    "threshold": 0.0,
+    "nl_question": "If sole-source supplier SUP_0333 goes offline, which product lines suffer a cascade failure within 6 hops?"
+  },
+  {
+    "query_id": "Q34",
+    "reasoning_family": "sanction_exposure",
+    "hop_depth": 1,
+    "source_node": "SUP_0337",
+    "target_node": "JUR_VALDORIA",
+    "threshold": 0.0,
+    "nl_question": "Does SUP_0337 have indirect exposure to any SANCTIONED jurisdiction within 1 hops?"
+  },
+  {
+    "query_id": "Q35",
+    "reasoning_family": "sanction_exposure",
+    "hop_depth": 1,
+    "source_node": "SUP_0338",
+    "target_node": "JUR_SAFE_01",
+    "threshold": 0.0,
+    "nl_question": "Does SUP_0338 have indirect exposure to any SANCTIONED jurisdiction within 1 hops?"
+  },
+  {
+    "query_id": "Q36",
+    "reasoning_family": "sanction_exposure",
+    "hop_depth": 1,
+    "source_node": "SUP_0339",
+    "target_node": "JUR_KHORASAN",
+    "threshold": 0.0,
+    "nl_question": "Does SUP_0339 have indirect exposure to any SANCTIONED jurisdiction within 1 hops?"
+  },
+  {
+    "query_id": "Q37",
+    "reasoning_family": "sanction_exposure",
+    "hop_depth": 2,
+    "source_node": "SUP_0340",
+    "target_node": "JUR_ZORVAK",
+    "threshold": 0.0,
+    "nl_question": "Does SUP_0340 have indirect exposure to any SANCTIONED jurisdiction within 2 hops?"
+  },
+  {
+    "query_id": "Q38",
+    "reasoning_family": "sanction_exposure",
+    "hop_depth": 2,
+    "source_node": "SUP_0342",
+    "target_node": "JUR_SAFE_01",
+    "threshold": 0.0,
+    "nl_question": "Does SUP_0342 have indirect exposure to any SANCTIONED jurisdiction within 2 hops?"
+  },
+  {
+    "query_id": "Q39",
+    "reasoning_family": "sanction_exposure",
+    "hop_depth": 2,
+    "source_node": "SUP_0344",
+    "target_node": "JUR_VALDORIA",
+    "threshold": 0.0,
+    "nl_question": "Does SUP_0344 have indirect exposure to any SANCTIONED jurisdiction within 2 hops?"
+  },
+  {
+    "query_id": "Q40",
+    "reasoning_family": "sanction_exposure",
+    "hop_depth": 3,
+    "source_node": "SUP_0346",
+    "target_node": "JUR_KHORASAN",
+    "threshold": 0.0,
+    "nl_question": "Does SUP_0346 have indirect exposure to any SANCTIONED jurisdiction within 3 hops?"
+  },
+  {
+    "query_id": "Q41",
+    "reasoning_family": "sanction_exposure",
+    "hop_depth": 3,
+    "source_node": "SUP_0349",
+    "target_node": "JUR_SAFE_01",
+    "threshold": 0.0,
+    "nl_question": "Does SUP_0349 have indirect exposure to any SANCTIONED jurisdiction within 3 hops?"
+  },
+  {
+    "query_id": "Q42",
+    "reasoning_family": "sanction_exposure",
+    "hop_depth": 4,
+    "source_node": "SUP_0352",
+    "target_node": "JUR_VALDORIA",
+    "threshold": 0.0,
+    "nl_question": "Does SUP_0352 have indirect exposure to any SANCTIONED jurisdiction within 4 hops?"
+  },
+  {
+    "query_id": "Q43",
+    "reasoning_family": "sanction_exposure",
+    "hop_depth": 4,
+    "source_node": "SUP_0356",
+    "target_node": "JUR_SAFE_01",
+    "threshold": 0.0,
+    "nl_question": "Does SUP_0356 have indirect exposure to any SANCTIONED jurisdiction within 4 hops?"
+  },
+  {
+    "query_id": "Q44",
+    "reasoning_family": "sanction_exposure",
+    "hop_depth": 5,
+    "source_node": "SUP_0360",
+    "target_node": "JUR_ZORVAK",
+    "threshold": 0.0,
+    "nl_question": "Does SUP_0360 have indirect exposure to any SANCTIONED jurisdiction within 5 hops?"
+  },
+  {
+    "query_id": "Q45",
+    "reasoning_family": "sanction_exposure",
+    "hop_depth": 5,
+    "source_node": "SUP_0365",
+    "target_node": "JUR_SAFE_01",
+    "threshold": 0.0,
+    "nl_question": "Does SUP_0365 have indirect exposure to any SANCTIONED jurisdiction within 5 hops?"
+  },
+  {
+    "query_id": "Q46",
+    "reasoning_family": "sanction_exposure",
+    "hop_depth": 6,
+    "source_node": "SUP_0370",
+    "target_node": "JUR_KHORASAN",
+    "threshold": 0.0,
+    "nl_question": "Does SUP_0370 have indirect exposure to any SANCTIONED jurisdiction within 6 hops?"
+  },
+  {
+    "query_id": "Q47",
+    "reasoning_family": "sanction_exposure",
+    "hop_depth": 6,
+    "source_node": "SUP_0376",
+    "target_node": "JUR_SAFE_01",
+    "threshold": 0.0,
+    "nl_question": "Does SUP_0376 have indirect exposure to any SANCTIONED jurisdiction within 6 hops?"
+  },
+  {
+    "query_id": "Q48",
+    "reasoning_family": "sanction_exposure",
+    "hop_depth": 6,
+    "source_node": "SUP_0382",
+    "target_node": "JUR_ZORVAK",
+    "threshold": 0.0,
+    "nl_question": "Does SUP_0382 have indirect exposure to any SANCTIONED jurisdiction within 6 hops?"
+  },
+  {
+    "query_id": "Q49",
+    "reasoning_family": "circular_ownership",
+    "hop_depth": 3,
+    "source_node": "SUB_0185",
+    "target_node": "SUB_0185",
+    "threshold": 0.0,
+    "nl_question": "Is SUB_0185 part of a circular ownership loop of up to 3 hops?"
+  },
+  {
+    "query_id": "Q50",
+    "reasoning_family": "circular_ownership",
+    "hop_depth": 3,
+    "source_node": "SUB_0182",
+    "target_node": "SUB_0182",
+    "threshold": 0.0,
+    "nl_question": "Is SUB_0182 part of a circular ownership loop of up to 3 hops?"
+  },
+  {
+    "query_id": "Q51",
+    "reasoning_family": "circular_ownership",
+    "hop_depth": 3,
+    "source_node": "SUB_0179",
+    "target_node": "SUB_0179",
+    "threshold": 0.0,
+    "nl_question": "Is SUB_0179 part of a circular ownership loop of up to 3 hops?"
+  },
+  {
+    "query_id": "Q52",
+    "reasoning_family": "circular_ownership",
+    "hop_depth": 4,
+    "source_node": "SUB_0176",
+    "target_node": "SUB_0176",
+    "threshold": 0.0,
+    "nl_question": "Is SUB_0176 part of a circular ownership loop of up to 4 hops?"
+  },
+  {
+    "query_id": "Q53",
+    "reasoning_family": "circular_ownership",
+    "hop_depth": 4,
+    "source_node": "SUB_0172",
+    "target_node": "SUB_0172",
+    "threshold": 0.0,
+    "nl_question": "Is SUB_0172 part of a circular ownership loop of up to 4 hops?"
+  },
+  {
+    "query_id": "Q54",
+    "reasoning_family": "circular_ownership",
+    "hop_depth": 4,
+    "source_node": "SUB_0168",
+    "target_node": "SUB_0168",
+    "threshold": 0.0,
+    "nl_question": "Is SUB_0168 part of a circular ownership loop of up to 4 hops?"
+  },
+  {
+    "query_id": "Q55",
+    "reasoning_family": "circular_ownership",
+    "hop_depth": 5,
+    "source_node": "SUB_0164",
+    "target_node": "SUB_0164",
+    "threshold": 0.0,
+    "nl_question": "Is SUB_0164 part of a circular ownership loop of up to 5 hops?"
+  },
+  {
+    "query_id": "Q56",
+    "reasoning_family": "circular_ownership",
+    "hop_depth": 5,
+    "source_node": "SUB_0159",
+    "target_node": "SUB_0159",
+    "threshold": 0.0,
+    "nl_question": "Is SUB_0159 part of a circular ownership loop of up to 5 hops?"
+  },
+  {
+    "query_id": "Q57",
+    "reasoning_family": "circular_ownership",
+    "hop_depth": 5,
+    "source_node": "SUB_0154",
+    "target_node": "SUB_0154",
+    "threshold": 0.0,
+    "nl_question": "Is SUB_0154 part of a circular ownership loop of up to 5 hops?"
+  },
+  {
+    "query_id": "Q58",
+    "reasoning_family": "circular_ownership",
+    "hop_depth": 6,
+    "source_node": "SUB_0149",
+    "target_node": "SUB_0149",
+    "threshold": 0.0,
+    "nl_question": "Is SUB_0149 part of a circular ownership loop of up to 6 hops?"
+  },
+  {
+    "query_id": "Q59",
+    "reasoning_family": "circular_ownership",
+    "hop_depth": 6,
+    "source_node": "SUB_0143",
+    "target_node": "SUB_0143",
+    "threshold": 0.0,
+    "nl_question": "Is SUB_0143 part of a circular ownership loop of up to 6 hops?"
+  },
+  {
+    "query_id": "Q60",
+    "reasoning_family": "circular_ownership",
+    "hop_depth": 6,
+    "source_node": "SUB_0137",
+    "target_node": "SUB_0137",
+    "threshold": 0.0,
+    "nl_question": "Is SUB_0137 part of a circular ownership loop of up to 6 hops?"
+  }
+]
