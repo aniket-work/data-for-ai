@@ -1,0 +1,61 @@
+{
+  "total_records": 240,
+  "columns": {
+    "company_name_norm": {
+      "non_null": 240,
+      "null_pct": 0.0,
+      "distinct": 183,
+      "uniqueness_ratio": 0.762,
+      "recommended_role": "fuzzy_text"
+    },
+    "street_norm": {
+      "non_null": 217,
+      "null_pct": 9.6,
+      "distinct": 124,
+      "uniqueness_ratio": 0.571,
+      "recommended_role": "fuzzy_text"
+    },
+    "city": {
+      "non_null": 240,
+      "null_pct": 0.0,
+      "distinct": 12,
+      "uniqueness_ratio": 0.05,
+      "recommended_role": "geo_bucket"
+    },
+    "state": {
+      "non_null": 240,
+      "null_pct": 0.0,
+      "distinct": 10,
+      "uniqueness_ratio": 0.042,
+      "recommended_role": "geo_bucket"
+    },
+    "postal_code": {
+      "non_null": 240,
+      "null_pct": 0.0,
+      "distinct": 84,
+      "uniqueness_ratio": 0.35,
+      "recommended_role": "geo_bucket"
+    },
+    "phone_digits": {
+      "non_null": 167,
+      "null_pct": 30.4,
+      "distinct": 90,
+      "uniqueness_ratio": 0.539,
+      "recommended_role": "exact_identifier"
+    },
+    "email_domain_norm": {
+      "non_null": 172,
+      "null_pct": 28.3,
+      "distinct": 89,
+      "uniqueness_ratio": 0.517,
+      "recommended_role": "exact_identifier"
+    },
+    "tax_id_norm": {
+      "non_null": 169,
+      "null_pct": 29.6,
+      "distinct": 90,
+      "uniqueness_ratio": 0.533,
+      "recommended_role": "exact_identifier"
+    }
+  }
+}

@@ -1,0 +1,369 @@
+unique_id_l,unique_id_r,company_name_norm_l,company_name_norm_r,match_weight,match_probability,is_true_match
+REC-0014,REC-0016,great lakes bearing chain,great ind lakes bearing chain,2.3936967887962775,0.8401284585642255,True
+REC-0235,REC-0237,fairway sensors,fairway sensors,15.667631838586148,0.9999807883568141,True
+REC-0230,REC-0231,meridian packaging,meridian packagiing,28.704253602211185,0.9999999977135661,True
+REC-0015,REC-0016,great lakes bearing chain,great ind lakes bearing chain,2.3936967887962775,0.8401284585642255,True
+REC-0003,REC-0004,apex hydraulics,apex hydraulic seals,4.730109219374633,0.9636894887151256,False
+REC-0024,REC-0025,keystone pneumtics,keystone pneumatic tools,10.542246651858306,0.9993298432548152,False
+REC-0184,REC-0186,brimstone tooling,brimstone toloing,35.26482586655088,0.9999999999757769,True
+REC-0117,REC-0118,redwood valve supply,redwood ind valve supply,19.977226062707242,0.999999031152765,True
+REC-0004,REC-0005,apex hydraulic seals,apex hyydraulic seals,9.107125624358597,0.9981899307213921,True
+REC-0177,REC-0178,pacific vlave supply,pacific valve supply,13.473983691252958,0.9999121202970005,True
+REC-0096,REC-0097,beacon fasteners,becon fasteners,28.761583495096595,0.9999999978026428,True
+REC-0109,REC-0110,redwood hydraulics,redwood hydr,15.588374775457606,0.999979703423306,True
+REC-0083,REC-0084,anvil bearings,anvil bearings,22.170874210040434,0.999999788211809,True
+REC-0110,REC-0111,redwood hydr,redwood hydraulics,15.588374775457606,0.999979703423306,True
+REC-0094,REC-0164,iws supply,ironclad welding supply,-14.40169003344623,4.619970973176768e-05,False
+REC-0013,REC-0016,great lakes bearing,great ind lakes bearing chain,0.2793057045916312,0.5482493817677584,False
+REC-0018,REC-0020,tri sttate fasteners,tri state fastener bolt,6.189083182823826,0.9864796342551952,False
+REC-0047,REC-0048,bayside ind safety equipment,bayside safety equipment l l c,12.759813785253122,0.999855838033352,True
+REC-0179,REC-0180,lakeshore welding supply,lakeshore welding supply,15.588308725345463,0.9999797024940766,True
+REC-0033,REC-0036,heartland metalworks,heartland metal finishing,2.5755569203598716,0.8563426967182434,False
+REC-0085,REC-0136,stratos abrasives,str meta ind,-15.162284464261347,2.7270037181229068e-05,False
+REC-0076,REC-0077,cinderblock couplings,cinderblock couplings,28.704187552099043,0.9999999977134613,True
+REC-0201,REC-0202,westgate saety gear,westgate safety gear l l c,20.086620146552253,0.999999101900542,True
+REC-0063,REC-0064,meridian sensor systems,mss systems,16.271324788981183,0.9999873573627039,True
+REC-0049,REC-0228,summit packaging,cedarbrook valve supply,-7.795106474862097,0.004482168458668914,False
+REC-0128,REC-0129,titan seals gaskets l l c,tsg,12.703443413400658,0.999850094565909,True
+REC-0017,REC-0018,tri state fasteners,tri sttate fasteners,33.15043478234623,0.9999999998951123,True
+REC-0207,REC-0208,anvil logistics,anvil logistics,20.03448990548051,0.9999990688552773,True
+REC-0020,REC-0021,tri state fastener bolt,tris tate fastener bolt,33.15043478234623,0.9999999998951123,True
+REC-0002,REC-0003,apex hydaulics,apex hydraulics,28.783576715451872,0.9999999978358864,True
+REC-0113,REC-0114,sandstone hydr,sandstone hdyraulics,19.977226062707242,0.999999031152765,True
+REC-0239,REC-0240,cre fast ind,crestline fasteners,8.31459212615102,0.9968689037562507,True
+REC-0120,REC-0122,great lakes safety gear,great lakes safeety gear,15.719762079657894,0.9999814701441062,True
+REC-0212,REC-0213,stratos hydraulics,straots hydraulics,20.086620146552253,0.999999101900542,True
+REC-0074,REC-0133,ironclad abrasive systms,ironclad automation supply,-9.13958031138506,0.001769876040509481,False
+REC-0090,REC-0151,broadleaf metalworks,broadleaf welding supply,-8.464568767286694,0.0028228202992989656,False
+REC-0209,REC-0211,steelworks couplings supply,steelworks couplings supply,11.884080326824275,0.9997355031732491,True
+REC-0238,REC-0239,crestline fasteners,cre fast ind,14.875164390490713,0.9999667252442129,True
+REC-0200,REC-0201,westgate safety gear l l c,westgate saety gear,20.086620146552253,0.999999101900542,True
+REC-0158,REC-0160,northtech machining,northtech machining,28.761517444984452,0.9999999978025422,True
+REC-0046,REC-0047,bayside safety equipment,bayside ind safety equipment,30.242550678901065,0.9999999992127999,True
+REC-0124,REC-0125,copperhead mahcining,copperhead machinning,15.588374775457606,0.999979703423306,True
+REC-0044,REC-0047,bayside safety gear,bayside ind safety equipment,2.604614082998154,0.8588026880217237,False
+REC-0055,REC-0181,northstar tooling,northtech hydraulics supply,-11.373066801981057,0.0003768790899612756,False
+REC-0118,REC-0119,redwood ind valve supply,redwood valve supply,19.977226062707242,0.999999031152765,True
+REC-0095,REC-0162,ironclad welding supply,riverbend automation,-6.349827109272784,0.012112094244655452,False
+REC-0008,REC-0009,midwest valve sply,midwest valve pump,13.473983691252958,0.9999121202970005,False
+REC-0123,REC-0124,copperhead machining,copperhead mahcining,22.1489470397973,0.9999997849683064,True
+REC-0009,REC-0010,midwest valve pump,midwest valve pump,22.20094518064476,0.9999997925805499,True
+REC-0058,REC-0059,ntd die,northstar tool die,5.212507153546837,0.9737383935792082,True
+REC-0067,REC-0069,vanguard couplings,vanguard coupling drive,2.580761147048671,0.8567858955490915,False
+REC-0061,REC-0063,meriidian sensors,meridian sensor systems,-6.2369004346286925,0.013085354210327029,False
+REC-0028,REC-0029,cas auto ind,cascade automation,25.853699391651425,0.999999983508469,True
+REC-0168,REC-0169,vanguard ind fasteners,vanguard fastteners,10.566099587807791,0.9993408250173318,True
+REC-0191,REC-0192,aliled safety gear,allied ind safety gear,19.24106293635213,0.9999983861535665,True
+REC-0226,REC-0227,atlantic bearings,atlantic bearinngs,22.2010112307569,0.9999997925900458,True
+REC-0171,REC-0172,broadleaf ind fasteners,broadleaf fasteners,15.588374775457606,0.999979703423306,True
+REC-0032,REC-0033,heartland metalworks,heartland metalworks,26.589796467894395,0.9999999900991227,True
+REC-0071,REC-0133,ironclad abraives,ironclad automation supply,-9.168637474023344,0.0017346469594090841,False
+REC-0091,REC-0151,bro meta ind,broadleaf welding supply,-9.927787436391744,0.0010256342970934615,False
+REC-0147,REC-0148,redwood filtration,redwood fitlration,22.09161714691189,0.9999997762513163,True
+REC-0027,REC-0028,cascade automation l l c,cas auto ind,25.853699391651425,0.999999983508469,True
+REC-0140,REC-0141,sterling pumps motors,spm motors,9.601358440796476,0.9987142860014118,True
+REC-0129,REC-0130,tsg,titan seals gaskets,9.601358440796476,0.9987142860014118,True
+REC-0101,REC-0177,pacific machining,pacific vlave supply,-10.60279898049011,0.0006426289538843479,False
+REC-0104,REC-0105,northtech filtration,northtech filtraiton,22.09161714691189,0.9999997762513163,True
+REC-0112,REC-0113,sandstone hydraulics,sandstone hydr,19.977226062707242,0.999999031152765,True
+REC-0106,REC-0108,cedarbrook controls,cedarbrook controls,22.280268293885445,0.9999998036771515,True
+REC-0023,REC-0024,keystone pneumatics,keystone pneumtics,26.647192410891947,0.9999999904852851,True
+REC-0173,REC-0174,cinderblock packaging,cinderblock packging,9.799826263336096,0.9988793464380061,True
+REC-0150,REC-0151,broadleaf welding spuply,broadleaf welding supply,28.783576715451872,0.9999999978358864,True
+REC-0057,REC-0181,northstar tool die,northtech hydraulics supply,-14.979815385474074,3.094658986974844e-05,False
+REC-0103,REC-0177,pac mach ind,pacific vlave supply,-13.704883953094292,7.488353198348746e-05,False
+REC-0198,REC-0199,fou meta ind,foundry ind metalworks,12.702483892367713,0.9998499948472075,True
+REC-0228,REC-0229,cedarbrook valve supply,cedarbrook valve sply,28.652189411251584,0.999999997629546,True
+REC-0214,REC-0216,bayside automation,bayside automation,22.091551096799748,0.9999997762410725,True
+REC-0035,REC-0036,heartland metal fnishing,heartland metal finishing,15.66769788869829,0.9999807892363333,True
+REC-0007,REC-0008,midwest valve suppply,midwest valve sply,13.473983691252958,0.9999121202970005,True
+REC-0141,REC-0142,spm motors,sterling pumps motors,9.601358440796476,0.9987142860014118,True
+REC-0162,REC-0163,riverbend automation,riverbend automation,22.091551096799748,0.9999997762410725,True
+REC-0006,REC-0008,midwest valve supply,midwest valve sply,13.473983691252958,0.9999121202970005,True
+REC-0146,REC-0147,redwood filtration,redwood filtration,28.65212336113944,0.9999999976294374,True
+REC-0001,REC-0003,apex hydraulics,apex hydraulics,28.78351066533973,0.9999999978357874,True
+REC-0098,REC-0100,sandstone pneumatics,san pneu ind,14.817834497605304,0.9999653763931009,True
+REC-0072,REC-0133,ironclad abrasives,ironclad automation supply,-7.6943009457957485,0.004804993537136668,False
+REC-0203,REC-0204,granite safety gear supply l l c,granite ind safety gear supply,17.178736043107087,0.9999932596532934,True
+REC-0070,REC-0133,ironclad abrasives,ironclad automation supply,-10.613916839612655,0.0006376988332129923,False
+REC-0115,REC-0116,timberline couplings supply,timberrline couplings supply,26.537798327046936,0.9999999897357629,True
+REC-0050,REC-0228,summit packaging,cedarbrook valve supply,-4.863369435467446,0.0332131934484346,False
+REC-0038,REC-0041,steelworks filtration,steelworks filter supply,2.604614082998154,0.8588026880217237,False
+REC-0206,REC-0207,anvil logistics,anvil logistics,26.647126360779804,0.9999999904848494,True
+REC-0155,REC-0157,great lakes logistics,gerat lakes logistics,18.417459718995026,0.9999971437847067,True
+REC-0210,REC-0211,setelworks couplings supply,steelworks couplings supply,5.323574112596723,0.9756368902708495,True
+REC-0236,REC-0237,fairway sensors,fairway sensors,15.667631838586148,0.9999807883568141,True
+REC-0143,REC-0144,granite metalworks,granite metalworks,9.107059574246454,0.9981898480001002,True
+REC-0161,REC-0162,riverbend automation,riverbend automation,35.26475981643874,0.9999999999757758,True
+REC-0137,REC-0139,ironclad tooling,ironclad ind tooling,19.977226062707242,0.999999031152765,True
+REC-0025,REC-0026,keystone pneumatic tools,keystone pneumaic tools,9.107125624358597,0.9981899307213921,True
+REC-0019,REC-0020,tri state fast,tri state fastener bolt,13.473983691252958,0.9999121202970005,False
+REC-0078,REC-0080,anvil machining,anv mach ind,22.070147879889554,0.9999997728967337,True
+REC-0144,REC-0145,granite metalworks,granite metalworks,9.107059574246454,0.9981898480001002,True
+REC-0087,REC-0089,ridgeway filtration,rid filt ind,13.452514424230621,0.999910802865712,True
+REC-0037,REC-0038,steelworks filtration,steelworks filtration,22.091551096799748,0.9999997762410725,True
+REC-0176,REC-0177,pacific valve supply l l c,pacific vlave supply,13.473983691252958,0.9999121202970005,True
+REC-0093,REC-0164,ironclad welding supply,ironclad welding supply,-6.957625501042255,0.007981158695951463,False
+REC-0159,REC-0160,northtech ind machining,northtech machining,28.761583495096595,0.9999999978026428,True
+REC-0187,REC-0189,timberline packaging supply,timberlne packaging supply,-1.1796682588575624,0.3062555613161577,True
+REC-0065,REC-0069,vanguard couplings,vanguard coupling drive,2.580761147048671,0.8567858955490915,False
+REC-0193,REC-0194,allied hydraulics supply,allied hydraulics supply,5.301514842129303,0.975270790862574,True
+REC-0073,REC-0133,ironclad abrasive systems,ironclad automation supply,-10.613916839612655,0.0006376988332129923,False
+REC-0059,REC-0181,northstar tool die,northtech hydraulics supply,-14.979815385474074,3.094658986974844e-05,False
+REC-0107,REC-0108,cedarbrook ind controls,cedarbrook controls,22.280334343997588,0.9999998036861394,True
+REC-0034,REC-0036,heartland metal finishing,heartland metal finishing,28.761517444984452,0.9999999978025422,True
+REC-0174,REC-0175,cinderblock packging,cinderblock packaging,3.1871898080367993,0.9010718909392754,True
+REC-0099,REC-0100,sandstone pneumatics l l c,san pneu ind,14.817834497605304,0.9999653763931009,True
+REC-0086,REC-0136,stratos ind abrasives,str meta ind,-12.060199491657166,0.00023410814056793003,False
+REC-0092,REC-0151,broadleaf ind metalworks,broadleaf welding supply,-5.544952873469787,0.02097002032655968,False
+REC-0197,REC-0199,foundry metalworks,foundry ind metalworks,35.26482586655088,0.9999999999757769,True
+REC-0102,REC-0177,pacific ind machining,pacific vlave supply,-13.704883953094292,7.488353198348746e-05,False
+REC-0131,REC-0132,keystone welding supply supply,keystone welding supply supply,15.588308725345463,0.9999797024940766,True
+REC-0012,REC-0016,great lkaes bearing,great ind lakes bearing chain,0.2793057045916312,0.5482493817677584,False
+REC-0224,REC-0225,steelworks hydraulics,shi,11.715749525001122,0.9997027794244392,True
+REC-0068,REC-0069,vanguard coupling drive,vanguard coupling drive,35.26475981643874,0.9999999999757758,True
+REC-0170,REC-0171,broadleaf fasteners,broadleaf ind fasteners,15.588374775457606,0.999979703423306,True
+REC-0165,REC-0166,ironclad welding supply,iws supply,3.0981160693421907,0.8954302876746215,True
+REC-0181,REC-0183,northtech hydraulics supply,nhs supply,11.795072638241809,0.9997186757691918,True
+REC-0052,REC-0228,summit packaging freight,cedarbrook valve supply,-7.795106474862097,0.004482168458668914,False
+REC-0204,REC-0205,granite ind safety gear supply,granite safety gear supply,20.086620146552253,0.999999101900542,True
+REC-0041,REC-0042,steelworks filter supply,steeworks filter supply,26.589862518006537,0.9999999900995759,True
+REC-0195,REC-0196,falcon automation,falcon automation,35.26475981643874,0.9999999999757758,True
+REC-0182,REC-0183,northtech hydraulics supply,nhs supply,-1.268741997552171,0.29329695995743676,True
+REC-0164,REC-0165,ironclad welding supply,ironclad welding supply,15.588308725345463,0.9999797024940766,True
+REC-0153,REC-0154,steerling machining,sterling machiining,26.647192410891947,0.9999999904852851,True
+REC-0232,REC-0234,midwest fasteners,mdwest fasteners,28.704253602211185,0.9999999977135661,True
+REC-0133,REC-0134,ironclad automation supply,ias supply,5.212507153546837,0.9737383935792082,True
+REC-0051,REC-0228,summit packaging l l c,cedarbrook valve supply,-1.268741997552171,0.29329695995743676,False
+REC-0029,REC-0030,cascade automation,cascade automation controls,9.096967286268994,0.9981771639573807,False
+REC-0053,REC-0228,summit ind packaging freight,cedarbrook valve supply,-4.863369435467446,0.0332131934484346,False
+REC-0088,REC-0089,ridgeway ind filtration,rid filt ind,15.566905508435267,0.9999793991302935,True
+REC-0060,REC-0061,meridian sensors,meriidian sensors,5.301580892241446,0.9752718950047907,True
+REC-0217,REC-0218,highland tooling,highland tooling,28.65212336113944,0.9999999976294374,True
+REC-0149,REC-0151,broadleaf welding supply,broadleaf welding supply,28.78351066533973,0.9999999978357874,True
+REC-0045,REC-0047,bayside safety gear,bayside ind safety equipment,6.199241520913429,0.9865732260561165,False
+REC-0079,REC-0080,avnil machining,anv mach ind,11.14367706968844,0.9995581986630699,True
+REC-0030,REC-0031,cascade automation controls,cac controls,5.927201012879612,0.9838320238602304,True
+REC-0138,REC-0139,ironclad tooling,ironclad ind tooling,9.107125624358597,0.9981899307213921,True
+REC-0219,REC-0220,meridian tooling,meridian tooling,22.148880989685157,0.9999997849584618,True
+REC-0167,REC-0169,vanguard fasteners,vanguard fastteners,13.473983691252958,0.9999121202970005,True
+REC-0081,REC-0154,sterling logistics supply,sterling machiining,-10.613916839612655,0.0006376988332129923,False
+REC-0126,REC-0127,united seals gaskets,united seaals gaskets,33.15043478234623,0.9999999998951123,True
+REC-0185,REC-0186,brimstone tooling l l c,brimstone toloing,22.09161714691189,0.9999997762513163,True
+REC-0062,REC-0063,mreidian sensors,meridian sensor systems,1.1181564091928158,0.6846116404766028,False
+REC-0156,REC-0157,great lakes logistics,gerat lakes logistics,11.914217347540742,0.9997409696254677,True
+REC-0075,REC-0134,ias systems,ias supply,-6.2369004346286925,0.013085354210327029,False
+REC-0121,REC-0122,great lakes safety gear,great lakes safeety gear,15.719762079657894,0.9999814701441062,True
+REC-0056,REC-0181,northstar tooling,northtech hydraulics supply,-13.505478857246478,8.598217265731308e-05,False
+REC-0190,REC-0191,allied safety gear,aliled safety gear,22.1489470397973,0.9999997849683064,True
+REC-0054,REC-0181,northstar tooling,northtech hydraulics supply,-14.979815385474074,3.094658986974844e-05,False
+REC-0043,REC-0047,bayside safety gear,bayside ind safety equipment,-0.3271229563964968,0.44355553591555524,False
+REC-0233,REC-0234,midwest fatseners,mdwest fasteners,15.588374775457606,0.999979703423306,True
+REC-0221,REC-0223,heartland hydraulics,heartland ind hydraulics,33.15043478234623,0.9999999998951123,True
+REC-0222,REC-0223,heartland hydraulics,heartland ind hydraulics,26.647192410891947,0.9999999904852851,True
+REC-0011,REC-0016,great lakes bearing,great ind lakes bearing chain,0.2793057045916312,0.5482493817677584,False
+REC-0021,REC-0022,tris tate fastener bolt,tri stte fastener bolt,20.03455595559265,0.9999990688979065,True
+REC-0135,REC-0136,stratos metalworks,str meta ind,11.773079417886532,0.9997143554894368,True
+REC-0152,REC-0154,sterling machining,sterling machiining,35.26482586655088,0.9999999999757769,True
+REC-0040,REC-0041,steelworks filter supply,steelworks filter supply,33.150368732234085,0.9999999998951075,True
+REC-0215,REC-0216,baysiide automation,bayside automation,9.107125624358597,0.9981899307213921,True
+REC-0066,REC-0069,vanguard couplings,vanguard coupling drive,7.649725113191541,0.9950449733744383,False
+REC-0039,REC-0041,steelworks filtration,steelworks filter supply,-0.3271229563964968,0.44355553591555524,False
+REC-0014,REC-0015,great lakes bearing chain,great lakes bearing chain,22.20094518064476,0.9999997925805499,True
+REC-0235,REC-0236,fairway sensors,fairway sensors,26.537732276934793,0.9999999897352928,True
+REC-0003,REC-0005,apex hydraulics,apex hyydraulic seals,9.107125624358597,0.9981899307213921,False
+REC-0024,REC-0026,keystone pneumtics,keystone pneumaic tools,9.107125624358597,0.9981899307213921,False
+REC-0184,REC-0185,brimstone tooling,brimstone tooling l l c,22.09161714691189,0.9999997762513163,True
+REC-0117,REC-0119,redwood valve supply,redwood valve supply,35.26475981643874,0.9999999999757758,True
+REC-0109,REC-0111,redwood hydraulics,redwood hydraulics,22.091551096799748,0.9999997762410725,True
+REC-0094,REC-0166,iws supply,iws supply,-4.025888461647603,0.05783789094736568,False
+REC-0013,REC-0014,great lakes bearing,great lakes bearing chain,12.016583180085902,0.9997587078390301,False
+REC-0018,REC-0019,tri sttate fasteners,tri state fast,12.680490672012436,0.9998476909196092,True
+REC-0033,REC-0035,heartland metalworks,heartland metal fnishing,6.199241520913429,0.9865732260561165,False
+REC-0085,REC-0135,stratos abrasives,stratos metalworks,-10.613916839612655,0.0006376988332129923,False
+REC-0049,REC-0050,summit packaging,summit packaging,22.091551096799748,0.9999997762410725,True
+REC-0128,REC-0130,titan seals gaskets l l c,titan seals gaskets,35.26482586655088,0.9999999999757769,True
+REC-0017,REC-0020,tri state fasteners,tri state fastener bolt,9.096967286268994,0.9981771639573807,False
+REC-0020,REC-0022,tri state fastener bolt,tri stte fastener bolt,22.1489470397973,0.9999997849683064,True
+REC-0002,REC-0004,apex hydaulics,apex hydraulic seals,9.096967286268994,0.9981771639573807,False
+REC-0120,REC-0121,great lakes safety gear,great lakes safety gear,28.704187552099043,0.9999999977134613,True
+REC-0074,REC-0075,ironclad abrasive systms,ias systems,3.0981160693421907,0.8954302876746215,True
+REC-0090,REC-0150,broadleaf metalworks,broadleaf welding spuply,-10.613916839612655,0.0006376988332129923,False
+REC-0209,REC-0210,steelworks couplings supply,setelworks couplings supply,28.704253602211185,0.9999999977135661,True
+REC-0238,REC-0240,crestline fasteners,crestline fasteners,22.091551096799748,0.9999997762410725,True
+REC-0200,REC-0202,westgate safety gear l l c,westgate safety gear l l c,35.26475981643874,0.9999999999757758,True
+REC-0158,REC-0159,northtech machining,northtech ind machining,35.26482586655088,0.9999999999757769,True
+REC-0046,REC-0048,bayside safety equipment,bayside safety equipment l l c,15.66769788869829,0.9999807892363333,True
+REC-0044,REC-0046,bayside safety gear,bayside safety equipment,2.604614082998154,0.8588026880217237,False
+REC-0055,REC-0182,northstar tooling,northtech hydraulics supply,-8.453450908164148,0.0028445957516759018,False
+REC-0095,REC-0161,ironclad welding supply,riverbend automation,-6.349827109272784,0.012112094244655452,False
+REC-0008,REC-0010,midwest valve sply,midwest valve pump,13.473983691252958,0.9999121202970005,False
+REC-0123,REC-0125,copperhead machining,copperhead machinning,22.2010112307569,0.9999997925900458,True
+REC-0067,REC-0068,vanguard couplings,vanguard coupling drive,2.580761147048671,0.8567858955490915,False
+REC-0028,REC-0030,cas auto ind,cascade automation controls,7.634362548413139,0.9949921933967492,False
+REC-0032,REC-0036,heartland metalworks,heartland metal finishing,1.1181564091928158,0.6846116404766028,False
+REC-0071,REC-0074,ironclad abraives,ironclad abrasive systms,2.5924929374204106,0.8577808134867694,False
+REC-0091,REC-0150,bro meta ind,broadleaf welding spuply,-12.077135508717706,0.00023137660958458568,False
+REC-0027,REC-0029,cascade automation l l c,cascade automation,35.26482586655088,0.9999999999757769,True
+REC-0140,REC-0142,sterling pumps motors,sterling pumps motors,28.704187552099043,0.9999999977134613,True
+REC-0101,REC-0178,pacific machining,pacific valve supply,-14.979815385474074,3.094658986974844e-05,False
+REC-0112,REC-0114,sandstone hydraulics,sandstone hdyraulics,28.704253602211185,0.9999999977135661,True
+REC-0106,REC-0107,cedarbrook controls,cedarbrook ind controls,22.280334343997588,0.9999998036861394,True
+REC-0023,REC-0025,keystone pneumatics,keystone pneumatic tools,9.096967286268994,0.9981771639573807,False
+REC-0173,REC-0175,cinderblock packaging,cinderblock packaging,28.65212336113944,0.9999999976294374,True
+REC-0057,REC-0182,northstar tool die,northtech hydraulics supply,-8.453450908164148,0.0028445957516759018,False
+REC-0103,REC-0178,pac mach ind,pacific valve supply,-15.150163318683605,2.7500111744651693e-05,False
+REC-0214,REC-0215,bayside automation,baysiide automation,22.280334343997588,0.9999998036861394,True
+REC-0007,REC-0009,midwest valve suppply,midwest valve pump,10.57130381449659,0.9993431970133996,False
+REC-0006,REC-0009,midwest valve supply,midwest valve pump,9.096967286268994,0.9981771639573807,False
+REC-0146,REC-0148,redwood filtration,redwood fitlration,22.09161714691189,0.9999997762513163,True
+REC-0001,REC-0004,apex hydraulics,apex hydraulic seals,9.096967286268994,0.9981771639573807,False
+REC-0098,REC-0099,sandstone pneumatics,sandstone pneumatics l l c,35.26482586655088,0.9999999999757769,True
+REC-0072,REC-0074,ironclad abrasives,ironclad abrasive systms,5.500377040865579,0.9783861652741429,False
+REC-0203,REC-0205,granite safety gear supply l l c,granite safety gear supply,22.2010112307569,0.9999997925900458,True
+REC-0070,REC-0074,ironclad abrasives,ironclad abrasive systms,4.055097675276266,0.9432555570650232,False
+REC-0050,REC-0052,summit packaging,summit packaging freight,5.512498186443322,0.9785631218322901,False
+REC-0038,REC-0042,steelworks filtration,steeworks filter supply,-1.7612844628632638,0.2277905316226127,False
+REC-0206,REC-0208,anvil logistics,anvil logistics,28.65212336113944,0.9999999976294374,True
+REC-0155,REC-0156,great lakes logistics,great lakes logistics,28.761517444984452,0.9999999978025422,True
+REC-0143,REC-0145,granite metalworks,granite metalworks,28.704187552099043,0.9999999977134613,True
+REC-0161,REC-0163,riverbend automation,riverbend automation,22.091551096799748,0.9999997762410725,True
+REC-0137,REC-0138,ironclad tooling,ironclad tooling,22.280268293885445,0.9999998036771515,True
+REC-0019,REC-0021,tri state fast,tris tate fastener bolt,10.566099587807791,0.9993408250173318,False
+REC-0078,REC-0079,anvil machining,avnil machining,28.704253602211185,0.9999999977135661,True
+REC-0087,REC-0088,ridgeway filtration,ridgeway ind filtration,30.242550678901065,0.9999999992127999,True
+REC-0037,REC-0041,steelworks filtration,steelworks filter supply,-0.3271229563964968,0.44355553591555524,False
+REC-0176,REC-0178,pacific valve supply l l c,pacific valve supply,35.26482586655088,0.9999999999757769,True
+REC-0093,REC-0166,ironclad welding supply,iws supply,-15.859090544613284,1.682405717009483e-05,False
+REC-0187,REC-0188,timberline packaging supply,tibmerline packaging supply,28.704253602211185,0.9999999977135661,True
+REC-0065,REC-0067,vanguard couplings,vanguard couplings,35.26475981643874,0.9999999999757758,True
+REC-0073,REC-0074,ironclad abrasive systems,ironclad abrasive systms,26.537798327046936,0.9999999897357629,True
+REC-0059,REC-0182,northstar tool die,northtech hydraulics supply,-8.453450908164148,0.0028445957516759018,False
+REC-0034,REC-0035,heartland metal finishing,heartland metal fnishing,15.66769788869829,0.9999807892363333,True
+REC-0086,REC-0135,stratos ind abrasives,stratos metalworks,-7.6943009457957485,0.004804993537136668,False
+REC-0092,REC-0150,broadleaf ind metalworks,broadleaf welding spuply,-7.6943009457957485,0.004804993537136668,False
+REC-0197,REC-0198,foundry metalworks,fou meta ind,8.336585346506297,0.9969161278053262,True
+REC-0102,REC-0178,pacific ind machining,pacific valve supply,-18.081900358078254,3.60415988305544e-06,False
+REC-0012,REC-0014,great lkaes bearing,great lakes bearing chain,9.096967286268994,0.9981771639573807,False
+REC-0170,REC-0172,broadleaf fasteners,broadleaf fasteners,22.148880989685157,0.9999997849584618,True
+REC-0181,REC-0182,northtech hydraulics supply,northtech hydraulics supply,9.107059574246454,0.9981898480001002,True
+REC-0052,REC-0053,summit packaging freight,summit ind packaging freight,22.09161714691189,0.9999997762513163,True
+REC-0164,REC-0166,ironclad welding supply,iws supply,16.16193070513617,0.9999863614516793,True
+REC-0232,REC-0233,midwest fasteners,midwest fatseners,15.588374775457606,0.999979703423306,True
+REC-0051,REC-0052,summit packaging l l c,summit packaging freight,6.199241520913429,0.9865732260561165,False
+REC-0053,REC-0229,summit ind packaging freight,cedarbrook valve sply,-4.863369435467446,0.0332131934484346,False
+REC-0060,REC-0063,meridian sensors,meridian sensor systems,2.580761147048671,0.8567858955490915,False
+REC-0149,REC-0150,broadleaf welding supply,broadleaf welding spuply,33.15043478234623,0.9999999998951123,True
+REC-0045,REC-0046,bayside safety gear,bayside safety equipment,6.199241520913429,0.9865732260561165,False
+REC-0167,REC-0168,vanguard fasteners,vanguard ind fasteners,35.26482586655088,0.9999999999757769,True
+REC-0081,REC-0153,sterling logistics supply,steerling machining,-13.534536019884762,8.426788269030191e-05,False
+REC-0062,REC-0064,mreidian sensors,mss systems,-6.349827109272784,0.012112094244655452,False
+REC-0056,REC-0182,northstar tooling,northtech hydraulics supply,-8.453450908164148,0.0028445957516759018,False
+REC-0190,REC-0192,allied safety gear,allied ind safety gear,28.761583495096595,0.9999999978026428,True
+REC-0054,REC-0182,northstar tooling,northtech hydraulics supply,-8.453450908164148,0.0028445957516759018,False
+REC-0043,REC-0046,bayside safety gear,bayside safety equipment,-0.3271229563964968,0.44355553591555524,False
+REC-0221,REC-0222,heartland hydraulics,heartland hydraulics,28.761517444984452,0.9999999978025422,True
+REC-0011,REC-0014,great lakes bearing,great lakes bearing chain,9.096967286268994,0.9981771639573807,False
+REC-0152,REC-0153,sterling machining,steerling machining,26.647192410891947,0.9999999904852851,True
+REC-0040,REC-0042,steelworks filter supply,steeworks filter supply,28.704253602211185,0.9999999977135661,True
+REC-0066,REC-0067,vanguard couplings,vanguard couplings,15.667631838586148,0.9999807883568141,True
+REC-0039,REC-0042,steelworks filtration,steeworks filter supply,-3.235620991090859,0.09597566866074836,False
+REC-0094,REC-0095,iws supply,ironclad welding supply,5.212507153546837,0.9737383935792082,True
+REC-0013,REC-0015,great lakes bearing,great lakes bearing chain,13.473983691252958,0.9999121202970005,False
+REC-0018,REC-0021,tri sttate fasteners,tris tate fastener bolt,6.189083182823826,0.9864796342551952,False
+REC-0033,REC-0034,heartland metalworks,heartland metal finishing,1.130277554770559,0.6864229114300336,False
+REC-0085,REC-0086,stratos abrasives,stratos ind abrasives,20.03455595559265,0.9999990688979065,True
+REC-0049,REC-0052,summit packaging,summit packaging freight,2.580761147048671,0.8567858955490915,False
+REC-0017,REC-0019,tri state fasteners,tri state fast,13.473983691252958,0.9999121202970005,True
+REC-0002,REC-0005,apex hydaulics,apex hyydraulic seals,9.107125624358597,0.9981899307213921,False
+REC-0090,REC-0149,broadleaf metalworks,broadleaf welding supply,-10.613916839612655,0.0006376988332129923,False
+REC-0044,REC-0048,bayside safety gear,bayside safety equipment l l c,6.199241520913429,0.9865732260561165,False
+REC-0055,REC-0058,northstar tooling,ntd die,-1.268741997552171,0.29329695995743676,False
+REC-0095,REC-0163,ironclad welding supply,riverbend automation,-3.418090069878133,0.08554861504231122,False
+REC-0032,REC-0035,heartland metalworks,heartland metal fnishing,4.741841009746373,0.9639729686742515,False
+REC-0071,REC-0072,ironclad abraives,ironclad abrasives,22.1489470397973,0.9999997849683064,True
+REC-0091,REC-0149,bro meta ind,broadleaf welding supply,-12.077135508717706,0.00023137660958458568,False
+REC-0027,REC-0030,cascade automation l l c,cascade automation controls,9.096967286268994,0.9981771639573807,False
+REC-0101,REC-0176,pacific machining,pacific valve supply l l c,-18.081900358078254,3.60415988305544e-06,False
+REC-0023,REC-0026,keystone pneumatics,keystone pneumaic tools,9.107125624358597,0.9981899307213921,False
+REC-0057,REC-0058,northstar tool die,ntd die,5.212507153546837,0.9737383935792082,True
+REC-0103,REC-0176,pac mach ind,pacific valve supply l l c,-15.150163318683605,2.7500111744651693e-05,False
+REC-0007,REC-0010,midwest valve suppply,midwest valve pump,13.473983691252958,0.9999121202970005,False
+REC-0006,REC-0007,midwest valve supply,midwest valve suppply,28.652189411251584,0.999999997629546,True
+REC-0001,REC-0005,apex hydraulics,apex hyydraulic seals,9.107125624358597,0.9981899307213921,False
+REC-0072,REC-0073,ironclad abrasives,ironclad abrasive systems,5.500377040865579,0.9783861652741429,False
+REC-0070,REC-0071,ironclad abrasives,ironclad abraives,28.761583495096595,0.9999999978026428,True
+REC-0050,REC-0051,summit packaging,summit packaging l l c,9.107125624358597,0.9981899307213921,True
+REC-0038,REC-0040,steelworks filtration,steelworks filter supply,2.604614082998154,0.8588026880217237,False
+REC-0019,REC-0022,tri state fast,tri stte fastener bolt,10.566099587807791,0.9993408250173318,False
+REC-0037,REC-0042,steelworks filtration,steeworks filter supply,-3.235620991090859,0.09597566866074836,False
+REC-0093,REC-0094,ironclad welding supply,iws supply,11.715749525001122,0.9997027794244392,True
+REC-0065,REC-0068,vanguard couplings,vanguard coupling drive,2.580761147048671,0.8567858955490915,False
+REC-0073,REC-0075,ironclad abrasive systems,ias systems,11.825143608846133,0.9997244772933149,True
+REC-0092,REC-0149,broadleaf ind metalworks,broadleaf welding supply,-7.6943009457957485,0.004804993537136668,False
+REC-0102,REC-0176,pacific ind machining,pacific valve supply l l c,-18.081900358078254,3.60415988305544e-06,False
+REC-0012,REC-0015,great lkaes bearing,great lakes bearing chain,11.999647163025362,0.9997558592779724,False
+REC-0052,REC-0229,summit packaging freight,cedarbrook valve sply,-6.320769946634502,0.012355471196923214,False
+REC-0051,REC-0053,summit packaging l l c,summit ind packaging freight,6.199241520913429,0.9865732260561165,False
+REC-0060,REC-0064,meridian sensors,mss systems,-6.349827109272784,0.012112094244655452,False
+REC-0045,REC-0048,bayside safety gear,bayside safety equipment l l c,6.199241520913429,0.9865732260561165,False
+REC-0081,REC-0152,sterling logistics supply,sterling machining,-10.613916839612655,0.0006376988332129923,False
+REC-0056,REC-0058,northstar tooling,ntd die,-3.418090069878133,0.08554861504231122,False
+REC-0054,REC-0055,northstar tooling,northstar tooling,22.222938401000036,0.9999997957185833,True
+REC-0043,REC-0044,bayside safety gear,bayside safety gear,19.9771600125951,0.9999990311084077,True
+REC-0011,REC-0015,great lakes bearing,great lakes bearing chain,11.999647163025362,0.9997558592779724,False
+REC-0066,REC-0068,vanguard couplings,vanguard coupling drive,7.649725113191541,0.9950449733744383,False
+REC-0039,REC-0040,steelworks filtration,steelworks filter supply,-0.3271229563964968,0.44355553591555524,False
+REC-0094,REC-0162,iws supply,riverbend automation,-4.863369435467446,0.0332131934484346,False
+REC-0018,REC-0022,tri sttate fasteners,tri stte fastener bolt,9.108699076640736,0.998191900200916,False
+REC-0049,REC-0051,summit packaging,summit packaging l l c,9.107125624358597,0.9981899307213921,True
+REC-0017,REC-0021,tri state fasteners,tris tate fastener bolt,9.096967286268994,0.9981771639573807,False
+REC-0090,REC-0091,broadleaf metalworks,bro meta ind,14.927228581450315,0.9999679046211964,True
+REC-0044,REC-0045,bayside safety gear,bayside safety gear,9.107059574246454,0.9981898480001002,True
+REC-0055,REC-0057,northstar tooling,northstar tool die,6.187509730541689,0.9864650801321014,False
+REC-0032,REC-0034,heartland metalworks,heartland metal finishing,-0.3271229563964968,0.44355553591555524,False
+REC-0071,REC-0073,ironclad abraives,ironclad abrasive systems,1.1181564091928158,0.6846116404766028,False
+REC-0091,REC-0092,bro meta ind,broadleaf ind metalworks,10.566099587807791,0.9993408250173318,True
+REC-0101,REC-0103,pacific machining,pac mach ind,12.703443413400658,0.999850094565909,True
+REC-0057,REC-0059,northstar tool die,northstar tool die,35.26475981643874,0.9999999999757758,True
+REC-0006,REC-0010,midwest valve supply,midwest valve pump,11.999647163025362,0.9997558592779724,False
+REC-0001,REC-0002,apex hydraulics,apex hydaulics,35.26482586655088,0.9999999999757769,True
+REC-0072,REC-0075,ironclad abrasives,ias systems,-3.418090069878133,0.08554861504231122,False
+REC-0070,REC-0072,ironclad abrasives,ironclad abrasives,22.148880989685157,0.9999997849584618,True
+REC-0050,REC-0053,summit packaging,summit ind packaging freight,2.604614082998154,0.8588026880217237,False
+REC-0038,REC-0039,steelworks filtration,steelworks filtration,22.091551096799748,0.9999997762410725,True
+REC-0037,REC-0040,steelworks filtration,steelworks filter supply,-0.3271229563964968,0.44355553591555524,False
+REC-0093,REC-0095,ironclad welding supply,ironclad welding supply,28.761517444984452,0.9999999978025422,True
+REC-0065,REC-0066,vanguard couplings,vanguard couplings,15.667631838586148,0.9999807883568141,True
+REC-0102,REC-0103,pacific ind machining,pac mach ind,19.18373304346672,0.9999983207312899,True
+REC-0012,REC-0013,great lkaes bearing,great lakes bearing,22.1489470397973,0.9999997849683064,True
+REC-0051,REC-0229,summit packaging l l c,cedarbrook valve sply,-1.268741997552171,0.29329695995743676,False
+REC-0060,REC-0062,meridian sensors,mreidian sensors,28.761583495096595,0.9999999978026428,True
+REC-0081,REC-0082,sterling logistics supply,sls supply,11.715749525001122,0.9997027794244392,True
+REC-0056,REC-0057,northstar tooling,northstar tool die,4.055097675276266,0.9432555570650232,False
+REC-0054,REC-0058,northstar tooling,ntd die,-3.418090069878133,0.08554861504231122,False
+REC-0043,REC-0048,bayside safety gear,bayside safety equipment l l c,4.741841009746373,0.9639729686742515,False
+REC-0011,REC-0013,great lakes bearing,great lakes bearing,22.148880989685157,0.9999997849584618,True
+REC-0094,REC-0161,iws supply,riverbend automation,-4.863369435467446,0.0332131934484346,False
+REC-0049,REC-0053,summit packaging,summit ind packaging freight,2.604614082998154,0.8588026880217237,False
+REC-0017,REC-0022,tri state fasteners,tri stte fastener bolt,9.108699076640736,0.998191900200916,False
+REC-0090,REC-0092,broadleaf metalworks,broadleaf ind metalworks,20.03455595559265,0.9999990688979065,True
+REC-0055,REC-0059,northstar tooling,northstar tool die,6.187509730541689,0.9864650801321014,False
+REC-0071,REC-0075,ironclad abraives,ias systems,-4.892426598105728,0.03257251292058791,False
+REC-0101,REC-0102,pacific machining,pacific ind machining,33.15043478234623,0.9999999998951123,True
+REC-0070,REC-0073,ironclad abrasives,ironclad abrasive systems,2.580761147048671,0.8567858955490915,False
+REC-0050,REC-0229,summit packaging,cedarbrook valve sply,-4.863369435467446,0.0332131934484346,False
+REC-0037,REC-0039,steelworks filtration,steelworks filtration,35.26475981643874,0.9999999999757758,True
+REC-0093,REC-0162,ironclad welding supply,riverbend automation,-7.795106474862097,0.004482168458668914,False
+REC-0056,REC-0059,northstar tooling,northstar tool die,4.055097675276266,0.9432555570650232,False
+REC-0054,REC-0057,northstar tooling,northstar tool die,2.580761147048671,0.8567858955490915,False
+REC-0043,REC-0045,bayside safety gear,bayside safety gear,9.107059574246454,0.9981898480001002,True
+REC-0011,REC-0012,great lakes bearing,great lkaes bearing,35.26482586655088,0.9999999999757769,True
+REC-0094,REC-0163,iws supply,riverbend automation,-4.863369435467446,0.0332131934484346,False
+REC-0049,REC-0229,summit packaging,cedarbrook valve sply,-6.320769946634502,0.012355471196923214,False
+REC-0055,REC-0056,northstar tooling,northstar tooling,15.61030194570074,0.9999800095674624,True
+REC-0070,REC-0075,ironclad abrasives,ias systems,-4.892426598105728,0.03257251292058791,False
+REC-0093,REC-0161,ironclad welding supply,riverbend automation,-7.795106474862097,0.004482168458668914,False
+REC-0054,REC-0059,northstar tooling,northstar tool die,2.580761147048671,0.8567858955490915,False
+REC-0093,REC-0163,ironclad welding supply,riverbend automation,-4.863369435467446,0.0332131934484346,False
+REC-0054,REC-0056,northstar tooling,northstar tooling,28.65212336113944,0.9999999976294374,True

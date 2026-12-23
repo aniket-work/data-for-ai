@@ -1,0 +1,20 @@
+{
+  "company": "HarborForge Industrial Supply",
+  "total_records": 240,
+  "ground_truth_entities": 90,
+  "lookalike_pairs": 14,
+  "total_candidate_pairs_all": 28680,
+  "true_positive_pairs": 210,
+  "null_rates": {
+    "street_address": 9.6,
+    "phone": 30.4,
+    "email_domain": 28.3,
+    "tax_id_last4": 29.6
+  },
+  "corruption_breakdown": {
+    "clean": 65,
+    "typo": 48,
+    "dba": 56,
+    "suffix": 71
+  }
+}

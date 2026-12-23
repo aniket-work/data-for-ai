@@ -1,0 +1,677 @@
+[
+  {
+    "block_size": 6,
+    "record_ids": [
+      "REC-0011",
+      "REC-0012",
+      "REC-0013",
+      "REC-0014",
+      "REC-0015",
+      "REC-0016"
+    ],
+    "companies": [
+      "Great Lakes Bearing Co.",
+      "Great Lkaes Bearing Co.",
+      "Great Lakes Bearing Co Co",
+      "Great Lakes Bearing & Chain LLC",
+      "Great Lakes Bearing & Chain",
+      "Great Ind. (Lakes Bearing & Chain)"
+    ],
+    "resolved_pairs": [
+      [
+        "REC-0011",
+        "REC-0012"
+      ],
+      [
+        "REC-0011",
+        "REC-0013"
+      ],
+      [
+        "REC-0012",
+        "REC-0013"
+      ],
+      [
+        "REC-0014",
+        "REC-0015"
+      ],
+      [
+        "REC-0014",
+        "REC-0016"
+      ],
+      [
+        "REC-0015",
+        "REC-0016"
+      ]
+    ]
+  },
+  {
+    "block_size": 5,
+    "record_ids": [
+      "REC-0001",
+      "REC-0002",
+      "REC-0003",
+      "REC-0004",
+      "REC-0005"
+    ],
+    "companies": [
+      "Apex Hydraulics Company",
+      "Apex Hydaulics LLC",
+      "Apex Hydraulics LLC",
+      "Apex Hydraulic Seals Inc.",
+      "Apex Hyydraulic Seals Inc."
+    ],
+    "resolved_pairs": [
+      [
+        "REC-0001",
+        "REC-0002"
+      ],
+      [
+        "REC-0001",
+        "REC-0003"
+      ],
+      [
+        "REC-0002",
+        "REC-0003"
+      ],
+      [
+        "REC-0004",
+        "REC-0005"
+      ]
+    ]
+  },
+  {
+    "block_size": 9,
+    "record_ids": [
+      "REC-0093",
+      "REC-0094",
+      "REC-0095",
+      "REC-0161",
+      "REC-0162",
+      "REC-0163",
+      "REC-0164",
+      "REC-0165",
+      "REC-0166"
+    ],
+    "companies": [
+      "Ironclad Welding Supply LLC",
+      "IWS Supply",
+      "Ironclad Welding Supply Company",
+      "Riverbend Automation Industries LLC",
+      "Riverbend Automation Co",
+      "Riverbend Automation Industries LLC",
+      "Ironclad Welding Supply Co Company",
+      "Ironclad Welding Supply Co.",
+      "IWS Supply"
+    ],
+    "resolved_pairs": [
+      [
+        "REC-0093",
+        "REC-0094"
+      ],
+      [
+        "REC-0093",
+        "REC-0095"
+      ],
+      [
+        "REC-0094",
+        "REC-0095"
+      ],
+      [
+        "REC-0161",
+        "REC-0162"
+      ],
+      [
+        "REC-0161",
+        "REC-0163"
+      ],
+      [
+        "REC-0162",
+        "REC-0163"
+      ],
+      [
+        "REC-0164",
+        "REC-0165"
+      ],
+      [
+        "REC-0164",
+        "REC-0166"
+      ],
+      [
+        "REC-0165",
+        "REC-0166"
+      ]
+    ]
+  },
+  {
+    "block_size": 3,
+    "record_ids": [
+      "REC-0187",
+      "REC-0188",
+      "REC-0189"
+    ],
+    "companies": [
+      "Timberline Packaging Supply Co.",
+      "Tibmerline Packaging Supply Co.",
+      "Timberlne Packaging Supply Co."
+    ],
+    "resolved_pairs": [
+      [
+        "REC-0187",
+        "REC-0188"
+      ],
+      [
+        "REC-0187",
+        "REC-0189"
+      ],
+      [
+        "REC-0188",
+        "REC-0189"
+      ]
+    ]
+  },
+  {
+    "block_size": 6,
+    "record_ids": [
+      "REC-0017",
+      "REC-0018",
+      "REC-0019",
+      "REC-0020",
+      "REC-0021",
+      "REC-0022"
+    ],
+    "companies": [
+      "Tri-State Fasteners Inc.",
+      "Tri-Sttate Fasteners Inc.",
+      "Tri-State Fast. Inc",
+      "Tri-State Fastener & Bolt LLC",
+      "TriS-tate Fastener & Bolt LLC",
+      "Tri-Stte Fastener & Bolt LLC"
+    ],
+    "resolved_pairs": [
+      [
+        "REC-0017",
+        "REC-0018"
+      ],
+      [
+        "REC-0017",
+        "REC-0019"
+      ],
+      [
+        "REC-0018",
+        "REC-0019"
+      ],
+      [
+        "REC-0020",
+        "REC-0021"
+      ],
+      [
+        "REC-0020",
+        "REC-0022"
+      ],
+      [
+        "REC-0021",
+        "REC-0022"
+      ]
+    ]
+  },
+  {
+    "block_size": 6,
+    "record_ids": [
+      "REC-0043",
+      "REC-0044",
+      "REC-0045",
+      "REC-0046",
+      "REC-0047",
+      "REC-0048"
+    ],
+    "companies": [
+      "Bayside Safety Gear LLC",
+      "Bayside Safety Gear",
+      "Bayside Safety Gear Corporation",
+      "Bayside Safety Equipment Inc.",
+      "Bayside Ind. (Safety Equipment Inc)",
+      "Bayside Safety Equipment Inc L.L.C."
+    ],
+    "resolved_pairs": [
+      [
+        "REC-0043",
+        "REC-0044"
+      ],
+      [
+        "REC-0043",
+        "REC-0045"
+      ],
+      [
+        "REC-0044",
+        "REC-0045"
+      ],
+      [
+        "REC-0046",
+        "REC-0047"
+      ],
+      [
+        "REC-0046",
+        "REC-0048"
+      ],
+      [
+        "REC-0047",
+        "REC-0048"
+      ]
+    ]
+  },
+  {
+    "block_size": 5,
+    "record_ids": [
+      "REC-0065",
+      "REC-0066",
+      "REC-0067",
+      "REC-0068",
+      "REC-0069"
+    ],
+    "companies": [
+      "Vanguard Couplings Corp",
+      "Vanguard Couplings Corp",
+      "Vanguard Couplings Corp",
+      "Vanguard Coupling & Drive LLC",
+      "Vanguard Coupling & Drive Company"
+    ],
+    "resolved_pairs": [
+      [
+        "REC-0065",
+        "REC-0066"
+      ],
+      [
+        "REC-0065",
+        "REC-0067"
+      ],
+      [
+        "REC-0066",
+        "REC-0067"
+      ],
+      [
+        "REC-0068",
+        "REC-0069"
+      ]
+    ]
+  },
+  {
+    "block_size": 5,
+    "record_ids": [
+      "REC-0032",
+      "REC-0033",
+      "REC-0034",
+      "REC-0035",
+      "REC-0036"
+    ],
+    "companies": [
+      "Heartland Metalworks Co Corporation",
+      "Heartland Metalworks Co",
+      "Heartland Metal Finishing Corporation",
+      "Heartland Metal Fnishing LLC",
+      "Heartland Metal Finishing"
+    ],
+    "resolved_pairs": [
+      [
+        "REC-0032",
+        "REC-0033"
+      ],
+      [
+        "REC-0034",
+        "REC-0035"
+      ],
+      [
+        "REC-0034",
+        "REC-0036"
+      ],
+      [
+        "REC-0035",
+        "REC-0036"
+      ]
+    ]
+  },
+  {
+    "block_size": 5,
+    "record_ids": [
+      "REC-0060",
+      "REC-0061",
+      "REC-0062",
+      "REC-0063",
+      "REC-0064"
+    ],
+    "companies": [
+      "Meridian Sensors LLC",
+      "Meriidian Sensors LLC",
+      "Mreidian Sensors LLC",
+      "Meridian Sensor Systems Inc.",
+      "MSS Systems"
+    ],
+    "resolved_pairs": [
+      [
+        "REC-0060",
+        "REC-0061"
+      ],
+      [
+        "REC-0060",
+        "REC-0062"
+      ],
+      [
+        "REC-0061",
+        "REC-0062"
+      ],
+      [
+        "REC-0063",
+        "REC-0064"
+      ]
+    ]
+  },
+  {
+    "block_size": 7,
+    "record_ids": [
+      "REC-0049",
+      "REC-0050",
+      "REC-0051",
+      "REC-0052",
+      "REC-0053",
+      "REC-0228",
+      "REC-0229"
+    ],
+    "companies": [
+      "Summit Packaging Corp Incorporated",
+      "Summit Packaging Corp Corporation",
+      "Summit Packaging Corp L.L.C.",
+      "Summit Packaging & Freight LLC",
+      "Summit Ind. (Packaging & Freight)",
+      "Cedarbrook Valve Supply Industries LLC",
+      "Cedarbrook Valve Sply Industries"
+    ],
+    "resolved_pairs": [
+      [
+        "REC-0049",
+        "REC-0050"
+      ],
+      [
+        "REC-0049",
+        "REC-0051"
+      ],
+      [
+        "REC-0050",
+        "REC-0051"
+      ],
+      [
+        "REC-0052",
+        "REC-0053"
+      ],
+      [
+        "REC-0228",
+        "REC-0229"
+      ]
+    ]
+  },
+  {
+    "block_size": 3,
+    "record_ids": [
+      "REC-0173",
+      "REC-0174",
+      "REC-0175"
+    ],
+    "companies": [
+      "Cinderblock Packaging Corp Co",
+      "Cinderblock Packging Corp.",
+      "Cinderblock Packaging Corp."
+    ],
+    "resolved_pairs": [
+      [
+        "REC-0173",
+        "REC-0174"
+      ],
+      [
+        "REC-0173",
+        "REC-0175"
+      ],
+      [
+        "REC-0174",
+        "REC-0175"
+      ]
+    ]
+  },
+  {
+    "block_size": 3,
+    "record_ids": [
+      "REC-0238",
+      "REC-0239",
+      "REC-0240"
+    ],
+    "companies": [
+      "Crestline Fasteners Co.",
+      "CRE-Fast Ind.",
+      "Crestline Fasteners Co Incorporated"
+    ],
+    "resolved_pairs": [
+      [
+        "REC-0238",
+        "REC-0239"
+      ],
+      [
+        "REC-0238",
+        "REC-0240"
+      ],
+      [
+        "REC-0239",
+        "REC-0240"
+      ]
+    ]
+  },
+  {
+    "block_size": 5,
+    "record_ids": [
+      "REC-0027",
+      "REC-0028",
+      "REC-0029",
+      "REC-0030",
+      "REC-0031"
+    ],
+    "companies": [
+      "Cascade Automation L.L.C.",
+      "CAS-Auto Ind.",
+      "Cascade Automation LLC",
+      "Cascade Automation Controls Inc.",
+      "CAC Controls"
+    ],
+    "resolved_pairs": [
+      [
+        "REC-0027",
+        "REC-0028"
+      ],
+      [
+        "REC-0027",
+        "REC-0029"
+      ],
+      [
+        "REC-0028",
+        "REC-0029"
+      ],
+      [
+        "REC-0030",
+        "REC-0031"
+      ]
+    ]
+  },
+  {
+    "block_size": 8,
+    "record_ids": [
+      "REC-0070",
+      "REC-0071",
+      "REC-0072",
+      "REC-0073",
+      "REC-0074",
+      "REC-0075",
+      "REC-0133",
+      "REC-0134"
+    ],
+    "companies": [
+      "Ironclad Abrasives Inc Incorporated",
+      "Ironclad Abraives Inc.",
+      "Ironclad Abrasives Inc.",
+      "Ironclad Abrasive Systems Co Co",
+      "Ironclad Abrasive Systms Co.",
+      "IAS Systems",
+      "Ironclad Automation Supply Co.",
+      "IAS Supply"
+    ],
+    "resolved_pairs": [
+      [
+        "REC-0070",
+        "REC-0071"
+      ],
+      [
+        "REC-0070",
+        "REC-0072"
+      ],
+      [
+        "REC-0071",
+        "REC-0072"
+      ],
+      [
+        "REC-0073",
+        "REC-0074"
+      ],
+      [
+        "REC-0073",
+        "REC-0075"
+      ],
+      [
+        "REC-0074",
+        "REC-0075"
+      ],
+      [
+        "REC-0133",
+        "REC-0134"
+      ]
+    ]
+  },
+  {
+    "block_size": 9,
+    "record_ids": [
+      "REC-0054",
+      "REC-0055",
+      "REC-0056",
+      "REC-0057",
+      "REC-0058",
+      "REC-0059",
+      "REC-0181",
+      "REC-0182",
+      "REC-0183"
+    ],
+    "companies": [
+      "Northstar Tooling Inc.",
+      "Northstar Tooling Inc.",
+      "Northstar Tooling Inc.",
+      "Northstar Tool & Die Co.",
+      "NTD Die",
+      "Northstar Tool & Die Co.",
+      "Northtech Hydraulics Supply Co Co",
+      "Northtech Hydraulics Supply Co.",
+      "NHS Supply"
+    ],
+    "resolved_pairs": [
+      [
+        "REC-0054",
+        "REC-0055"
+      ],
+      [
+        "REC-0054",
+        "REC-0056"
+      ],
+      [
+        "REC-0055",
+        "REC-0056"
+      ],
+      [
+        "REC-0057",
+        "REC-0058"
+      ],
+      [
+        "REC-0057",
+        "REC-0059"
+      ],
+      [
+        "REC-0058",
+        "REC-0059"
+      ],
+      [
+        "REC-0181",
+        "REC-0182"
+      ],
+      [
+        "REC-0181",
+        "REC-0183"
+      ],
+      [
+        "REC-0182",
+        "REC-0183"
+      ]
+    ]
+  },
+  {
+    "block_size": 6,
+    "record_ids": [
+      "REC-0037",
+      "REC-0038",
+      "REC-0039",
+      "REC-0040",
+      "REC-0041",
+      "REC-0042"
+    ],
+    "companies": [
+      "Steelworks Filtration Inc.",
+      "Steelworks Filtration Inc Corporation",
+      "Steelworks Filtration Inc",
+      "Steelworks Filter Supply Co.",
+      "Steelworks Filter Supply Co.",
+      "Steeworks Filter Supply Co."
+    ],
+    "resolved_pairs": [
+      [
+        "REC-0037",
+        "REC-0038"
+      ],
+      [
+        "REC-0037",
+        "REC-0039"
+      ],
+      [
+        "REC-0038",
+        "REC-0039"
+      ],
+      [
+        "REC-0040",
+        "REC-0041"
+      ],
+      [
+        "REC-0040",
+        "REC-0042"
+      ],
+      [
+        "REC-0041",
+        "REC-0042"
+      ]
+    ]
+  },
+  {
+    "block_size": 2,
+    "record_ids": [
+      "REC-0193",
+      "REC-0194"
+    ],
+    "companies": [
+      "Allied Hydraulics Supply Co.",
+      "Allied Hydraulics Supply Co"
+    ],
+    "resolved_pairs": [
+      [
+        "REC-0193",
+        "REC-0194"
+      ]
+    ]
+  }
+]

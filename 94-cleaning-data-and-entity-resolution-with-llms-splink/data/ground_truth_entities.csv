@@ -1,0 +1,91 @@
+true_entity_id,canonical_name,street_address,city,state,postal_code,phone,email_domain,tax_id_last4,is_lookalike
+ENT-001,Apex Hydraulics LLC,3608 Industrial Pkwy Suite 100,Chicago,IL,60623,973-501-2624,apexhydraulics1.com,6154,True
+ENT-002,Apex Hydraulic Seals Inc.,3608 Industrial Pkwy Suite 350,Chicago,IL,60623,614-484-4790,apexhydraulic2.com,3786,True
+ENT-003,Midwest Valve Supply Co.,1901 Commerce Blvd Suite 100,Chicago,IL,60647,412-402-3492,midwestvalve3.com,2029,True
+ENT-004,Midwest Valve & Pump Corp.,1901 Commerce Blvd Suite 350,Chicago,IL,60647,713-388-5350,midwestvalve4.com,2307,True
+ENT-005,Great Lakes Bearing Co.,2219 Manufacturing Dr Suite 100,Cleveland,OH,44117,313-860-8442,greatlakes5.com,2506,True
+ENT-006,Great Lakes Bearing & Chain LLC,2219 Manufacturing Dr Suite 350,Cleveland,OH,44117,713-789-3208,greatlakes6.com,8741,True
+ENT-007,Tri-State Fasteners Inc.,3256 Harbor Ave Suite 100,Newark,NJ,07113,412-209-3366,tristatefastener7.com,1036,True
+ENT-008,Tri-State Fastener & Bolt LLC,3256 Harbor Ave Suite 350,Newark,NJ,07113,216-692-2077,tristatefastener8.com,9517,True
+ENT-009,Keystone Pneumatics Corp.,1170 Foundry Way Suite 100,Pittsburgh,PA,15217,614-788-5169,keystonepneumati9.com,1588,True
+ENT-010,Keystone Pneumatic Tools Inc.,1170 Foundry Way Suite 350,Pittsburgh,PA,15217,414-706-3507,keystonepneumati10.com,3264,True
+ENT-011,Cascade Automation LLC,1286 Steel Mill Rd Suite 100,Seattle,WA,98116,414-361-2480,cascadeautomatio11.com,6580,True
+ENT-012,Cascade Automation Controls Inc.,1286 Steel Mill Rd Suite 350,Seattle,WA,98116,704-942-7104,cascadeautomatio12.com,6886,True
+ENT-013,Heartland Metalworks Co.,9397 Commerce Blvd,Columbus,OH,43211,412-636-9212,heartlandmetalwo13.com,9928,True
+ENT-014,Heartland Metal Finishing LLC,4177 Steel Mill Rd,Columbus,OH,43211,216-925-2268,heartlandmetal14.com,1688,True
+ENT-015,Steelworks Filtration Inc.,9641 Harbor Ave,Detroit,MI,48219,602-541-8389,steelworksfiltra15.com,4604,True
+ENT-016,Steelworks Filter Supply Co.,5956 Enterprise Blvd,Detroit,MI,48219,704-892-5840,steelworksfilter16.com,3758,True
+ENT-017,Bayside Safety Gear LLC,7635 Commerce Blvd,Houston,TX,77045,216-825-2456,baysidesafety17.com,1550,True
+ENT-018,Bayside Safety Equipment Inc.,1319 Millworks Rd,Houston,TX,77045,973-712-3025,baysidesafety18.com,1827,True
+ENT-019,Summit Packaging Corp.,6684 Logistics Ln,Dallas,TX,75237,973-629-7156,summitpackaging19.com,9304,True
+ENT-020,Summit Packaging & Freight LLC,6563 Enterprise Blvd,Dallas,TX,75237,704-589-5514,summitpackaging20.com,4414,True
+ENT-021,Northstar Tooling Inc.,4178 Harbor Ave,Milwaukee,WI,53227,614-594-8828,northstartooling21.com,9365,True
+ENT-022,Northstar Tool & Die Co.,3264 Dockside Dr,Milwaukee,WI,53227,614-422-9186,northstartool22.com,8817,True
+ENT-023,Meridian Sensors LLC,5455 Manufacturing Dr,Charlotte,NC,28235,312-551-4189,meridiansensors23.com,7782,True
+ENT-024,Meridian Sensor Systems Inc.,5151 Freightway St,Charlotte,NC,28235,713-791-7737,meridiansensor24.com,9785,True
+ENT-025,Vanguard Couplings Corp.,4778 Manufacturing Dr,Phoenix,AZ,85046,206-258-6908,vanguardcoupling25.com,4672,True
+ENT-026,Vanguard Coupling & Drive LLC,1416 Millworks Rd,Phoenix,AZ,85046,312-612-7829,vanguardcoupling26.com,2365,True
+ENT-027,Ironclad Abrasives Inc.,5869 Dockside Dr,Houston,TX,77020,313-564-9287,ironcladabrasive27.com,4011,True
+ENT-028,Ironclad Abrasive Systems Co.,5055 Logistics Ln,Houston,TX,77020,206-938-6591,ironcladabrasive28.com,6027,True
+ENT-029,Cinderblock Couplings Corp.,6105 Manufacturing Dr Ste 324,Charlotte,NC,28276,313-908-7603,cinderblockcou.com,4522,False
+ENT-030,Anvil Machining LLC,185 Railroad Ave,Chicago,IL,60644,206-369-3660,anvilmachining.com,3387,False
+ENT-031,Sterling Logistics Supply Co.,7996 Steel Mill Rd,Milwaukee,WI,53238,973-373-2351,sterlinglogist.com,9793,False
+ENT-032,Anvil Bearings Corp.,6950 Foundry Way Ste 171,Cleveland,OH,44187,602-290-1730,anvilbearingsc.com,1428,False
+ENT-033,Stratos Abrasives Inc.,8970 Millworks Rd Ste 383,Houston,TX,77022,412-970-8013,stratosabrasiv.com,8350,False
+ENT-034,Ridgeway Filtration Corp.,8672 Dockside Dr Ste 457,Seattle,WA,98152,414-969-9774,ridgewayfiltra.com,6899,False
+ENT-035,Broadleaf Metalworks Corp.,7458 Freightway St Ste 403,Charlotte,NC,28214,973-726-8292,broadleafmetal.com,1156,False
+ENT-036,Ironclad Welding Supply LLC,8688 Steel Mill Rd Ste 350,Columbus,OH,43249,412-367-2464,ironcladweldin.com,1940,False
+ENT-037,Beacon Fasteners Co.,4219 Industrial Pkwy Ste 216,Seattle,WA,98124,216-848-8508,beaconfastener.com,7867,False
+ENT-038,Sandstone Pneumatics Corp.,3807 Railroad Ave,Dallas,TX,75269,216-441-4663,sandstonepneum.com,2078,False
+ENT-039,Pacific Machining Inc.,2610 Steel Mill Rd,Columbus,OH,43257,214-819-6488,pacificmachini.com,7666,False
+ENT-040,Northtech Filtration Co.,5629 Logistics Ln,Phoenix,AZ,85011,414-454-2188,northtechfiltr.com,7628,False
+ENT-041,Cedarbrook Controls LLC,5339 Foundry Way Ste 108,Columbus,OH,43285,414-501-5825,cedarbrookcont.com,1620,False
+ENT-042,Redwood Hydraulics Corp.,2088 Harbor Ave,Pittsburgh,PA,15218,206-829-4627,redwoodhydraul.com,5258,False
+ENT-043,Sandstone Hydraulics LLC,3716 Railroad Ave,Detroit,MI,48228,214-387-1960,sandstonehydra.com,2383,False
+ENT-044,Timberline Couplings Supply Co.,3244 Industrial Pkwy,Newark,NJ,07143,713-691-7512,timberlinecoup.com,8492,False
+ENT-045,Redwood Valve Supply Inc.,2095 Commerce Blvd Ste 360,Columbus,OH,43281,713-235-8048,redwoodvalvesu.com,3778,False
+ENT-046,Great Lakes Safety Gear Corp.,5801 Industrial Pkwy,Milwaukee,WI,53216,216-217-9167,greatlakessafe.com,5243,False
+ENT-047,Copperhead Machining Inc.,1351 Railroad Ave,Dallas,TX,75295,713-920-9220,copperheadmach.com,5368,False
+ENT-048,United Seals & Gaskets Inc.,5976 Manufacturing Dr Ste 442,Dallas,TX,75243,713-898-1774,unitedsealsgas.com,5971,False
+ENT-049,Titan Seals & Gaskets Industries LLC,5090 Millworks Rd Ste 334,Cleveland,OH,44171,713-515-3158,titansealsgask.com,5237,False
+ENT-050,Keystone Welding Supply Supply Co.,1905 Millworks Rd Ste 465,Columbus,OH,43270,973-927-3211,keystoneweldin.com,8790,False
+ENT-051,Ironclad Automation Supply Co.,4776 Foundry Way,Houston,TX,77097,704-716-1179,ironcladautoma.com,4697,False
+ENT-052,Stratos Metalworks LLC,2849 Railroad Ave Ste 213,Dallas,TX,75246,414-702-7990,stratosmetalwo.com,4007,False
+ENT-053,Ironclad Tooling Inc.,3086 Manufacturing Dr,Charlotte,NC,28282,206-775-8790,ironcladtoolin.com,8438,False
+ENT-054,Sterling Pumps & Motors Co.,2358 Enterprise Blvd,Phoenix,AZ,85016,602-870-1711,sterlingpumpsm.com,8896,False
+ENT-055,Granite Metalworks Industries LLC,109 Railroad Ave,Newark,NJ,07124,412-618-8491,granitemetalwo.com,8340,False
+ENT-056,Redwood Filtration Inc.,7884 Logistics Ln,Chicago,IL,60627,216-628-9533,redwoodfiltrat.com,2998,False
+ENT-057,Broadleaf Welding Supply Inc.,7913 Foundry Way,Charlotte,NC,28217,313-400-1845,broadleafweldi.com,2440,False
+ENT-058,Sterling Machining LLC,9641 Manufacturing Dr,Milwaukee,WI,53282,704-258-2526,sterlingmachin.com,7644,False
+ENT-059,Great Lakes Logistics Inc.,1883 Commerce Blvd,Chicago,IL,60680,713-328-3320,greatlakeslogi.com,1601,False
+ENT-060,Northtech Machining Inc.,568 Foundry Way Ste 416,Charlotte,NC,28255,214-201-6220,northtechmachi.com,2330,False
+ENT-061,Riverbend Automation Industries LLC,4431 Freightway St,Columbus,OH,43249,412-230-4765,riverbendautom.com,9590,False
+ENT-062,Ironclad Welding Supply Co.,7273 Foundry Way Ste 213,Chicago,IL,60660,216-219-2588,ironcladweldin.com,9565,False
+ENT-063,Vanguard Fasteners Industries LLC,9021 Foundry Way,Pittsburgh,PA,15269,313-538-3045,vanguardfasten.com,7139,False
+ENT-064,Broadleaf Fasteners Industries LLC,1373 Harbor Ave,Milwaukee,WI,53285,206-898-3058,broadleaffaste.com,9866,False
+ENT-065,Cinderblock Packaging Corp.,7062 Steel Mill Rd Ste 324,Phoenix,AZ,85067,214-208-7222,cinderblockpac.com,9902,False
+ENT-066,Pacific Valve Supply Corp.,1397 Dockside Dr,Cleveland,OH,44181,602-995-8630,pacificvalvesu.com,2504,False
+ENT-067,Lakeshore Welding Supply Co.,2243 Enterprise Blvd,Houston,TX,77047,704-350-2073,lakeshoreweldi.com,3729,False
+ENT-068,Northtech Hydraulics Supply Co.,9502 Manufacturing Dr,Milwaukee,WI,53211,206-359-6106,northtechhydra.com,9036,False
+ENT-069,Brimstone Tooling Corp.,6334 Manufacturing Dr,Newark,NJ,07183,214-665-3801,brimstonetooli.com,6513,False
+ENT-070,Timberline Packaging Supply Co.,2338 Industrial Pkwy,Milwaukee,WI,53268,713-384-5172,timberlinepack.com,4721,False
+ENT-071,Allied Safety Gear LLC,1409 Commerce Blvd Ste 476,Newark,NJ,07187,412-454-7294,alliedsafetyge.com,9667,False
+ENT-072,Allied Hydraulics Supply Co.,3942 Railroad Ave Ste 112,Pittsburgh,PA,15285,704-298-9367,alliedhydrauli.com,9999,False
+ENT-073,Falcon Automation LLC,1141 Millworks Rd,Dallas,TX,75222,206-993-6314,falconautomati.com,7853,False
+ENT-074,Foundry Metalworks LLC,394 Industrial Pkwy,Milwaukee,WI,53230,214-250-6363,foundrymetalwo.com,7010,False
+ENT-075,Westgate Safety Gear Inc.,5823 Foundry Way,Columbus,OH,43299,206-495-5781,westgatesafety.com,5847,False
+ENT-076,Granite Safety Gear Supply Co.,2635 Freightway St,Seattle,WA,98151,312-824-9491,granitesafetyg.com,1050,False
+ENT-077,Anvil Logistics LLC,9289 Dockside Dr Ste 174,Detroit,MI,48225,312-226-9821,anvillogistics.com,5059,False
+ENT-078,Steelworks Couplings Supply Co.,8697 Millworks Rd,Newark,NJ,07185,614-441-2375,steelworkscoup.com,2047,False
+ENT-079,Stratos Hydraulics Corp.,1494 Freightway St,Milwaukee,WI,53258,313-909-2360,stratoshydraul.com,3922,False
+ENT-080,Bayside Automation Co.,9743 Logistics Ln Ste 167,Chicago,IL,60673,973-999-3962,baysideautomat.com,7045,False
+ENT-081,Highland Tooling Corp.,3191 Foundry Way Ste 256,Dallas,TX,75272,412-773-9338,highlandtoolin.com,3372,False
+ENT-082,Meridian Tooling Inc.,5919 Railroad Ave,Milwaukee,WI,53248,313-807-4632,meridiantoolin.com,9122,False
+ENT-083,Heartland Hydraulics Corp.,1202 Industrial Pkwy,Pittsburgh,PA,15242,602-399-1760,heartlandhydra.com,1445,False
+ENT-084,Steelworks Hydraulics Industries LLC,7953 Foundry Way,Cleveland,OH,44135,614-379-2837,steelworkshydr.com,7038,False
+ENT-085,Atlantic Bearings Inc.,2223 Foundry Way,Detroit,MI,48294,412-648-1342,atlanticbearin.com,4427,False
+ENT-086,Cedarbrook Valve Supply Industries LLC,9491 Foundry Way Ste 419,Dallas,TX,75237,312-590-2489,cedarbrookvalv.com,3345,False
+ENT-087,Meridian Packaging Co.,3256 Dockside Dr,Seattle,WA,98143,713-437-8602,meridianpackag.com,4233,False
+ENT-088,Midwest Fasteners Inc.,9513 Railroad Ave,Cleveland,OH,44114,713-809-4773,midwestfastene.com,3380,False
+ENT-089,Fairway Sensors Inc.,2625 Logistics Ln Ste 313,Seattle,WA,98142,312-669-7445,fairwaysensors.com,8086,False
+ENT-090,Crestline Fasteners Co.,6061 Steel Mill Rd Ste 326,Charlotte,NC,28253,614-925-4385,crestlinefaste.com,1697,False
