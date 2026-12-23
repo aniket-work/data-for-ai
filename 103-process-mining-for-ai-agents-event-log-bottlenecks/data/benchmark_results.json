@@ -1,0 +1,270 @@
+{
+  "company": "Alderbrook Freight & Claims",
+  "runtime_sec": 0.6,
+  "overview": {
+    "company": "Alderbrook Freight & Claims",
+    "total_events": 43133,
+    "total_cases": 6000,
+    "distinct_activities": 11,
+    "median_cycle_h": 69.31,
+    "p95_cycle_h": 159.37,
+    "mean_cycle_h": 79.24,
+    "mean_service_h": 5.4,
+    "mean_wait_h": 73.84,
+    "wait_share_pct": 93.19,
+    "sla_compliance_pct": 47.88,
+    "total_claim_volume_usd": 101609007.2
+  },
+  "top_bottleneck_edge": {
+    "src": "Doc_Intake_Check",
+    "dst": "Carrier_Liability_Verify",
+    "freq": 7648,
+    "case_count": 6000,
+    "median_wait_h": 38.03,
+    "p95_wait_h": 86.78,
+    "mean_wait_h": 42.3,
+    "total_wait_h": 323490.0,
+    "wait_share_pct": 73.02,
+    "is_normative": true
+  },
+  "exp1_agent_diagnostics": {
+    "question_count": 25,
+    "strategies": {
+      "summary_kpi_sql": {
+        "overall_correct": 3,
+        "overall_total": 25,
+        "overall_accuracy_pct": 12.0,
+        "bottleneck_accuracy_pct": 28.6,
+        "conformance_recall_pct": 0.0,
+        "rework_accuracy_pct": 0.0,
+        "context_tokens": 351
+      },
+      "sampled_raw_events": {
+        "overall_correct": 2,
+        "overall_total": 25,
+        "overall_accuracy_pct": 8.0,
+        "bottleneck_accuracy_pct": 14.3,
+        "conformance_recall_pct": 0.0,
+        "rework_accuracy_pct": 16.7,
+        "context_tokens": 14468,
+        "sample_rows": 200,
+        "sample_complete_cases": 4
+      },
+      "process_mined_dfg": {
+        "overall_correct": 25,
+        "overall_total": 25,
+        "overall_accuracy_pct": 100.0,
+        "bottleneck_accuracy_pct": 100.0,
+        "conformance_recall_pct": 100.0,
+        "rework_accuracy_pct": 100.0,
+        "context_tokens": 2260,
+        "full_log_tokens_est": 3120241,
+        "context_reduction_vs_full_log_pct": 99.93,
+        "context_reduction_vs_sample_pct": 84.38
+      }
+    }
+  },
+  "exp2_conformance_waste": {
+    "conformance": {
+      "total_cases": 6000,
+      "conformant_cases": 4045,
+      "non_conformant_cases": 1955,
+      "conformant_rate_pct": 67.42,
+      "non_conformant_rate_pct": 32.58,
+      "mean_replay_fitness": 0.9013,
+      "rework_cases": 1407,
+      "rework_case_rate_pct": 23.45,
+      "rework_loop_instances": 1648,
+      "rework_cost_usd": 304880.0,
+      "rework_extra_cycle_hours": 89188.5,
+      "median_happy_cycle_h": 58.6,
+      "median_rework_cycle_h": 121.99,
+      "maverick_bypass_cases": 206,
+      "maverick_high_val_bypass_pct": 9.39,
+      "maverick_exposure_usd": 6448324.17,
+      "maverick_by_region": {
+        "Coastal": 65,
+        "West": 59,
+        "North": 33,
+        "South": 25,
+        "Midwest": 24
+      },
+      "escalation_cases": 469,
+      "escalation_cost_usd": 65660.0,
+      "dispute_reopen_cases": 103,
+      "overprocess_low_val_cases": 178,
+      "total_avoidable_waste_usd": 370540.0
+    },
+    "total_variants": 26,
+    "top_variants": [
+      {
+        "variant_id": "V01",
+        "trace": "Claim_Submitted -> Doc_Intake_Check -> Carrier_Liability_Verify -> Adjuster_Valuation -> Auto_Threshold_Clear -> Payout_Issued",
+        "cases": 2321,
+        "pct_cases": 38.68,
+        "median_cycle_h": 54.86,
+        "p95_cycle_h": 103.99,
+        "sla_pct": 64.8,
+        "avg_claim_usd": 7700.35,
+        "flags": []
+      },
+      {
+        "variant_id": "V02",
+        "trace": "Claim_Submitted -> Doc_Intake_Check -> Carrier_Liability_Verify -> Adjuster_Valuation -> Compliance_Approval -> Payout_Issued",
+        "cases": 1478,
+        "pct_cases": 24.63,
+        "median_cycle_h": 65.27,
+        "p95_cycle_h": 118.44,
+        "sla_pct": 61.57,
+        "avg_claim_usd": 30035.41,
+        "flags": []
+      },
+      {
+        "variant_id": "V03",
+        "trace": "Claim_Submitted -> Doc_Intake_Check -> Carrier_Liability_Verify -> Adjuster_Valuation -> Doc_Rework_Request -> Doc_Intake_Check -> Carrier_Liability_Verify -> Adjuster_Valuation -> Auto_Threshold_Clear -> Payout_Issued",
+        "cases": 554,
+        "pct_cases": 9.23,
+        "median_cycle_h": 110.08,
+        "p95_cycle_h": 182.53,
+        "sla_pct": 5.6,
+        "avg_claim_usd": 7692.1,
+        "flags": [
+          "rework_loop"
+        ]
+      },
+      {
+        "variant_id": "V04",
+        "trace": "Claim_Submitted -> Doc_Intake_Check -> Carrier_Liability_Verify -> Adjuster_Valuation -> Doc_Rework_Request -> Doc_Intake_Check -> Carrier_Liability_Verify -> Adjuster_Valuation -> Compliance_Approval -> Payout_Issued",
+        "cases": 424,
+        "pct_cases": 7.07,
+        "median_cycle_h": 114.31,
+        "p95_cycle_h": 182.18,
+        "sla_pct": 4.01,
+        "avg_claim_usd": 28806.18,
+        "flags": [
+          "rework_loop"
+        ]
+      },
+      {
+        "variant_id": "V05",
+        "trace": "Claim_Submitted -> Doc_Intake_Check -> Carrier_Liability_Verify -> Adjuster_Valuation -> Claim_Rejected",
+        "cases": 246,
+        "pct_cases": 4.1,
+        "median_cycle_h": 52.55,
+        "p95_cycle_h": 101.53,
+        "sla_pct": 69.51,
+        "avg_claim_usd": 16561.71,
+        "flags": []
+      },
+      {
+        "variant_id": "V06",
+        "trace": "Claim_Submitted -> Doc_Intake_Check -> Carrier_Liability_Verify -> Adjuster_Valuation -> Escalation_Review -> Adjuster_Valuation -> Auto_Threshold_Clear -> Payout_Issued",
+        "cases": 176,
+        "pct_cases": 2.93,
+        "median_cycle_h": 73.91,
+        "p95_cycle_h": 125.76,
+        "sla_pct": 39.2,
+        "avg_claim_usd": 7438.84,
+        "flags": [
+          "escalation_pingpong"
+        ]
+      },
+      {
+        "variant_id": "V07",
+        "trace": "Claim_Submitted -> Doc_Intake_Check -> Carrier_Liability_Verify -> Adjuster_Valuation -> Escalation_Review -> Adjuster_Valuation -> Compliance_Approval -> Payout_Issued",
+        "cases": 136,
+        "pct_cases": 2.27,
+        "median_cycle_h": 81.97,
+        "p95_cycle_h": 132.31,
+        "sla_pct": 33.09,
+        "avg_claim_usd": 30891.23,
+        "flags": [
+          "escalation_pingpong"
+        ]
+      },
+      {
+        "variant_id": "V08",
+        "trace": "Claim_Submitted -> Doc_Intake_Check -> Carrier_Liability_Verify -> Adjuster_Valuation -> Doc_Rework_Request -> Doc_Intake_Check -> Carrier_Liability_Verify -> Adjuster_Valuation -> Doc_Rework_Request -> Doc_Intake_Check -> Carrier_Liability_Verify -> Adjuster_Valuation -> Auto_Threshold_Clear -> Payout_Issued",
+        "cases": 122,
+        "pct_cases": 2.03,
+        "median_cycle_h": 163.95,
+        "p95_cycle_h": 235.47,
+        "sla_pct": 0.0,
+        "avg_claim_usd": 8520.13,
+        "flags": [
+          "rework_loop"
+        ]
+      }
+    ]
+  },
+  "exp3_whatif_simulation": {
+    "baseline": {
+      "rework_reduction_pct": 0.0,
+      "carrier_wait_reduction_pct": 0.0,
+      "enforce_compliance_gate": false,
+      "median_cycle_h": 69.31,
+      "p95_cycle_h": 159.37,
+      "mean_cycle_h": 79.24,
+      "sla_compliance_pct": 47.88,
+      "rework_loops_remaining": 1648,
+      "rework_cost_remaining_usd": 304880.0,
+      "maverick_cases_remaining": 206,
+      "maverick_exposure_remaining_usd": 6448324.17,
+      "median_reduction_pct": 0.0,
+      "p95_reduction_pct": 0.0,
+      "sla_lift_pp": 0.0,
+      "rework_cost_saved_usd": 0.0
+    },
+    "rework_elimination_80": {
+      "rework_reduction_pct": 80.0,
+      "carrier_wait_reduction_pct": 0.0,
+      "enforce_compliance_gate": false,
+      "median_cycle_h": 62.11,
+      "p95_cycle_h": 123.45,
+      "mean_cycle_h": 67.76,
+      "sla_compliance_pct": 57.87,
+      "rework_loops_remaining": 335,
+      "rework_cost_remaining_usd": 61975.0,
+      "maverick_cases_remaining": 206,
+      "maverick_exposure_remaining_usd": 6448324.17,
+      "median_reduction_pct": 10.39,
+      "p95_reduction_pct": 22.54,
+      "sla_lift_pp": 9.99,
+      "rework_cost_saved_usd": 242905.0
+    },
+    "carrier_queue_relief_70": {
+      "rework_reduction_pct": 0.0,
+      "carrier_wait_reduction_pct": 70.0,
+      "enforce_compliance_gate": false,
+      "median_cycle_h": 36.52,
+      "p95_cycle_h": 80.77,
+      "mean_cycle_h": 41.5,
+      "sla_compliance_pct": 88.78,
+      "rework_loops_remaining": 1648,
+      "rework_cost_remaining_usd": 304880.0,
+      "maverick_cases_remaining": 206,
+      "maverick_exposure_remaining_usd": 6448324.17,
+      "median_reduction_pct": 47.31,
+      "p95_reduction_pct": 49.32,
+      "sla_lift_pp": 40.9,
+      "rework_cost_saved_usd": 0.0
+    },
+    "combined_intervention": {
+      "rework_reduction_pct": 80.0,
+      "carrier_wait_reduction_pct": 70.0,
+      "enforce_compliance_gate": true,
+      "median_cycle_h": 33.07,
+      "p95_cycle_h": 62.36,
+      "mean_cycle_h": 35.79,
+      "sla_compliance_pct": 96.43,
+      "rework_loops_remaining": 335,
+      "rework_cost_remaining_usd": 61975.0,
+      "maverick_cases_remaining": 0,
+      "maverick_exposure_remaining_usd": 0.0,
+      "median_reduction_pct": 52.29,
+      "p95_reduction_pct": 60.87,
+      "sla_lift_pp": 48.55,
+      "rework_cost_saved_usd": 242905.0
+    }
+  }
+}
