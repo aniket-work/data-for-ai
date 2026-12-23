@@ -1,0 +1,252 @@
+{
+  "company": "CinderPeak Field Services",
+  "warehouse": "DuckDB 2.0.1 + Local CPU FastEmbed (BAAI/bge-small-en-v1.5)",
+  "dataset": {
+    "service_tickets": 2000,
+    "parts_catalog": 50,
+    "sla_policies": 8,
+    "embed_precompute_ms": 11693.9
+  },
+  "pricing_model": {
+    "large": {
+      "in_per_m": 3.0,
+      "out_per_m": 15.0,
+      "name": "Frontier-70B / Claude-Sonnet class"
+    },
+    "small": {
+      "in_per_m": 0.15,
+      "out_per_m": 0.6,
+      "name": "Mini-8B / Flash class"
+    },
+    "embed": {
+      "in_per_m": 0.02,
+      "out_per_m": 0.0,
+      "name": "bge-small-en-v1.5 embedding"
+    }
+  },
+  "exp1_predicate_pushdown": {
+    "ground_truth_matches": 16,
+    "exact_parity_naive_vs_optimized": true,
+    "naive": {
+      "calls": {
+        "AI_COMPLETE": 0,
+        "AI_FILTER": 2000,
+        "AI_CLASSIFY": 0,
+        "AI_CLASSIFY_SMALL": 0,
+        "AI_JOIN": 0,
+        "AI_REDACT": 0,
+        "AI_SIMILARITY": 0
+      },
+      "total_llm_calls": 2000,
+      "input_tokens": {
+        "large": 246146,
+        "small": 0,
+        "embed": 0
+      },
+      "output_tokens": {
+        "large": 8000,
+        "small": 0,
+        "embed": 0
+      },
+      "estimated_usd": 0.858438,
+      "cpu_ms": 51.93,
+      "wall_ms": 59.88,
+      "tp": 16,
+      "pred": 16,
+      "truth": 16,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "optimized": {
+      "calls": {
+        "AI_COMPLETE": 0,
+        "AI_FILTER": 61,
+        "AI_CLASSIFY": 0,
+        "AI_CLASSIFY_SMALL": 0,
+        "AI_JOIN": 0,
+        "AI_REDACT": 0,
+        "AI_SIMILARITY": 0
+      },
+      "total_llm_calls": 61,
+      "input_tokens": {
+        "large": 7491,
+        "small": 0,
+        "embed": 0
+      },
+      "output_tokens": {
+        "large": 244,
+        "small": 0,
+        "embed": 0
+      },
+      "estimated_usd": 0.026133,
+      "cpu_ms": 1.69,
+      "wall_ms": 3.69,
+      "tp": 16,
+      "pred": 16,
+      "truth": 16,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "pure_sql_like": {
+      "total_llm_calls": 0,
+      "estimated_usd": 0.0,
+      "wall_ms": 2.35,
+      "tp": 14,
+      "pred": 15,
+      "truth": 16,
+      "precision": 0.9333,
+      "recall": 0.875,
+      "f1": 0.9032
+    },
+    "call_reduction_pct": 96.95,
+    "cost_reduction_pct": 96.96
+  },
+  "exp2_ai_join_blocking": {
+    "tickets": 200,
+    "parts": 50,
+    "cartesian_pairs": 10000,
+    "top_k_candidates": 2,
+    "naive_cartesian": {
+      "calls": {
+        "AI_COMPLETE": 0,
+        "AI_FILTER": 0,
+        "AI_CLASSIFY": 0,
+        "AI_CLASSIFY_SMALL": 0,
+        "AI_JOIN": 10000,
+        "AI_REDACT": 0,
+        "AI_SIMILARITY": 0
+      },
+      "total_llm_calls": 10000,
+      "input_tokens": {
+        "large": 1584450,
+        "small": 0,
+        "embed": 0
+      },
+      "output_tokens": {
+        "large": 40000,
+        "small": 0,
+        "embed": 0
+      },
+      "estimated_usd": 5.35335,
+      "cpu_ms": 43.16,
+      "wall_ms": 59.38,
+      "tp": 200,
+      "pred": 304,
+      "truth": 200,
+      "precision": 0.6579,
+      "recall": 1.0,
+      "f1": 0.7937
+    },
+    "vector_blocked_top2": {
+      "calls": {
+        "AI_COMPLETE": 0,
+        "AI_FILTER": 0,
+        "AI_CLASSIFY": 0,
+        "AI_CLASSIFY_SMALL": 0,
+        "AI_JOIN": 400,
+        "AI_REDACT": 0,
+        "AI_SIMILARITY": 10000
+      },
+      "total_llm_calls": 400,
+      "input_tokens": {
+        "large": 63523,
+        "small": 0,
+        "embed": 806450
+      },
+      "output_tokens": {
+        "large": 1600,
+        "small": 0,
+        "embed": 0
+      },
+      "estimated_usd": 0.230698,
+      "cpu_ms": 12.15,
+      "wall_ms": 26.98,
+      "tp": 190,
+      "pred": 275,
+      "truth": 200,
+      "precision": 0.6909,
+      "recall": 0.95,
+      "f1": 0.8
+    },
+    "llm_call_reduction_pct": 96.0,
+    "cost_reduction_pct": 95.69
+  },
+  "exp3_model_cascade": {
+    "rows": 500,
+    "margin_threshold": 0.045,
+    "pure_sql_like": {
+      "accuracy_pct": 75.0,
+      "estimated_usd": 0.0,
+      "wall_ms": 3.81,
+      "large_calls": 0,
+      "small_calls": 0
+    },
+    "small_model_only": {
+      "accuracy_pct": 97.6,
+      "estimated_usd": 0.011275,
+      "wall_ms": 5.18,
+      "large_calls": 0,
+      "small_calls": 500
+    },
+    "large_llm_only": {
+      "accuracy_pct": 99.6,
+      "estimated_usd": 0.234501,
+      "wall_ms": 15.47,
+      "large_calls": 500,
+      "small_calls": 0
+    },
+    "cascade": {
+      "accuracy_pct": 99.6,
+      "estimated_usd": 0.058147,
+      "wall_ms": 10.32,
+      "small_calls": 500,
+      "large_calls": 97,
+      "escalation_rate_pct": 19.4,
+      "cost_savings_vs_large_pct": 75.2
+    }
+  },
+  "exp4_ai_redact": {
+    "rows": 300,
+    "rows_with_synthetic_pii": 117,
+    "unredacted_pii_sent_to_llm": 117,
+    "redacted_pii_sent_to_llm": 0,
+    "pii_removal_rate_pct": 100.0,
+    "unredacted_input_tokens": 24206,
+    "redacted_input_tokens": 23678,
+    "token_delta_pct": -2.18,
+    "unredacted_wall_ms": 9.72,
+    "redacted_wall_ms": 1166.99,
+    "redact_overhead_ms_per_row": 3.849
+  },
+  "cost_scaling": [
+    {
+      "rows": 1000,
+      "pure_sql_usd": 0.002,
+      "optimized_pushdown_usd": 0.01,
+      "cascade_classify_usd": 0.12,
+      "naive_ai_filter_usd": 0.43,
+      "blocked_ai_join_usd": 1.15,
+      "naive_cartesian_ai_join_usd": 26.77
+    },
+    {
+      "rows": 100000,
+      "pure_sql_usd": 0.2,
+      "optimized_pushdown_usd": 1.31,
+      "cascade_classify_usd": 11.63,
+      "naive_ai_filter_usd": 42.92,
+      "blocked_ai_join_usd": 115.35,
+      "naive_cartesian_ai_join_usd": 2676.67
+    },
+    {
+      "rows": 1000000,
+      "pure_sql_usd": 2.0,
+      "optimized_pushdown_usd": 13.07,
+      "cascade_classify_usd": 116.29,
+      "naive_ai_filter_usd": 429.22,
+      "blocked_ai_join_usd": 1153.49,
+      "naive_cartesian_ai_join_usd": 26766.75
+    }
+  ]
+}
