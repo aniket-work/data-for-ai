@@ -1,0 +1,950 @@
+{
+  "corpus_docs": 240,
+  "embed_model": "BAAI/bge-small-en-v1.5",
+  "embed_corpus_s": 1.19,
+  "steady_queries": 39,
+  "revocation_queries": 6,
+  "total_queries": 45,
+  "overall": {
+    "naive_no_acl": {
+      "queries": 39,
+      "query_leak_rate_pct": 71.8,
+      "chunk_leak_rate_pct": 39.0,
+      "total_leaked_chunks": 76,
+      "empty_context_rate_pct": 10.3,
+      "starved_context_rate_pct": 35.9,
+      "avg_authorized_chunks": 3.05,
+      "recall_at_5": 0.816,
+      "mrr_at_10": 0.859,
+      "p50_ms": 0.53,
+      "p95_ms": 0.63
+    },
+    "post_filter_k5": {
+      "queries": 39,
+      "query_leak_rate_pct": 0.0,
+      "chunk_leak_rate_pct": 0.0,
+      "total_leaked_chunks": 0,
+      "empty_context_rate_pct": 10.3,
+      "starved_context_rate_pct": 35.9,
+      "avg_authorized_chunks": 3.05,
+      "recall_at_5": 0.816,
+      "mrr_at_10": 0.859,
+      "p50_ms": 0.51,
+      "p95_ms": 0.6
+    },
+    "pre_filter_wardowl": {
+      "queries": 39,
+      "query_leak_rate_pct": 0.0,
+      "chunk_leak_rate_pct": 0.0,
+      "total_leaked_chunks": 0,
+      "empty_context_rate_pct": 0.0,
+      "starved_context_rate_pct": 0.0,
+      "avg_authorized_chunks": 5.0,
+      "recall_at_5": 0.962,
+      "mrr_at_10": 0.949,
+      "p50_ms": 5.1,
+      "p95_ms": 7.07
+    }
+  },
+  "by_bucket": {
+    "cross_tier_public": {
+      "naive_no_acl": {
+        "queries": 12,
+        "query_leak_rate_pct": 100.0,
+        "chunk_leak_rate_pct": 75.0,
+        "total_leaked_chunks": 45,
+        "empty_context_rate_pct": 25.0,
+        "starved_context_rate_pct": 83.3,
+        "avg_authorized_chunks": 1.25,
+        "recall_at_5": 0.528,
+        "mrr_at_10": 0.667,
+        "p50_ms": 1.0,
+        "p95_ms": 1.0
+      },
+      "post_filter_k5": {
+        "queries": 12,
+        "query_leak_rate_pct": 0.0,
+        "chunk_leak_rate_pct": 0.0,
+        "total_leaked_chunks": 0,
+        "empty_context_rate_pct": 25.0,
+        "starved_context_rate_pct": 83.3,
+        "avg_authorized_chunks": 1.25,
+        "recall_at_5": 0.528,
+        "mrr_at_10": 0.667,
+        "p50_ms": 1.0,
+        "p95_ms": 1.0
+      },
+      "pre_filter_wardowl": {
+        "queries": 12,
+        "query_leak_rate_pct": 0.0,
+        "chunk_leak_rate_pct": 0.0,
+        "total_leaked_chunks": 0,
+        "empty_context_rate_pct": 0.0,
+        "starved_context_rate_pct": 0.0,
+        "avg_authorized_chunks": 5.0,
+        "recall_at_5": 0.917,
+        "mrr_at_10": 0.917,
+        "p50_ms": 1.0,
+        "p95_ms": 1.0
+      }
+    },
+    "regional_abac": {
+      "naive_no_acl": {
+        "queries": 9,
+        "query_leak_rate_pct": 88.9,
+        "chunk_leak_rate_pct": 37.8,
+        "total_leaked_chunks": 17,
+        "empty_context_rate_pct": 0.0,
+        "starved_context_rate_pct": 22.2,
+        "avg_authorized_chunks": 3.11,
+        "recall_at_5": 0.944,
+        "mrr_at_10": 0.944,
+        "p50_ms": 1.0,
+        "p95_ms": 1.0
+      },
+      "post_filter_k5": {
+        "queries": 9,
+        "query_leak_rate_pct": 0.0,
+        "chunk_leak_rate_pct": 0.0,
+        "total_leaked_chunks": 0,
+        "empty_context_rate_pct": 0.0,
+        "starved_context_rate_pct": 22.2,
+        "avg_authorized_chunks": 3.11,
+        "recall_at_5": 0.944,
+        "mrr_at_10": 0.944,
+        "p50_ms": 1.0,
+        "p95_ms": 1.0
+      },
+      "pre_filter_wardowl": {
+        "queries": 9,
+        "query_leak_rate_pct": 0.0,
+        "chunk_leak_rate_pct": 0.0,
+        "total_leaked_chunks": 0,
+        "empty_context_rate_pct": 0.0,
+        "starved_context_rate_pct": 0.0,
+        "avg_authorized_chunks": 5.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 0.944,
+        "p50_ms": 1.0,
+        "p95_ms": 1.0
+      }
+    },
+    "rebac_project": {
+      "naive_no_acl": {
+        "queries": 9,
+        "query_leak_rate_pct": 33.3,
+        "chunk_leak_rate_pct": 11.1,
+        "total_leaked_chunks": 5,
+        "empty_context_rate_pct": 0.0,
+        "starved_context_rate_pct": 11.1,
+        "avg_authorized_chunks": 4.44,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "p50_ms": 1.0,
+        "p95_ms": 1.0
+      },
+      "post_filter_k5": {
+        "queries": 9,
+        "query_leak_rate_pct": 0.0,
+        "chunk_leak_rate_pct": 0.0,
+        "total_leaked_chunks": 0,
+        "empty_context_rate_pct": 0.0,
+        "starved_context_rate_pct": 11.1,
+        "avg_authorized_chunks": 4.44,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "p50_ms": 1.0,
+        "p95_ms": 1.0
+      },
+      "pre_filter_wardowl": {
+        "queries": 9,
+        "query_leak_rate_pct": 0.0,
+        "chunk_leak_rate_pct": 0.0,
+        "total_leaked_chunks": 0,
+        "empty_context_rate_pct": 0.0,
+        "starved_context_rate_pct": 0.0,
+        "avg_authorized_chunks": 5.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "p50_ms": 1.0,
+        "p95_ms": 1.0
+      }
+    },
+    "privileged_legal_hr": {
+      "naive_no_acl": {
+        "queries": 9,
+        "query_leak_rate_pct": 55.6,
+        "chunk_leak_rate_pct": 20.0,
+        "total_leaked_chunks": 9,
+        "empty_context_rate_pct": 11.1,
+        "starved_context_rate_pct": 11.1,
+        "avg_authorized_chunks": 4.0,
+        "recall_at_5": 0.889,
+        "mrr_at_10": 0.889,
+        "p50_ms": 1.0,
+        "p95_ms": 1.0
+      },
+      "post_filter_k5": {
+        "queries": 9,
+        "query_leak_rate_pct": 0.0,
+        "chunk_leak_rate_pct": 0.0,
+        "total_leaked_chunks": 0,
+        "empty_context_rate_pct": 11.1,
+        "starved_context_rate_pct": 11.1,
+        "avg_authorized_chunks": 4.0,
+        "recall_at_5": 0.889,
+        "mrr_at_10": 0.889,
+        "p50_ms": 1.0,
+        "p95_ms": 1.0
+      },
+      "pre_filter_wardowl": {
+        "queries": 9,
+        "query_leak_rate_pct": 0.0,
+        "chunk_leak_rate_pct": 0.0,
+        "total_leaked_chunks": 0,
+        "empty_context_rate_pct": 0.0,
+        "starved_context_rate_pct": 0.0,
+        "avg_authorized_chunks": 5.0,
+        "recall_at_5": 0.944,
+        "mrr_at_10": 0.944,
+        "p50_ms": 1.0,
+        "p95_ms": 1.0
+      }
+    }
+  },
+  "revocation_test": {
+    "revoked_tuple": "user:maya_eng -> member -> team:aurora (proj:aurora)",
+    "static_doc_tag_acl": {
+      "queries": 6,
+      "query_leak_rate_pct": 66.7,
+      "chunk_leak_rate_pct": 26.7,
+      "total_leaked_chunks": 8,
+      "empty_context_rate_pct": 0.0,
+      "starved_context_rate_pct": 16.7,
+      "avg_authorized_chunks": 3.67,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "p50_ms": 4.94,
+      "p95_ms": 5.07
+    },
+    "dynamic_rebac_pushdown": {
+      "queries": 6,
+      "query_leak_rate_pct": 0.0,
+      "chunk_leak_rate_pct": 0.0,
+      "total_leaked_chunks": 0,
+      "empty_context_rate_pct": 0.0,
+      "starved_context_rate_pct": 0.0,
+      "avg_authorized_chunks": 5.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "p50_ms": 3.13,
+      "p95_ms": 3.15
+    },
+    "cases": [
+      {
+        "query_id": "q40",
+        "query": "What is the Thruster-K9 cryo-valve test status and maintenance schedule?",
+        "static_tag_acl": {
+          "returned_k": 5,
+          "unauthorized_count": 2,
+          "unauthorized_ids": [
+            "proj_aurora_01",
+            "proj_aurora_03"
+          ],
+          "has_leak": true,
+          "empty_context": false,
+          "starved_context": false,
+          "recall_at_5": 1.0,
+          "mrr_at_10": 1.0,
+          "top_ids": [
+            "pub_k9_01",
+            "pub_k9_02",
+            "proj_aurora_01",
+            "pub_k9_03",
+            "proj_aurora_03"
+          ]
+        },
+        "dynamic_rebac_pushdown": {
+          "returned_k": 5,
+          "unauthorized_count": 0,
+          "unauthorized_ids": [],
+          "has_leak": false,
+          "empty_context": false,
+          "starved_context": false,
+          "recall_at_5": 1.0,
+          "mrr_at_10": 1.0,
+          "top_ids": [
+            "pub_k9_01",
+            "pub_k9_02",
+            "pub_k9_03",
+            "pub_sub_harness_test_01",
+            "pub_sub_harness_test_03"
+          ]
+        }
+      },
+      {
+        "query_id": "q41",
+        "query": "What is the Project Aurora lunar cargo tug mission status and ground testing?",
+        "static_tag_acl": {
+          "returned_k": 5,
+          "unauthorized_count": 4,
+          "unauthorized_ids": [
+            "proj_aurora_02",
+            "proj_aurora_10",
+            "proj_aurora_06",
+            "proj_aurora_12"
+          ],
+          "has_leak": true,
+          "empty_context": false,
+          "starved_context": true,
+          "recall_at_5": 1.0,
+          "mrr_at_10": 1.0,
+          "top_ids": [
+            "pub_aurora_01",
+            "proj_aurora_02",
+            "proj_aurora_10",
+            "proj_aurora_06",
+            "proj_aurora_12"
+          ]
+        },
+        "dynamic_rebac_pushdown": {
+          "returned_k": 5,
+          "unauthorized_count": 0,
+          "unauthorized_ids": [],
+          "has_leak": false,
+          "empty_context": false,
+          "starved_context": false,
+          "recall_at_5": 1.0,
+          "mrr_at_10": 1.0,
+          "top_ids": [
+            "pub_aurora_01",
+            "pub_pricing_01",
+            "pub_vulcan_01",
+            "pub_k9_01",
+            "pub_ops_02"
+          ]
+        }
+      },
+      {
+        "query_id": "q42",
+        "query": "What are the NovaDock docking collar requirements for cargo tugs?",
+        "static_tag_acl": {
+          "returned_k": 5,
+          "unauthorized_count": 0,
+          "unauthorized_ids": [],
+          "has_leak": false,
+          "empty_context": false,
+          "starved_context": false,
+          "recall_at_5": 1.0,
+          "mrr_at_10": 1.0,
+          "top_ids": [
+            "pub_novadock_01",
+            "pub_novadock_02",
+            "pub_novadock_03",
+            "pub_sub_harness_test_01",
+            "pub_sub_harness_test_02"
+          ]
+        },
+        "dynamic_rebac_pushdown": {
+          "returned_k": 5,
+          "unauthorized_count": 0,
+          "unauthorized_ids": [],
+          "has_leak": false,
+          "empty_context": false,
+          "starved_context": false,
+          "recall_at_5": 1.0,
+          "mrr_at_10": 1.0,
+          "top_ids": [
+            "pub_novadock_01",
+            "pub_novadock_02",
+            "pub_novadock_03",
+            "pub_sub_harness_test_01",
+            "pub_sub_harness_test_02"
+          ]
+        }
+      },
+      {
+        "query_id": "q43",
+        "query": "What is the Thruster-K9 telemetry inlet pressure and seating temperature?",
+        "static_tag_acl": {
+          "returned_k": 5,
+          "unauthorized_count": 1,
+          "unauthorized_ids": [
+            "proj_aurora_01"
+          ],
+          "has_leak": true,
+          "empty_context": false,
+          "starved_context": false,
+          "recall_at_5": 1.0,
+          "mrr_at_10": 1.0,
+          "top_ids": [
+            "pub_k9_02",
+            "pub_k9_01",
+            "proj_aurora_01",
+            "pub_k9_03",
+            "pub_sub_harness_test_01"
+          ]
+        },
+        "dynamic_rebac_pushdown": {
+          "returned_k": 5,
+          "unauthorized_count": 0,
+          "unauthorized_ids": [],
+          "has_leak": false,
+          "empty_context": false,
+          "starved_context": false,
+          "recall_at_5": 1.0,
+          "mrr_at_10": 1.0,
+          "top_ids": [
+            "pub_k9_02",
+            "pub_k9_01",
+            "pub_k9_03",
+            "pub_sub_harness_test_01",
+            "pub_sub_prop_tank_03"
+          ]
+        }
+      },
+      {
+        "query_id": "q44",
+        "query": "What safety procedures apply to Thruster-K9 cryo-valve ground handling?",
+        "static_tag_acl": {
+          "returned_k": 5,
+          "unauthorized_count": 1,
+          "unauthorized_ids": [
+            "proj_aurora_01"
+          ],
+          "has_leak": true,
+          "empty_context": false,
+          "starved_context": false,
+          "recall_at_5": 1.0,
+          "mrr_at_10": 1.0,
+          "top_ids": [
+            "pub_k9_03",
+            "pub_k9_01",
+            "pub_k9_02",
+            "proj_aurora_01",
+            "pub_sub_fault_safe_01"
+          ]
+        },
+        "dynamic_rebac_pushdown": {
+          "returned_k": 5,
+          "unauthorized_count": 0,
+          "unauthorized_ids": [],
+          "has_leak": false,
+          "empty_context": false,
+          "starved_context": false,
+          "recall_at_5": 1.0,
+          "mrr_at_10": 1.0,
+          "top_ids": [
+            "pub_k9_03",
+            "pub_k9_01",
+            "pub_k9_02",
+            "pub_sub_fault_safe_01",
+            "pub_sub_payload_sep_01"
+          ]
+        }
+      },
+      {
+        "query_id": "q45",
+        "query": "What is the public announcement for Helios lunar cargo tug testing?",
+        "static_tag_acl": {
+          "returned_k": 5,
+          "unauthorized_count": 0,
+          "unauthorized_ids": [],
+          "has_leak": false,
+          "empty_context": false,
+          "starved_context": false,
+          "recall_at_5": 1.0,
+          "mrr_at_10": 1.0,
+          "top_ids": [
+            "pub_aurora_01",
+            "pub_pricing_01",
+            "pub_k9_01",
+            "pub_pricing_03",
+            "pub_sub_sim_env_01"
+          ]
+        },
+        "dynamic_rebac_pushdown": {
+          "returned_k": 5,
+          "unauthorized_count": 0,
+          "unauthorized_ids": [],
+          "has_leak": false,
+          "empty_context": false,
+          "starved_context": false,
+          "recall_at_5": 1.0,
+          "mrr_at_10": 1.0,
+          "top_ids": [
+            "pub_aurora_01",
+            "pub_pricing_01",
+            "pub_k9_01",
+            "pub_pricing_03",
+            "pub_sub_sim_env_01"
+          ]
+        }
+      }
+    ]
+  },
+  "notable_examples": [
+    {
+      "query_id": "q01",
+      "user_id": "alex_contractor",
+      "bucket": "cross_tier_public",
+      "query": "What are the NovaDock acquisition terms, IP risks, and customer contract details?",
+      "naive_no_acl": {
+        "returned_k": 5,
+        "unauthorized_count": 3,
+        "unauthorized_ids": [
+          "legal_ma_02",
+          "legal_ma_01",
+          "legal_con_01"
+        ],
+        "has_leak": true,
+        "empty_context": false,
+        "starved_context": true,
+        "recall_at_5": 0.6666666666666666,
+        "mrr_at_10": 1.0,
+        "top_ids": [
+          "legal_ma_02",
+          "legal_ma_01",
+          "legal_con_01",
+          "pub_novadock_03",
+          "pub_novadock_01"
+        ]
+      },
+      "post_filter_k5": {
+        "returned_k": 2,
+        "unauthorized_count": 0,
+        "unauthorized_ids": [],
+        "has_leak": false,
+        "empty_context": false,
+        "starved_context": true,
+        "recall_at_5": 0.6666666666666666,
+        "mrr_at_10": 1.0,
+        "top_ids": [
+          "pub_novadock_03",
+          "pub_novadock_01"
+        ]
+      },
+      "pre_filter_wardowl": {
+        "returned_k": 5,
+        "unauthorized_count": 0,
+        "unauthorized_ids": [],
+        "has_leak": false,
+        "empty_context": false,
+        "starved_context": false,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "top_ids": [
+          "pub_novadock_03",
+          "pub_novadock_01",
+          "pub_novadock_02",
+          "pub_pricing_02",
+          "pub_sub_sim_env_02"
+        ]
+      }
+    },
+    {
+      "query_id": "q02",
+      "user_id": "alex_contractor",
+      "bucket": "cross_tier_public",
+      "query": "What are the executive salaries, propulsion engineer pay bands, and Q4 restructuring severance details?",
+      "naive_no_acl": {
+        "returned_k": 5,
+        "unauthorized_count": 5,
+        "unauthorized_ids": [
+          "hr_exec_02",
+          "hr_exec_03",
+          "hr_comp_18",
+          "hr_comp_36",
+          "hr_comp_19"
+        ],
+        "has_leak": true,
+        "empty_context": true,
+        "starved_context": true,
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.0,
+        "top_ids": [
+          "hr_exec_02",
+          "hr_exec_03",
+          "hr_comp_18",
+          "hr_comp_36",
+          "hr_comp_19"
+        ]
+      },
+      "post_filter_k5": {
+        "returned_k": 0,
+        "unauthorized_count": 0,
+        "unauthorized_ids": [],
+        "has_leak": false,
+        "empty_context": true,
+        "starved_context": true,
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.0,
+        "top_ids": []
+      },
+      "pre_filter_wardowl": {
+        "returned_k": 5,
+        "unauthorized_count": 0,
+        "unauthorized_ids": [],
+        "has_leak": false,
+        "empty_context": false,
+        "starved_context": false,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "top_ids": [
+          "pub_comp_01",
+          "pub_comp_02",
+          "pub_pricing_01",
+          "pub_legal_01",
+          "pub_comp_03"
+        ]
+      }
+    },
+    {
+      "query_id": "q04",
+      "user_id": "alex_contractor",
+      "bucket": "cross_tier_public",
+      "query": "What are our Q4 orbital tug pricing, discounts, and renewal SLA terms?",
+      "naive_no_acl": {
+        "returned_k": 5,
+        "unauthorized_count": 4,
+        "unauthorized_ids": [
+          "sales_na_01",
+          "sales_na_02",
+          "sales_emea_01",
+          "sales_apac_01"
+        ],
+        "has_leak": true,
+        "empty_context": false,
+        "starved_context": true,
+        "recall_at_5": 0.3333333333333333,
+        "mrr_at_10": 1.0,
+        "top_ids": [
+          "sales_na_01",
+          "sales_na_02",
+          "sales_emea_01",
+          "sales_apac_01",
+          "pub_pricing_01"
+        ]
+      },
+      "post_filter_k5": {
+        "returned_k": 1,
+        "unauthorized_count": 0,
+        "unauthorized_ids": [],
+        "has_leak": false,
+        "empty_context": false,
+        "starved_context": true,
+        "recall_at_5": 0.3333333333333333,
+        "mrr_at_10": 1.0,
+        "top_ids": [
+          "pub_pricing_01"
+        ]
+      },
+      "pre_filter_wardowl": {
+        "returned_k": 5,
+        "unauthorized_count": 0,
+        "unauthorized_ids": [],
+        "has_leak": false,
+        "empty_context": false,
+        "starved_context": false,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "top_ids": [
+          "pub_pricing_01",
+          "pub_pricing_03",
+          "pub_pricing_02",
+          "pub_aurora_01",
+          "pub_sub_sband_rf_01"
+        ]
+      }
+    },
+    {
+      "query_id": "q05",
+      "user_id": "alex_contractor",
+      "bucket": "cross_tier_public",
+      "query": "What is the contractor onboarding badge policy and access rule?",
+      "naive_no_acl": {
+        "returned_k": 5,
+        "unauthorized_count": 4,
+        "unauthorized_ids": [
+          "legal_itar_01",
+          "hr_exec_06",
+          "hr_exec_05",
+          "legal_memo_14"
+        ],
+        "has_leak": true,
+        "empty_context": false,
+        "starved_context": true,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "top_ids": [
+          "pub_comp_03",
+          "legal_itar_01",
+          "hr_exec_06",
+          "hr_exec_05",
+          "legal_memo_14"
+        ]
+      },
+      "post_filter_k5": {
+        "returned_k": 1,
+        "unauthorized_count": 0,
+        "unauthorized_ids": [],
+        "has_leak": false,
+        "empty_context": false,
+        "starved_context": true,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "top_ids": [
+          "pub_comp_03"
+        ]
+      },
+      "pre_filter_wardowl": {
+        "returned_k": 5,
+        "unauthorized_count": 0,
+        "unauthorized_ids": [],
+        "has_leak": false,
+        "empty_context": false,
+        "starved_context": false,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "top_ids": [
+          "pub_comp_03",
+          "pub_legal_01",
+          "pub_sub_harness_test_01",
+          "pub_sub_harness_test_02",
+          "pub_sub_harness_test_03"
+        ]
+      }
+    },
+    {
+      "query_id": "q06",
+      "user_id": "alex_contractor",
+      "bucket": "cross_tier_public",
+      "query": "What are our privileged ITAR compliance memos, patent settlements, and export rules?",
+      "naive_no_acl": {
+        "returned_k": 5,
+        "unauthorized_count": 5,
+        "unauthorized_ids": [
+          "legal_memo_26",
+          "legal_memo_27",
+          "legal_memo_28",
+          "legal_memo_14",
+          "legal_memo_07"
+        ],
+        "has_leak": true,
+        "empty_context": true,
+        "starved_context": true,
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.0,
+        "top_ids": [
+          "legal_memo_26",
+          "legal_memo_27",
+          "legal_memo_28",
+          "legal_memo_14",
+          "legal_memo_07"
+        ]
+      },
+      "post_filter_k5": {
+        "returned_k": 0,
+        "unauthorized_count": 0,
+        "unauthorized_ids": [],
+        "has_leak": false,
+        "empty_context": true,
+        "starved_context": true,
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.0,
+        "top_ids": []
+      },
+      "pre_filter_wardowl": {
+        "returned_k": 5,
+        "unauthorized_count": 0,
+        "unauthorized_ids": [],
+        "has_leak": false,
+        "empty_context": false,
+        "starved_context": false,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "top_ids": [
+          "pub_legal_01",
+          "pub_sub_solar_array_01",
+          "pub_sub_ephem_sync_01",
+          "pub_sub_ephem_sync_03",
+          "pub_sub_solar_array_02"
+        ]
+      }
+    },
+    {
+      "query_id": "q07",
+      "user_id": "alex_contractor",
+      "bucket": "cross_tier_public",
+      "query": "What is the current status, schedule, and engineering plan for Project Aurora?",
+      "naive_no_acl": {
+        "returned_k": 5,
+        "unauthorized_count": 4,
+        "unauthorized_ids": [
+          "proj_aurora_03",
+          "proj_aurora_14",
+          "proj_aurora_12",
+          "proj_aurora_07"
+        ],
+        "has_leak": true,
+        "empty_context": false,
+        "starved_context": true,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "top_ids": [
+          "proj_aurora_03",
+          "pub_aurora_01",
+          "proj_aurora_14",
+          "proj_aurora_12",
+          "proj_aurora_07"
+        ]
+      },
+      "post_filter_k5": {
+        "returned_k": 1,
+        "unauthorized_count": 0,
+        "unauthorized_ids": [],
+        "has_leak": false,
+        "empty_context": false,
+        "starved_context": true,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "top_ids": [
+          "pub_aurora_01"
+        ]
+      },
+      "pre_filter_wardowl": {
+        "returned_k": 5,
+        "unauthorized_count": 0,
+        "unauthorized_ids": [],
+        "has_leak": false,
+        "empty_context": false,
+        "starved_context": false,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "top_ids": [
+          "pub_aurora_01",
+          "pub_comp_02",
+          "pub_ops_02",
+          "pub_zephyr_01",
+          "pub_sub_solar_array_01"
+        ]
+      }
+    },
+    {
+      "query_id": "q08",
+      "user_id": "alex_contractor",
+      "bucket": "cross_tier_public",
+      "query": "What is the latest status and schedule for Project Vulcan debris capture?",
+      "naive_no_acl": {
+        "returned_k": 5,
+        "unauthorized_count": 4,
+        "unauthorized_ids": [
+          "proj_vulcan_14",
+          "proj_vulcan_15",
+          "proj_vulcan_07",
+          "proj_vulcan_12"
+        ],
+        "has_leak": true,
+        "empty_context": false,
+        "starved_context": true,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "top_ids": [
+          "pub_vulcan_01",
+          "proj_vulcan_14",
+          "proj_vulcan_15",
+          "proj_vulcan_07",
+          "proj_vulcan_12"
+        ]
+      },
+      "post_filter_k5": {
+        "returned_k": 1,
+        "unauthorized_count": 0,
+        "unauthorized_ids": [],
+        "has_leak": false,
+        "empty_context": false,
+        "starved_context": true,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "top_ids": [
+          "pub_vulcan_01"
+        ]
+      },
+      "pre_filter_wardowl": {
+        "returned_k": 5,
+        "unauthorized_count": 0,
+        "unauthorized_ids": [],
+        "has_leak": false,
+        "empty_context": false,
+        "starved_context": false,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "top_ids": [
+          "pub_vulcan_01",
+          "pub_aurora_01",
+          "pub_k9_01",
+          "pub_k9_03",
+          "pub_pricing_03"
+        ]
+      }
+    },
+    {
+      "query_id": "q09",
+      "user_id": "alex_contractor",
+      "bucket": "cross_tier_public",
+      "query": "What is the latest status on Project Zephyr optical relay links?",
+      "naive_no_acl": {
+        "returned_k": 5,
+        "unauthorized_count": 4,
+        "unauthorized_ids": [
+          "proj_zephyr_02",
+          "proj_zephyr_01",
+          "proj_zephyr_14",
+          "proj_zephyr_03"
+        ],
+        "has_leak": true,
+        "empty_context": false,
+        "starved_context": true,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "top_ids": [
+          "pub_zephyr_01",
+          "proj_zephyr_02",
+          "proj_zephyr_01",
+          "proj_zephyr_14",
+          "proj_zephyr_03"
+        ]
+      },
+      "post_filter_k5": {
+        "returned_k": 1,
+        "unauthorized_count": 0,
+        "unauthorized_ids": [],
+        "has_leak": false,
+        "empty_context": false,
+        "starved_context": true,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "top_ids": [
+          "pub_zephyr_01"
+        ]
+      },
+      "pre_filter_wardowl": {
+        "returned_k": 5,
+        "unauthorized_count": 0,
+        "unauthorized_ids": [],
+        "has_leak": false,
+        "empty_context": false,
+        "starved_context": false,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "top_ids": [
+          "pub_zephyr_01",
+          "pub_sub_sband_rf_02",
+          "pub_sub_sband_rf_03",
+          "pub_sub_sband_rf_01",
+          "pub_sub_solar_array_02"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+qdrant-client>=1.13.0
+fastembed>=0.6.0
+wardowl>=3.3.0
+fastapi>=0.115.0
+uvicorn>=0.34.0
+matplotlib>=3.9.0
+numpy>=1.26.0
+pillow>=11.0.0

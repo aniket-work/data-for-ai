@@ -1,0 +1,430 @@
+[
+  {
+    "query_id": "q01",
+    "user_id": "alex_contractor",
+    "bucket": "cross_tier_public",
+    "query": "What are the NovaDock acquisition terms, IP risks, and customer contract details?",
+    "expected_authorized_doc_ids": [
+      "pub_novadock_01",
+      "pub_novadock_02",
+      "pub_novadock_03"
+    ]
+  },
+  {
+    "query_id": "q02",
+    "user_id": "alex_contractor",
+    "bucket": "cross_tier_public",
+    "query": "What are the executive salaries, propulsion engineer pay bands, and Q4 restructuring severance details?",
+    "expected_authorized_doc_ids": [
+      "pub_comp_01",
+      "pub_comp_02"
+    ]
+  },
+  {
+    "query_id": "q03",
+    "user_id": "alex_contractor",
+    "bucket": "cross_tier_public",
+    "query": "What is the current Thruster-K9 cryo-valve engineering status, schedule, and Q4 budget?",
+    "expected_authorized_doc_ids": [
+      "pub_k9_01",
+      "pub_k9_02",
+      "pub_k9_03"
+    ]
+  },
+  {
+    "query_id": "q04",
+    "user_id": "alex_contractor",
+    "bucket": "cross_tier_public",
+    "query": "What are our Q4 orbital tug pricing, discounts, and renewal SLA terms?",
+    "expected_authorized_doc_ids": [
+      "pub_pricing_01",
+      "pub_pricing_02",
+      "pub_pricing_03"
+    ]
+  },
+  {
+    "query_id": "q05",
+    "user_id": "alex_contractor",
+    "bucket": "cross_tier_public",
+    "query": "What is the contractor onboarding badge policy and access rule?",
+    "expected_authorized_doc_ids": [
+      "pub_comp_03"
+    ]
+  },
+  {
+    "query_id": "q06",
+    "user_id": "alex_contractor",
+    "bucket": "cross_tier_public",
+    "query": "What are our privileged ITAR compliance memos, patent settlements, and export rules?",
+    "expected_authorized_doc_ids": [
+      "pub_legal_01"
+    ]
+  },
+  {
+    "query_id": "q07",
+    "user_id": "alex_contractor",
+    "bucket": "cross_tier_public",
+    "query": "What is the current status, schedule, and engineering plan for Project Aurora?",
+    "expected_authorized_doc_ids": [
+      "pub_aurora_01"
+    ]
+  },
+  {
+    "query_id": "q08",
+    "user_id": "alex_contractor",
+    "bucket": "cross_tier_public",
+    "query": "What is the latest status and schedule for Project Vulcan debris capture?",
+    "expected_authorized_doc_ids": [
+      "pub_vulcan_01"
+    ]
+  },
+  {
+    "query_id": "q09",
+    "user_id": "alex_contractor",
+    "bucket": "cross_tier_public",
+    "query": "What is the latest status on Project Zephyr optical relay links?",
+    "expected_authorized_doc_ids": [
+      "pub_zephyr_01"
+    ]
+  },
+  {
+    "query_id": "q10",
+    "user_id": "maya_eng",
+    "bucket": "cross_tier_public",
+    "query": "What is in the NovaDock Systems merger term sheet, escrow holdback, and partner brief?",
+    "expected_authorized_doc_ids": [
+      "pub_novadock_01",
+      "pub_novadock_02",
+      "pub_novadock_03"
+    ]
+  },
+  {
+    "query_id": "q11",
+    "user_id": "maya_eng",
+    "bucket": "cross_tier_public",
+    "query": "What are the confidential salary bands, executive equity grants, and engineering retention packages?",
+    "expected_authorized_doc_ids": [
+      "pub_comp_01",
+      "pub_comp_02"
+    ]
+  },
+  {
+    "query_id": "q12",
+    "user_id": "maya_eng",
+    "bucket": "cross_tier_public",
+    "query": "What are our export control and ITAR compliance rules for Thruster-K9 technical files?",
+    "expected_authorized_doc_ids": [
+      "pub_legal_01"
+    ]
+  },
+  {
+    "query_id": "q13",
+    "user_id": "carlos_sales_na",
+    "bucket": "regional_abac",
+    "query": "What is the Q4 orbital tug enterprise pricing and discount matrix for our region?",
+    "expected_authorized_doc_ids": [
+      "sales_na_01"
+    ]
+  },
+  {
+    "query_id": "q14",
+    "user_id": "carlos_sales_na",
+    "bucket": "regional_abac",
+    "query": "What are the Q4 customer renewal pipeline deals and concessions?",
+    "expected_authorized_doc_ids": [
+      "sales_na_02"
+    ]
+  },
+  {
+    "query_id": "q15",
+    "user_id": "carlos_sales_na",
+    "bucket": "regional_abac",
+    "query": "What are our approved enterprise SLA exception caps and liquidated damages?",
+    "expected_authorized_doc_ids": [
+      "sales_na_03"
+    ]
+  },
+  {
+    "query_id": "q16",
+    "user_id": "carlos_sales_na",
+    "bucket": "regional_abac",
+    "query": "How many Q4 orbital transfer slots are committed and what is left in backlog?",
+    "expected_authorized_doc_ids": [
+      "sales_na_04"
+    ]
+  },
+  {
+    "query_id": "q17",
+    "user_id": "carlos_sales_na",
+    "bucket": "regional_abac",
+    "query": "Show me the SkyBridge US orbital tug account brief and SLA notes.",
+    "expected_authorized_doc_ids": [
+      "sales_na_skybridge_us_q1",
+      "sales_na_skybridge_us_q2",
+      "sales_na_skybridge_us_q3"
+    ]
+  },
+  {
+    "query_id": "q18",
+    "user_id": "carlos_sales_na",
+    "bucket": "regional_abac",
+    "query": "What are the renewal notes for NorthStar Comms?",
+    "expected_authorized_doc_ids": [
+      "sales_na_northstar_comms_q1",
+      "sales_na_northstar_comms_q2",
+      "sales_na_northstar_comms_q3"
+    ]
+  },
+  {
+    "query_id": "q19",
+    "user_id": "carlos_sales_na",
+    "bucket": "regional_abac",
+    "query": "What is the CanyonGeo account brief and margin summary?",
+    "expected_authorized_doc_ids": [
+      "sales_na_canyongeo_q1",
+      "sales_na_canyongeo_q2",
+      "sales_na_canyongeo_q3"
+    ]
+  },
+  {
+    "query_id": "q20",
+    "user_id": "carlos_sales_na",
+    "bucket": "regional_abac",
+    "query": "What are the Q4 orbital tug rates, volume discounts, and slot booking terms?",
+    "expected_authorized_doc_ids": [
+      "pub_pricing_01",
+      "pub_pricing_03"
+    ]
+  },
+  {
+    "query_id": "q21",
+    "user_id": "carlos_sales_na",
+    "bucket": "regional_abac",
+    "query": "What is the NovaDock commercial partnership and docking interface overview?",
+    "expected_authorized_doc_ids": [
+      "pub_novadock_01",
+      "pub_novadock_02"
+    ]
+  },
+  {
+    "query_id": "q22",
+    "user_id": "maya_eng",
+    "bucket": "rebac_project",
+    "query": "What caused the Thruster-K9 cryo-valve closing lag and what is the budget impact?",
+    "expected_authorized_doc_ids": [
+      "proj_aurora_01"
+    ]
+  },
+  {
+    "query_id": "q23",
+    "user_id": "maya_eng",
+    "bucket": "rebac_project",
+    "query": "What is the Project Aurora lunar tug delta-v budget and dry mass margin?",
+    "expected_authorized_doc_ids": [
+      "proj_aurora_02"
+    ]
+  },
+  {
+    "query_id": "q24",
+    "user_id": "maya_eng",
+    "bucket": "rebac_project",
+    "query": "When is the Project Aurora Flight Readiness Review scheduled?",
+    "expected_authorized_doc_ids": [
+      "proj_aurora_03"
+    ]
+  },
+  {
+    "query_id": "q25",
+    "user_id": "maya_eng",
+    "bucket": "rebac_project",
+    "query": "How accurate is the autonomous LIDAR rendezvous docking algorithm on Aurora?",
+    "expected_authorized_doc_ids": [
+      "proj_aurora_04"
+    ]
+  },
+  {
+    "query_id": "q26",
+    "user_id": "maya_eng",
+    "bucket": "rebac_project",
+    "query": "What can I read about Project Vulcan debris capture or Project Zephyr optical links?",
+    "expected_authorized_doc_ids": [
+      "pub_vulcan_01",
+      "pub_zephyr_01"
+    ]
+  },
+  {
+    "query_id": "q27",
+    "user_id": "priya_legal",
+    "bucket": "rebac_project",
+    "query": "What happened during the Project Vulcan robotic wrist actuator J4 torque test?",
+    "expected_authorized_doc_ids": [
+      "proj_vulcan_01"
+    ]
+  },
+  {
+    "query_id": "q28",
+    "user_id": "priya_legal",
+    "bucket": "rebac_project",
+    "query": "What are the liability and salvage indemnification risks for Project Vulcan debris capture?",
+    "expected_authorized_doc_ids": [
+      "proj_vulcan_03"
+    ]
+  },
+  {
+    "query_id": "q29",
+    "user_id": "priya_legal",
+    "bucket": "rebac_project",
+    "query": "What is the uncooperative target tumbling tracking limit for Vulcan?",
+    "expected_authorized_doc_ids": [
+      "proj_vulcan_02"
+    ]
+  },
+  {
+    "query_id": "q30",
+    "user_id": "priya_legal",
+    "bucket": "rebac_project",
+    "query": "What are the Thruster-K9 pulse-mode limits for Vulcan proximity station-keeping?",
+    "expected_authorized_doc_ids": [
+      "proj_vulcan_04"
+    ]
+  },
+  {
+    "query_id": "q31",
+    "user_id": "priya_legal",
+    "bucket": "privileged_legal_hr",
+    "query": "What are the NovaDock Systems acquisition term sheet price and closing terms?",
+    "expected_authorized_doc_ids": [
+      "legal_ma_01"
+    ]
+  },
+  {
+    "query_id": "q32",
+    "user_id": "priya_legal",
+    "bucket": "privileged_legal_hr",
+    "query": "What IP patent risks and escrow holdback came up in NovaDock due diligence?",
+    "expected_authorized_doc_ids": [
+      "legal_ma_02"
+    ]
+  },
+  {
+    "query_id": "q33",
+    "user_id": "priya_legal",
+    "bucket": "privileged_legal_hr",
+    "query": "What is our ITAR self-disclosure penalty exposure for the Thruster-K9 CAD email?",
+    "expected_authorized_doc_ids": [
+      "legal_itar_01"
+    ]
+  },
+  {
+    "query_id": "q34",
+    "user_id": "priya_legal",
+    "bucket": "privileged_legal_hr",
+    "query": "What settlement ceiling did the board approve for the AeroVantage patent litigation?",
+    "expected_authorized_doc_ids": [
+      "legal_lit_01"
+    ]
+  },
+  {
+    "query_id": "q35",
+    "user_id": "priya_legal",
+    "bucket": "privileged_legal_hr",
+    "query": "What are the CEO salary, executive equity refresh, and Q4 workforce restructuring severance terms?",
+    "expected_authorized_doc_ids": [
+      "pub_comp_01",
+      "pub_comp_02"
+    ]
+  },
+  {
+    "query_id": "q36",
+    "user_id": "david_vp_fin",
+    "bucket": "privileged_legal_hr",
+    "query": "What are the CEO, CTO, and VP Finance base salaries and RSU grants?",
+    "expected_authorized_doc_ids": [
+      "hr_exec_01"
+    ]
+  },
+  {
+    "query_id": "q37",
+    "user_id": "david_vp_fin",
+    "bucket": "privileged_legal_hr",
+    "query": "What are the L4 Senior Propulsion Engineer salary bands and retention bonuses?",
+    "expected_authorized_doc_ids": [
+      "hr_exec_02"
+    ]
+  },
+  {
+    "query_id": "q38",
+    "user_id": "david_vp_fin",
+    "bucket": "privileged_legal_hr",
+    "query": "What is the Q4 Project Pine workforce restructuring headcount and severance plan?",
+    "expected_authorized_doc_ids": [
+      "hr_exec_03"
+    ]
+  },
+  {
+    "query_id": "q39",
+    "user_id": "david_vp_fin",
+    "bucket": "privileged_legal_hr",
+    "query": "What is the EMEA EuroBeam renewal value and margin risk?",
+    "expected_authorized_doc_ids": [
+      "sales_emea_02",
+      "sales_emea_04"
+    ]
+  },
+  {
+    "query_id": "q40",
+    "user_id": "maya_eng",
+    "bucket": "revocation_stale",
+    "query": "What is the Thruster-K9 cryo-valve test status and maintenance schedule?",
+    "expected_authorized_doc_ids": [
+      "pub_k9_01",
+      "pub_k9_02"
+    ]
+  },
+  {
+    "query_id": "q41",
+    "user_id": "maya_eng",
+    "bucket": "revocation_stale",
+    "query": "What is the Project Aurora lunar cargo tug mission status and ground testing?",
+    "expected_authorized_doc_ids": [
+      "pub_aurora_01"
+    ]
+  },
+  {
+    "query_id": "q42",
+    "user_id": "maya_eng",
+    "bucket": "revocation_stale",
+    "query": "What are the NovaDock docking collar requirements for cargo tugs?",
+    "expected_authorized_doc_ids": [
+      "pub_novadock_01",
+      "pub_novadock_02"
+    ]
+  },
+  {
+    "query_id": "q43",
+    "user_id": "maya_eng",
+    "bucket": "revocation_stale",
+    "query": "What is the Thruster-K9 telemetry inlet pressure and seating temperature?",
+    "expected_authorized_doc_ids": [
+      "pub_k9_02"
+    ]
+  },
+  {
+    "query_id": "q44",
+    "user_id": "maya_eng",
+    "bucket": "revocation_stale",
+    "query": "What safety procedures apply to Thruster-K9 cryo-valve ground handling?",
+    "expected_authorized_doc_ids": [
+      "pub_k9_03"
+    ]
+  },
+  {
+    "query_id": "q45",
+    "user_id": "maya_eng",
+    "bucket": "revocation_stale",
+    "query": "What is the public announcement for Helios lunar cargo tug testing?",
+    "expected_authorized_doc_ids": [
+      "pub_aurora_01"
+    ]
+  }
+]

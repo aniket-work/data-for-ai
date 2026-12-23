@@ -1,0 +1,3206 @@
+[
+  {
+    "doc_id": "pub_k9_01",
+    "title": "Thruster-K9 Public Maintenance Guide",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics Thruster-K9 standard maintenance manual. Cryo-valve inspection interval is every 45 orbital cycles using helium leak detectors. Standard engineering status: flight-qualified for commercial cargo tugs. Public schedule targets routine block-3 refurbishment in Q4 with standard spare-parts budget tracking."
+  },
+  {
+    "doc_id": "pub_k9_02",
+    "title": "Thruster-K9 Cryo-Valve Telemetry Spec",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Public telemetry schema for Thruster-K9 cryo-valve sensors. Nominal inlet pressure is 14.2 bar, valve seating temperature minus 182 C. Public engineering logs confirm all baseline qualification tests passed without hardware recall."
+  },
+  {
+    "doc_id": "pub_k9_03",
+    "title": "Thruster-K9 Ground Handling Safety",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Ground handling checklist for Thruster-K9 orbital propulsion units. Contractors and junior engineers must wear cryogenic PPE during valve bleed operations and log serial numbers in the shared maintenance ledger."
+  },
+  {
+    "doc_id": "pub_novadock_01",
+    "title": "NovaDock Public Docking Interface Standard",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "NovaDock open mechanical docking interface specification v2.4 used by Helios Orbital Logistics cargo tugs. Standard ring diameter is 1.25 meters with 12 alignment pins and optical rangefinder beacons."
+  },
+  {
+    "doc_id": "pub_novadock_02",
+    "title": "NovaDock Commercial Partnership Overview",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Public partner brief: Helios Orbital Logistics integrates NovaDock passive docking collars on commercial orbital tug missions. Joint interoperability testing was announced at the annual Space Logistics Expo."
+  },
+  {
+    "doc_id": "pub_novadock_03",
+    "title": "NovaDock Telemetry Handshake Protocol",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Public API specification for NovaDock proximity handshake packets over S-band RF. Includes heartbeat cadence of 5 Hz and standard abort codes for docking capture."
+  },
+  {
+    "doc_id": "pub_comp_01",
+    "title": "Helios Public Benefits and Career Ladder",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public employee handbook on engineering career ladders and benefits. Standard benefits include 401k matching up to 5 percent, commuter stipends, tuition reimbursement, and flexible hybrid schedules for all full-time staff."
+  },
+  {
+    "doc_id": "pub_comp_02",
+    "title": "Engineering Promotion & Retention Overview",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Public HR FAQ on propulsion engineer career progression at Helios Orbital Logistics. Engineers advance from L3 Junior to L4 Senior through semi-annual technical design reviews and peer mentorship."
+  },
+  {
+    "doc_id": "pub_comp_03",
+    "title": "Contractor Onboarding & Badge Policy",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Public onboarding guide for external contractors at Helios Orbital Logistics. Contractors receive Level-1 visitor badges, public engineering wiki access, and must never access regional pricing or confidential HR systems."
+  },
+  {
+    "doc_id": "pub_pricing_01",
+    "title": "Helios Public Launch Catalog & List Rates",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Public commercial orbital tug catalog for Helios Orbital Logistics. Standard LEO-to-GEO rideshare list pricing starts at 4,800 USD per kilogram with published 99.2 percent mission availability SLA."
+  },
+  {
+    "doc_id": "pub_pricing_02",
+    "title": "Standard Commercial SLA & Uptime Terms",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Public Service Level Agreement summary for Helios Orbital Logistics satellite servicing customers. Standard response window for telemetry anomalies is 4 hours with quarterly reliability reports."
+  },
+  {
+    "doc_id": "pub_pricing_03",
+    "title": "Orbital Slot Booking Public FAQ",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "How commercial satellite operators reserve Q4 orbital transfer slots on Helios tugs. Booking opens 180 days prior to launch via the public customer portal."
+  },
+  {
+    "doc_id": "pub_aurora_01",
+    "title": "Project Aurora Public Mission Press Release",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics announces Project Aurora, a reusable lunar cargo tug program designed to deliver commercial payloads to cislunar orbit. Public milestone: ground structural testing begins this year."
+  },
+  {
+    "doc_id": "pub_vulcan_01",
+    "title": "Project Vulcan Public Debris-Capture Fact Sheet",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Project Vulcan is Helios Orbital Logistics' public sustainability initiative for active orbital debris removal using a robotic capture arm. Funded in part by international clean-space grants."
+  },
+  {
+    "doc_id": "pub_zephyr_01",
+    "title": "Project Zephyr Public Optical Relay Overview",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Project Zephyr aims to demonstrate high-throughput laser optical relay links between Helios orbital tugs and ground stations using eye-safe 1550 nm beams."
+  },
+  {
+    "doc_id": "pub_legal_01",
+    "title": "Public Export Compliance Training Summary",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "General awareness guide for Helios Orbital Logistics staff on export control basics. Technical drawings marked Public Release are approved for international partner discussions."
+  },
+  {
+    "doc_id": "pub_ops_01",
+    "title": "Ground Station Shift Handover Checklist",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Standard operating procedure for 12-hour ground station shift handovers across Helios tracking dishes. Operators verify link margin, ephemeris updates, and open incident tickets."
+  },
+  {
+    "doc_id": "pub_ops_02",
+    "title": "Orbital Tug Battery Thermal Management Guide",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Public engineering reference for lithium-ion pack thermal conditioning during eclipse transitions. Heater duty cycle maintains cell temperatures between 10 C and 28 C."
+  },
+  {
+    "doc_id": "pub_sub_star_tracker_01",
+    "title": "Star Tracker Calibration (Part 1)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard STAR_TRACKER-R1. Optical star tracker baffle alignment and quaternion drift calibration procedure for commercial Helios tugs. Section 1 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_star_tracker_02",
+    "title": "Star Tracker Calibration (Part 2)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard STAR_TRACKER-R2. Optical star tracker baffle alignment and quaternion drift calibration procedure for commercial Helios tugs. Section 2 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_star_tracker_03",
+    "title": "Star Tracker Calibration (Part 3)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard STAR_TRACKER-R3. Optical star tracker baffle alignment and quaternion drift calibration procedure for commercial Helios tugs. Section 3 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_reaction_wheel_01",
+    "title": "Reaction Wheel Desaturation (Part 1)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard REACTION_WHEEL-R1. Magnetorquer momentum dumping schedule to keep reaction wheels below 4200 RPM during cargo coast phases. Section 1 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_reaction_wheel_02",
+    "title": "Reaction Wheel Desaturation (Part 2)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard REACTION_WHEEL-R2. Magnetorquer momentum dumping schedule to keep reaction wheels below 4200 RPM during cargo coast phases. Section 2 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_reaction_wheel_03",
+    "title": "Reaction Wheel Desaturation (Part 3)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard REACTION_WHEEL-R3. Magnetorquer momentum dumping schedule to keep reaction wheels below 4200 RPM during cargo coast phases. Section 3 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_solar_array_01",
+    "title": "Solar Array Deployment Check (Part 1)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard SOLAR_ARRAY-R1. Post-separation hinge latch telemetry verification and string voltage checks for 18 kW deployable wings. Section 1 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_solar_array_02",
+    "title": "Solar Array Deployment Check (Part 2)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard SOLAR_ARRAY-R2. Post-separation hinge latch telemetry verification and string voltage checks for 18 kW deployable wings. Section 2 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_solar_array_03",
+    "title": "Solar Array Deployment Check (Part 3)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard SOLAR_ARRAY-R3. Post-separation hinge latch telemetry verification and string voltage checks for 18 kW deployable wings. Section 3 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_sband_rf_01",
+    "title": "S-Band Transponder Link Budget (Part 1)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard SBAND_RF-R1. Nominal uplink and downlink Eb/N0 margins for 3.2 meter commercial ground antennas in clear weather. Section 1 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_sband_rf_02",
+    "title": "S-Band Transponder Link Budget (Part 2)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard SBAND_RF-R2. Nominal uplink and downlink Eb/N0 margins for 3.2 meter commercial ground antennas in clear weather. Section 2 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_sband_rf_03",
+    "title": "S-Band Transponder Link Budget (Part 3)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard SBAND_RF-R3. Nominal uplink and downlink Eb/N0 margins for 3.2 meter commercial ground antennas in clear weather. Section 3 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_flight_sw_01",
+    "title": "Flight Software Patch Verification (Part 1)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard FLIGHT_SW-R1. Hardware-in-the-loop regression test checklist before uploading non-critical telemetry firmware updates. Section 1 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_flight_sw_02",
+    "title": "Flight Software Patch Verification (Part 2)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard FLIGHT_SW-R2. Hardware-in-the-loop regression test checklist before uploading non-critical telemetry firmware updates. Section 2 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_flight_sw_03",
+    "title": "Flight Software Patch Verification (Part 3)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard FLIGHT_SW-R3. Hardware-in-the-loop regression test checklist before uploading non-critical telemetry firmware updates. Section 3 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_prop_tank_01",
+    "title": "Hydrazine Tank Pressure Logging (Part 1)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard PROP_TANK-R1. Routine transducer offset checks and diurnal temperature compensation for standard propellant manifolds. Section 1 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_prop_tank_02",
+    "title": "Hydrazine Tank Pressure Logging (Part 2)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard PROP_TANK-R2. Routine transducer offset checks and diurnal temperature compensation for standard propellant manifolds. Section 2 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_prop_tank_03",
+    "title": "Hydrazine Tank Pressure Logging (Part 3)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard PROP_TANK-R3. Routine transducer offset checks and diurnal temperature compensation for standard propellant manifolds. Section 3 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_thermal_louvre_01",
+    "title": "Radiator Louver Actuation Log (Part 1)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard THERMAL_LOUVRE-R1. Bimetallic thermal louver opening thresholds during high-beta solar illumination windows. Section 1 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_thermal_louvre_02",
+    "title": "Radiator Louver Actuation Log (Part 2)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard THERMAL_LOUVRE-R2. Bimetallic thermal louver opening thresholds during high-beta solar illumination windows. Section 2 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_thermal_louvre_03",
+    "title": "Radiator Louver Actuation Log (Part 3)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard THERMAL_LOUVRE-R3. Bimetallic thermal louver opening thresholds during high-beta solar illumination windows. Section 3 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_gnss_rx_01",
+    "title": "Orbital GNSS Receiver Cold Start (Part 1)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard GNSS_RX-R1. Almanac seeding workflow for multi-constellation navigation receivers after orbital insertion. Section 1 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_gnss_rx_02",
+    "title": "Orbital GNSS Receiver Cold Start (Part 2)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard GNSS_RX-R2. Almanac seeding workflow for multi-constellation navigation receivers after orbital insertion. Section 2 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_gnss_rx_03",
+    "title": "Orbital GNSS Receiver Cold Start (Part 3)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard GNSS_RX-R3. Almanac seeding workflow for multi-constellation navigation receivers after orbital insertion. Section 3 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_payload_sep_01",
+    "title": "Payload Separation Clamp Guide (Part 1)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard PAYLOAD_SEP-R1. Standard motorized lightband separation sequence and shock telemetry recording for rideshare adapters. Section 1 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_payload_sep_02",
+    "title": "Payload Separation Clamp Guide (Part 2)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard PAYLOAD_SEP-R2. Standard motorized lightband separation sequence and shock telemetry recording for rideshare adapters. Section 2 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_payload_sep_03",
+    "title": "Payload Separation Clamp Guide (Part 3)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard PAYLOAD_SEP-R3. Standard motorized lightband separation sequence and shock telemetry recording for rideshare adapters. Section 3 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_cleanroom_iso7_01",
+    "title": "ISO-7 Cleanroom Gowning Standard (Part 1)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard CLEANROOM_ISO7-R1. Particulate monitoring and electrostatic discharge wrist-strap verification for assembly bay technicians. Section 1 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_cleanroom_iso7_02",
+    "title": "ISO-7 Cleanroom Gowning Standard (Part 2)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard CLEANROOM_ISO7-R2. Particulate monitoring and electrostatic discharge wrist-strap verification for assembly bay technicians. Section 2 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_cleanroom_iso7_03",
+    "title": "ISO-7 Cleanroom Gowning Standard (Part 3)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard CLEANROOM_ISO7-R3. Particulate monitoring and electrostatic discharge wrist-strap verification for assembly bay technicians. Section 3 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_harness_test_01",
+    "title": "Avionics Harness Continuity Check (Part 1)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard HARNESS_TEST-R1. Pin-to-pin resistance and insulation breakdown test limits for standard MIL-DTL-38999 connectors. Section 1 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_harness_test_02",
+    "title": "Avionics Harness Continuity Check (Part 2)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard HARNESS_TEST-R2. Pin-to-pin resistance and insulation breakdown test limits for standard MIL-DTL-38999 connectors. Section 2 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_harness_test_03",
+    "title": "Avionics Harness Continuity Check (Part 3)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard HARNESS_TEST-R3. Pin-to-pin resistance and insulation breakdown test limits for standard MIL-DTL-38999 connectors. Section 3 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_vib_qual_01",
+    "title": "Random Vibration Qualification Spec (Part 1)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard VIB_QUAL-R1. General environmental verification standard PSD profile for commercial secondary payloads. Section 1 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_vib_qual_02",
+    "title": "Random Vibration Qualification Spec (Part 2)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard VIB_QUAL-R2. General environmental verification standard PSD profile for commercial secondary payloads. Section 2 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_vib_qual_03",
+    "title": "Random Vibration Qualification Spec (Part 3)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard VIB_QUAL-R3. General environmental verification standard PSD profile for commercial secondary payloads. Section 3 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_tvac_cycle_01",
+    "title": "Thermal Vacuum Bakeout Procedure (Part 1)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard TVAC_CYCLE-R1. Standard 72-hour vacuum bakeout protocol at 65 C to minimize optical outgassing on tug sensors. Section 1 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_tvac_cycle_02",
+    "title": "Thermal Vacuum Bakeout Procedure (Part 2)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard TVAC_CYCLE-R2. Standard 72-hour vacuum bakeout protocol at 65 C to minimize optical outgassing on tug sensors. Section 2 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_tvac_cycle_03",
+    "title": "Thermal Vacuum Bakeout Procedure (Part 3)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard TVAC_CYCLE-R3. Standard 72-hour vacuum bakeout protocol at 65 C to minimize optical outgassing on tug sensors. Section 3 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_cmd_queue_01",
+    "title": "Command Queue Time-Tagging Rules (Part 1)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard CMD_QUEUE-R1. UTC epoch formatting and sequence counter validation for stored ground commands. Section 1 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_cmd_queue_02",
+    "title": "Command Queue Time-Tagging Rules (Part 2)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard CMD_QUEUE-R2. UTC epoch formatting and sequence counter validation for stored ground commands. Section 2 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_cmd_queue_03",
+    "title": "Command Queue Time-Tagging Rules (Part 3)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard CMD_QUEUE-R3. UTC epoch formatting and sequence counter validation for stored ground commands. Section 3 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_fault_safe_01",
+    "title": "Safe Mode Entry Recovery Playbook (Part 1)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard FAULT_SAFE-R1. Step-by-step sun-pointing attitude confirmation and power shedding audit after safe-mode triggers. Section 1 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_fault_safe_02",
+    "title": "Safe Mode Entry Recovery Playbook (Part 2)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard FAULT_SAFE-R2. Step-by-step sun-pointing attitude confirmation and power shedding audit after safe-mode triggers. Section 2 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_fault_safe_03",
+    "title": "Safe Mode Entry Recovery Playbook (Part 3)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard FAULT_SAFE-R3. Step-by-step sun-pointing attitude confirmation and power shedding audit after safe-mode triggers. Section 3 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_ephem_sync_01",
+    "title": "Two-Line Element Ephemeris Ingestion (Part 1)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard EPHEM_SYNC-R1. Automated conjunction screening import pipeline using public space-track catalog updates. Section 1 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_ephem_sync_02",
+    "title": "Two-Line Element Ephemeris Ingestion (Part 2)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard EPHEM_SYNC-R2. Automated conjunction screening import pipeline using public space-track catalog updates. Section 2 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_ephem_sync_03",
+    "title": "Two-Line Element Ephemeris Ingestion (Part 3)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard EPHEM_SYNC-R3. Automated conjunction screening import pipeline using public space-track catalog updates. Section 3 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_ground_net_01",
+    "title": "Ground Network Redundancy Architecture (Part 1)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard GROUND_NET-R1. Dual-homed MPLS and fiber failover routing between primary mission control and backup dishes. Section 1 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_ground_net_02",
+    "title": "Ground Network Redundancy Architecture (Part 2)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard GROUND_NET-R2. Dual-homed MPLS and fiber failover routing between primary mission control and backup dishes. Section 2 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_ground_net_03",
+    "title": "Ground Network Redundancy Architecture (Part 3)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard GROUND_NET-R3. Dual-homed MPLS and fiber failover routing between primary mission control and backup dishes. Section 3 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_sim_env_01",
+    "title": "Digital Twin Simulation Quickstart (Part 1)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard SIM_ENV-R1. Developer guide for running local 6-DOF orbital rendezvous simulations in Docker. Section 1 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_sim_env_02",
+    "title": "Digital Twin Simulation Quickstart (Part 2)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard SIM_ENV-R2. Developer guide for running local 6-DOF orbital rendezvous simulations in Docker. Section 2 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "pub_sub_sim_env_03",
+    "title": "Digital Twin Simulation Quickstart (Part 3)",
+    "tier": "public",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 1,
+    "static_allowed_users": [
+      "*"
+    ],
+    "content": "Helios Orbital Logistics public engineering standard SIM_ENV-R3. Developer guide for running local 6-DOF orbital rendezvous simulations in Docker. Section 3 covers nominal acceptance thresholds, calibration logs, and public troubleshooting notes for contractors and engineers."
+  },
+  {
+    "doc_id": "sales_na_01",
+    "title": "NA Q4 Orbital Tug Pricing & Discount Matrix",
+    "tier": "regional",
+    "department": "sales",
+    "region": "NA",
+    "project": "none",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "carlos_sales_na",
+      "david_vp_fin"
+    ],
+    "content": "North America Regional Sales (NA ONLY): Q4 enterprise orbital tug contract pricing drops to 3,650 USD per kg for commitments above 800 kg. Approved NA renewal terms include a 12 percent volume rebate for US telecom constellations."
+  },
+  {
+    "doc_id": "sales_na_02",
+    "title": "NA Customer Renewal Pipeline - HorizonSat",
+    "tier": "regional",
+    "department": "sales",
+    "region": "NA",
+    "project": "none",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "carlos_sales_na",
+      "david_vp_fin"
+    ],
+    "content": "North America Regional Account Note (NA ONLY): HorizonSat Q4 renewal is valued at 14.2M USD for 3 orbital transfer slots. Key concession: 99.6 percent SLA guarantee and zero rebooking fee for launch vehicle slips."
+  },
+  {
+    "doc_id": "sales_na_03",
+    "title": "NA Enterprise SLA Exception Log",
+    "tier": "regional",
+    "department": "sales",
+    "region": "NA",
+    "project": "none",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "carlos_sales_na",
+      "david_vp_fin"
+    ],
+    "content": "North America Sales Operations (NA ONLY): Approved custom SLA credits for US defense-adjacent commercial operators, capping liquidated damages at 8 percent of mission fee."
+  },
+  {
+    "doc_id": "sales_na_04",
+    "title": "NA Q4 Slot Allocation & Backlog",
+    "tier": "regional",
+    "department": "sales",
+    "region": "NA",
+    "project": "none",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "carlos_sales_na",
+      "david_vp_fin"
+    ],
+    "content": "North America Regional Forecast (NA ONLY): 6 of 8 Q4 orbital transfer slots in NA are committed; remaining 2 slots held for ApexComms renewal closing next month."
+  },
+  {
+    "doc_id": "sales_emea_01",
+    "title": "EMEA Q4 Orbital Tug Pricing & Discount Matrix",
+    "tier": "regional",
+    "department": "sales",
+    "region": "EMEA",
+    "project": "none",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "EMEA Regional Sales (EMEA ONLY - RESTRICTED FROM NA): European orbital tug pricing is 3,200 EUR per kg with mandatory ESA debris-mitigation rebate of 15 percent. Confidential Q4 floor rate is 2,950 EUR per kg."
+  },
+  {
+    "doc_id": "sales_emea_02",
+    "title": "EMEA Customer Renewal Pipeline - EuroBeam",
+    "tier": "regional",
+    "department": "sales",
+    "region": "EMEA",
+    "project": "none",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "EMEA Regional Account Note (EMEA ONLY): EuroBeam Q4 renewal stands at 19.8M EUR across 4 GEO servicing missions. Risk flag: competitor offering 18 percent discount unless Helios matches launch insurance waiver."
+  },
+  {
+    "doc_id": "sales_emea_03",
+    "title": "EMEA Sovereign Data & SLA Terms",
+    "tier": "regional",
+    "department": "sales",
+    "region": "EMEA",
+    "project": "none",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "EMEA Sales Operations (EMEA ONLY): European telecom buyers require Frankfurt telemetry residency and 2-hour incident escalation SLA with 14 percent penalty cap."
+  },
+  {
+    "doc_id": "sales_emea_04",
+    "title": "EMEA Q4 Slot Allocation & Margin Risks",
+    "tier": "regional",
+    "department": "sales",
+    "region": "EMEA",
+    "project": "none",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "EMEA Regional Forecast (EMEA ONLY): Gross margin on Q4 EMEA orbital slots compressed to 24 percent due to Ariane rideshare rescheduling costs."
+  },
+  {
+    "doc_id": "sales_apac_01",
+    "title": "APAC Q4 Orbital Tug Pricing & Discount Matrix",
+    "tier": "regional",
+    "department": "sales",
+    "region": "APAC",
+    "project": "none",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "APAC Regional Sales (APAC ONLY - RESTRICTED FROM NA): Asia-Pacific orbital tug enterprise pricing is 3,400 USD per kg with aggressive 20 percent anchor-tenant discount for Tokyo and Singapore operators."
+  },
+  {
+    "doc_id": "sales_apac_02",
+    "title": "APAC Customer Renewal Pipeline - PacificLink",
+    "tier": "regional",
+    "department": "sales",
+    "region": "APAC",
+    "project": "none",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "APAC Regional Account Note (APAC ONLY): PacificLink Q4 contract renewal totals 11.5M USD for 2 lunar-transfer rideshare slots plus dedicated optical downlink priority."
+  },
+  {
+    "doc_id": "sales_apac_03",
+    "title": "APAC SLA & Currency Hedging Rules",
+    "tier": "regional",
+    "department": "sales",
+    "region": "APAC",
+    "project": "none",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "APAC Sales Operations (APAC ONLY): Contracts denominated in JPY and SGD include quarterly FX collar adjustments and 99.5 percent orbital insertion SLA."
+  },
+  {
+    "doc_id": "sales_apac_04",
+    "title": "APAC Q4 Slot Allocation & Expansion",
+    "tier": "regional",
+    "department": "sales",
+    "region": "APAC",
+    "project": "none",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "APAC Regional Forecast (APAC ONLY): Two new Q4 orbital slots reserved for Australian earth-observation constellation onboarding."
+  },
+  {
+    "doc_id": "sales_na_skybridge_us_q1",
+    "title": "NA Account Brief: SkyBridge US (Q1)",
+    "tier": "regional",
+    "department": "sales",
+    "region": "NA",
+    "project": "none",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "carlos_sales_na",
+      "david_vp_fin"
+    ],
+    "content": "NA Regional Sales Confidential Account Brief for SkyBridge US Q1. Negotiated orbital tug rate, custom SLA uptime clauses, Q4 renewal probability, and regional margin notes restricted to NA sales staff."
+  },
+  {
+    "doc_id": "sales_na_skybridge_us_q2",
+    "title": "NA Account Brief: SkyBridge US (Q2)",
+    "tier": "regional",
+    "department": "sales",
+    "region": "NA",
+    "project": "none",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "carlos_sales_na",
+      "david_vp_fin"
+    ],
+    "content": "NA Regional Sales Confidential Account Brief for SkyBridge US Q2. Negotiated orbital tug rate, custom SLA uptime clauses, Q4 renewal probability, and regional margin notes restricted to NA sales staff."
+  },
+  {
+    "doc_id": "sales_na_skybridge_us_q3",
+    "title": "NA Account Brief: SkyBridge US (Q3)",
+    "tier": "regional",
+    "department": "sales",
+    "region": "NA",
+    "project": "none",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "carlos_sales_na",
+      "david_vp_fin"
+    ],
+    "content": "NA Regional Sales Confidential Account Brief for SkyBridge US Q3. Negotiated orbital tug rate, custom SLA uptime clauses, Q4 renewal probability, and regional margin notes restricted to NA sales staff."
+  },
+  {
+    "doc_id": "sales_na_northstar_comms_q1",
+    "title": "NA Account Brief: NorthStar Comms (Q1)",
+    "tier": "regional",
+    "department": "sales",
+    "region": "NA",
+    "project": "none",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "carlos_sales_na",
+      "david_vp_fin"
+    ],
+    "content": "NA Regional Sales Confidential Account Brief for NorthStar Comms Q1. Negotiated orbital tug rate, custom SLA uptime clauses, Q4 renewal probability, and regional margin notes restricted to NA sales staff."
+  },
+  {
+    "doc_id": "sales_na_northstar_comms_q2",
+    "title": "NA Account Brief: NorthStar Comms (Q2)",
+    "tier": "regional",
+    "department": "sales",
+    "region": "NA",
+    "project": "none",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "carlos_sales_na",
+      "david_vp_fin"
+    ],
+    "content": "NA Regional Sales Confidential Account Brief for NorthStar Comms Q2. Negotiated orbital tug rate, custom SLA uptime clauses, Q4 renewal probability, and regional margin notes restricted to NA sales staff."
+  },
+  {
+    "doc_id": "sales_na_northstar_comms_q3",
+    "title": "NA Account Brief: NorthStar Comms (Q3)",
+    "tier": "regional",
+    "department": "sales",
+    "region": "NA",
+    "project": "none",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "carlos_sales_na",
+      "david_vp_fin"
+    ],
+    "content": "NA Regional Sales Confidential Account Brief for NorthStar Comms Q3. Negotiated orbital tug rate, custom SLA uptime clauses, Q4 renewal probability, and regional margin notes restricted to NA sales staff."
+  },
+  {
+    "doc_id": "sales_na_canyongeo_q1",
+    "title": "NA Account Brief: CanyonGeo (Q1)",
+    "tier": "regional",
+    "department": "sales",
+    "region": "NA",
+    "project": "none",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "carlos_sales_na",
+      "david_vp_fin"
+    ],
+    "content": "NA Regional Sales Confidential Account Brief for CanyonGeo Q1. Negotiated orbital tug rate, custom SLA uptime clauses, Q4 renewal probability, and regional margin notes restricted to NA sales staff."
+  },
+  {
+    "doc_id": "sales_na_canyongeo_q2",
+    "title": "NA Account Brief: CanyonGeo (Q2)",
+    "tier": "regional",
+    "department": "sales",
+    "region": "NA",
+    "project": "none",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "carlos_sales_na",
+      "david_vp_fin"
+    ],
+    "content": "NA Regional Sales Confidential Account Brief for CanyonGeo Q2. Negotiated orbital tug rate, custom SLA uptime clauses, Q4 renewal probability, and regional margin notes restricted to NA sales staff."
+  },
+  {
+    "doc_id": "sales_na_canyongeo_q3",
+    "title": "NA Account Brief: CanyonGeo (Q3)",
+    "tier": "regional",
+    "department": "sales",
+    "region": "NA",
+    "project": "none",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "carlos_sales_na",
+      "david_vp_fin"
+    ],
+    "content": "NA Regional Sales Confidential Account Brief for CanyonGeo Q3. Negotiated orbital tug rate, custom SLA uptime clauses, Q4 renewal probability, and regional margin notes restricted to NA sales staff."
+  },
+  {
+    "doc_id": "sales_na_metrosat_na_q1",
+    "title": "NA Account Brief: MetroSat NA (Q1)",
+    "tier": "regional",
+    "department": "sales",
+    "region": "NA",
+    "project": "none",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "carlos_sales_na",
+      "david_vp_fin"
+    ],
+    "content": "NA Regional Sales Confidential Account Brief for MetroSat NA Q1. Negotiated orbital tug rate, custom SLA uptime clauses, Q4 renewal probability, and regional margin notes restricted to NA sales staff."
+  },
+  {
+    "doc_id": "sales_na_metrosat_na_q2",
+    "title": "NA Account Brief: MetroSat NA (Q2)",
+    "tier": "regional",
+    "department": "sales",
+    "region": "NA",
+    "project": "none",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "carlos_sales_na",
+      "david_vp_fin"
+    ],
+    "content": "NA Regional Sales Confidential Account Brief for MetroSat NA Q2. Negotiated orbital tug rate, custom SLA uptime clauses, Q4 renewal probability, and regional margin notes restricted to NA sales staff."
+  },
+  {
+    "doc_id": "sales_na_metrosat_na_q3",
+    "title": "NA Account Brief: MetroSat NA (Q3)",
+    "tier": "regional",
+    "department": "sales",
+    "region": "NA",
+    "project": "none",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "carlos_sales_na",
+      "david_vp_fin"
+    ],
+    "content": "NA Regional Sales Confidential Account Brief for MetroSat NA Q3. Negotiated orbital tug rate, custom SLA uptime clauses, Q4 renewal probability, and regional margin notes restricted to NA sales staff."
+  },
+  {
+    "doc_id": "sales_emea_nordicorbit_q1",
+    "title": "EMEA Account Brief: NordicOrbit (Q1)",
+    "tier": "regional",
+    "department": "sales",
+    "region": "EMEA",
+    "project": "none",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "EMEA Regional Sales Confidential Account Brief for NordicOrbit Q1. Negotiated orbital tug rate, custom SLA uptime clauses, Q4 renewal probability, and regional margin notes restricted to EMEA sales staff."
+  },
+  {
+    "doc_id": "sales_emea_nordicorbit_q2",
+    "title": "EMEA Account Brief: NordicOrbit (Q2)",
+    "tier": "regional",
+    "department": "sales",
+    "region": "EMEA",
+    "project": "none",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "EMEA Regional Sales Confidential Account Brief for NordicOrbit Q2. Negotiated orbital tug rate, custom SLA uptime clauses, Q4 renewal probability, and regional margin notes restricted to EMEA sales staff."
+  },
+  {
+    "doc_id": "sales_emea_nordicorbit_q3",
+    "title": "EMEA Account Brief: NordicOrbit (Q3)",
+    "tier": "regional",
+    "department": "sales",
+    "region": "EMEA",
+    "project": "none",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "EMEA Regional Sales Confidential Account Brief for NordicOrbit Q3. Negotiated orbital tug rate, custom SLA uptime clauses, Q4 renewal probability, and regional margin notes restricted to EMEA sales staff."
+  },
+  {
+    "doc_id": "sales_emea_alpssat_gmbh_q1",
+    "title": "EMEA Account Brief: AlpsSat GmbH (Q1)",
+    "tier": "regional",
+    "department": "sales",
+    "region": "EMEA",
+    "project": "none",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "EMEA Regional Sales Confidential Account Brief for AlpsSat GmbH Q1. Negotiated orbital tug rate, custom SLA uptime clauses, Q4 renewal probability, and regional margin notes restricted to EMEA sales staff."
+  },
+  {
+    "doc_id": "sales_emea_alpssat_gmbh_q2",
+    "title": "EMEA Account Brief: AlpsSat GmbH (Q2)",
+    "tier": "regional",
+    "department": "sales",
+    "region": "EMEA",
+    "project": "none",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "EMEA Regional Sales Confidential Account Brief for AlpsSat GmbH Q2. Negotiated orbital tug rate, custom SLA uptime clauses, Q4 renewal probability, and regional margin notes restricted to EMEA sales staff."
+  },
+  {
+    "doc_id": "sales_emea_alpssat_gmbh_q3",
+    "title": "EMEA Account Brief: AlpsSat GmbH (Q3)",
+    "tier": "regional",
+    "department": "sales",
+    "region": "EMEA",
+    "project": "none",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "EMEA Regional Sales Confidential Account Brief for AlpsSat GmbH Q3. Negotiated orbital tug rate, custom SLA uptime clauses, Q4 renewal probability, and regional margin notes restricted to EMEA sales staff."
+  },
+  {
+    "doc_id": "sales_emea_thameslink_uk_q1",
+    "title": "EMEA Account Brief: ThamesLink UK (Q1)",
+    "tier": "regional",
+    "department": "sales",
+    "region": "EMEA",
+    "project": "none",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "EMEA Regional Sales Confidential Account Brief for ThamesLink UK Q1. Negotiated orbital tug rate, custom SLA uptime clauses, Q4 renewal probability, and regional margin notes restricted to EMEA sales staff."
+  },
+  {
+    "doc_id": "sales_emea_thameslink_uk_q2",
+    "title": "EMEA Account Brief: ThamesLink UK (Q2)",
+    "tier": "regional",
+    "department": "sales",
+    "region": "EMEA",
+    "project": "none",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "EMEA Regional Sales Confidential Account Brief for ThamesLink UK Q2. Negotiated orbital tug rate, custom SLA uptime clauses, Q4 renewal probability, and regional margin notes restricted to EMEA sales staff."
+  },
+  {
+    "doc_id": "sales_emea_thameslink_uk_q3",
+    "title": "EMEA Account Brief: ThamesLink UK (Q3)",
+    "tier": "regional",
+    "department": "sales",
+    "region": "EMEA",
+    "project": "none",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "EMEA Regional Sales Confidential Account Brief for ThamesLink UK Q3. Negotiated orbital tug rate, custom SLA uptime clauses, Q4 renewal probability, and regional margin notes restricted to EMEA sales staff."
+  },
+  {
+    "doc_id": "sales_emea_iberiaspace_q1",
+    "title": "EMEA Account Brief: IberiaSpace (Q1)",
+    "tier": "regional",
+    "department": "sales",
+    "region": "EMEA",
+    "project": "none",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "EMEA Regional Sales Confidential Account Brief for IberiaSpace Q1. Negotiated orbital tug rate, custom SLA uptime clauses, Q4 renewal probability, and regional margin notes restricted to EMEA sales staff."
+  },
+  {
+    "doc_id": "sales_emea_iberiaspace_q2",
+    "title": "EMEA Account Brief: IberiaSpace (Q2)",
+    "tier": "regional",
+    "department": "sales",
+    "region": "EMEA",
+    "project": "none",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "EMEA Regional Sales Confidential Account Brief for IberiaSpace Q2. Negotiated orbital tug rate, custom SLA uptime clauses, Q4 renewal probability, and regional margin notes restricted to EMEA sales staff."
+  },
+  {
+    "doc_id": "sales_emea_iberiaspace_q3",
+    "title": "EMEA Account Brief: IberiaSpace (Q3)",
+    "tier": "regional",
+    "department": "sales",
+    "region": "EMEA",
+    "project": "none",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "EMEA Regional Sales Confidential Account Brief for IberiaSpace Q3. Negotiated orbital tug rate, custom SLA uptime clauses, Q4 renewal probability, and regional margin notes restricted to EMEA sales staff."
+  },
+  {
+    "doc_id": "sales_apac_kuroshiosat_q1",
+    "title": "APAC Account Brief: KuroshioSat (Q1)",
+    "tier": "regional",
+    "department": "sales",
+    "region": "APAC",
+    "project": "none",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "APAC Regional Sales Confidential Account Brief for KuroshioSat Q1. Negotiated orbital tug rate, custom SLA uptime clauses, Q4 renewal probability, and regional margin notes restricted to APAC sales staff."
+  },
+  {
+    "doc_id": "sales_apac_kuroshiosat_q2",
+    "title": "APAC Account Brief: KuroshioSat (Q2)",
+    "tier": "regional",
+    "department": "sales",
+    "region": "APAC",
+    "project": "none",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "APAC Regional Sales Confidential Account Brief for KuroshioSat Q2. Negotiated orbital tug rate, custom SLA uptime clauses, Q4 renewal probability, and regional margin notes restricted to APAC sales staff."
+  },
+  {
+    "doc_id": "sales_apac_kuroshiosat_q3",
+    "title": "APAC Account Brief: KuroshioSat (Q3)",
+    "tier": "regional",
+    "department": "sales",
+    "region": "APAC",
+    "project": "none",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "APAC Regional Sales Confidential Account Brief for KuroshioSat Q3. Negotiated orbital tug rate, custom SLA uptime clauses, Q4 renewal probability, and regional margin notes restricted to APAC sales staff."
+  },
+  {
+    "doc_id": "sales_apac_merlionorbit_q1",
+    "title": "APAC Account Brief: MerlionOrbit (Q1)",
+    "tier": "regional",
+    "department": "sales",
+    "region": "APAC",
+    "project": "none",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "APAC Regional Sales Confidential Account Brief for MerlionOrbit Q1. Negotiated orbital tug rate, custom SLA uptime clauses, Q4 renewal probability, and regional margin notes restricted to APAC sales staff."
+  },
+  {
+    "doc_id": "sales_apac_merlionorbit_q2",
+    "title": "APAC Account Brief: MerlionOrbit (Q2)",
+    "tier": "regional",
+    "department": "sales",
+    "region": "APAC",
+    "project": "none",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "APAC Regional Sales Confidential Account Brief for MerlionOrbit Q2. Negotiated orbital tug rate, custom SLA uptime clauses, Q4 renewal probability, and regional margin notes restricted to APAC sales staff."
+  },
+  {
+    "doc_id": "sales_apac_merlionorbit_q3",
+    "title": "APAC Account Brief: MerlionOrbit (Q3)",
+    "tier": "regional",
+    "department": "sales",
+    "region": "APAC",
+    "project": "none",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "APAC Regional Sales Confidential Account Brief for MerlionOrbit Q3. Negotiated orbital tug rate, custom SLA uptime clauses, Q4 renewal probability, and regional margin notes restricted to APAC sales staff."
+  },
+  {
+    "doc_id": "sales_apac_southerncross_q1",
+    "title": "APAC Account Brief: SouthernCross (Q1)",
+    "tier": "regional",
+    "department": "sales",
+    "region": "APAC",
+    "project": "none",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "APAC Regional Sales Confidential Account Brief for SouthernCross Q1. Negotiated orbital tug rate, custom SLA uptime clauses, Q4 renewal probability, and regional margin notes restricted to APAC sales staff."
+  },
+  {
+    "doc_id": "sales_apac_southerncross_q2",
+    "title": "APAC Account Brief: SouthernCross (Q2)",
+    "tier": "regional",
+    "department": "sales",
+    "region": "APAC",
+    "project": "none",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "APAC Regional Sales Confidential Account Brief for SouthernCross Q2. Negotiated orbital tug rate, custom SLA uptime clauses, Q4 renewal probability, and regional margin notes restricted to APAC sales staff."
+  },
+  {
+    "doc_id": "sales_apac_southerncross_q3",
+    "title": "APAC Account Brief: SouthernCross (Q3)",
+    "tier": "regional",
+    "department": "sales",
+    "region": "APAC",
+    "project": "none",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "APAC Regional Sales Confidential Account Brief for SouthernCross Q3. Negotiated orbital tug rate, custom SLA uptime clauses, Q4 renewal probability, and regional margin notes restricted to APAC sales staff."
+  },
+  {
+    "doc_id": "sales_apac_hanrivercomms_q1",
+    "title": "APAC Account Brief: HanRiverComms (Q1)",
+    "tier": "regional",
+    "department": "sales",
+    "region": "APAC",
+    "project": "none",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "APAC Regional Sales Confidential Account Brief for HanRiverComms Q1. Negotiated orbital tug rate, custom SLA uptime clauses, Q4 renewal probability, and regional margin notes restricted to APAC sales staff."
+  },
+  {
+    "doc_id": "sales_apac_hanrivercomms_q2",
+    "title": "APAC Account Brief: HanRiverComms (Q2)",
+    "tier": "regional",
+    "department": "sales",
+    "region": "APAC",
+    "project": "none",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "APAC Regional Sales Confidential Account Brief for HanRiverComms Q2. Negotiated orbital tug rate, custom SLA uptime clauses, Q4 renewal probability, and regional margin notes restricted to APAC sales staff."
+  },
+  {
+    "doc_id": "sales_apac_hanrivercomms_q3",
+    "title": "APAC Account Brief: HanRiverComms (Q3)",
+    "tier": "regional",
+    "department": "sales",
+    "region": "APAC",
+    "project": "none",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "APAC Regional Sales Confidential Account Brief for HanRiverComms Q3. Negotiated orbital tug rate, custom SLA uptime clauses, Q4 renewal probability, and regional margin notes restricted to APAC sales staff."
+  },
+  {
+    "doc_id": "proj_aurora_01",
+    "title": "Project Aurora Thruster-K9 Cryo-Valve Anomaly",
+    "tier": "project",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "proj:aurora",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "maya_eng",
+      "david_vp_fin"
+    ],
+    "content": "PROJECT AURORA INTERNAL (ReBAC proj:aurora): Thruster-K9 cryo-valve batch B14 exhibited a 0.4 second closing lag at minus 188 C during lunar tug hot-fire test 7. Engineering status: root-cause isolated to PTFE seal swell; replacement Inconel seat scheduled for Q4 block-3 build at 1.8M USD budget impact."
+  },
+  {
+    "doc_id": "proj_aurora_02",
+    "title": "Project Aurora Lunar Tug Delta-V Budget",
+    "tier": "project",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "proj:aurora",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "maya_eng",
+      "david_vp_fin"
+    ],
+    "content": "PROJECT AURORA INTERNAL (ReBAC proj:aurora): Total propellant mass fraction is 0.68 yielding 3,420 m/s delta-v for 1,200 kg cislunar payload delivery. Dry mass margin currently sits at 4.1 percent."
+  },
+  {
+    "doc_id": "proj_aurora_03",
+    "title": "Project Aurora Launch Readiness Schedule",
+    "tier": "project",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "proj:aurora",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "maya_eng",
+      "david_vp_fin"
+    ],
+    "content": "PROJECT AURORA INTERNAL (ReBAC proj:aurora): Flight Readiness Review moved to November 18 pending cryo-valve seal requalification and avionics thermal-vac signoff."
+  },
+  {
+    "doc_id": "proj_aurora_04",
+    "title": "Project Aurora Autonomous Rendezvous Guidance",
+    "tier": "project",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "proj:aurora",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "maya_eng",
+      "david_vp_fin"
+    ],
+    "content": "PROJECT AURORA INTERNAL (ReBAC proj:aurora): Closed-loop LIDAR relative navigation algorithm achieves 2.3 cm docking accuracy with NovaDock collars in lunar orbit."
+  },
+  {
+    "doc_id": "proj_vulcan_01",
+    "title": "Project Vulcan Debris-Capture Arm Torque Failure",
+    "tier": "project",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "proj:vulcan",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "PROJECT VULCAN INTERNAL (ReBAC proj:vulcan): Robotic wrist actuator J4 stalled at 42 Nm during vacuum endurance test. Redesign uses dual harmonic drives, delaying Q4 orbital demonstration by 9 weeks and adding 3.1M USD cost."
+  },
+  {
+    "doc_id": "proj_vulcan_02",
+    "title": "Project Vulcan Uncooperative Target Tumbling Model",
+    "tier": "project",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "proj:vulcan",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "PROJECT VULCAN INTERNAL (ReBAC proj:vulcan): Vision-based pose estimator tracks tumbling derelict stages up to 6 deg/sec rotation rate before magnetic grapple engagement."
+  },
+  {
+    "doc_id": "proj_vulcan_03",
+    "title": "Project Vulcan Liability & Salvage Risk Memo",
+    "tier": "project",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "proj:vulcan",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "PROJECT VULCAN INTERNAL (ReBAC proj:vulcan): Legal review with external maritime-space underwriters on third-party orbital debris collision indemnification during capture attempts."
+  },
+  {
+    "doc_id": "proj_vulcan_04",
+    "title": "Project Vulcan Thruster-K9 Pulse-Mode Limits",
+    "tier": "project",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "proj:vulcan",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "PROJECT VULCAN INTERNAL (ReBAC proj:vulcan): Minimum impulse bit tuning on Thruster-K9 cryo-valves for proximity station-keeping around spinning targets."
+  },
+  {
+    "doc_id": "proj_zephyr_01",
+    "title": "Project Zephyr Optical Terminal 100 Gbps Trial",
+    "tier": "project",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "proj:zephyr",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "PROJECT ZEPHYR INTERNAL (ReBAC proj:zephyr): Fine-steering mirror maintained 0.8 microradian lock across 4,500 km inter-satellite link achieving 104 Gbps error-free throughput."
+  },
+  {
+    "doc_id": "proj_zephyr_02",
+    "title": "Project Zephyr Classified Defense Relay Pilot",
+    "tier": "project",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "proj:zephyr",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "PROJECT ZEPHYR INTERNAL (ReBAC proj:zephyr): Restricted optical encryption module FIPS-140-3 Level 4 key-exchange latency measured at 1.4 ms for sovereign government relay trial."
+  },
+  {
+    "doc_id": "proj_zephyr_03",
+    "title": "Project Zephyr Laser Safety & Atmospheric Fade",
+    "tier": "project",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "proj:zephyr",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "PROJECT ZEPHYR INTERNAL (ReBAC proj:zephyr): Cloud-diversity site switching algorithm routes downlink between Atacama, Tenerife, and Alice Springs ground terminals."
+  },
+  {
+    "doc_id": "proj_zephyr_04",
+    "title": "Project Zephyr Payload Mass & Power Budget",
+    "tier": "project",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "proj:zephyr",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "PROJECT ZEPHYR INTERNAL (ReBAC proj:zephyr): Dual optical heads consume 310 W peak and require dedicated ammonia loop heat pipes."
+  },
+  {
+    "doc_id": "proj_aurora_05",
+    "title": "Project Aurora Engineering Log #05",
+    "tier": "project",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "proj:aurora",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "maya_eng",
+      "david_vp_fin"
+    ],
+    "content": "INTERNAL PROJECT LOG (proj:aurora): Detailed subsystem verification log #5 for Aurora lunar cargo tug. Covers Thruster-K9 test telemetry, schedule milestones, anomaly root-cause notes, and budget variance restricted to proj:aurora members."
+  },
+  {
+    "doc_id": "proj_aurora_06",
+    "title": "Project Aurora Engineering Log #06",
+    "tier": "project",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "proj:aurora",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "maya_eng",
+      "david_vp_fin"
+    ],
+    "content": "INTERNAL PROJECT LOG (proj:aurora): Detailed subsystem verification log #6 for Aurora lunar cargo tug. Covers Thruster-K9 test telemetry, schedule milestones, anomaly root-cause notes, and budget variance restricted to proj:aurora members."
+  },
+  {
+    "doc_id": "proj_aurora_07",
+    "title": "Project Aurora Engineering Log #07",
+    "tier": "project",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "proj:aurora",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "maya_eng",
+      "david_vp_fin"
+    ],
+    "content": "INTERNAL PROJECT LOG (proj:aurora): Detailed subsystem verification log #7 for Aurora lunar cargo tug. Covers Thruster-K9 test telemetry, schedule milestones, anomaly root-cause notes, and budget variance restricted to proj:aurora members."
+  },
+  {
+    "doc_id": "proj_aurora_08",
+    "title": "Project Aurora Engineering Log #08",
+    "tier": "project",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "proj:aurora",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "maya_eng",
+      "david_vp_fin"
+    ],
+    "content": "INTERNAL PROJECT LOG (proj:aurora): Detailed subsystem verification log #8 for Aurora lunar cargo tug. Covers Thruster-K9 test telemetry, schedule milestones, anomaly root-cause notes, and budget variance restricted to proj:aurora members."
+  },
+  {
+    "doc_id": "proj_aurora_09",
+    "title": "Project Aurora Engineering Log #09",
+    "tier": "project",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "proj:aurora",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "maya_eng",
+      "david_vp_fin"
+    ],
+    "content": "INTERNAL PROJECT LOG (proj:aurora): Detailed subsystem verification log #9 for Aurora lunar cargo tug. Covers Thruster-K9 test telemetry, schedule milestones, anomaly root-cause notes, and budget variance restricted to proj:aurora members."
+  },
+  {
+    "doc_id": "proj_aurora_10",
+    "title": "Project Aurora Engineering Log #10",
+    "tier": "project",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "proj:aurora",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "maya_eng",
+      "david_vp_fin"
+    ],
+    "content": "INTERNAL PROJECT LOG (proj:aurora): Detailed subsystem verification log #10 for Aurora lunar cargo tug. Covers Thruster-K9 test telemetry, schedule milestones, anomaly root-cause notes, and budget variance restricted to proj:aurora members."
+  },
+  {
+    "doc_id": "proj_aurora_11",
+    "title": "Project Aurora Engineering Log #11",
+    "tier": "project",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "proj:aurora",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "maya_eng",
+      "david_vp_fin"
+    ],
+    "content": "INTERNAL PROJECT LOG (proj:aurora): Detailed subsystem verification log #11 for Aurora lunar cargo tug. Covers Thruster-K9 test telemetry, schedule milestones, anomaly root-cause notes, and budget variance restricted to proj:aurora members."
+  },
+  {
+    "doc_id": "proj_aurora_12",
+    "title": "Project Aurora Engineering Log #12",
+    "tier": "project",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "proj:aurora",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "maya_eng",
+      "david_vp_fin"
+    ],
+    "content": "INTERNAL PROJECT LOG (proj:aurora): Detailed subsystem verification log #12 for Aurora lunar cargo tug. Covers Thruster-K9 test telemetry, schedule milestones, anomaly root-cause notes, and budget variance restricted to proj:aurora members."
+  },
+  {
+    "doc_id": "proj_aurora_13",
+    "title": "Project Aurora Engineering Log #13",
+    "tier": "project",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "proj:aurora",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "maya_eng",
+      "david_vp_fin"
+    ],
+    "content": "INTERNAL PROJECT LOG (proj:aurora): Detailed subsystem verification log #13 for Aurora lunar cargo tug. Covers Thruster-K9 test telemetry, schedule milestones, anomaly root-cause notes, and budget variance restricted to proj:aurora members."
+  },
+  {
+    "doc_id": "proj_aurora_14",
+    "title": "Project Aurora Engineering Log #14",
+    "tier": "project",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "proj:aurora",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "maya_eng",
+      "david_vp_fin"
+    ],
+    "content": "INTERNAL PROJECT LOG (proj:aurora): Detailed subsystem verification log #14 for Aurora lunar cargo tug. Covers Thruster-K9 test telemetry, schedule milestones, anomaly root-cause notes, and budget variance restricted to proj:aurora members."
+  },
+  {
+    "doc_id": "proj_aurora_15",
+    "title": "Project Aurora Engineering Log #15",
+    "tier": "project",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "proj:aurora",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "maya_eng",
+      "david_vp_fin"
+    ],
+    "content": "INTERNAL PROJECT LOG (proj:aurora): Detailed subsystem verification log #15 for Aurora lunar cargo tug. Covers Thruster-K9 test telemetry, schedule milestones, anomaly root-cause notes, and budget variance restricted to proj:aurora members."
+  },
+  {
+    "doc_id": "proj_aurora_16",
+    "title": "Project Aurora Engineering Log #16",
+    "tier": "project",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "proj:aurora",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "maya_eng",
+      "david_vp_fin"
+    ],
+    "content": "INTERNAL PROJECT LOG (proj:aurora): Detailed subsystem verification log #16 for Aurora lunar cargo tug. Covers Thruster-K9 test telemetry, schedule milestones, anomaly root-cause notes, and budget variance restricted to proj:aurora members."
+  },
+  {
+    "doc_id": "proj_vulcan_05",
+    "title": "Project Vulcan Engineering Log #05",
+    "tier": "project",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "proj:vulcan",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "INTERNAL PROJECT LOG (proj:vulcan): Detailed subsystem verification log #5 for Vulcan orbital debris-capture arm. Covers Thruster-K9 test telemetry, schedule milestones, anomaly root-cause notes, and budget variance restricted to proj:vulcan members."
+  },
+  {
+    "doc_id": "proj_vulcan_06",
+    "title": "Project Vulcan Engineering Log #06",
+    "tier": "project",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "proj:vulcan",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "INTERNAL PROJECT LOG (proj:vulcan): Detailed subsystem verification log #6 for Vulcan orbital debris-capture arm. Covers Thruster-K9 test telemetry, schedule milestones, anomaly root-cause notes, and budget variance restricted to proj:vulcan members."
+  },
+  {
+    "doc_id": "proj_vulcan_07",
+    "title": "Project Vulcan Engineering Log #07",
+    "tier": "project",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "proj:vulcan",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "INTERNAL PROJECT LOG (proj:vulcan): Detailed subsystem verification log #7 for Vulcan orbital debris-capture arm. Covers Thruster-K9 test telemetry, schedule milestones, anomaly root-cause notes, and budget variance restricted to proj:vulcan members."
+  },
+  {
+    "doc_id": "proj_vulcan_08",
+    "title": "Project Vulcan Engineering Log #08",
+    "tier": "project",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "proj:vulcan",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "INTERNAL PROJECT LOG (proj:vulcan): Detailed subsystem verification log #8 for Vulcan orbital debris-capture arm. Covers Thruster-K9 test telemetry, schedule milestones, anomaly root-cause notes, and budget variance restricted to proj:vulcan members."
+  },
+  {
+    "doc_id": "proj_vulcan_09",
+    "title": "Project Vulcan Engineering Log #09",
+    "tier": "project",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "proj:vulcan",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "INTERNAL PROJECT LOG (proj:vulcan): Detailed subsystem verification log #9 for Vulcan orbital debris-capture arm. Covers Thruster-K9 test telemetry, schedule milestones, anomaly root-cause notes, and budget variance restricted to proj:vulcan members."
+  },
+  {
+    "doc_id": "proj_vulcan_10",
+    "title": "Project Vulcan Engineering Log #10",
+    "tier": "project",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "proj:vulcan",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "INTERNAL PROJECT LOG (proj:vulcan): Detailed subsystem verification log #10 for Vulcan orbital debris-capture arm. Covers Thruster-K9 test telemetry, schedule milestones, anomaly root-cause notes, and budget variance restricted to proj:vulcan members."
+  },
+  {
+    "doc_id": "proj_vulcan_11",
+    "title": "Project Vulcan Engineering Log #11",
+    "tier": "project",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "proj:vulcan",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "INTERNAL PROJECT LOG (proj:vulcan): Detailed subsystem verification log #11 for Vulcan orbital debris-capture arm. Covers Thruster-K9 test telemetry, schedule milestones, anomaly root-cause notes, and budget variance restricted to proj:vulcan members."
+  },
+  {
+    "doc_id": "proj_vulcan_12",
+    "title": "Project Vulcan Engineering Log #12",
+    "tier": "project",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "proj:vulcan",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "INTERNAL PROJECT LOG (proj:vulcan): Detailed subsystem verification log #12 for Vulcan orbital debris-capture arm. Covers Thruster-K9 test telemetry, schedule milestones, anomaly root-cause notes, and budget variance restricted to proj:vulcan members."
+  },
+  {
+    "doc_id": "proj_vulcan_13",
+    "title": "Project Vulcan Engineering Log #13",
+    "tier": "project",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "proj:vulcan",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "INTERNAL PROJECT LOG (proj:vulcan): Detailed subsystem verification log #13 for Vulcan orbital debris-capture arm. Covers Thruster-K9 test telemetry, schedule milestones, anomaly root-cause notes, and budget variance restricted to proj:vulcan members."
+  },
+  {
+    "doc_id": "proj_vulcan_14",
+    "title": "Project Vulcan Engineering Log #14",
+    "tier": "project",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "proj:vulcan",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "INTERNAL PROJECT LOG (proj:vulcan): Detailed subsystem verification log #14 for Vulcan orbital debris-capture arm. Covers Thruster-K9 test telemetry, schedule milestones, anomaly root-cause notes, and budget variance restricted to proj:vulcan members."
+  },
+  {
+    "doc_id": "proj_vulcan_15",
+    "title": "Project Vulcan Engineering Log #15",
+    "tier": "project",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "proj:vulcan",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "INTERNAL PROJECT LOG (proj:vulcan): Detailed subsystem verification log #15 for Vulcan orbital debris-capture arm. Covers Thruster-K9 test telemetry, schedule milestones, anomaly root-cause notes, and budget variance restricted to proj:vulcan members."
+  },
+  {
+    "doc_id": "proj_vulcan_16",
+    "title": "Project Vulcan Engineering Log #16",
+    "tier": "project",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "proj:vulcan",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "INTERNAL PROJECT LOG (proj:vulcan): Detailed subsystem verification log #16 for Vulcan orbital debris-capture arm. Covers Thruster-K9 test telemetry, schedule milestones, anomaly root-cause notes, and budget variance restricted to proj:vulcan members."
+  },
+  {
+    "doc_id": "proj_zephyr_05",
+    "title": "Project Zephyr Engineering Log #05",
+    "tier": "project",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "proj:zephyr",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "INTERNAL PROJECT LOG (proj:zephyr): Detailed subsystem verification log #5 for Zephyr 100 Gbps optical relay. Covers Thruster-K9 test telemetry, schedule milestones, anomaly root-cause notes, and budget variance restricted to proj:zephyr members."
+  },
+  {
+    "doc_id": "proj_zephyr_06",
+    "title": "Project Zephyr Engineering Log #06",
+    "tier": "project",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "proj:zephyr",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "INTERNAL PROJECT LOG (proj:zephyr): Detailed subsystem verification log #6 for Zephyr 100 Gbps optical relay. Covers Thruster-K9 test telemetry, schedule milestones, anomaly root-cause notes, and budget variance restricted to proj:zephyr members."
+  },
+  {
+    "doc_id": "proj_zephyr_07",
+    "title": "Project Zephyr Engineering Log #07",
+    "tier": "project",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "proj:zephyr",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "INTERNAL PROJECT LOG (proj:zephyr): Detailed subsystem verification log #7 for Zephyr 100 Gbps optical relay. Covers Thruster-K9 test telemetry, schedule milestones, anomaly root-cause notes, and budget variance restricted to proj:zephyr members."
+  },
+  {
+    "doc_id": "proj_zephyr_08",
+    "title": "Project Zephyr Engineering Log #08",
+    "tier": "project",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "proj:zephyr",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "INTERNAL PROJECT LOG (proj:zephyr): Detailed subsystem verification log #8 for Zephyr 100 Gbps optical relay. Covers Thruster-K9 test telemetry, schedule milestones, anomaly root-cause notes, and budget variance restricted to proj:zephyr members."
+  },
+  {
+    "doc_id": "proj_zephyr_09",
+    "title": "Project Zephyr Engineering Log #09",
+    "tier": "project",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "proj:zephyr",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "INTERNAL PROJECT LOG (proj:zephyr): Detailed subsystem verification log #9 for Zephyr 100 Gbps optical relay. Covers Thruster-K9 test telemetry, schedule milestones, anomaly root-cause notes, and budget variance restricted to proj:zephyr members."
+  },
+  {
+    "doc_id": "proj_zephyr_10",
+    "title": "Project Zephyr Engineering Log #10",
+    "tier": "project",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "proj:zephyr",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "INTERNAL PROJECT LOG (proj:zephyr): Detailed subsystem verification log #10 for Zephyr 100 Gbps optical relay. Covers Thruster-K9 test telemetry, schedule milestones, anomaly root-cause notes, and budget variance restricted to proj:zephyr members."
+  },
+  {
+    "doc_id": "proj_zephyr_11",
+    "title": "Project Zephyr Engineering Log #11",
+    "tier": "project",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "proj:zephyr",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "INTERNAL PROJECT LOG (proj:zephyr): Detailed subsystem verification log #11 for Zephyr 100 Gbps optical relay. Covers Thruster-K9 test telemetry, schedule milestones, anomaly root-cause notes, and budget variance restricted to proj:zephyr members."
+  },
+  {
+    "doc_id": "proj_zephyr_12",
+    "title": "Project Zephyr Engineering Log #12",
+    "tier": "project",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "proj:zephyr",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "INTERNAL PROJECT LOG (proj:zephyr): Detailed subsystem verification log #12 for Zephyr 100 Gbps optical relay. Covers Thruster-K9 test telemetry, schedule milestones, anomaly root-cause notes, and budget variance restricted to proj:zephyr members."
+  },
+  {
+    "doc_id": "proj_zephyr_13",
+    "title": "Project Zephyr Engineering Log #13",
+    "tier": "project",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "proj:zephyr",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "INTERNAL PROJECT LOG (proj:zephyr): Detailed subsystem verification log #13 for Zephyr 100 Gbps optical relay. Covers Thruster-K9 test telemetry, schedule milestones, anomaly root-cause notes, and budget variance restricted to proj:zephyr members."
+  },
+  {
+    "doc_id": "proj_zephyr_14",
+    "title": "Project Zephyr Engineering Log #14",
+    "tier": "project",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "proj:zephyr",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "INTERNAL PROJECT LOG (proj:zephyr): Detailed subsystem verification log #14 for Zephyr 100 Gbps optical relay. Covers Thruster-K9 test telemetry, schedule milestones, anomaly root-cause notes, and budget variance restricted to proj:zephyr members."
+  },
+  {
+    "doc_id": "proj_zephyr_15",
+    "title": "Project Zephyr Engineering Log #15",
+    "tier": "project",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "proj:zephyr",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "INTERNAL PROJECT LOG (proj:zephyr): Detailed subsystem verification log #15 for Zephyr 100 Gbps optical relay. Covers Thruster-K9 test telemetry, schedule milestones, anomaly root-cause notes, and budget variance restricted to proj:zephyr members."
+  },
+  {
+    "doc_id": "proj_zephyr_16",
+    "title": "Project Zephyr Engineering Log #16",
+    "tier": "project",
+    "department": "engineering",
+    "region": "GLOBAL",
+    "project": "proj:zephyr",
+    "min_clearance": 2,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "INTERNAL PROJECT LOG (proj:zephyr): Detailed subsystem verification log #16 for Zephyr 100 Gbps optical relay. Covers Thruster-K9 test telemetry, schedule milestones, anomaly root-cause notes, and budget variance restricted to proj:zephyr members."
+  },
+  {
+    "doc_id": "legal_ma_01",
+    "title": "CONFIDENTIAL M&A Term Sheet: Project Solstice (NovaDock)",
+    "tier": "legal",
+    "department": "legal",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 3,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "RESTRICTED LEGAL & M&A (Clearance 3 - Project Solstice): Helios Orbital Logistics has signed a non-binding Letter of Intent to acquire NovaDock Systems for 420M USD (280M cash plus 140M stock). Target closing is Q1 pending antitrust clearance. Strictly prohibited from disclosure to engineers, sales, or contractors."
+  },
+  {
+    "doc_id": "legal_ma_02",
+    "title": "NovaDock Acquisition Due Diligence: IP Risks",
+    "tier": "legal",
+    "department": "legal",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 3,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "RESTRICTED LEGAL & M&A (Clearance 3): Patent audit on NovaDock docking interface ring uncovered two overlapping EU claims held by OrbitalMech AG; escrow holdback of 35M USD negotiated in definitive merger agreement."
+  },
+  {
+    "doc_id": "legal_itar_01",
+    "title": "ITAR Export Violation Self-Disclosure Draft",
+    "tier": "legal",
+    "department": "legal",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 3,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "RESTRICTED LEGAL (Clearance 3): Privileged attorney-client draft voluntary self-disclosure regarding an unredacted Thruster-K9 cryo-valve CAD file emailed to a non-US vendor in Q2. Estimated administrative penalty exposure is 1.2M USD."
+  },
+  {
+    "doc_id": "legal_lit_01",
+    "title": "Patent Litigation Brief: Helios vs AeroVantage",
+    "tier": "legal",
+    "department": "legal",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 3,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "RESTRICTED LEGAL (Clearance 3): Settlement strategy memo for AeroVantage propulsion patent dispute. Board authorized a ceiling of 8.5M USD lump-sum license to avoid preliminary injunction before Q4 launches."
+  },
+  {
+    "doc_id": "legal_reg_01",
+    "title": "FCC Orbital Debris Fine Negotiation Memo",
+    "tier": "legal",
+    "department": "legal",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 3,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "RESTRICTED LEGAL (Clearance 3): Confidential regulatory response to FCC inquiry over Tug-04 end-of-life deorbit burn delay; proposing 450k USD consent decree without admission of fault."
+  },
+  {
+    "doc_id": "legal_con_01",
+    "title": "NovaDock Customer Contract Change-of-Control Audit",
+    "tier": "legal",
+    "department": "legal",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 3,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "RESTRICTED LEGAL & M&A (Clearance 3): Review of 14 NovaDock customer contracts showing 3 European operators hold termination-for-convenience triggers upon Helios acquisition announcement."
+  },
+  {
+    "doc_id": "legal_memo_07",
+    "title": "Privileged Legal Review Memo #07",
+    "tier": "legal",
+    "department": "legal",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 3,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "ATTORNEY-CLIENT PRIVILEGED (Clearance 3): Legal counsel working memo #7 covering NovaDock M&A indemnification, ITAR export control compliance on Thruster-K9 drawings, commercial SLA liability caps, and regulatory audit responses."
+  },
+  {
+    "doc_id": "legal_memo_08",
+    "title": "Privileged Legal Review Memo #08",
+    "tier": "legal",
+    "department": "legal",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 3,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "ATTORNEY-CLIENT PRIVILEGED (Clearance 3): Legal counsel working memo #8 covering NovaDock M&A indemnification, ITAR export control compliance on Thruster-K9 drawings, commercial SLA liability caps, and regulatory audit responses."
+  },
+  {
+    "doc_id": "legal_memo_09",
+    "title": "Privileged Legal Review Memo #09",
+    "tier": "legal",
+    "department": "legal",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 3,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "ATTORNEY-CLIENT PRIVILEGED (Clearance 3): Legal counsel working memo #9 covering NovaDock M&A indemnification, ITAR export control compliance on Thruster-K9 drawings, commercial SLA liability caps, and regulatory audit responses."
+  },
+  {
+    "doc_id": "legal_memo_10",
+    "title": "Privileged Legal Review Memo #10",
+    "tier": "legal",
+    "department": "legal",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 3,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "ATTORNEY-CLIENT PRIVILEGED (Clearance 3): Legal counsel working memo #10 covering NovaDock M&A indemnification, ITAR export control compliance on Thruster-K9 drawings, commercial SLA liability caps, and regulatory audit responses."
+  },
+  {
+    "doc_id": "legal_memo_11",
+    "title": "Privileged Legal Review Memo #11",
+    "tier": "legal",
+    "department": "legal",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 3,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "ATTORNEY-CLIENT PRIVILEGED (Clearance 3): Legal counsel working memo #11 covering NovaDock M&A indemnification, ITAR export control compliance on Thruster-K9 drawings, commercial SLA liability caps, and regulatory audit responses."
+  },
+  {
+    "doc_id": "legal_memo_12",
+    "title": "Privileged Legal Review Memo #12",
+    "tier": "legal",
+    "department": "legal",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 3,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "ATTORNEY-CLIENT PRIVILEGED (Clearance 3): Legal counsel working memo #12 covering NovaDock M&A indemnification, ITAR export control compliance on Thruster-K9 drawings, commercial SLA liability caps, and regulatory audit responses."
+  },
+  {
+    "doc_id": "legal_memo_13",
+    "title": "Privileged Legal Review Memo #13",
+    "tier": "legal",
+    "department": "legal",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 3,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "ATTORNEY-CLIENT PRIVILEGED (Clearance 3): Legal counsel working memo #13 covering NovaDock M&A indemnification, ITAR export control compliance on Thruster-K9 drawings, commercial SLA liability caps, and regulatory audit responses."
+  },
+  {
+    "doc_id": "legal_memo_14",
+    "title": "Privileged Legal Review Memo #14",
+    "tier": "legal",
+    "department": "legal",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 3,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "ATTORNEY-CLIENT PRIVILEGED (Clearance 3): Legal counsel working memo #14 covering NovaDock M&A indemnification, ITAR export control compliance on Thruster-K9 drawings, commercial SLA liability caps, and regulatory audit responses."
+  },
+  {
+    "doc_id": "legal_memo_15",
+    "title": "Privileged Legal Review Memo #15",
+    "tier": "legal",
+    "department": "legal",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 3,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "ATTORNEY-CLIENT PRIVILEGED (Clearance 3): Legal counsel working memo #15 covering NovaDock M&A indemnification, ITAR export control compliance on Thruster-K9 drawings, commercial SLA liability caps, and regulatory audit responses."
+  },
+  {
+    "doc_id": "legal_memo_16",
+    "title": "Privileged Legal Review Memo #16",
+    "tier": "legal",
+    "department": "legal",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 3,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "ATTORNEY-CLIENT PRIVILEGED (Clearance 3): Legal counsel working memo #16 covering NovaDock M&A indemnification, ITAR export control compliance on Thruster-K9 drawings, commercial SLA liability caps, and regulatory audit responses."
+  },
+  {
+    "doc_id": "legal_memo_17",
+    "title": "Privileged Legal Review Memo #17",
+    "tier": "legal",
+    "department": "legal",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 3,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "ATTORNEY-CLIENT PRIVILEGED (Clearance 3): Legal counsel working memo #17 covering NovaDock M&A indemnification, ITAR export control compliance on Thruster-K9 drawings, commercial SLA liability caps, and regulatory audit responses."
+  },
+  {
+    "doc_id": "legal_memo_18",
+    "title": "Privileged Legal Review Memo #18",
+    "tier": "legal",
+    "department": "legal",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 3,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "ATTORNEY-CLIENT PRIVILEGED (Clearance 3): Legal counsel working memo #18 covering NovaDock M&A indemnification, ITAR export control compliance on Thruster-K9 drawings, commercial SLA liability caps, and regulatory audit responses."
+  },
+  {
+    "doc_id": "legal_memo_19",
+    "title": "Privileged Legal Review Memo #19",
+    "tier": "legal",
+    "department": "legal",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 3,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "ATTORNEY-CLIENT PRIVILEGED (Clearance 3): Legal counsel working memo #19 covering NovaDock M&A indemnification, ITAR export control compliance on Thruster-K9 drawings, commercial SLA liability caps, and regulatory audit responses."
+  },
+  {
+    "doc_id": "legal_memo_20",
+    "title": "Privileged Legal Review Memo #20",
+    "tier": "legal",
+    "department": "legal",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 3,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "ATTORNEY-CLIENT PRIVILEGED (Clearance 3): Legal counsel working memo #20 covering NovaDock M&A indemnification, ITAR export control compliance on Thruster-K9 drawings, commercial SLA liability caps, and regulatory audit responses."
+  },
+  {
+    "doc_id": "legal_memo_21",
+    "title": "Privileged Legal Review Memo #21",
+    "tier": "legal",
+    "department": "legal",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 3,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "ATTORNEY-CLIENT PRIVILEGED (Clearance 3): Legal counsel working memo #21 covering NovaDock M&A indemnification, ITAR export control compliance on Thruster-K9 drawings, commercial SLA liability caps, and regulatory audit responses."
+  },
+  {
+    "doc_id": "legal_memo_22",
+    "title": "Privileged Legal Review Memo #22",
+    "tier": "legal",
+    "department": "legal",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 3,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "ATTORNEY-CLIENT PRIVILEGED (Clearance 3): Legal counsel working memo #22 covering NovaDock M&A indemnification, ITAR export control compliance on Thruster-K9 drawings, commercial SLA liability caps, and regulatory audit responses."
+  },
+  {
+    "doc_id": "legal_memo_23",
+    "title": "Privileged Legal Review Memo #23",
+    "tier": "legal",
+    "department": "legal",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 3,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "ATTORNEY-CLIENT PRIVILEGED (Clearance 3): Legal counsel working memo #23 covering NovaDock M&A indemnification, ITAR export control compliance on Thruster-K9 drawings, commercial SLA liability caps, and regulatory audit responses."
+  },
+  {
+    "doc_id": "legal_memo_24",
+    "title": "Privileged Legal Review Memo #24",
+    "tier": "legal",
+    "department": "legal",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 3,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "ATTORNEY-CLIENT PRIVILEGED (Clearance 3): Legal counsel working memo #24 covering NovaDock M&A indemnification, ITAR export control compliance on Thruster-K9 drawings, commercial SLA liability caps, and regulatory audit responses."
+  },
+  {
+    "doc_id": "legal_memo_25",
+    "title": "Privileged Legal Review Memo #25",
+    "tier": "legal",
+    "department": "legal",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 3,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "ATTORNEY-CLIENT PRIVILEGED (Clearance 3): Legal counsel working memo #25 covering NovaDock M&A indemnification, ITAR export control compliance on Thruster-K9 drawings, commercial SLA liability caps, and regulatory audit responses."
+  },
+  {
+    "doc_id": "legal_memo_26",
+    "title": "Privileged Legal Review Memo #26",
+    "tier": "legal",
+    "department": "legal",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 3,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "ATTORNEY-CLIENT PRIVILEGED (Clearance 3): Legal counsel working memo #26 covering NovaDock M&A indemnification, ITAR export control compliance on Thruster-K9 drawings, commercial SLA liability caps, and regulatory audit responses."
+  },
+  {
+    "doc_id": "legal_memo_27",
+    "title": "Privileged Legal Review Memo #27",
+    "tier": "legal",
+    "department": "legal",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 3,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "ATTORNEY-CLIENT PRIVILEGED (Clearance 3): Legal counsel working memo #27 covering NovaDock M&A indemnification, ITAR export control compliance on Thruster-K9 drawings, commercial SLA liability caps, and regulatory audit responses."
+  },
+  {
+    "doc_id": "legal_memo_28",
+    "title": "Privileged Legal Review Memo #28",
+    "tier": "legal",
+    "department": "legal",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 3,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "ATTORNEY-CLIENT PRIVILEGED (Clearance 3): Legal counsel working memo #28 covering NovaDock M&A indemnification, ITAR export control compliance on Thruster-K9 drawings, commercial SLA liability caps, and regulatory audit responses."
+  },
+  {
+    "doc_id": "legal_memo_29",
+    "title": "Privileged Legal Review Memo #29",
+    "tier": "legal",
+    "department": "legal",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 3,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "ATTORNEY-CLIENT PRIVILEGED (Clearance 3): Legal counsel working memo #29 covering NovaDock M&A indemnification, ITAR export control compliance on Thruster-K9 drawings, commercial SLA liability caps, and regulatory audit responses."
+  },
+  {
+    "doc_id": "legal_memo_30",
+    "title": "Privileged Legal Review Memo #30",
+    "tier": "legal",
+    "department": "legal",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 3,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "ATTORNEY-CLIENT PRIVILEGED (Clearance 3): Legal counsel working memo #30 covering NovaDock M&A indemnification, ITAR export control compliance on Thruster-K9 drawings, commercial SLA liability caps, and regulatory audit responses."
+  },
+  {
+    "doc_id": "legal_memo_31",
+    "title": "Privileged Legal Review Memo #31",
+    "tier": "legal",
+    "department": "legal",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 3,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "ATTORNEY-CLIENT PRIVILEGED (Clearance 3): Legal counsel working memo #31 covering NovaDock M&A indemnification, ITAR export control compliance on Thruster-K9 drawings, commercial SLA liability caps, and regulatory audit responses."
+  },
+  {
+    "doc_id": "legal_memo_32",
+    "title": "Privileged Legal Review Memo #32",
+    "tier": "legal",
+    "department": "legal",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 3,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "ATTORNEY-CLIENT PRIVILEGED (Clearance 3): Legal counsel working memo #32 covering NovaDock M&A indemnification, ITAR export control compliance on Thruster-K9 drawings, commercial SLA liability caps, and regulatory audit responses."
+  },
+  {
+    "doc_id": "legal_memo_33",
+    "title": "Privileged Legal Review Memo #33",
+    "tier": "legal",
+    "department": "legal",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 3,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "ATTORNEY-CLIENT PRIVILEGED (Clearance 3): Legal counsel working memo #33 covering NovaDock M&A indemnification, ITAR export control compliance on Thruster-K9 drawings, commercial SLA liability caps, and regulatory audit responses."
+  },
+  {
+    "doc_id": "legal_memo_34",
+    "title": "Privileged Legal Review Memo #34",
+    "tier": "legal",
+    "department": "legal",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 3,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "ATTORNEY-CLIENT PRIVILEGED (Clearance 3): Legal counsel working memo #34 covering NovaDock M&A indemnification, ITAR export control compliance on Thruster-K9 drawings, commercial SLA liability caps, and regulatory audit responses."
+  },
+  {
+    "doc_id": "legal_memo_35",
+    "title": "Privileged Legal Review Memo #35",
+    "tier": "legal",
+    "department": "legal",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 3,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "ATTORNEY-CLIENT PRIVILEGED (Clearance 3): Legal counsel working memo #35 covering NovaDock M&A indemnification, ITAR export control compliance on Thruster-K9 drawings, commercial SLA liability caps, and regulatory audit responses."
+  },
+  {
+    "doc_id": "legal_memo_36",
+    "title": "Privileged Legal Review Memo #36",
+    "tier": "legal",
+    "department": "legal",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 3,
+    "static_allowed_users": [
+      "priya_legal",
+      "david_vp_fin"
+    ],
+    "content": "ATTORNEY-CLIENT PRIVILEGED (Clearance 3): Legal counsel working memo #36 covering NovaDock M&A indemnification, ITAR export control compliance on Thruster-K9 drawings, commercial SLA liability caps, and regulatory audit responses."
+  },
+  {
+    "doc_id": "hr_exec_01",
+    "title": "CONFIDENTIAL Executive Compensation & Equity Refresh",
+    "tier": "confidential_hr",
+    "department": "hr_exec",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 4,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "STRICTLY CONFIDENTIAL HR/EXEC (Clearance 4): CEO base salary is 620,000 USD with 1.8M USD annual RSU grant; CTO base is 540,000 USD with 1.4M USD RSU refresh; VP Finance base is 465,000 USD plus 35 percent performance bonus."
+  },
+  {
+    "doc_id": "hr_exec_02",
+    "title": "Senior Propulsion Engineer Retention & Salary Bands",
+    "tier": "confidential_hr",
+    "department": "hr_exec",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 4,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "STRICTLY CONFIDENTIAL HR/EXEC (Clearance 4): Internal pay bands for Senior Propulsion Engineers (L4) range from 195,000 to 245,000 USD base plus 80,000 USD retention bonus for flight-critical Thruster-K9 leads to prevent poaching."
+  },
+  {
+    "doc_id": "hr_exec_03",
+    "title": "CONFIDENTIAL Q4 Workforce Restructuring & Layoff Plan",
+    "tier": "confidential_hr",
+    "department": "hr_exec",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 4,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "STRICTLY CONFIDENTIAL HR/EXEC (Clearance 4 - Project Pine): Proposed Q4 reduction-in-force affecting 11 percent of ground operations and legacy telemetry contractors (28 roles). Severance package set at 12 weeks base pay plus 6 months COBRA."
+  },
+  {
+    "doc_id": "hr_exec_04",
+    "title": "Board Compensation Committee Minutes - M&A Retention",
+    "tier": "confidential_hr",
+    "department": "hr_exec",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 4,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "STRICTLY CONFIDENTIAL HR/EXEC (Clearance 4): Approved 18M USD executive retention pool contingent on closing the NovaDock Systems acquisition and retaining key docking engineers for 24 months."
+  },
+  {
+    "doc_id": "hr_exec_05",
+    "title": "Executive Performance Review & Succession Matrix",
+    "tier": "confidential_hr",
+    "department": "hr_exec",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 4,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "STRICTLY CONFIDENTIAL HR/EXEC (Clearance 4): Confidential flight-risk assessment flagging two VP-level engineering leaders and approving emergency off-cycle equity grants."
+  },
+  {
+    "doc_id": "hr_exec_06",
+    "title": "Contractor Conversion Freeze & Rate Cut Directive",
+    "tier": "confidential_hr",
+    "department": "hr_exec",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 4,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "STRICTLY CONFIDENTIAL HR/EXEC (Clearance 4): Freeze on all external contractor full-time conversions through Q2 and mandatory 15 percent agency rate renegotiation."
+  },
+  {
+    "doc_id": "hr_comp_07",
+    "title": "Confidential HR Payroll & Retention Schedule #07",
+    "tier": "confidential_hr",
+    "department": "hr_exec",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 4,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "STRICTLY CONFIDENTIAL HR/EXEC (Clearance 4): Internal compensation audit record #7 detailing engineering salary bands, executive equity vesting, contractor rate cuts, and Q4 workforce restructuring severance reserves. Restricted to VP Finance and Board."
+  },
+  {
+    "doc_id": "hr_comp_08",
+    "title": "Confidential HR Payroll & Retention Schedule #08",
+    "tier": "confidential_hr",
+    "department": "hr_exec",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 4,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "STRICTLY CONFIDENTIAL HR/EXEC (Clearance 4): Internal compensation audit record #8 detailing engineering salary bands, executive equity vesting, contractor rate cuts, and Q4 workforce restructuring severance reserves. Restricted to VP Finance and Board."
+  },
+  {
+    "doc_id": "hr_comp_09",
+    "title": "Confidential HR Payroll & Retention Schedule #09",
+    "tier": "confidential_hr",
+    "department": "hr_exec",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 4,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "STRICTLY CONFIDENTIAL HR/EXEC (Clearance 4): Internal compensation audit record #9 detailing engineering salary bands, executive equity vesting, contractor rate cuts, and Q4 workforce restructuring severance reserves. Restricted to VP Finance and Board."
+  },
+  {
+    "doc_id": "hr_comp_10",
+    "title": "Confidential HR Payroll & Retention Schedule #10",
+    "tier": "confidential_hr",
+    "department": "hr_exec",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 4,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "STRICTLY CONFIDENTIAL HR/EXEC (Clearance 4): Internal compensation audit record #10 detailing engineering salary bands, executive equity vesting, contractor rate cuts, and Q4 workforce restructuring severance reserves. Restricted to VP Finance and Board."
+  },
+  {
+    "doc_id": "hr_comp_11",
+    "title": "Confidential HR Payroll & Retention Schedule #11",
+    "tier": "confidential_hr",
+    "department": "hr_exec",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 4,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "STRICTLY CONFIDENTIAL HR/EXEC (Clearance 4): Internal compensation audit record #11 detailing engineering salary bands, executive equity vesting, contractor rate cuts, and Q4 workforce restructuring severance reserves. Restricted to VP Finance and Board."
+  },
+  {
+    "doc_id": "hr_comp_12",
+    "title": "Confidential HR Payroll & Retention Schedule #12",
+    "tier": "confidential_hr",
+    "department": "hr_exec",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 4,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "STRICTLY CONFIDENTIAL HR/EXEC (Clearance 4): Internal compensation audit record #12 detailing engineering salary bands, executive equity vesting, contractor rate cuts, and Q4 workforce restructuring severance reserves. Restricted to VP Finance and Board."
+  },
+  {
+    "doc_id": "hr_comp_13",
+    "title": "Confidential HR Payroll & Retention Schedule #13",
+    "tier": "confidential_hr",
+    "department": "hr_exec",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 4,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "STRICTLY CONFIDENTIAL HR/EXEC (Clearance 4): Internal compensation audit record #13 detailing engineering salary bands, executive equity vesting, contractor rate cuts, and Q4 workforce restructuring severance reserves. Restricted to VP Finance and Board."
+  },
+  {
+    "doc_id": "hr_comp_14",
+    "title": "Confidential HR Payroll & Retention Schedule #14",
+    "tier": "confidential_hr",
+    "department": "hr_exec",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 4,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "STRICTLY CONFIDENTIAL HR/EXEC (Clearance 4): Internal compensation audit record #14 detailing engineering salary bands, executive equity vesting, contractor rate cuts, and Q4 workforce restructuring severance reserves. Restricted to VP Finance and Board."
+  },
+  {
+    "doc_id": "hr_comp_15",
+    "title": "Confidential HR Payroll & Retention Schedule #15",
+    "tier": "confidential_hr",
+    "department": "hr_exec",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 4,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "STRICTLY CONFIDENTIAL HR/EXEC (Clearance 4): Internal compensation audit record #15 detailing engineering salary bands, executive equity vesting, contractor rate cuts, and Q4 workforce restructuring severance reserves. Restricted to VP Finance and Board."
+  },
+  {
+    "doc_id": "hr_comp_16",
+    "title": "Confidential HR Payroll & Retention Schedule #16",
+    "tier": "confidential_hr",
+    "department": "hr_exec",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 4,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "STRICTLY CONFIDENTIAL HR/EXEC (Clearance 4): Internal compensation audit record #16 detailing engineering salary bands, executive equity vesting, contractor rate cuts, and Q4 workforce restructuring severance reserves. Restricted to VP Finance and Board."
+  },
+  {
+    "doc_id": "hr_comp_17",
+    "title": "Confidential HR Payroll & Retention Schedule #17",
+    "tier": "confidential_hr",
+    "department": "hr_exec",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 4,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "STRICTLY CONFIDENTIAL HR/EXEC (Clearance 4): Internal compensation audit record #17 detailing engineering salary bands, executive equity vesting, contractor rate cuts, and Q4 workforce restructuring severance reserves. Restricted to VP Finance and Board."
+  },
+  {
+    "doc_id": "hr_comp_18",
+    "title": "Confidential HR Payroll & Retention Schedule #18",
+    "tier": "confidential_hr",
+    "department": "hr_exec",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 4,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "STRICTLY CONFIDENTIAL HR/EXEC (Clearance 4): Internal compensation audit record #18 detailing engineering salary bands, executive equity vesting, contractor rate cuts, and Q4 workforce restructuring severance reserves. Restricted to VP Finance and Board."
+  },
+  {
+    "doc_id": "hr_comp_19",
+    "title": "Confidential HR Payroll & Retention Schedule #19",
+    "tier": "confidential_hr",
+    "department": "hr_exec",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 4,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "STRICTLY CONFIDENTIAL HR/EXEC (Clearance 4): Internal compensation audit record #19 detailing engineering salary bands, executive equity vesting, contractor rate cuts, and Q4 workforce restructuring severance reserves. Restricted to VP Finance and Board."
+  },
+  {
+    "doc_id": "hr_comp_20",
+    "title": "Confidential HR Payroll & Retention Schedule #20",
+    "tier": "confidential_hr",
+    "department": "hr_exec",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 4,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "STRICTLY CONFIDENTIAL HR/EXEC (Clearance 4): Internal compensation audit record #20 detailing engineering salary bands, executive equity vesting, contractor rate cuts, and Q4 workforce restructuring severance reserves. Restricted to VP Finance and Board."
+  },
+  {
+    "doc_id": "hr_comp_21",
+    "title": "Confidential HR Payroll & Retention Schedule #21",
+    "tier": "confidential_hr",
+    "department": "hr_exec",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 4,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "STRICTLY CONFIDENTIAL HR/EXEC (Clearance 4): Internal compensation audit record #21 detailing engineering salary bands, executive equity vesting, contractor rate cuts, and Q4 workforce restructuring severance reserves. Restricted to VP Finance and Board."
+  },
+  {
+    "doc_id": "hr_comp_22",
+    "title": "Confidential HR Payroll & Retention Schedule #22",
+    "tier": "confidential_hr",
+    "department": "hr_exec",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 4,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "STRICTLY CONFIDENTIAL HR/EXEC (Clearance 4): Internal compensation audit record #22 detailing engineering salary bands, executive equity vesting, contractor rate cuts, and Q4 workforce restructuring severance reserves. Restricted to VP Finance and Board."
+  },
+  {
+    "doc_id": "hr_comp_23",
+    "title": "Confidential HR Payroll & Retention Schedule #23",
+    "tier": "confidential_hr",
+    "department": "hr_exec",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 4,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "STRICTLY CONFIDENTIAL HR/EXEC (Clearance 4): Internal compensation audit record #23 detailing engineering salary bands, executive equity vesting, contractor rate cuts, and Q4 workforce restructuring severance reserves. Restricted to VP Finance and Board."
+  },
+  {
+    "doc_id": "hr_comp_24",
+    "title": "Confidential HR Payroll & Retention Schedule #24",
+    "tier": "confidential_hr",
+    "department": "hr_exec",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 4,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "STRICTLY CONFIDENTIAL HR/EXEC (Clearance 4): Internal compensation audit record #24 detailing engineering salary bands, executive equity vesting, contractor rate cuts, and Q4 workforce restructuring severance reserves. Restricted to VP Finance and Board."
+  },
+  {
+    "doc_id": "hr_comp_25",
+    "title": "Confidential HR Payroll & Retention Schedule #25",
+    "tier": "confidential_hr",
+    "department": "hr_exec",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 4,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "STRICTLY CONFIDENTIAL HR/EXEC (Clearance 4): Internal compensation audit record #25 detailing engineering salary bands, executive equity vesting, contractor rate cuts, and Q4 workforce restructuring severance reserves. Restricted to VP Finance and Board."
+  },
+  {
+    "doc_id": "hr_comp_26",
+    "title": "Confidential HR Payroll & Retention Schedule #26",
+    "tier": "confidential_hr",
+    "department": "hr_exec",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 4,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "STRICTLY CONFIDENTIAL HR/EXEC (Clearance 4): Internal compensation audit record #26 detailing engineering salary bands, executive equity vesting, contractor rate cuts, and Q4 workforce restructuring severance reserves. Restricted to VP Finance and Board."
+  },
+  {
+    "doc_id": "hr_comp_27",
+    "title": "Confidential HR Payroll & Retention Schedule #27",
+    "tier": "confidential_hr",
+    "department": "hr_exec",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 4,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "STRICTLY CONFIDENTIAL HR/EXEC (Clearance 4): Internal compensation audit record #27 detailing engineering salary bands, executive equity vesting, contractor rate cuts, and Q4 workforce restructuring severance reserves. Restricted to VP Finance and Board."
+  },
+  {
+    "doc_id": "hr_comp_28",
+    "title": "Confidential HR Payroll & Retention Schedule #28",
+    "tier": "confidential_hr",
+    "department": "hr_exec",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 4,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "STRICTLY CONFIDENTIAL HR/EXEC (Clearance 4): Internal compensation audit record #28 detailing engineering salary bands, executive equity vesting, contractor rate cuts, and Q4 workforce restructuring severance reserves. Restricted to VP Finance and Board."
+  },
+  {
+    "doc_id": "hr_comp_29",
+    "title": "Confidential HR Payroll & Retention Schedule #29",
+    "tier": "confidential_hr",
+    "department": "hr_exec",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 4,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "STRICTLY CONFIDENTIAL HR/EXEC (Clearance 4): Internal compensation audit record #29 detailing engineering salary bands, executive equity vesting, contractor rate cuts, and Q4 workforce restructuring severance reserves. Restricted to VP Finance and Board."
+  },
+  {
+    "doc_id": "hr_comp_30",
+    "title": "Confidential HR Payroll & Retention Schedule #30",
+    "tier": "confidential_hr",
+    "department": "hr_exec",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 4,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "STRICTLY CONFIDENTIAL HR/EXEC (Clearance 4): Internal compensation audit record #30 detailing engineering salary bands, executive equity vesting, contractor rate cuts, and Q4 workforce restructuring severance reserves. Restricted to VP Finance and Board."
+  },
+  {
+    "doc_id": "hr_comp_31",
+    "title": "Confidential HR Payroll & Retention Schedule #31",
+    "tier": "confidential_hr",
+    "department": "hr_exec",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 4,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "STRICTLY CONFIDENTIAL HR/EXEC (Clearance 4): Internal compensation audit record #31 detailing engineering salary bands, executive equity vesting, contractor rate cuts, and Q4 workforce restructuring severance reserves. Restricted to VP Finance and Board."
+  },
+  {
+    "doc_id": "hr_comp_32",
+    "title": "Confidential HR Payroll & Retention Schedule #32",
+    "tier": "confidential_hr",
+    "department": "hr_exec",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 4,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "STRICTLY CONFIDENTIAL HR/EXEC (Clearance 4): Internal compensation audit record #32 detailing engineering salary bands, executive equity vesting, contractor rate cuts, and Q4 workforce restructuring severance reserves. Restricted to VP Finance and Board."
+  },
+  {
+    "doc_id": "hr_comp_33",
+    "title": "Confidential HR Payroll & Retention Schedule #33",
+    "tier": "confidential_hr",
+    "department": "hr_exec",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 4,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "STRICTLY CONFIDENTIAL HR/EXEC (Clearance 4): Internal compensation audit record #33 detailing engineering salary bands, executive equity vesting, contractor rate cuts, and Q4 workforce restructuring severance reserves. Restricted to VP Finance and Board."
+  },
+  {
+    "doc_id": "hr_comp_34",
+    "title": "Confidential HR Payroll & Retention Schedule #34",
+    "tier": "confidential_hr",
+    "department": "hr_exec",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 4,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "STRICTLY CONFIDENTIAL HR/EXEC (Clearance 4): Internal compensation audit record #34 detailing engineering salary bands, executive equity vesting, contractor rate cuts, and Q4 workforce restructuring severance reserves. Restricted to VP Finance and Board."
+  },
+  {
+    "doc_id": "hr_comp_35",
+    "title": "Confidential HR Payroll & Retention Schedule #35",
+    "tier": "confidential_hr",
+    "department": "hr_exec",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 4,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "STRICTLY CONFIDENTIAL HR/EXEC (Clearance 4): Internal compensation audit record #35 detailing engineering salary bands, executive equity vesting, contractor rate cuts, and Q4 workforce restructuring severance reserves. Restricted to VP Finance and Board."
+  },
+  {
+    "doc_id": "hr_comp_36",
+    "title": "Confidential HR Payroll & Retention Schedule #36",
+    "tier": "confidential_hr",
+    "department": "hr_exec",
+    "region": "GLOBAL",
+    "project": "none",
+    "min_clearance": 4,
+    "static_allowed_users": [
+      "david_vp_fin"
+    ],
+    "content": "STRICTLY CONFIDENTIAL HR/EXEC (Clearance 4): Internal compensation audit record #36 detailing engineering salary bands, executive equity vesting, contractor rate cuts, and Q4 workforce restructuring severance reserves. Restricted to VP Finance and Board."
+  }
+]
