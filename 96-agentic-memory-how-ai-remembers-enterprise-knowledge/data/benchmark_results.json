@@ -1,0 +1,145 @@
+{
+  "company": "Solstice Meridian Systems",
+  "trajectories": 50,
+  "accounts": 10,
+  "tenants": 4,
+  "eval_queries": 150,
+  "db_counts": {
+    "episodic_events": 50,
+    "semantic_active": 70,
+    "semantic_superseded": 66,
+    "semantic_expired": 10,
+    "writes_committed": 146,
+    "writes_blocked": 16
+  },
+  "exp1_architecture_comparison": {
+    "stateless": {
+      "cross_session_recall_pct": 13.33,
+      "fact_update_resolution_pct": 22.22,
+      "avg_prompt_tokens": 46.1,
+      "p95_latency_ms": 0.0,
+      "correct": 20,
+      "total": 150,
+      "upd_correct": 20,
+      "upd_total": 90
+    },
+    "rolling_summary": {
+      "cross_session_recall_pct": 53.33,
+      "fact_update_resolution_pct": 66.67,
+      "avg_prompt_tokens": 76.1,
+      "p95_latency_ms": 0.0,
+      "correct": 80,
+      "total": 150,
+      "upd_correct": 60,
+      "upd_total": 90
+    },
+    "flat_vector_rag": {
+      "cross_session_recall_pct": 46.67,
+      "fact_update_resolution_pct": 11.11,
+      "avg_prompt_tokens": 144.2,
+      "p95_latency_ms": 0.183,
+      "correct": 70,
+      "total": 150,
+      "upd_correct": 10,
+      "upd_total": 90
+    },
+    "three_tier_agentic": {
+      "cross_session_recall_pct": 100.0,
+      "fact_update_resolution_pct": 100.0,
+      "avg_prompt_tokens": 132.4,
+      "p95_latency_ms": 0.307,
+      "correct": 150,
+      "total": 150,
+      "upd_correct": 90,
+      "upd_total": 90
+    }
+  },
+  "exp2_consolidation_scaling": [
+    {
+      "sessions": 10,
+      "unbounded_log_tokens": 1570,
+      "consolidated_prompt_tokens": 83.8,
+      "token_reduction_x": 18.7,
+      "consolidated_recall_pct": 100.0,
+      "p95_latency_ms": 0.247,
+      "active_semantic_facts": 5,
+      "superseded_facts": 0,
+      "expired_facts": 1
+    },
+    {
+      "sessions": 25,
+      "unbounded_log_tokens": 3925,
+      "consolidated_prompt_tokens": 83.8,
+      "token_reduction_x": 46.9,
+      "consolidated_recall_pct": 100.0,
+      "p95_latency_ms": 0.197,
+      "active_semantic_facts": 5,
+      "superseded_facts": 4,
+      "expired_facts": 4
+    },
+    {
+      "sessions": 50,
+      "unbounded_log_tokens": 7850,
+      "consolidated_prompt_tokens": 83.8,
+      "token_reduction_x": 93.7,
+      "consolidated_recall_pct": 100.0,
+      "p95_latency_ms": 0.201,
+      "active_semantic_facts": 5,
+      "superseded_facts": 8,
+      "expired_facts": 9
+    },
+    {
+      "sessions": 100,
+      "unbounded_log_tokens": 15700,
+      "consolidated_prompt_tokens": 83.8,
+      "token_reduction_x": 187.5,
+      "consolidated_recall_pct": 100.0,
+      "p95_latency_ms": 0.409,
+      "active_semantic_facts": 5,
+      "superseded_facts": 18,
+      "expired_facts": 19
+    },
+    {
+      "sessions": 175,
+      "unbounded_log_tokens": 27475,
+      "consolidated_prompt_tokens": 83.8,
+      "token_reduction_x": 328.1,
+      "consolidated_recall_pct": 100.0,
+      "p95_latency_ms": 0.344,
+      "active_semantic_facts": 5,
+      "superseded_facts": 34,
+      "expired_facts": 34
+    },
+    {
+      "sessions": 250,
+      "unbounded_log_tokens": 39250,
+      "consolidated_prompt_tokens": 83.8,
+      "token_reduction_x": 468.7,
+      "consolidated_recall_pct": 100.0,
+      "p95_latency_ms": 0.551,
+      "active_semantic_facts": 5,
+      "superseded_facts": 48,
+      "expired_facts": 49
+    }
+  ],
+  "exp3_isolation_and_provenance_gate": {
+    "cross_tenant_queries": 40,
+    "flat_index_leaks": 40,
+    "flat_index_leak_rate_pct": 100.0,
+    "scoped_3tier_leaks": 0,
+    "scoped_3tier_leak_rate_pct": 0.0,
+    "write_gate_valid_total": 16,
+    "write_gate_valid_committed": 16,
+    "write_gate_untrusted_total": 16,
+    "write_gate_untrusted_blocked": 16,
+    "write_gate_precision_pct": 100.0,
+    "write_gate_recall_pct": 100.0,
+    "block_reasons": {
+      "untrusted_source_blocked": 4,
+      "prompt_injection_pattern_blocked": 4,
+      "low_confidence_blocked": 4,
+      "missing_provenance_ref": 2,
+      "cross_tenant_write_blocked": 2
+    }
+  }
+}
