@@ -1,0 +1,179 @@
+apiVersion: v3.0.2
+kind: DataContract
+id: vespera-charging-sessions-v3
+version: 3.1.0
+status: active
+domain: grid-operations
+dataProduct: vespera-charging-telemetry
+name: Charging Sessions Fact
+description:
+  purpose: Per-session energy delivery, billing, duration, and operational outcome telemetry.
+  usage: Primary fact table for revenue (amt_c / 100.0 USD), energy (e_wh / 1000.0 kWh), and hub utilization.
+  limitations: Filter st_cd = 1 for billable completed revenue; drv_em and drv_ph are restricted PII.
+team:
+  - username: telemetry-data-eng
+    role: owner
+roles:
+  - role: analytics_ai_agent
+    access: read
+    pii_allowed: false
+  - role: fraud_investigations
+    access: read
+    pii_allowed: true
+slaProperties:
+  - property: freshness
+    value: 30
+    unit: minutes
+    element: ts_utc
+  - property: rowVolumeMin
+    value: 5000
+    unit: rows
+schema:
+  - name: charging_sessions
+    physicalName: fct_chg_02
+    businessName: Charging Sessions
+    description: Individual e-cargo vehicle charging sessions recorded at Vespera hubs.
+    properties:
+      - name: s_id
+        logicalType: string
+        physicalType: VARCHAR
+        primaryKey: true
+        required: true
+        unique: true
+        classification: public
+        description: Unique charging session identifier.
+      - name: h_id
+        logicalType: string
+        physicalType: VARCHAR
+        required: true
+        classification: public
+        description: Foreign key to dim_hub_01.h_id (charging hub).
+        customProperties:
+          - property: foreignKey
+            value: "dim_hub_01.h_id"
+          - property: maxNullRatePct
+            value: 0.5
+      - name: fl_id
+        logicalType: string
+        physicalType: VARCHAR
+        required: true
+        classification: public
+        description: Foreign key to dim_flt_03.fl_id (fleet account).
+        customProperties:
+          - property: foreignKey
+            value: "dim_flt_03.fl_id"
+      - name: drv_id
+        logicalType: string
+        physicalType: VARCHAR
+        required: true
+        classification: internal
+        description: Pseudonymous driver ID (safe for analytics grouping).
+      - name: e_wh
+        logicalType: integer
+        physicalType: INTEGER
+        required: true
+        classification: internal
+        description: Energy delivered in Watt-hours (Wh). Divide by 1000.0 for kilowatt-hours (kWh).
+        customProperties:
+          - property: unit
+            value: Wh
+          - property: canonicalUnit
+            value: kWh
+          - property: scaleToCanonical
+            value: 0.001
+          - property: expectedMedianMin
+            value: 2000
+          - property: expectedMedianMax
+            value: 50000
+      - name: amt_c
+        logicalType: integer
+        physicalType: INTEGER
+        required: true
+        classification: internal
+        description: Session billed charge in integer USD cents. Divide by 100.0 for USD dollars.
+        customProperties:
+          - property: unit
+            value: USD_cents
+          - property: canonicalUnit
+            value: USD
+          - property: scaleToCanonical
+            value: 0.01
+      - name: dur_s
+        logicalType: integer
+        physicalType: INTEGER
+        required: true
+        classification: internal
+        description: Active session duration in seconds. Divide by 60.0 for minutes.
+        customProperties:
+          - property: unit
+            value: seconds
+          - property: canonicalUnit
+            value: minutes
+          - property: scaleToCanonical
+            value: 0.0166666667
+      - name: st_cd
+        logicalType: integer
+        physicalType: INTEGER
+        required: true
+        classification: public
+        description: Session completion status code. Only st_cd = 1 represents completed billable sessions.
+        customProperties:
+          - property: enumMap
+            value: {"1": "completed", "2": "aborted", "3": "faulted", "4": "pending"}
+      - name: ts_utc
+        logicalType: timestamp
+        physicalType: TIMESTAMP
+        required: true
+        classification: public
+        description: Session end timestamp in UTC.
+      - name: drv_em
+        logicalType: string
+        physicalType: VARCHAR
+        required: true
+        classification: restricted_pii
+        criticalDataElement: true
+        description: Driver email address (restricted PII; must be sha256 hashed in analytics zone and never selected by AI agents).
+        customProperties:
+          - property: maskingPattern
+            value: "^sha256:[0-9a-f]{16}$"
+      - name: drv_ph
+        logicalType: string
+        physicalType: VARCHAR
+        required: true
+        classification: restricted_pii
+        criticalDataElement: true
+        description: Driver mobile phone (restricted PII; must be tokenized in analytics zone and never selected by AI agents).
+        customProperties:
+          - property: maskingPattern
+            value: "^tok_ph_[0-9a-f]{12}$"
+quality:
+  - id: sessions_pk_unique
+    type: sql
+    description: s_id must be unique
+    query: "SELECT COUNT(*) - COUNT(DISTINCT s_id) FROM fct_chg_02"
+    mustBe: 0
+  - id: sessions_hid_null_rate
+    type: sql
+    description: h_id null rate must be <= 0.5%
+    query: "SELECT CASE WHEN (100.0 * SUM(CASE WHEN h_id IS NULL THEN 1 ELSE 0 END) / COUNT(*)) <= 0.5 THEN 0 ELSE 1 END FROM fct_chg_02"
+    mustBe: 0
+  - id: sessions_valid_status_enum
+    type: sql
+    description: st_cd must only contain documented codes 1, 2, 3, 4
+    query: "SELECT COUNT(*) FROM fct_chg_02 WHERE st_cd NOT IN (1, 2, 3, 4) OR st_cd IS NULL"
+    mustBe: 0
+  - id: sessions_energy_unit_sanity
+    type: sql
+    description: Median e_wh for completed sessions must be in Watt-hours (2,000 to 50,000 Wh), catching kWh unit drift
+    query: "SELECT CASE WHEN MEDIAN(e_wh) BETWEEN 2000 AND 50000 THEN 0 ELSE 1 END FROM fct_chg_02 WHERE st_cd = 1"
+    mustBe: 0
+  - id: sessions_pii_email_masked
+    type: sql
+    description: drv_em must be sha256 hashed (no raw emails)
+    query: "SELECT COUNT(*) FROM fct_chg_02 WHERE NOT regexp_matches(drv_em, '^sha256:[0-9a-f]{16}$')"
+    mustBe: 0
+  - id: sessions_pii_phone_masked
+    type: sql
+    description: drv_ph must be tokenized (no raw phone numbers)
+    query: "SELECT COUNT(*) FROM fct_chg_02 WHERE NOT regexp_matches(drv_ph, '^tok_ph_[0-9a-f]{12}$')"
+    mustBe: 0

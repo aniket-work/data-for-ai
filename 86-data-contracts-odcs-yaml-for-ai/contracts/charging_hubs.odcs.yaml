@@ -1,0 +1,111 @@
+apiVersion: v3.0.2
+kind: DataContract
+id: vespera-charging-hubs-v1
+version: 1.4.0
+status: active
+domain: grid-operations
+dataProduct: vespera-charging-network
+name: Charging Hubs Reference
+description:
+  purpose: Authoritative master table of urban e-cargo charging hubs across North America and Europe.
+  usage: Join to charging_sessions and battery_incidents on h_id for regional rollups and capacity analysis.
+  limitations: Manager contact email (mgr_em) is restricted PII and must never be exposed to analytics or AI agents.
+team:
+  - username: grid-ops-eng
+    role: owner
+roles:
+  - role: analytics_ai_agent
+    access: read
+    pii_allowed: false
+  - role: ops_compliance
+    access: read
+    pii_allowed: true
+slaProperties:
+  - property: freshness
+    value: 1440
+    unit: minutes
+    element: updated_utc
+  - property: availability
+    value: 99.9
+    unit: percent
+schema:
+  - name: charging_hubs
+    physicalName: dim_hub_01
+    businessName: Charging Hubs
+    description: Physical charging stations operated by Vespera Grid Mobility.
+    properties:
+      - name: h_id
+        logicalType: string
+        physicalType: VARCHAR
+        primaryKey: true
+        required: true
+        unique: true
+        classification: public
+        description: Unique charging hub identifier (format HUB-XXX).
+      - name: hub_nm
+        logicalType: string
+        physicalType: VARCHAR
+        required: true
+        classification: public
+        description: Human-readable station display name.
+      - name: rg_cd
+        logicalType: string
+        physicalType: VARCHAR
+        required: true
+        classification: public
+        description: Operating geographic region code.
+        customProperties:
+          - property: enumValues
+            value: ["NA-EAST", "NA-WEST", "EU-CENTRAL", "EU-NORTH"]
+      - name: cap_kw
+        logicalType: number
+        physicalType: DOUBLE
+        required: true
+        classification: internal
+        description: Installed peak charging capacity in kilowatts (kW).
+        customProperties:
+          - property: unit
+            value: kW
+          - property: scaleToCanonical
+            value: 1.0
+      - name: st_flg
+        logicalType: integer
+        physicalType: INTEGER
+        required: true
+        classification: internal
+        description: Operational hub status flag.
+        customProperties:
+          - property: enumMap
+            value: {"1": "active", "2": "maintenance", "3": "decommissioned"}
+      - name: mgr_em
+        logicalType: string
+        physicalType: VARCHAR
+        required: true
+        classification: restricted_pii
+        criticalDataElement: true
+        description: Hub site manager email address (restricted PII; stored as sha256 token in clean zone).
+        customProperties:
+          - property: maskingPattern
+            value: "^sha256:[0-9a-f]{16}$"
+      - name: updated_utc
+        logicalType: timestamp
+        physicalType: TIMESTAMP
+        required: true
+        classification: public
+        description: Last metadata update timestamp in UTC.
+quality:
+  - id: hubs_pk_unique
+    type: sql
+    description: h_id must be unique and non-null
+    query: "SELECT COUNT(*) - COUNT(DISTINCT h_id) FROM dim_hub_01"
+    mustBe: 0
+  - id: hubs_cap_positive
+    type: sql
+    description: Installed capacity must be between 20 kW and 2000 kW
+    query: "SELECT COUNT(*) FROM dim_hub_01 WHERE cap_kw < 20 OR cap_kw > 2000"
+    mustBe: 0
+  - id: hubs_pii_masked
+    type: sql
+    description: mgr_em must be hashed with sha256 prefix
+    query: "SELECT COUNT(*) FROM dim_hub_01 WHERE NOT regexp_matches(mgr_em, '^sha256:[0-9a-f]{16}$')"
+    mustBe: 0

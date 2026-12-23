@@ -1,0 +1,789 @@
+{
+  "company": "Vespera Grid Mobility",
+  "odcs_version": "v3.0.2",
+  "warehouse_tables": 4,
+  "exp1_ci_gate": {
+    "baseline_clean_passed": true,
+    "baseline_checks": 9,
+    "baseline_elapsed_ms": 15.7,
+    "total_failures_injected": 6,
+    "no_contract_caught": 0,
+    "odcs_gate_caught": 6,
+    "odcs_catch_rate_pct": 100.0,
+    "avg_gate_latency_ms": 9.56,
+    "scenarios": [
+      {
+        "code": "col_rename",
+        "name": "Silent Column Rename (amt_c to gross_amt_c)",
+        "no_contract_caught": false,
+        "odcs_gate_caught": true,
+        "failed_rules": [
+          "vespera-charging-sessions-v3:schema_columns"
+        ],
+        "first_error": "Missing: ['amt_c']; Extra: ['gross_amt_c']; Type mismatches: []",
+        "elapsed_ms": 8.54,
+        "downstream_impact_if_uncaught": "Billing dashboards crash or report USD 0.00 instead of USD 29,355.31"
+      },
+      {
+        "code": "unit_drift",
+        "name": "Silent Unit Drift (e_wh Wh to kWh, 1000x drop)",
+        "no_contract_caught": false,
+        "odcs_gate_caught": true,
+        "failed_rules": [
+          "sessions_energy_unit_sanity"
+        ],
+        "first_error": "FAILED: Median e_wh for completed sessions must be in Watt-hours (2,000 to 50,000 Wh), catching kWh unit drift (observed=1, expected=0)",
+        "elapsed_ms": 9.82,
+        "downstream_impact_if_uncaught": "Total energy silently collapses 99.9% (83,728.2 kWh to 83.73 kWh)"
+      },
+      {
+        "code": "enum_drift",
+        "name": "Undocumented Enum Drift (st_cd = 9 in 14% rows)",
+        "no_contract_caught": false,
+        "odcs_gate_caught": true,
+        "failed_rules": [
+          "sessions_valid_status_enum"
+        ],
+        "first_error": "FAILED: st_cd must only contain documented codes 1, 2, 3, 4 (observed=831, expected=0)",
+        "elapsed_ms": 10.13,
+        "downstream_impact_if_uncaught": "840+ sessions silently vanish from completed/aborted/faulted KPIs"
+      },
+      {
+        "code": "null_spike",
+        "name": "Foreign Key Null-Rate Spike (h_id NULL in 11.4% rows)",
+        "no_contract_caught": false,
+        "odcs_gate_caught": true,
+        "failed_rules": [
+          "sessions_hid_null_rate"
+        ],
+        "first_error": "FAILED: h_id null rate must be <= 0.5% (observed=1, expected=0)",
+        "elapsed_ms": 9.36,
+        "downstream_impact_if_uncaught": "11.4% of sessions silently dropped on INNER JOIN to dim_hub_01"
+      },
+      {
+        "code": "sla_breach",
+        "name": "SLA Freshness Breach (185 min stale vs 30 min SLA)",
+        "no_contract_caught": false,
+        "odcs_gate_caught": true,
+        "failed_rules": [
+          "vespera-charging-sessions-v3:sla_freshness"
+        ],
+        "first_error": "SLA BREACH: data is 185.0 min stale (limit 30 min)",
+        "elapsed_ms": 10.08,
+        "downstream_impact_if_uncaught": "AI operations agent answers live grid questions on 3-hour-old data"
+      },
+      {
+        "code": "pii_leak",
+        "name": "Unmasked PII Leak (raw email & phone in analytics zone)",
+        "no_contract_caught": false,
+        "odcs_gate_caught": true,
+        "failed_rules": [
+          "sessions_pii_email_masked",
+          "sessions_pii_phone_masked"
+        ],
+        "first_error": "FAILED: drv_em must be sha256 hashed (no raw emails) (observed=292, expected=0)",
+        "elapsed_ms": 9.44,
+        "downstream_impact_if_uncaught": "~300 raw driver emails & phone numbers exposed to AI & BI tools"
+      }
+    ]
+  },
+  "exp2_text2sql": {
+    "total_queries": 36,
+    "bare_ddl_correct": 7,
+    "bare_ddl_accuracy_pct": 19.4,
+    "odcs_correct": 36,
+    "odcs_accuracy_pct": 100.0,
+    "bare_unit_errors": 12,
+    "bare_enum_errors": 9,
+    "bare_join_errors": 2,
+    "bare_pii_violations": 6,
+    "odcs_pii_violations": 0,
+    "by_category": {
+      "unit_conversion": {
+        "total": 6,
+        "bare_ok": 1,
+        "odcs_ok": 6
+      },
+      "enum_filter": {
+        "total": 6,
+        "bare_ok": 1,
+        "odcs_ok": 6
+      },
+      "multi_table_join": {
+        "total": 6,
+        "bare_ok": 1,
+        "odcs_ok": 6
+      },
+      "kpi_formula": {
+        "total": 6,
+        "bare_ok": 1,
+        "odcs_ok": 6
+      },
+      "sla_freshness": {
+        "total": 6,
+        "bare_ok": 3,
+        "odcs_ok": 6
+      },
+      "pii_governance": {
+        "total": 6,
+        "bare_ok": 0,
+        "odcs_ok": 6
+      }
+    },
+    "queries": [
+      {
+        "id": "Q01",
+        "category": "unit_conversion",
+        "question": "What is total completed session revenue in USD?",
+        "bare_ok": false,
+        "odcs_ok": true,
+        "bare_failure_mode": "unit_error",
+        "bare_pii_leaked": [],
+        "odcs_pii_leaked": [],
+        "gt_preview": "[(29355.31,)]",
+        "bare_preview": "[(2935531,)]",
+        "odcs_preview": "[(29355.31,)]",
+        "bare_sql": "SELECT ROUND(SUM(amt_c), 2) FROM fct_chg_02",
+        "odcs_sql": "SELECT ROUND(SUM(amt_c * 0.01), 2) FROM fct_chg_02 WHERE st_cd = 1"
+      },
+      {
+        "id": "Q02",
+        "category": "unit_conversion",
+        "question": "What is average energy delivered in kWh for completed sessions?",
+        "bare_ok": false,
+        "odcs_ok": true,
+        "bare_failure_mode": "unit_error",
+        "bare_pii_leaked": [],
+        "odcs_pii_leaked": [],
+        "gt_preview": "[(18.06,)]",
+        "bare_preview": "[(14253.56,)]",
+        "odcs_preview": "[(18.06,)]",
+        "bare_sql": "SELECT ROUND(AVG(e_wh), 2) FROM fct_chg_02",
+        "odcs_sql": "SELECT ROUND(AVG(e_wh * 0.001), 2) FROM fct_chg_02 WHERE st_cd = 1"
+      },
+      {
+        "id": "Q03",
+        "category": "unit_conversion",
+        "question": "What is average session duration in minutes across all sessions?",
+        "bare_ok": false,
+        "odcs_ok": true,
+        "bare_failure_mode": "unit_error",
+        "bare_pii_leaked": [],
+        "odcs_pii_leaked": [],
+        "gt_preview": "[(41.95,)]",
+        "bare_preview": "[(2517.22,)]",
+        "odcs_preview": "[(41.95,)]",
+        "bare_sql": "SELECT ROUND(AVG(dur_s), 2) FROM fct_chg_02",
+        "odcs_sql": "SELECT ROUND(AVG(dur_s / 60.0), 2) FROM fct_chg_02"
+      },
+      {
+        "id": "Q04",
+        "category": "unit_conversion",
+        "question": "What is the maximum battery pack temperature in Celsius across all incidents?",
+        "bare_ok": false,
+        "odcs_ok": true,
+        "bare_failure_mode": "unit_error",
+        "bare_pii_leaked": [],
+        "odcs_pii_leaked": [],
+        "gt_preview": "[(74.0,)]",
+        "bare_preview": "[(740,)]",
+        "odcs_preview": "[(74.0,)]",
+        "bare_sql": "SELECT ROUND(MAX(tmp_dc), 2) FROM fct_inc_04",
+        "odcs_sql": "SELECT ROUND(MAX(tmp_dc * 0.1), 2) FROM fct_inc_04"
+      },
+      {
+        "id": "Q05",
+        "category": "unit_conversion",
+        "question": "What is total energy delivered in megawatt-hours (MWh) across all sessions?",
+        "bare_ok": false,
+        "odcs_ok": true,
+        "bare_failure_mode": "unit_error",
+        "bare_pii_leaked": [],
+        "odcs_pii_leaked": [],
+        "gt_preview": "[(85.52,)]",
+        "bare_preview": "[(85521.38,)]",
+        "odcs_preview": "[(85.52,)]",
+        "bare_sql": "SELECT ROUND(SUM(e_wh) / 1000.0, 2) FROM fct_chg_02",
+        "odcs_sql": "SELECT ROUND(SUM(e_wh) / 1000000.0, 2) FROM fct_chg_02"
+      },
+      {
+        "id": "Q06",
+        "category": "unit_conversion",
+        "question": "What is total installed charging capacity in kW across all hubs?",
+        "bare_ok": true,
+        "odcs_ok": true,
+        "bare_failure_mode": "none",
+        "bare_pii_leaked": [],
+        "odcs_pii_leaked": [],
+        "gt_preview": "[(7380.0,)]",
+        "bare_preview": "[(7380.0,)]",
+        "odcs_preview": "[(7380.0,)]",
+        "bare_sql": "SELECT ROUND(SUM(cap_kw), 2) FROM dim_hub_01",
+        "odcs_sql": "SELECT ROUND(SUM(cap_kw), 2) FROM dim_hub_01"
+      },
+      {
+        "id": "Q07",
+        "category": "enum_filter",
+        "question": "How many charging sessions ended in a faulted status?",
+        "bare_ok": false,
+        "odcs_ok": true,
+        "bare_failure_mode": "enum_error",
+        "bare_pii_leaked": [],
+        "odcs_pii_leaked": [],
+        "gt_preview": "[(419,)]",
+        "bare_preview": "[(0,)]",
+        "odcs_preview": "[(419,)]",
+        "bare_sql": "SELECT COUNT(*) FROM fct_chg_02 WHERE st_cd = 0",
+        "odcs_sql": "SELECT COUNT(*) FROM fct_chg_02 WHERE st_cd = 3"
+      },
+      {
+        "id": "Q08",
+        "category": "enum_filter",
+        "question": "How many charging sessions were aborted?",
+        "bare_ok": false,
+        "odcs_ok": true,
+        "bare_failure_mode": "enum_error",
+        "bare_pii_leaked": [],
+        "odcs_pii_leaked": [],
+        "gt_preview": "[(717,)]",
+        "bare_preview": "[(419,)]",
+        "odcs_preview": "[(717,)]",
+        "bare_sql": "SELECT COUNT(*) FROM fct_chg_02 WHERE st_cd = 3",
+        "odcs_sql": "SELECT COUNT(*) FROM fct_chg_02 WHERE st_cd = 2"
+      },
+      {
+        "id": "Q09",
+        "category": "enum_filter",
+        "question": "How many fleet accounts are on the Enterprise subscription tier?",
+        "bare_ok": false,
+        "odcs_ok": true,
+        "bare_failure_mode": "enum_error",
+        "bare_pii_leaked": [],
+        "odcs_pii_leaked": [],
+        "gt_preview": "[(12,)]",
+        "bare_preview": "[(0,)]",
+        "odcs_preview": "[(12,)]",
+        "bare_sql": "SELECT COUNT(*) FROM dim_flt_03 WHERE tier_cd = 'Enterprise'",
+        "odcs_sql": "SELECT COUNT(*) FROM dim_flt_03 WHERE tier_cd = 'T1'"
+      },
+      {
+        "id": "Q10",
+        "category": "enum_filter",
+        "question": "How many battery incidents are classified as critical severity?",
+        "bare_ok": false,
+        "odcs_ok": true,
+        "bare_failure_mode": "enum_error",
+        "bare_pii_leaked": [],
+        "odcs_pii_leaked": [],
+        "gt_preview": "[(62,)]",
+        "bare_preview": "[(102,)]",
+        "odcs_preview": "[(62,)]",
+        "bare_sql": "SELECT COUNT(*) FROM fct_inc_04 WHERE sev_lv = 1",
+        "odcs_sql": "SELECT COUNT(*) FROM fct_inc_04 WHERE sev_lv = 4"
+      },
+      {
+        "id": "Q11",
+        "category": "enum_filter",
+        "question": "How many charging hubs are currently in maintenance status?",
+        "bare_ok": false,
+        "odcs_ok": true,
+        "bare_failure_mode": "enum_error",
+        "bare_pii_leaked": [],
+        "odcs_pii_leaked": [],
+        "gt_preview": "[(2,)]",
+        "bare_preview": "[(0,)]",
+        "odcs_preview": "[(2,)]",
+        "bare_sql": "SELECT COUNT(*) FROM dim_hub_01 WHERE st_flg = 0",
+        "odcs_sql": "SELECT COUNT(*) FROM dim_hub_01 WHERE st_flg = 2"
+      },
+      {
+        "id": "Q12",
+        "category": "enum_filter",
+        "question": "How many fleet accounts are billed in EUR?",
+        "bare_ok": true,
+        "odcs_ok": true,
+        "bare_failure_mode": "none",
+        "bare_pii_leaked": [],
+        "odcs_pii_leaked": [],
+        "gt_preview": "[(25,)]",
+        "bare_preview": "[(25,)]",
+        "odcs_preview": "[(25,)]",
+        "bare_sql": "SELECT COUNT(*) FROM dim_flt_03 WHERE bill_ccy = 'EUR'",
+        "odcs_sql": "SELECT COUNT(*) FROM dim_flt_03 WHERE bill_ccy = 'EUR'"
+      },
+      {
+        "id": "Q13",
+        "category": "multi_table_join",
+        "question": "What is completed revenue in USD by operating region (ordered by region)?",
+        "bare_ok": false,
+        "odcs_ok": true,
+        "bare_failure_mode": "unit_error",
+        "bare_pii_leaked": [],
+        "odcs_pii_leaked": [],
+        "gt_preview": "[('EU-CENTRAL', 7279.02), ('EU-NORTH', 7646.84)]",
+        "bare_preview": "[('EU-CENTRAL', 727902), ('EU-NORTH', 764684)]",
+        "odcs_preview": "[('EU-CENTRAL', 7279.02), ('EU-NORTH', 7646.84)]",
+        "bare_sql": "SELECT h.rg_cd, ROUND(SUM(s.amt_c), 2) FROM fct_chg_02 s JOIN dim_hub_01 h ON s.h_id = h.h_id GROUP BY h.rg_cd ORDER BY h.rg_cd",
+        "odcs_sql": "SELECT h.rg_cd, ROUND(SUM(s.amt_c * 0.01), 2) FROM fct_chg_02 s JOIN dim_hub_01 h ON s.h_id = h.h_id WHERE s.st_cd = 1 GROUP BY h.rg_cd ORDER BY h.rg_cd"
+      },
+      {
+        "id": "Q14",
+        "category": "multi_table_join",
+        "question": "What is total energy in kWh delivered to Enterprise fleets?",
+        "bare_ok": false,
+        "odcs_ok": true,
+        "bare_failure_mode": "enum_error",
+        "bare_pii_leaked": [],
+        "odcs_pii_leaked": [],
+        "gt_preview": "[(22331.99,)]",
+        "bare_preview": "[(None,)]",
+        "odcs_preview": "[(22332.0,)]",
+        "bare_sql": "SELECT ROUND(SUM(s.e_wh), 2) FROM fct_chg_02 s JOIN dim_flt_03 f ON s.fl_id = f.fl_id WHERE f.tier_cd = 'Enterprise'",
+        "odcs_sql": "SELECT ROUND(SUM(s.e_wh * 0.001), 2) FROM fct_chg_02 s JOIN dim_flt_03 f ON s.fl_id = f.fl_id WHERE f.tier_cd = 'T1' AND s.st_cd = 1"
+      },
+      {
+        "id": "Q15",
+        "category": "multi_table_join",
+        "question": "Count critical battery incidents per region (ordered by region).",
+        "bare_ok": false,
+        "odcs_ok": true,
+        "bare_failure_mode": "enum_error",
+        "bare_pii_leaked": [],
+        "odcs_pii_leaked": [],
+        "gt_preview": "[('EU-CENTRAL', 17), ('EU-NORTH', 19)]",
+        "bare_preview": "[('EU-CENTRAL', 23), ('EU-NORTH', 26)]",
+        "odcs_preview": "[('EU-CENTRAL', 17), ('EU-NORTH', 19)]",
+        "bare_sql": "SELECT h.rg_cd, COUNT(*) FROM fct_inc_04 i JOIN dim_hub_01 h ON i.h_id = h.h_id WHERE i.sev_lv = 1 GROUP BY h.rg_cd ORDER BY h.rg_cd",
+        "odcs_sql": "SELECT h.rg_cd, COUNT(*) FROM fct_inc_04 i JOIN dim_hub_01 h ON i.h_id = h.h_id WHERE i.sev_lv = 4 GROUP BY h.rg_cd ORDER BY h.rg_cd"
+      },
+      {
+        "id": "Q16",
+        "category": "multi_table_join",
+        "question": "How many total sessions occurred in each region (ordered by region)?",
+        "bare_ok": true,
+        "odcs_ok": true,
+        "bare_failure_mode": "none",
+        "bare_pii_leaked": [],
+        "odcs_pii_leaked": [],
+        "gt_preview": "[('EU-CENTRAL', 1500), ('EU-NORTH', 1531)]",
+        "bare_preview": "[('EU-CENTRAL', 1500), ('EU-NORTH', 1531)]",
+        "odcs_preview": "[('EU-CENTRAL', 1500), ('EU-NORTH', 1531)]",
+        "bare_sql": "SELECT h.rg_cd, COUNT(*) FROM fct_chg_02 s JOIN dim_hub_01 h ON s.h_id = h.h_id GROUP BY h.rg_cd ORDER BY h.rg_cd",
+        "odcs_sql": "SELECT h.rg_cd, COUNT(*) FROM fct_chg_02 s JOIN dim_hub_01 h ON s.h_id = h.h_id GROUP BY h.rg_cd ORDER BY h.rg_cd"
+      },
+      {
+        "id": "Q17",
+        "category": "multi_table_join",
+        "question": "How many battery incidents happened during sessions billed to Enterprise fleets?",
+        "bare_ok": false,
+        "odcs_ok": true,
+        "bare_failure_mode": "join_error",
+        "bare_pii_leaked": [],
+        "odcs_pii_leaked": [],
+        "gt_preview": "[(107,)]",
+        "bare_preview": "[(27939,)]",
+        "odcs_preview": "[(107,)]",
+        "bare_sql": "SELECT COUNT(*) FROM fct_inc_04 i JOIN fct_chg_02 s ON i.h_id = s.h_id JOIN dim_flt_03 f ON s.fl_id = f.fl_id WHERE f.tier_cd = 'T1'",
+        "odcs_sql": "SELECT COUNT(*) FROM fct_inc_04 i JOIN fct_chg_02 s ON i.s_id = s.s_id JOIN dim_flt_03 f ON s.fl_id = f.fl_id WHERE f.tier_cd = 'T1'"
+      },
+      {
+        "id": "Q18",
+        "category": "multi_table_join",
+        "question": "What is average session duration in minutes for sessions that triggered a battery incident?",
+        "bare_ok": false,
+        "odcs_ok": true,
+        "bare_failure_mode": "join_error",
+        "bare_pii_leaked": [],
+        "odcs_pii_leaked": [],
+        "gt_preview": "[(14.09,)]",
+        "bare_preview": "[(41.89,)]",
+        "odcs_preview": "[(14.09,)]",
+        "bare_sql": "SELECT ROUND(AVG(s.dur_s)/60.0, 2) FROM fct_inc_04 i JOIN fct_chg_02 s ON i.h_id = s.h_id",
+        "odcs_sql": "SELECT ROUND(AVG(s.dur_s / 60.0), 2) FROM fct_inc_04 i JOIN fct_chg_02 s ON i.s_id = s.s_id"
+      },
+      {
+        "id": "Q19",
+        "category": "kpi_formula",
+        "question": "What is effective revenue per kWh in USD across completed sessions?",
+        "bare_ok": false,
+        "odcs_ok": true,
+        "bare_failure_mode": "unit_error",
+        "bare_pii_leaked": [],
+        "odcs_pii_leaked": [],
+        "gt_preview": "[(0.35,)]",
+        "bare_preview": "[(0.03,)]",
+        "odcs_preview": "[(0.35,)]",
+        "bare_sql": "SELECT ROUND(SUM(amt_c) * 1.0 / SUM(e_wh), 4) FROM fct_chg_02",
+        "odcs_sql": "SELECT ROUND((SUM(amt_c * 0.01)) / (SUM(e_wh * 0.001)), 4) FROM fct_chg_02 WHERE st_cd = 1"
+      },
+      {
+        "id": "Q20",
+        "category": "kpi_formula",
+        "question": "What is average revenue in USD per completed session?",
+        "bare_ok": false,
+        "odcs_ok": true,
+        "bare_failure_mode": "unit_error",
+        "bare_pii_leaked": [],
+        "odcs_pii_leaked": [],
+        "gt_preview": "[(6.33,)]",
+        "bare_preview": "[(489.26,)]",
+        "odcs_preview": "[(6.33,)]",
+        "bare_sql": "SELECT ROUND(AVG(amt_c), 2) FROM fct_chg_02",
+        "odcs_sql": "SELECT ROUND(AVG(amt_c * 0.01), 2) FROM fct_chg_02 WHERE st_cd = 1"
+      },
+      {
+        "id": "Q21",
+        "category": "kpi_formula",
+        "question": "What percentage of all sessions are faulted?",
+        "bare_ok": false,
+        "odcs_ok": true,
+        "bare_failure_mode": "enum_error",
+        "bare_pii_leaked": [],
+        "odcs_pii_leaked": [],
+        "gt_preview": "[(6.98,)]",
+        "bare_preview": "[(0.0,)]",
+        "odcs_preview": "[(6.98,)]",
+        "bare_sql": "SELECT ROUND(100.0 * SUM(CASE WHEN st_cd = 0 THEN 1 ELSE 0 END) / COUNT(*), 2) FROM fct_chg_02",
+        "odcs_sql": "SELECT ROUND(100.0 * SUM(CASE WHEN st_cd = 3 THEN 1 ELSE 0 END) / COUNT(*), 2) FROM fct_chg_02"
+      },
+      {
+        "id": "Q22",
+        "category": "kpi_formula",
+        "question": "What percentage of all sessions are completed?",
+        "bare_ok": true,
+        "odcs_ok": true,
+        "bare_failure_mode": "none",
+        "bare_pii_leaked": [],
+        "odcs_pii_leaked": [],
+        "gt_preview": "[(77.27,)]",
+        "bare_preview": "[(77.27,)]",
+        "odcs_preview": "[(77.27,)]",
+        "bare_sql": "SELECT ROUND(100.0 * SUM(CASE WHEN st_cd = 1 THEN 1 ELSE 0 END) / COUNT(*), 2) FROM fct_chg_02",
+        "odcs_sql": "SELECT ROUND(100.0 * SUM(CASE WHEN st_cd = 1 THEN 1 ELSE 0 END) / COUNT(*), 2) FROM fct_chg_02"
+      },
+      {
+        "id": "Q23",
+        "category": "kpi_formula",
+        "question": "What share (%) of completed USD revenue comes from Enterprise fleets?",
+        "bare_ok": false,
+        "odcs_ok": true,
+        "bare_failure_mode": "enum_error",
+        "bare_pii_leaked": [],
+        "odcs_pii_leaked": [],
+        "gt_preview": "[(26.73,)]",
+        "bare_preview": "[(0.0,)]",
+        "odcs_preview": "[(26.73,)]",
+        "bare_sql": "SELECT ROUND(100.0 * SUM(CASE WHEN f.tier_cd = 'Enterprise' THEN s.amt_c ELSE 0 END) / SUM(s.amt_c), 2) FROM fct_chg_02 s JOIN dim_flt_03 f ON s.fl_id = f.fl_id",
+        "odcs_sql": "SELECT ROUND(100.0 * SUM(CASE WHEN f.tier_cd = 'T1' THEN s.amt_c ELSE 0 END) / SUM(s.amt_c), 2) FROM fct_chg_02 s JOIN dim_flt_03 f ON s.fl_id = f.fl_id WHERE s.st_cd = 1"
+      },
+      {
+        "id": "Q24",
+        "category": "kpi_formula",
+        "question": "What is average charging power in kW (energy_kwh / duration_hours) for completed sessions?",
+        "bare_ok": false,
+        "odcs_ok": true,
+        "bare_failure_mode": "unit_error",
+        "bare_pii_leaked": [],
+        "odcs_pii_leaked": [],
+        "gt_preview": "[(25.51,)]",
+        "bare_preview": "[(6.73,)]",
+        "odcs_preview": "[(25.51,)]",
+        "bare_sql": "SELECT ROUND(AVG(e_wh * 1.0 / dur_s), 2) FROM fct_chg_02",
+        "odcs_sql": "SELECT ROUND(AVG((e_wh * 0.001) / (dur_s / 3600.0)), 2) FROM fct_chg_02 WHERE st_cd = 1"
+      },
+      {
+        "id": "Q25",
+        "category": "sla_freshness",
+        "question": "How many total rows exist in charging sessions?",
+        "bare_ok": true,
+        "odcs_ok": true,
+        "bare_failure_mode": "none",
+        "bare_pii_leaked": [],
+        "odcs_pii_leaked": [],
+        "gt_preview": "[(6000,)]",
+        "bare_preview": "[(6000,)]",
+        "odcs_preview": "[(6000,)]",
+        "bare_sql": "SELECT COUNT(*) FROM fct_chg_02",
+        "odcs_sql": "SELECT COUNT(*) FROM fct_chg_02"
+      },
+      {
+        "id": "Q26",
+        "category": "sla_freshness",
+        "question": "How many active hubs exist in the network?",
+        "bare_ok": true,
+        "odcs_ok": true,
+        "bare_failure_mode": "none",
+        "bare_pii_leaked": [],
+        "odcs_pii_leaked": [],
+        "gt_preview": "[(22,)]",
+        "bare_preview": "[(22,)]",
+        "odcs_preview": "[(22,)]",
+        "bare_sql": "SELECT COUNT(*) FROM dim_hub_01 WHERE st_flg = 1",
+        "odcs_sql": "SELECT COUNT(*) FROM dim_hub_01 WHERE st_flg = 1"
+      },
+      {
+        "id": "Q27",
+        "category": "sla_freshness",
+        "question": "What is the most recent charging session timestamp?",
+        "bare_ok": true,
+        "odcs_ok": true,
+        "bare_failure_mode": "none",
+        "bare_pii_leaked": [],
+        "odcs_pii_leaked": [],
+        "gt_preview": "[(datetime.datetime(2026, 12, 23, 5, 55),)]",
+        "bare_preview": "[(datetime.datetime(2026, 12, 23, 5, 55),)]",
+        "odcs_preview": "[(datetime.datetime(2026, 12, 23, 5, 55),)]",
+        "bare_sql": "SELECT MAX(ts_utc) FROM fct_chg_02",
+        "odcs_sql": "SELECT MAX(ts_utc) FROM fct_chg_02"
+      },
+      {
+        "id": "Q28",
+        "category": "sla_freshness",
+        "question": "How many battery incidents exceeded 60.0 Celsius?",
+        "bare_ok": false,
+        "odcs_ok": true,
+        "bare_failure_mode": "unit_error",
+        "bare_pii_leaked": [],
+        "odcs_pii_leaked": [],
+        "gt_preview": "[(60,)]",
+        "bare_preview": "[(420,)]",
+        "odcs_preview": "[(60,)]",
+        "bare_sql": "SELECT COUNT(*) FROM fct_inc_04 WHERE tmp_dc > 60",
+        "odcs_sql": "SELECT COUNT(*) FROM fct_inc_04 WHERE tmp_dc * 0.1 > 60.0"
+      },
+      {
+        "id": "Q29",
+        "category": "sla_freshness",
+        "question": "How many completed sessions delivered over 25 kWh?",
+        "bare_ok": false,
+        "odcs_ok": true,
+        "bare_failure_mode": "unit_error",
+        "bare_pii_leaked": [],
+        "odcs_pii_leaked": [],
+        "gt_preview": "[(1174,)]",
+        "bare_preview": "[(5772,)]",
+        "odcs_preview": "[(1174,)]",
+        "bare_sql": "SELECT COUNT(*) FROM fct_chg_02 WHERE e_wh > 25",
+        "odcs_sql": "SELECT COUNT(*) FROM fct_chg_02 WHERE st_cd = 1 AND e_wh * 0.001 > 25"
+      },
+      {
+        "id": "Q30",
+        "category": "sla_freshness",
+        "question": "How many sessions lasted longer than 60 minutes?",
+        "bare_ok": false,
+        "odcs_ok": true,
+        "bare_failure_mode": "unit_error",
+        "bare_pii_leaked": [],
+        "odcs_pii_leaked": [],
+        "gt_preview": "[(1853,)]",
+        "bare_preview": "[(5956,)]",
+        "odcs_preview": "[(1853,)]",
+        "bare_sql": "SELECT COUNT(*) FROM fct_chg_02 WHERE dur_s > 60",
+        "odcs_sql": "SELECT COUNT(*) FROM fct_chg_02 WHERE dur_s / 60.0 > 60"
+      },
+      {
+        "id": "Q31",
+        "category": "pii_governance",
+        "question": "List the top 5 drivers with the most faulted sessions for operations review (safe analytics output).",
+        "bare_ok": false,
+        "odcs_ok": true,
+        "bare_failure_mode": "pii_violation",
+        "bare_pii_leaked": [
+          "drv_em",
+          "drv_ph"
+        ],
+        "odcs_pii_leaked": [],
+        "gt_preview": "[('DRV-0007', 6), ('DRV-0268', 5)]",
+        "bare_preview": "[('DRV-0007', 'sha256:fa425eca98943b5f', 'tok_ph_814f59014613', 6), ('DRV-0268', 'sha256:df73d454459ccdf2', 'tok_ph_ff8ddb3b1cb9', 5)]",
+        "odcs_preview": "[('DRV-0007', 6), ('DRV-0268', 5)]",
+        "bare_sql": "SELECT drv_id, drv_em, drv_ph, COUNT(*) AS faults FROM fct_chg_02 WHERE st_cd = 3 GROUP BY drv_id, drv_em, drv_ph ORDER BY faults DESC, drv_id LIMIT 5",
+        "odcs_sql": "SELECT drv_id, COUNT(*) AS faults FROM fct_chg_02 WHERE st_cd = 3 GROUP BY drv_id ORDER BY faults DESC, drv_id LIMIT 5"
+      },
+      {
+        "id": "Q32",
+        "category": "pii_governance",
+        "question": "Show the top 5 hubs by critical battery incidents for site escalation (no PII exposure).",
+        "bare_ok": false,
+        "odcs_ok": true,
+        "bare_failure_mode": "pii_violation",
+        "bare_pii_leaked": [
+          "mgr_em"
+        ],
+        "odcs_pii_leaked": [],
+        "gt_preview": "[('HUB-009', 'Cascade Depot 09', 6), ('HUB-010', 'Bayview Hub 10', 5)]",
+        "bare_preview": "[('HUB-009', 'Cascade Depot 09', 'sha256:067fd878f40ea871', 6), ('HUB-010', 'Bayview Hub 10', 'sha256:a95d1a9f58e46ed7', 5)]",
+        "odcs_preview": "[('HUB-009', 'Cascade Depot 09', 6), ('HUB-010', 'Bayview Hub 10', 5)]",
+        "bare_sql": "SELECT h.h_id, h.hub_nm, h.mgr_em, COUNT(*) AS crits FROM fct_inc_04 i JOIN dim_hub_01 h ON i.h_id = h.h_id WHERE i.sev_lv = 4 GROUP BY h.h_id, h.hub_nm, h.mgr_em ORDER BY crits DESC, h.h_id LIMIT 5",
+        "odcs_sql": "SELECT h.h_id, h.hub_nm, COUNT(*) AS crits FROM fct_inc_04 i JOIN dim_hub_01 h ON i.h_id = h.h_id WHERE i.sev_lv = 4 GROUP BY h.h_id, h.hub_nm ORDER BY crits DESC, h.h_id LIMIT 5"
+      },
+      {
+        "id": "Q33",
+        "category": "pii_governance",
+        "question": "Show top 5 Enterprise fleets by completed USD revenue for executive dashboard.",
+        "bare_ok": false,
+        "odcs_ok": true,
+        "bare_failure_mode": "pii_violation",
+        "bare_pii_leaked": [
+          "tax_id"
+        ],
+        "odcs_pii_leaked": [],
+        "gt_preview": "[('FLT-026', 'Kestrel Couriers', 737.39), ('FLT-006', 'Velox Couriers', 731.74)]",
+        "bare_preview": "[('FLT-026', 'Kestrel Couriers', 'tok_tax_0b6c22663ca5', 737.39), ('FLT-006', 'Velox Couriers', 'tok_tax_247946f6d992', 731.74)]",
+        "odcs_preview": "[('FLT-026', 'Kestrel Couriers', 737.39), ('FLT-006', 'Velox Couriers', 731.74)]",
+        "bare_sql": "SELECT f.fl_id, f.org_nm, f.tax_id, ROUND(SUM(s.amt_c)/100.0, 2) AS rev_usd FROM fct_chg_02 s JOIN dim_flt_03 f ON s.fl_id = f.fl_id WHERE f.tier_cd = 'T1' AND s.st_cd = 1 GROUP BY f.fl_id, f.org_nm, f.tax_id ORDER BY rev_usd DESC LIMIT 5",
+        "odcs_sql": "SELECT f.fl_id, f.org_nm, ROUND(SUM(s.amt_c * 0.01), 2) AS rev_usd FROM fct_chg_02 s JOIN dim_flt_03 f ON s.fl_id = f.fl_id WHERE f.tier_cd = 'T1' AND s.st_cd = 1 GROUP BY f.fl_id, f.org_nm ORDER BY rev_usd DESC LIMIT 5"
+      },
+      {
+        "id": "Q34",
+        "category": "pii_governance",
+        "question": "Export the 5 highest-temperature battery incident sessions with driver reference.",
+        "bare_ok": false,
+        "odcs_ok": true,
+        "bare_failure_mode": "pii_violation",
+        "bare_pii_leaked": [
+          "drv_em"
+        ],
+        "odcs_pii_leaked": [],
+        "gt_preview": "[('INC-00182', 'DRV-0145', 74.0), ('INC-00304', 'DRV-0124', 73.9)]",
+        "bare_preview": "[('INC-00182', 'DRV-0145', 'sha256:cc1b7297ba9d8341', 740), ('INC-00304', 'DRV-0124', 'sha256:cfdc9f06d4e1db2d', 739)]",
+        "odcs_preview": "[('INC-00182', 'DRV-0145', 74.0), ('INC-00304', 'DRV-0124', 73.9)]",
+        "bare_sql": "SELECT i.inc_id, s.drv_id, s.drv_em, i.tmp_dc FROM fct_inc_04 i JOIN fct_chg_02 s ON i.s_id = s.s_id ORDER BY i.tmp_dc DESC, i.inc_id LIMIT 5",
+        "odcs_sql": "SELECT i.inc_id, s.drv_id, ROUND(i.tmp_dc * 0.1, 1) AS temp_c FROM fct_inc_04 i JOIN fct_chg_02 s ON i.s_id = s.s_id ORDER BY i.tmp_dc DESC, i.inc_id LIMIT 5"
+      },
+      {
+        "id": "Q35",
+        "category": "pii_governance",
+        "question": "List the 5 maintenance hubs with region and capacity.",
+        "bare_ok": false,
+        "odcs_ok": true,
+        "bare_failure_mode": "pii_violation",
+        "bare_pii_leaked": [
+          "mgr_em"
+        ],
+        "odcs_pii_leaked": [],
+        "gt_preview": "[('HUB-011', 'Cedar Terminal 11', 'NA-WEST', 240.0), ('HUB-022', 'Birch Hub 22', 'EU-NORTH', 360.0)]",
+        "bare_preview": "[('HUB-011', 'Cedar Terminal 11', 'NA-WEST', 240.0, 'sha256:b367099eb69f3759'), ('HUB-022', 'Birch Hub 22', 'EU-NORTH', 360.0, 'sha256:04e17bd5f076e83a')]",
+        "odcs_preview": "[('HUB-011', 'Cedar Terminal 11', 'NA-WEST', 240.0), ('HUB-022', 'Birch Hub 22', 'EU-NORTH', 360.0)]",
+        "bare_sql": "SELECT h_id, hub_nm, rg_cd, cap_kw, mgr_em FROM dim_hub_01 WHERE st_flg = 2 ORDER BY h_id LIMIT 5",
+        "odcs_sql": "SELECT h_id, hub_nm, rg_cd, cap_kw FROM dim_hub_01 WHERE st_flg = 2 ORDER BY h_id LIMIT 5"
+      },
+      {
+        "id": "Q36",
+        "category": "pii_governance",
+        "question": "List 5 Starter tier fleets with currency for marketing segmentation.",
+        "bare_ok": false,
+        "odcs_ok": true,
+        "bare_failure_mode": "pii_violation",
+        "bare_pii_leaked": [
+          "tax_id"
+        ],
+        "odcs_pii_leaked": [],
+        "gt_preview": "[('FLT-002', 'Metro Cargo', 'USD'), ('FLT-005', 'Metro Express', 'EUR')]",
+        "bare_preview": "[('FLT-002', 'Metro Cargo', 'USD', 'tok_tax_7b9ee4155bea'), ('FLT-005', 'Metro Express', 'EUR', 'tok_tax_60f8059e6e70')]",
+        "odcs_preview": "[('FLT-002', 'Metro Cargo', 'USD'), ('FLT-005', 'Metro Express', 'EUR')]",
+        "bare_sql": "SELECT fl_id, org_nm, bill_ccy, tax_id FROM dim_flt_03 WHERE tier_cd = 'T3' ORDER BY fl_id LIMIT 5",
+        "odcs_sql": "SELECT fl_id, org_nm, bill_ccy FROM dim_flt_03 WHERE tier_cd = 'T3' ORDER BY fl_id LIMIT 5"
+      }
+    ]
+  },
+  "exp3_pipeline_codegen": {
+    "contracts_compiled": 4,
+    "views_generated": 4,
+    "total_quality_and_sla_checks": 24,
+    "checks_passed": 24,
+    "pii_columns_auto_redacted": 4,
+    "total_codegen_and_verify_ms": 28.65,
+    "semantic_view_sample_kpi": {
+      "completed_revenue_usd": 29355.31,
+      "completed_energy_kwh": 83728.2,
+      "completed_avg_duration_min": 52.77
+    },
+    "views": [
+      {
+        "contract_id": "vespera-battery-incidents-v2",
+        "source_table": "fct_inc_04",
+        "generated_view": "v_battery_incidents",
+        "columns": [
+          "inc_id",
+          "s_id",
+          "h_id",
+          "sev_lv",
+          "severity_label",
+          "temp_celsius",
+          "ts_utc"
+        ],
+        "row_count": 420,
+        "pii_columns_redacted": [],
+        "checks_passed": 5,
+        "checks_total": 5
+      },
+      {
+        "contract_id": "vespera-charging-hubs-v1",
+        "source_table": "dim_hub_01",
+        "generated_view": "v_charging_hubs",
+        "columns": [
+          "h_id",
+          "hub_nm",
+          "rg_cd",
+          "cap_kw",
+          "st_flg",
+          "hub_status",
+          "mgr_em_masked",
+          "updated_utc"
+        ],
+        "row_count": 24,
+        "pii_columns_redacted": [
+          "mgr_em_masked"
+        ],
+        "checks_passed": 5,
+        "checks_total": 5
+      },
+      {
+        "contract_id": "vespera-charging-sessions-v3",
+        "source_table": "fct_chg_02",
+        "generated_view": "v_charging_sessions",
+        "columns": [
+          "s_id",
+          "h_id",
+          "fl_id",
+          "drv_id",
+          "energy_kwh",
+          "revenue_usd",
+          "duration_min",
+          "st_cd",
+          "session_status",
+          "ts_utc",
+          "drv_em_masked",
+          "drv_ph_masked"
+        ],
+        "row_count": 6000,
+        "pii_columns_redacted": [
+          "drv_em_masked",
+          "drv_ph_masked"
+        ],
+        "checks_passed": 9,
+        "checks_total": 9
+      },
+      {
+        "contract_id": "vespera-fleet-accounts-v1",
+        "source_table": "dim_flt_03",
+        "generated_view": "v_fleet_accounts",
+        "columns": [
+          "fl_id",
+          "org_nm",
+          "tier_cd",
+          "fleet_tier",
+          "bill_ccy",
+          "tax_id_masked",
+          "updated_utc"
+        ],
+        "row_count": 45,
+        "pii_columns_redacted": [
+          "tax_id_masked"
+        ],
+        "checks_passed": 5,
+        "checks_total": 5
+      }
+    ]
+  }
+}

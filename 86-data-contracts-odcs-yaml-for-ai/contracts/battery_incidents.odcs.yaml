@@ -1,0 +1,100 @@
+apiVersion: v3.0.2
+kind: DataContract
+id: vespera-battery-incidents-v2
+version: 2.0.1
+status: active
+domain: grid-safety
+dataProduct: vespera-safety-telemetry
+name: Battery Thermal & Fault Incidents
+description:
+  purpose: Battery thermal anomalies and charger fault alerts raised during charging sessions.
+  usage: Join to fct_chg_02 on s_id and dim_hub_01 on h_id for safety dashboards.
+  limitations: tmp_dc is stored in integer deci-Celsius (tenths of a degree C); divide by 10.0 for Celsius.
+team:
+  - username: safety-telemetry-eng
+    role: owner
+roles:
+  - role: analytics_ai_agent
+    access: read
+    pii_allowed: false
+slaProperties:
+  - property: freshness
+    value: 30
+    unit: minutes
+    element: ts_utc
+schema:
+  - name: battery_incidents
+    physicalName: fct_inc_04
+    businessName: Battery Incidents
+    description: Hardware fault and thermal threshold events during charging.
+    properties:
+      - name: inc_id
+        logicalType: string
+        physicalType: VARCHAR
+        primaryKey: true
+        required: true
+        unique: true
+        classification: public
+        description: Unique incident identifier.
+      - name: s_id
+        logicalType: string
+        physicalType: VARCHAR
+        required: true
+        classification: public
+        description: Foreign key to fct_chg_02.s_id.
+        customProperties:
+          - property: foreignKey
+            value: "fct_chg_02.s_id"
+      - name: h_id
+        logicalType: string
+        physicalType: VARCHAR
+        required: true
+        classification: public
+        description: Foreign key to dim_hub_01.h_id.
+        customProperties:
+          - property: foreignKey
+            value: "dim_hub_01.h_id"
+      - name: sev_lv
+        logicalType: integer
+        physicalType: INTEGER
+        required: true
+        classification: public
+        description: Incident severity level integer code.
+        customProperties:
+          - property: enumMap
+            value: {"1": "low", "2": "medium", "3": "high", "4": "critical"}
+      - name: tmp_dc
+        logicalType: integer
+        physicalType: INTEGER
+        required: true
+        classification: internal
+        description: Peak battery pack temperature in deci-Celsius (tenths of a degree C). Divide by 10.0 for Celsius.
+        customProperties:
+          - property: unit
+            value: deci_celsius
+          - property: canonicalUnit
+            value: celsius
+          - property: scaleToCanonical
+            value: 0.1
+      - name: ts_utc
+        logicalType: timestamp
+        physicalType: TIMESTAMP
+        required: true
+        classification: public
+        description: Incident alert timestamp in UTC.
+quality:
+  - id: inc_pk_unique
+    type: sql
+    description: inc_id must be unique
+    query: "SELECT COUNT(*) - COUNT(DISTINCT inc_id) FROM fct_inc_04"
+    mustBe: 0
+  - id: inc_sev_valid
+    type: sql
+    description: sev_lv must be in 1..4
+    query: "SELECT COUNT(*) FROM fct_inc_04 WHERE sev_lv NOT IN (1, 2, 3, 4)"
+    mustBe: 0
+  - id: inc_temp_bounds
+    type: sql
+    description: Peak temperature in deci-Celsius must be between 150 (15.0 C) and 950 (95.0 C)
+    query: "SELECT COUNT(*) FROM fct_inc_04 WHERE tmp_dc < 150 OR tmp_dc > 950"
+    mustBe: 0

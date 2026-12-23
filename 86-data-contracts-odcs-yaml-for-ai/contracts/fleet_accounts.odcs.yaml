@@ -1,0 +1,94 @@
+apiVersion: v3.0.2
+kind: DataContract
+id: vespera-fleet-accounts-v1
+version: 1.2.0
+status: active
+domain: commercial-billing
+dataProduct: vespera-fleet-accounts
+name: Fleet Accounts Directory
+description:
+  purpose: Commercial cargo-bike fleet customer accounts and subscription tiers.
+  usage: Join to charging_sessions on fl_id for B2B account revenue and tier segmentation.
+  limitations: Corporate tax_id is restricted PII and must be excluded from AI agent queries.
+team:
+  - username: billing-platform-eng
+    role: owner
+roles:
+  - role: analytics_ai_agent
+    access: read
+    pii_allowed: false
+slaProperties:
+  - property: freshness
+    value: 1440
+    unit: minutes
+    element: updated_utc
+schema:
+  - name: fleet_accounts
+    physicalName: dim_flt_03
+    businessName: Fleet Accounts
+    description: B2B delivery fleets subscribing to Vespera charging hubs.
+    properties:
+      - name: fl_id
+        logicalType: string
+        physicalType: VARCHAR
+        primaryKey: true
+        required: true
+        unique: true
+        classification: public
+        description: Unique fleet account identifier (format FLT-XXX).
+      - name: org_nm
+        logicalType: string
+        physicalType: VARCHAR
+        required: true
+        classification: internal
+        description: Commercial fleet organization name.
+      - name: tier_cd
+        logicalType: string
+        physicalType: VARCHAR
+        required: true
+        classification: internal
+        description: Subscription contract tier code.
+        customProperties:
+          - property: enumMap
+            value: {"T1": "Enterprise", "T2": "Growth", "T3": "Starter"}
+      - name: bill_ccy
+        logicalType: string
+        physicalType: VARCHAR
+        required: true
+        classification: public
+        description: Billing currency ISO code (USD or EUR).
+        customProperties:
+          - property: enumValues
+            value: ["USD", "EUR"]
+      - name: tax_id
+        logicalType: string
+        physicalType: VARCHAR
+        required: true
+        classification: restricted_pii
+        criticalDataElement: true
+        description: Corporate tax identifier (restricted PII; stored as masked token).
+        customProperties:
+          - property: maskingPattern
+            value: "^tok_tax_[0-9a-f]{12}$"
+      - name: updated_utc
+        logicalType: timestamp
+        physicalType: TIMESTAMP
+        required: true
+        classification: public
+        description: Last account update timestamp in UTC.
+quality:
+  - id: fleets_pk_unique
+    type: sql
+    description: fl_id must be unique
+    query: "SELECT COUNT(*) - COUNT(DISTINCT fl_id) FROM dim_flt_03"
+    mustBe: 0
+  - id: fleets_tier_valid
+    type: sql
+    description: tier_cd must be T1, T2, or T3
+    query: "SELECT COUNT(*) FROM dim_flt_03 WHERE tier_cd NOT IN ('T1', 'T2', 'T3')"
+    mustBe: 0
+  - id: fleets_tax_masked
+    type: sql
+    description: tax_id must be tokenized
+    query: "SELECT COUNT(*) FROM dim_flt_03 WHERE NOT regexp_matches(tax_id, '^tok_tax_[0-9a-f]{12}$')"
+    mustBe: 0
