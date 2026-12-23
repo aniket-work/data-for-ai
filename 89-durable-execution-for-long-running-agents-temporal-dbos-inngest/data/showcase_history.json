@@ -1,0 +1,178 @@
+[
+  {
+    "seq": 15,
+    "workflow_id": "wf-CLM-2026-002",
+    "step_name": "llm_intake_triage",
+    "event_type": "STEP_STARTED",
+    "idempotency_key": null,
+    "payload": {
+      "attempt": 1
+    },
+    "ts_ms": 32148234.325
+  },
+  {
+    "seq": 16,
+    "workflow_id": "wf-CLM-2026-002",
+    "step_name": "llm_intake_triage",
+    "event_type": "STEP_COMPLETED",
+    "idempotency_key": null,
+    "payload": {
+      "severity": "medium",
+      "eligible": true,
+      "triage_code": "TRG-002",
+      "cost_usd": 0.018
+    },
+    "ts_ms": 32148234.347
+  },
+  {
+    "seq": 17,
+    "workflow_id": "wf-CLM-2026-002",
+    "step_name": "llm_policy_risk_check",
+    "event_type": "STEP_STARTED",
+    "idempotency_key": null,
+    "payload": {
+      "attempt": 1
+    },
+    "ts_ms": 32148234.376
+  },
+  {
+    "seq": 18,
+    "workflow_id": "wf-CLM-2026-002",
+    "step_name": "llm_policy_risk_check",
+    "event_type": "STEP_COMPLETED",
+    "idempotency_key": null,
+    "payload": {
+      "risk_score": 0.14,
+      "requires_human_approval": true,
+      "policy_clause": "SEC-4.2",
+      "cost_usd": 0.024
+    },
+    "ts_ms": 32148234.397
+  },
+  {
+    "seq": 19,
+    "workflow_id": "wf-CLM-2026-002",
+    "step_name": "wait_human_approval",
+    "event_type": "WAITING_SIGNAL",
+    "idempotency_key": null,
+    "payload": {
+      "signal": "underwriter_approval"
+    },
+    "ts_ms": 32148234.426
+  },
+  {
+    "seq": 20,
+    "workflow_id": "wf-CLM-2026-002",
+    "step_name": "wait_human_approval",
+    "event_type": "STEP_COMPLETED",
+    "idempotency_key": null,
+    "payload": {
+      "approved": true,
+      "approver": "underwriter_04",
+      "waited_hours": 72
+    },
+    "ts_ms": 32148234.445
+  },
+  {
+    "seq": 21,
+    "workflow_id": "wf-CLM-2026-002",
+    "step_name": "payout_card_transfer",
+    "event_type": "STEP_STARTED",
+    "idempotency_key": "wf-CLM-2026-002:payout_card_transfer:v1",
+    "payload": {
+      "attempt": 1
+    },
+    "ts_ms": 32148234.497
+  },
+  {
+    "seq": 22,
+    "workflow_id": "wf-CLM-2026-002",
+    "step_name": "payout_card_transfer",
+    "event_type": "WORKER_CRASHED",
+    "idempotency_key": null,
+    "payload": {
+      "phase": "after_side_effect_before_commit",
+      "attempt": 1
+    },
+    "ts_ms": 32148234.523
+  },
+  {
+    "seq": 23,
+    "workflow_id": "wf-CLM-2026-002",
+    "step_name": "payout_card_transfer",
+    "event_type": "STEP_STARTED",
+    "idempotency_key": "wf-CLM-2026-002:payout_card_transfer:v1",
+    "payload": {
+      "attempt": 2
+    },
+    "ts_ms": 32148234.601
+  },
+  {
+    "seq": 24,
+    "workflow_id": "wf-CLM-2026-002",
+    "step_name": "payout_card_transfer",
+    "event_type": "STEP_COMPLETED",
+    "idempotency_key": "wf-CLM-2026-002:payout_card_transfer:v1",
+    "payload": {
+      "tx_id": "PAY-00002",
+      "claim_id": "CLM-2026-002",
+      "amount_usd": 791.36,
+      "idempotency_key": "wf-CLM-2026-002:payout_card_transfer:v1",
+      "deduplicated": true
+    },
+    "ts_ms": 32148234.624
+  },
+  {
+    "seq": 25,
+    "workflow_id": "wf-CLM-2026-002",
+    "step_name": "send_customer_email",
+    "event_type": "STEP_STARTED",
+    "idempotency_key": "wf-CLM-2026-002:send_customer_email:v1",
+    "payload": {
+      "attempt": 2
+    },
+    "ts_ms": 32148234.657
+  },
+  {
+    "seq": 26,
+    "workflow_id": "wf-CLM-2026-002",
+    "step_name": "send_customer_email",
+    "event_type": "STEP_COMPLETED",
+    "idempotency_key": "wf-CLM-2026-002:send_customer_email:v1",
+    "payload": {
+      "msg_id": "EML-00002",
+      "claim_id": "CLM-2026-002",
+      "recipient": "marcus.chen@kestrel-claims.example.invalid",
+      "subject": "Payout PAY-00002 issued for CLM-2026-002",
+      "idempotency_key": "wf-CLM-2026-002:send_customer_email:v1",
+      "deduplicated": false
+    },
+    "ts_ms": 32148234.679
+  },
+  {
+    "seq": 27,
+    "workflow_id": "wf-CLM-2026-002",
+    "step_name": "finalize_ledger",
+    "event_type": "STEP_STARTED",
+    "idempotency_key": "wf-CLM-2026-002:finalize_ledger:v1",
+    "payload": {
+      "attempt": 2
+    },
+    "ts_ms": 32148234.716
+  },
+  {
+    "seq": 28,
+    "workflow_id": "wf-CLM-2026-002",
+    "step_name": "finalize_ledger",
+    "event_type": "STEP_COMPLETED",
+    "idempotency_key": "wf-CLM-2026-002:finalize_ledger:v1",
+    "payload": {
+      "entry_id": "LDG-00002",
+      "claim_id": "CLM-2026-002",
+      "tx_id": "PAY-00002",
+      "amount_usd": 791.36,
+      "deduplicated": false
+    },
+    "ts_ms": 32148234.738
+  }
+]

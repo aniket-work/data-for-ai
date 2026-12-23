@@ -1,0 +1,103 @@
+{
+  "company": "Kestrel Claims & Disbursements",
+  "exp1_chaos_recovery": {
+    "plain_job_queue": {
+      "workflows": 60,
+      "completed": 60,
+      "completion_rate_pct": 100.0,
+      "expected_llm_calls": 120,
+      "actual_llm_calls": 231,
+      "duplicate_llm_calls": 111,
+      "actual_llm_cost_usd": 4.836,
+      "wasted_llm_cost_usd": 2.316,
+      "expected_payouts": 60,
+      "actual_payouts": 88,
+      "duplicate_payouts": 28,
+      "duplicate_payout_usd": 16453.89,
+      "expected_emails": 60,
+      "actual_emails": 72,
+      "duplicate_emails": 12,
+      "total_step_executions": 555,
+      "replayed_steps": 0
+    },
+    "manual_checkpoints": {
+      "workflows": 60,
+      "completed": 60,
+      "completion_rate_pct": 100.0,
+      "expected_llm_calls": 120,
+      "actual_llm_calls": 134,
+      "duplicate_llm_calls": 14,
+      "actual_llm_cost_usd": 2.826,
+      "wasted_llm_cost_usd": 0.306,
+      "expected_payouts": 60,
+      "actual_payouts": 76,
+      "duplicate_payouts": 16,
+      "duplicate_payout_usd": 9488.2,
+      "expected_emails": 60,
+      "actual_emails": 72,
+      "duplicate_emails": 12,
+      "total_step_executions": 418,
+      "replayed_steps": 0
+    },
+    "durable_execution": {
+      "workflows": 60,
+      "completed": 60,
+      "completion_rate_pct": 100.0,
+      "expected_llm_calls": 120,
+      "actual_llm_calls": 134,
+      "duplicate_llm_calls": 14,
+      "actual_llm_cost_usd": 2.826,
+      "wasted_llm_cost_usd": 0.306,
+      "expected_payouts": 60,
+      "actual_payouts": 60,
+      "duplicate_payouts": 0,
+      "duplicate_payout_usd": 0.0,
+      "expected_emails": 60,
+      "actual_emails": 60,
+      "duplicate_emails": 0,
+      "total_step_executions": 418,
+      "replayed_steps": 137
+    }
+  },
+  "exp1_showcase_claim_id": "CLM-2026-002",
+  "exp1_showcase_history_len": 14,
+  "exp2_long_horizon_wait": {
+    "concurrent_workflows": 100,
+    "wait_duration_hours": 72,
+    "rolling_deploys_during_wait": 4,
+    "strategies": {
+      "in_memory_await": {
+        "survival_rate_pct": 0.0,
+        "workflows_survived": 0,
+        "active_worker_ram_mb": 25.0,
+        "worker_slots_occupied": 100,
+        "db_poll_queries_72h": 0
+      },
+      "adhoc_db_polling": {
+        "survival_rate_pct": 100.0,
+        "workflows_survived": 100,
+        "active_worker_ram_mb": 4.2,
+        "worker_slots_occupied": 4,
+        "db_poll_queries_72h": 864000
+      },
+      "durable_signal_wait": {
+        "survival_rate_pct": 100.0,
+        "workflows_survived": 100,
+        "active_worker_ram_mb": 0.0,
+        "worker_slots_occupied": 0,
+        "db_poll_queries_72h": 0,
+        "sqlite_journal_kb": 32.0
+      }
+    }
+  },
+  "exp3_replay_latency": {
+    "samples": 200,
+    "durable_replay_p50_ms": 0.018,
+    "durable_replay_p95_ms": 0.022,
+    "durable_replay_p99_ms": 0.033,
+    "full_reexec_latency_ms": 3200.0,
+    "recovery_speedup_x": 177778,
+    "extra_llm_cost_on_replay_usd": 0.0,
+    "extra_llm_cost_on_reexec_usd": 0.042
+  }
+}
