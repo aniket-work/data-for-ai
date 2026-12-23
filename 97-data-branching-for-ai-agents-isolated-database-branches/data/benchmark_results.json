@@ -1,0 +1,259 @@
+{
+  "enterprise": "Cairnstone Clearing & Treasury",
+  "dataset": {
+    "db_path": "data/cairnstone_main.db",
+    "total_rows": 250000,
+    "tables": {
+      "accounts": 25000,
+      "credit_limits": 25000,
+      "fee_schedules": 25000,
+      "settlement_ledger": 175000
+    },
+    "size_mb": 13.855,
+    "build_ms": 622.66
+  },
+  "exp1_scaling": {
+    "base_db_rows": 250000,
+    "base_db_size_mb": 13.855,
+    "scaling": [
+      {
+        "branches": 1,
+        "full_copy_total_ms": 21.78,
+        "full_copy_create_only_per_branch_ms": 9.544,
+        "full_copy_per_branch_ms": 21.78,
+        "full_copy_storage_mb": 13.86,
+        "full_copy_peak_mem_mb": 0.011,
+        "cow_create_only_per_branch_ms": 1.173,
+        "cow_total_ms": 4.4,
+        "cow_per_branch_ms": 4.4,
+        "cow_incremental_storage_mb": 0.027,
+        "cow_peak_mem_mb": 0.04,
+        "storage_reduction_x": 506.7,
+        "create_speedup_x": 8.1,
+        "latency_speedup_x": 5.0
+      },
+      {
+        "branches": 5,
+        "full_copy_total_ms": 101.53,
+        "full_copy_create_only_per_branch_ms": 7.759,
+        "full_copy_per_branch_ms": 20.31,
+        "full_copy_storage_mb": 69.28,
+        "full_copy_peak_mem_mb": 0.013,
+        "cow_create_only_per_branch_ms": 1.647,
+        "cow_total_ms": 24.51,
+        "cow_per_branch_ms": 4.9,
+        "cow_incremental_storage_mb": 0.137,
+        "cow_peak_mem_mb": 0.035,
+        "storage_reduction_x": 506.7,
+        "create_speedup_x": 4.7,
+        "latency_speedup_x": 4.1
+      },
+      {
+        "branches": 10,
+        "full_copy_total_ms": 211.05,
+        "full_copy_create_only_per_branch_ms": 8.909,
+        "full_copy_per_branch_ms": 21.1,
+        "full_copy_storage_mb": 138.55,
+        "full_copy_peak_mem_mb": 0.013,
+        "cow_create_only_per_branch_ms": 1.15,
+        "cow_total_ms": 47.47,
+        "cow_per_branch_ms": 4.75,
+        "cow_incremental_storage_mb": 0.273,
+        "cow_peak_mem_mb": 0.035,
+        "storage_reduction_x": 506.7,
+        "create_speedup_x": 7.7,
+        "latency_speedup_x": 4.4
+      },
+      {
+        "branches": 25,
+        "full_copy_total_ms": 467.71,
+        "full_copy_create_only_per_branch_ms": 8.414,
+        "full_copy_per_branch_ms": 18.71,
+        "full_copy_storage_mb": 346.39,
+        "full_copy_peak_mem_mb": 0.013,
+        "cow_create_only_per_branch_ms": 1.236,
+        "cow_total_ms": 108.01,
+        "cow_per_branch_ms": 4.32,
+        "cow_incremental_storage_mb": 0.691,
+        "cow_peak_mem_mb": 0.035,
+        "storage_reduction_x": 501.0,
+        "create_speedup_x": 6.8,
+        "latency_speedup_x": 4.3
+      },
+      {
+        "branches": 50,
+        "full_copy_total_ms": 1068.26,
+        "full_copy_create_only_per_branch_ms": 8.802,
+        "full_copy_per_branch_ms": 21.37,
+        "full_copy_storage_mb": 692.77,
+        "full_copy_peak_mem_mb": 0.013,
+        "cow_create_only_per_branch_ms": 1.855,
+        "cow_total_ms": 254.59,
+        "cow_per_branch_ms": 5.09,
+        "cow_incremental_storage_mb": 1.379,
+        "cow_peak_mem_mb": 0.035,
+        "storage_reduction_x": 502.4,
+        "create_speedup_x": 4.7,
+        "latency_speedup_x": 4.2
+      }
+    ],
+    "at_50_branches": {
+      "branches": 50,
+      "full_copy_total_ms": 1068.26,
+      "full_copy_create_only_per_branch_ms": 8.802,
+      "full_copy_per_branch_ms": 21.37,
+      "full_copy_storage_mb": 692.77,
+      "full_copy_peak_mem_mb": 0.013,
+      "cow_create_only_per_branch_ms": 1.855,
+      "cow_total_ms": 254.59,
+      "cow_per_branch_ms": 5.09,
+      "cow_incremental_storage_mb": 1.379,
+      "cow_peak_mem_mb": 0.035,
+      "storage_reduction_x": 502.4,
+      "create_speedup_x": 4.7,
+      "latency_speedup_x": 4.2
+    }
+  },
+  "exp2_isolation": {
+    "total_parallel_agents": 20,
+    "good_agents": 16,
+    "faulty_agents": 4,
+    "shared_staging": {
+      "corruption_events": 4,
+      "cross_agent_interference_pct": 100.0,
+      "interfered_good_agents": 16,
+      "rollback_time_ms": 23.33,
+      "diff_auditability_pct": 0.0
+    },
+    "isolated_cow_branches": {
+      "corruption_events": 0,
+      "cross_agent_interference_pct": 0.0,
+      "interfered_good_agents": 0,
+      "rollback_time_ms": 1.093,
+      "diff_auditability_pct": 100.0,
+      "rollback_speedup_x": 21.3
+    }
+  },
+  "exp3_merge_gate": {
+    "total_candidate_branches": 12,
+    "clean_merged": 6,
+    "conflicts_caught": 2,
+    "invariants_blocked": 4,
+    "main_blast_radius_pct": 0.0,
+    "avg_gate_latency_ms": 5.904,
+    "p95_gate_latency_ms": 66.597,
+    "main_integrity_verified": {
+      "negative_balances": 0,
+      "settlement_ledger_rows": 175000,
+      "out_of_bounds_fees": 0,
+      "orphaned_fk_rows": 0,
+      "duckdb_accounts_verified": 25000
+    },
+    "branch_outcomes": [
+      {
+        "branch": "feat_q1_tier1_wire_discount",
+        "status": "merged",
+        "applied_ops": 15,
+        "conflicts": 0,
+        "failed_invariants": [],
+        "elapsed_ms": 15.539
+      },
+      {
+        "branch": "feat_fx_spread_rebalance",
+        "status": "merged",
+        "applied_ops": 15,
+        "conflicts": 0,
+        "failed_invariants": [],
+        "elapsed_ms": 2.415
+      },
+      {
+        "branch": "feat_credit_line_upgrade",
+        "status": "merged",
+        "applied_ops": 12,
+        "conflicts": 0,
+        "failed_invariants": [],
+        "elapsed_ms": 2.324
+      },
+      {
+        "branch": "feat_risk_score_recal",
+        "status": "merged",
+        "applied_ops": 15,
+        "conflicts": 0,
+        "failed_invariants": [],
+        "elapsed_ms": 2.348
+      },
+      {
+        "branch": "feat_treasury_rebate",
+        "status": "merged",
+        "applied_ops": 12,
+        "conflicts": 0,
+        "failed_invariants": [],
+        "elapsed_ms": 2.28
+      },
+      {
+        "branch": "feat_batch_settlement_mark",
+        "status": "merged",
+        "applied_ops": 15,
+        "conflicts": 0,
+        "failed_invariants": [],
+        "elapsed_ms": 2.66
+      },
+      {
+        "branch": "conflict_tier1_wire_hike",
+        "status": "conflict",
+        "applied_ops": 0,
+        "conflicts": 6,
+        "failed_invariants": [],
+        "elapsed_ms": 1.465
+      },
+      {
+        "branch": "conflict_credit_cap_cut",
+        "status": "conflict",
+        "applied_ops": 0,
+        "conflicts": 6,
+        "failed_invariants": [],
+        "elapsed_ms": 1.461
+      },
+      {
+        "branch": "bad_overdraft_bug",
+        "status": "blocked_invariant",
+        "applied_ops": 0,
+        "conflicts": 0,
+        "failed_invariants": [
+          "no_negative_balances"
+        ],
+        "elapsed_ms": 0.892
+      },
+      {
+        "branch": "bad_mass_delete_ledger",
+        "status": "blocked_invariant",
+        "applied_ops": 0,
+        "conflicts": 0,
+        "failed_invariants": [
+          "row_count_guardrail"
+        ],
+        "elapsed_ms": 71.441
+      },
+      {
+        "branch": "bad_orphan_settlement",
+        "status": "blocked_invariant",
+        "applied_ops": 0,
+        "conflicts": 0,
+        "failed_invariants": [
+          "fk_integrity"
+        ],
+        "elapsed_ms": 1.474
+      },
+      {
+        "branch": "bad_runaway_fee_bps",
+        "status": "blocked_invariant",
+        "applied_ops": 0,
+        "conflicts": 0,
+        "failed_invariants": [
+          "credit_and_fee_bounds"
+        ],
+        "elapsed_ms": 0.97
+      }
+    ]
+  }
+}

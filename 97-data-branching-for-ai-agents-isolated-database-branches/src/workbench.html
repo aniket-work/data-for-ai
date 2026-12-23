@@ -1,0 +1,108 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8" />
+<title>Cairnstone · Agent Data Branching &amp; Merge Diff Workbench</title>
+<style>
+:root{--bg:#0b1319;--panel:#121e28;--panel2:#0e1821;--border:#24384a;--text:#f1f5f9;--muted:#94a3b8;--em:#10b981;--cu:#f59e0b;--gl:#38bdf8;--cr:#fb7185;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,sans-serif;padding:22px 28px;}
+.topbar{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:14px;margin-bottom:18px;}
+.brand h1{font-size:22px;font-weight:800;}
+.brand p{font-size:13px;color:var(--muted);margin-top:3px;}
+.pill{background:#0d2922;border:1px solid var(--em);color:var(--em);padding:6px 14px;border-radius:999px;font-size:12px;font-weight:700;}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px;}
+.kpi{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px 16px;}
+.kpi .lbl{font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);font-weight:700;}
+.kpi .val{font-size:26px;font-weight:800;margin-top:6px;}
+.kpi .sub{font-size:12px;color:var(--muted);margin-top:4px;}
+.em{color:var(--em);}.cu{color:var(--cu);}.gl{color:var(--gl);}.cr{color:var(--cr);}
+.grid{display:grid;grid-template-columns:1.05fr 1.35fr;gap:16px;}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px;}
+.card h2{font-size:15px;font-weight:700;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;}
+.meter-wrap{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:14px;}
+.bar-row{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:12px;}
+.bar-bg{flex:1;height:12px;background:#1c2c3a;border-radius:6px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:6px;}
+.branch-list{display:flex;flex-direction:column;gap:7px;max-height:360px;overflow-y:auto;}
+.b-item{background:var(--panel2);border:1px solid var(--border);border-radius:9px;padding:9px 12px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;}
+.b-item.active{border-color:var(--gl);background:#132433;}
+.b-name{font-family:ui-monospace,SFMono-Regular,monospace;font-size:12.5px;font-weight:700;}
+.b-meta{font-size:11.5px;color:var(--muted);margin-top:2px;}
+.badge{padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;text-transform:uppercase;}
+.st-merged{background:#063427;color:var(--em);border:1px solid var(--em);}
+.st-conflict{background:#352509;color:var(--cu);border:1px solid var(--cu);}
+.st-blocked_invariant{background:#3b111b;color:var(--cr);border:1px solid var(--cr);}
+.inv-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px;}
+.inv-box{background:var(--panel2);border:1px solid var(--border);border-radius:9px;padding:10px 12px;font-size:12px;}
+.inv-pass{border-left:4px solid var(--em);}.inv-fail{border-left:4px solid var(--cr);}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px;}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--border);font-family:ui-monospace,monospace;}
+th{color:var(--muted);font-family:Inter,sans-serif;font-size:11px;text-transform:uppercase;}
+.dag-box{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:14px;}
+</style></head><body>
+<div class="topbar"><div class="brand"><h1>Cairnstone Clearing &amp; Treasury · Agent Data Branching Workbench</h1>
+<p>Copy-on-Write SQLite Branches · Cell-Level Diffs · Automated Invariant Gate · Three-Way Merge (250,000 rows)</p></div>
+<div class="pill">LOCAL CPU · 0% MAIN BLAST RADIUS</div></div>
+<div class="kpis" id="kpis"></div>
+<div class="grid"><div class="card"><h2><span>Copy-on-Write Storage Meter &amp; Branch DAG</span><span class="gl" style="font-size:12px;">12 Agent Branches</span></h2>
+<div class="meter-wrap" id="meter"></div><div class="dag-box"><svg id="dagSvg" width="100%" height="122" viewBox="0 0 640 122"></svg></div>
+<div class="branch-list" id="branchList"></div></div>
+<div class="card"><h2><span id="detailTitle">Select a Branch</span><span id="detailBadge"></span></h2>
+<div id="detailPurpose" style="font-size:12.5px;color:var(--muted);margin-bottom:12px;"></div>
+<div class="inv-grid" id="invGrid"></div><div id="conflictSection"></div>
+<h3 style="font-size:13px;color:var(--gl);margin-top:8px;">Cell-Level Diff Preview (Base vs Branch Overlay)</h3>
+<div id="diffTable"></div></div></div>
+<script>
+async function init(){
+  const ov = await (await fetch("/api/overview")).json();
+  const s50 = ov.exp1_50, e2 = ov.exp2.isolated_cow_branches, e3 = ov.exp3;
+  document.getElementById("kpis").innerHTML =
+    "<div class=kpi><div class=lbl>CoW Storage @ 50 Branches</div><div class='val em'>" + s50.storage_reduction_x + "x leaner</div><div class=sub>" + s50.cow_incremental_storage_mb + " MB vs " + s50.full_copy_storage_mb + " MB full copy</div></div>" +
+    "<div class=kpi><div class=lbl>Branch Creation Speed</div><div class='val gl'>" + s50.cow_create_only_per_branch_ms + " ms</div><div class=sub>" + s50.latency_speedup_x + "x faster end-to-end on 250k rows</div></div>" +
+    "<div class=kpi><div class=lbl>Parallel Isolation (20 Agents)</div><div class='val em'>0 corruptions</div><div class=sub>0.0% interference · " + e2.rollback_time_ms + " ms discard</div></div>" +
+    "<div class=kpi><div class=lbl>Invariant Gate &amp; 3-Way Merge</div><div class='val cu'>" + e3.clean_merged + "M / " + e3.conflicts_caught + "C / " + e3.invariants_blocked + "B</div><div class=sub>Avg gate " + e3.avg_gate_latency_ms + " ms · 0.0% blast radius</div></div>";
+  document.getElementById("meter").innerHTML =
+    "<div style='font-size:12px;font-weight:700;margin-bottom:6px;'>Storage Footprint for 50 Concurrent Agent Branches (250,000-row Base DB = " + ov.dataset.size_mb + " MB)</div>" +
+    "<div class=bar-row><span style='width:115px;color:var(--cr);font-weight:700;'>Full DB Copy</span><div class=bar-bg><div class=bar-fill style='width:100%;background:var(--cr);'></div></div><span style='width:82px;text-align:right;font-weight:700;'>" + s50.full_copy_storage_mb + " MB</span></div>" +
+    "<div class=bar-row><span style='width:115px;color:var(--em);font-weight:700;'>CoW Branches</span><div class=bar-bg><div class=bar-fill style='width:2%;background:var(--em);'></div></div><span style='width:82px;text-align:right;font-weight:700;color:var(--em);'>" + s50.cow_incremental_storage_mb + " MB</span></div>";
+  document.getElementById("dagSvg").innerHTML =
+    "<line x1=40 y1=62 x2=600 y2=62 stroke=#38bdf8 stroke-width=3.5 />" +
+    "<circle cx=52 cy=62 r=9 fill=#38bdf8 /><text x=30 y=88 fill=#94a3b8 font-size=11 font-family=monospace>c0 (main)</text>" +
+    "<path d='M52,62 C110,62 120,22 185,22 L430,22 C490,22 500,62 548,62' fill=none stroke=#10b981 stroke-width=2.5 />" +
+    "<circle cx=290 cy=22 r=7 fill=#10b981 /><text x=195 y=14 fill=#10b981 font-size=11 font-weight=700>6 Clean Branches -> Atomic Merge</text>" +
+    "<circle cx=548 cy=62 r=9 fill=#10b981 /><text x=512 y=88 fill=#10b981 font-size=11 font-family=monospace>main HEAD</text>" +
+    "<path d='M52,62 C110,62 120,100 185,100 L350,100' fill=none stroke=#f59e0b stroke-width=2.5 stroke-dasharray=5,4 />" +
+    "<circle cx=350 cy=100 r=7 fill=#f59e0b /><text x=188 y=116 fill=#f59e0b font-size=11 font-weight=700>2 Conflicts Halted (3-Way Cell Diff)</text>" +
+    "<path d='M52,62 C95,62 110,44 165,44 L235,44' fill=none stroke=#fb7185 stroke-width=2.2 stroke-dasharray=3,3 />" +
+    "<circle cx=235 cy=44 r=6 fill=#fb7185 /><text x=248 y=48 fill=#fb7185 font-size=11 font-weight=700>4 Bad Blocked &amp; Discarded</text>";
+  const branches = ov.branches.filter(b => b.branch_name !== "main");
+  document.getElementById("branchList").innerHTML = branches.map(b =>
+    "<div class=b-item data-b='" + b.branch_name + "' onclick=selectBranch('" + b.branch_name + "')><div><div class=b-name>" + b.branch_name + "</div><div class=b-meta>" + b.author_agent + " · overlay " + b.size_kb + " KB</div></div><span class='badge st-" + b.status + "'>" + b.status.replace("_"," ") + "</span></div>"
+  ).join("");
+  const qp = new URLSearchParams(window.location.search).get("branch") || "conflict_tier1_wire_hike";
+  selectBranch(qp);
+}
+async function selectBranch(name){
+  document.querySelectorAll(".b-item").forEach(el => el.classList.toggle("active", el.dataset.b === name));
+  const d = await (await fetch("/api/branch/" + encodeURIComponent(name))).json();
+  document.getElementById("detailTitle").textContent = d.branch.branch_name;
+  document.getElementById("detailBadge").innerHTML = "<span class='badge st-" + d.branch.status + "'>" + d.branch.status.replace("_"," ") + "</span>";
+  document.getElementById("detailPurpose").textContent = d.branch.purpose + " · Agent: " + d.branch.author_agent + " · Diff digest: " + d.diff.summary.diff_digest;
+  document.getElementById("invGrid").innerHTML = d.invariants.checks.map(c =>
+    "<div class='inv-box " + (c.passed ? "inv-pass" : "inv-fail") + "'><div style='font-weight:700;color:" + (c.passed ? "var(--em)" : "var(--cr)") + ";'>" + (c.passed ? "PASS" : "FAIL") + " · " + c.name + "</div><div style='color:var(--muted);margin-top:3px;font-size:11.5px;'>" + c.detail + "</div></div>"
+  ).join("");
+  const csec = document.getElementById("conflictSection");
+  if(d.conflicts.length > 0){
+    csec.innerHTML = "<div style='background:#2d1e07;border:1px solid var(--cu);border-radius:9px;padding:10px 12px;margin-bottom:12px;'><div style='font-size:12.5px;font-weight:700;color:var(--cu);'>Three-Way Write-Write Conflicts Detected (" + d.conflicts.length + " cells)</div><table><thead><tr><th>Table / PK</th><th>Column</th><th>Base (c0)</th><th>Current main</th><th>This Branch</th></tr></thead><tbody>" +
+      d.conflicts.slice(0,5).map(c => "<tr><td>" + c.table + "#" + c.pk + "</td><td>" + c.column + "</td><td>" + c.base_val + "</td><td class=em>" + c.main_val + "</td><td class=cu>" + c.branch_val + "</td></tr>").join("") + "</tbody></table></div>";
+  } else { csec.innerHTML = ""; }
+  const rows = d.diff.sample_updates.slice(0, 6);
+  if(rows.length > 0){
+    document.getElementById("diffTable").innerHTML = "<table><thead><tr><th>Table / PK</th><th>Op</th><th>Changed Cells (Old -> New)</th></tr></thead><tbody>" +
+      rows.map(r => { const ch = Object.entries(r.changed_cols).map(([k,v]) => k + ": " + v.old + " -> " + v.new).join(", "); return "<tr><td>" + r.table_name + "#" + r.pk_val + "</td><td class=gl>" + r.op_type + "</td><td>" + ch + "</td></tr>"; }).join("") + "</tbody></table>";
+  } else if(d.diff.sample_deletes.length > 0){
+    document.getElementById("diffTable").innerHTML = "<div style='padding:10px;color:var(--cr);font-size:12.5px;'>Blocked bulk DELETE of " + d.diff.summary.rows_deleted.toLocaleString() + " rows in " + d.diff.sample_deletes[0].table_name + " (exceeds 5% row-count guardrail).</div>";
+  } else if(d.diff.sample_inserts.length > 0){
+    document.getElementById("diffTable").innerHTML = "<div style='padding:10px;color:var(--cr);font-size:12.5px;'>Blocked " + d.diff.summary.rows_inserted + " INSERT(s) in " + d.diff.sample_inserts[0].table_name + " referencing missing account_id(s).</div>";
+  }
+}
+init();
+</script></body></html>
