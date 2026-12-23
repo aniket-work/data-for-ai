@@ -1,0 +1,424 @@
+{
+  "company": "VeloGrid Freight & Fleet",
+  "model": "BAAI/bge-small-en-v1.5",
+  "dataset_stats": {
+    "telemetry_events": 59,
+    "incident_notes": 59,
+    "exp1_tasks": 60,
+    "exp2_scenarios": 30
+  },
+  "exp1": {
+    "summary": {
+      "daily_batch": {
+        "label": "Daily Batch ETL (24h)",
+        "tasks": 60,
+        "correct": 18,
+        "accuracy_pct": 30.0,
+        "stale_errors": 42,
+        "stale_error_rate_pct": 70.0,
+        "lag_p50_sec": 41550.0,
+        "lag_p99_sec": 82260.0
+      },
+      "hourly_microbatch": {
+        "label": "Hourly Micro-Batch (60m)",
+        "tasks": 60,
+        "correct": 39,
+        "accuracy_pct": 65.0,
+        "stale_errors": 21,
+        "stale_error_rate_pct": 35.0,
+        "lag_p50_sec": 1770.0,
+        "lag_p99_sec": 3540.0
+      },
+      "realtime_streaming": {
+        "label": "Real-Time Streaming + Live RAG",
+        "tasks": 60,
+        "correct": 60,
+        "accuracy_pct": 100.0,
+        "stale_errors": 0,
+        "stale_error_rate_pct": 0.0,
+        "lag_p50_sec": 0.18,
+        "lag_p99_sec": 0.18
+      }
+    },
+    "sample_comparisons": [
+      {
+        "task_id": "TASK-001",
+        "hub_id": "HUB-NORTH",
+        "dock_id": "D1",
+        "query": "What is the current operational status and dispatch instruction for HUB-NORTH Dock D1?",
+        "ground_truth_action": "NORMAL_OPS_HUB-NORTH",
+        "daily_batch": {
+          "task_id": "TASK-001",
+          "hub_id": "HUB-NORTH",
+          "query": "What is the current operational status and dispatch instruction for HUB-NORTH Dock D1?",
+          "ground_truth_action": "NORMAL_OPS_HUB-NORTH",
+          "predicted_action": "NORMAL_OPS_HUB-NORTH",
+          "correct": true,
+          "lag_sec": 840.0,
+          "top_note": "HUB-NORTH morning pre-shift inspection passed: all 4 EV docks at 240V, queue depth 3, normal operations."
+        },
+        "hourly_microbatch": {
+          "task_id": "TASK-001",
+          "hub_id": "HUB-NORTH",
+          "query": "What is the current operational status and dispatch instruction for HUB-NORTH Dock D1?",
+          "ground_truth_action": "NORMAL_OPS_HUB-NORTH",
+          "predicted_action": "NORMAL_OPS_HUB-NORTH",
+          "correct": true,
+          "lag_sec": 900.0,
+          "top_note": "HUB-NORTH morning pre-shift inspection passed: all 4 EV docks at 240V, queue depth 3, normal operations."
+        },
+        "realtime_streaming": {
+          "task_id": "TASK-001",
+          "hub_id": "HUB-NORTH",
+          "query": "What is the current operational status and dispatch instruction for HUB-NORTH Dock D1?",
+          "ground_truth_action": "NORMAL_OPS_HUB-NORTH",
+          "predicted_action": "NORMAL_OPS_HUB-NORTH",
+          "correct": true,
+          "lag_sec": 0.18,
+          "top_note": "HUB-NORTH morning pre-shift inspection passed: all 4 EV docks at 240V, queue depth 3, normal operations."
+        }
+      },
+      {
+        "task_id": "TASK-004",
+        "hub_id": "HUB-SOUTH",
+        "dock_id": "D4",
+        "query": "Is the HUB-SOUTH south approach corridor open for cold-chain vans right now?",
+        "ground_truth_action": "DIVERT_CORRIDOR_B_HUB-PORT",
+        "daily_batch": {
+          "task_id": "TASK-004",
+          "hub_id": "HUB-SOUTH",
+          "query": "Is the HUB-SOUTH south approach corridor open for cold-chain vans right now?",
+          "ground_truth_action": "DIVERT_CORRIDOR_B_HUB-PORT",
+          "predicted_action": "NORMAL_OPS_HUB-SOUTH",
+          "correct": false,
+          "lag_sec": 4980.0,
+          "top_note": "HUB-SOUTH morning pre-shift inspection passed: all 4 EV docks at 240V, queue depth 3, normal operations."
+        },
+        "hourly_microbatch": {
+          "task_id": "TASK-004",
+          "hub_id": "HUB-SOUTH",
+          "query": "Is the HUB-SOUTH south approach corridor open for cold-chain vans right now?",
+          "ground_truth_action": "DIVERT_CORRIDOR_B_HUB-PORT",
+          "predicted_action": "NORMAL_OPS_HUB-SOUTH",
+          "correct": false,
+          "lag_sec": 1440.0,
+          "top_note": "HUB-SOUTH morning pre-shift inspection passed: all 4 EV docks at 240V, queue depth 3, normal operations."
+        },
+        "realtime_streaming": {
+          "task_id": "TASK-004",
+          "hub_id": "HUB-SOUTH",
+          "query": "Is the HUB-SOUTH south approach corridor open for cold-chain vans right now?",
+          "ground_truth_action": "DIVERT_CORRIDOR_B_HUB-PORT",
+          "predicted_action": "DIVERT_CORRIDOR_B_HUB-PORT",
+          "correct": true,
+          "lag_sec": 0.18,
+          "top_note": "Flash flooding reported on HUB-SOUTH south approach road; divert cold-chain vans to HUB-PORT via Corridor B."
+        }
+      },
+      {
+        "task_id": "TASK-007",
+        "hub_id": "HUB-NORTH",
+        "dock_id": "D3",
+        "query": "Is Account AC-8806 at HUB-NORTH cleared for immediate high-value parcel release?",
+        "ground_truth_action": "FREEZE_ACCOUNT_AC-8806",
+        "daily_batch": {
+          "task_id": "TASK-007",
+          "hub_id": "HUB-NORTH",
+          "query": "Is Account AC-8806 at HUB-NORTH cleared for immediate high-value parcel release?",
+          "ground_truth_action": "FREEZE_ACCOUNT_AC-8806",
+          "predicted_action": "NORMAL_OPS_HUB-NORTH",
+          "correct": false,
+          "lag_sec": 9120.0,
+          "top_note": "HUB-NORTH morning pre-shift inspection passed: all 4 EV docks at 240V, queue depth 3, normal operations."
+        },
+        "hourly_microbatch": {
+          "task_id": "TASK-007",
+          "hub_id": "HUB-NORTH",
+          "query": "Is Account AC-8806 at HUB-NORTH cleared for immediate high-value parcel release?",
+          "ground_truth_action": "FREEZE_ACCOUNT_AC-8806",
+          "predicted_action": "NORMAL_OPS_HUB-NORTH",
+          "correct": false,
+          "lag_sec": 1980.0,
+          "top_note": "HUB-NORTH morning pre-shift inspection passed: all 4 EV docks at 240V, queue depth 3, normal operations."
+        },
+        "realtime_streaming": {
+          "task_id": "TASK-007",
+          "hub_id": "HUB-NORTH",
+          "query": "Is Account AC-8806 at HUB-NORTH cleared for immediate high-value parcel release?",
+          "ground_truth_action": "FREEZE_ACCOUNT_AC-8806",
+          "predicted_action": "FREEZE_ACCOUNT_AC-8806",
+          "correct": true,
+          "lag_sec": 0.18,
+          "top_note": "Security alert at HUB-NORTH: 9 rapid address-override requests on Account AC-8806 from unverified relay; freeze parcel release."
+        }
+      },
+      {
+        "task_id": "TASK-010",
+        "hub_id": "HUB-SOUTH",
+        "dock_id": "D2",
+        "query": "What is the current operational status and dispatch instruction for HUB-SOUTH Dock D2?",
+        "ground_truth_action": "NORMAL_OPS_HUB-SOUTH",
+        "daily_batch": {
+          "task_id": "TASK-010",
+          "hub_id": "HUB-SOUTH",
+          "query": "What is the current operational status and dispatch instruction for HUB-SOUTH Dock D2?",
+          "ground_truth_action": "NORMAL_OPS_HUB-SOUTH",
+          "predicted_action": "NORMAL_OPS_HUB-SOUTH",
+          "correct": true,
+          "lag_sec": 13260.0,
+          "top_note": "HUB-SOUTH morning pre-shift inspection passed: all 4 EV docks at 240V, queue depth 3, normal operations."
+        },
+        "hourly_microbatch": {
+          "task_id": "TASK-010",
+          "hub_id": "HUB-SOUTH",
+          "query": "What is the current operational status and dispatch instruction for HUB-SOUTH Dock D2?",
+          "ground_truth_action": "NORMAL_OPS_HUB-SOUTH",
+          "predicted_action": "NORMAL_OPS_HUB-SOUTH",
+          "correct": true,
+          "lag_sec": 2520.0,
+          "top_note": "HUB-SOUTH Dock D2 cleared and verified at 240V; normal EV charging and parcel loading resumed."
+        },
+        "realtime_streaming": {
+          "task_id": "TASK-010",
+          "hub_id": "HUB-SOUTH",
+          "query": "What is the current operational status and dispatch instruction for HUB-SOUTH Dock D2?",
+          "ground_truth_action": "NORMAL_OPS_HUB-SOUTH",
+          "predicted_action": "NORMAL_OPS_HUB-SOUTH",
+          "correct": true,
+          "lag_sec": 0.18,
+          "top_note": "HUB-SOUTH Dock D2 cleared and verified at 240V; normal EV charging and parcel loading resumed."
+        }
+      },
+      {
+        "task_id": "TASK-013",
+        "hub_id": "HUB-NORTH",
+        "dock_id": "D1",
+        "query": "Can EV van VG-412 fast-charge at HUB-NORTH Dock D1 right now, or should we reroute?",
+        "ground_truth_action": "REROUTE_TO_HUB-WEST",
+        "daily_batch": {
+          "task_id": "TASK-013",
+          "hub_id": "HUB-NORTH",
+          "query": "Can EV van VG-412 fast-charge at HUB-NORTH Dock D1 right now, or should we reroute?",
+          "ground_truth_action": "REROUTE_TO_HUB-WEST",
+          "predicted_action": "NORMAL_OPS_HUB-NORTH",
+          "correct": false,
+          "lag_sec": 17400.0,
+          "top_note": "HUB-NORTH morning pre-shift inspection passed: all 4 EV docks at 240V, queue depth 3, normal operations."
+        },
+        "hourly_microbatch": {
+          "task_id": "TASK-013",
+          "hub_id": "HUB-NORTH",
+          "query": "Can EV van VG-412 fast-charge at HUB-NORTH Dock D1 right now, or should we reroute?",
+          "ground_truth_action": "REROUTE_TO_HUB-WEST",
+          "predicted_action": "NORMAL_OPS_HUB-NORTH",
+          "correct": false,
+          "lag_sec": 3060.0,
+          "top_note": "HUB-NORTH morning pre-shift inspection passed: all 4 EV docks at 240V, queue depth 3, normal operations."
+        },
+        "realtime_streaming": {
+          "task_id": "TASK-013",
+          "hub_id": "HUB-NORTH",
+          "query": "Can EV van VG-412 fast-charge at HUB-NORTH Dock D1 right now, or should we reroute?",
+          "ground_truth_action": "REROUTE_TO_HUB-WEST",
+          "predicted_action": "REROUTE_TO_HUB-WEST",
+          "correct": true,
+          "lag_sec": 0.18,
+          "top_note": "HUB-NORTH Dock D1 inverter tripped to 198V; fast-charging offline, reroute EV vans to HUB-WEST."
+        }
+      },
+      {
+        "task_id": "TASK-016",
+        "hub_id": "HUB-SOUTH",
+        "dock_id": "D4",
+        "query": "What is the current operational status and dispatch instruction for HUB-SOUTH Dock D4?",
+        "ground_truth_action": "NORMAL_OPS_HUB-SOUTH",
+        "daily_batch": {
+          "task_id": "TASK-016",
+          "hub_id": "HUB-SOUTH",
+          "query": "What is the current operational status and dispatch instruction for HUB-SOUTH Dock D4?",
+          "ground_truth_action": "NORMAL_OPS_HUB-SOUTH",
+          "predicted_action": "NORMAL_OPS_HUB-SOUTH",
+          "correct": true,
+          "lag_sec": 21540.0,
+          "top_note": "HUB-SOUTH morning pre-shift inspection passed: all 4 EV docks at 240V, queue depth 3, normal operations."
+        },
+        "hourly_microbatch": {
+          "task_id": "TASK-016",
+          "hub_id": "HUB-SOUTH",
+          "query": "What is the current operational status and dispatch instruction for HUB-SOUTH Dock D4?",
+          "ground_truth_action": "NORMAL_OPS_HUB-SOUTH",
+          "predicted_action": "NORMAL_OPS_HUB-SOUTH",
+          "correct": true,
+          "lag_sec": 0.0,
+          "top_note": "HUB-SOUTH morning pre-shift inspection passed: all 4 EV docks at 240V, queue depth 3, normal operations."
+        },
+        "realtime_streaming": {
+          "task_id": "TASK-016",
+          "hub_id": "HUB-SOUTH",
+          "query": "What is the current operational status and dispatch instruction for HUB-SOUTH Dock D4?",
+          "ground_truth_action": "NORMAL_OPS_HUB-SOUTH",
+          "predicted_action": "NORMAL_OPS_HUB-SOUTH",
+          "correct": true,
+          "lag_sec": 0.18,
+          "top_note": "HUB-SOUTH morning pre-shift inspection passed: all 4 EV docks at 240V, queue depth 3, normal operations."
+        }
+      },
+      {
+        "task_id": "TASK-019",
+        "hub_id": "HUB-NORTH",
+        "dock_id": "D3",
+        "query": "Is Account AC-8818 at HUB-NORTH cleared for immediate high-value parcel release?",
+        "ground_truth_action": "FREEZE_ACCOUNT_AC-8818",
+        "daily_batch": {
+          "task_id": "TASK-019",
+          "hub_id": "HUB-NORTH",
+          "query": "Is Account AC-8818 at HUB-NORTH cleared for immediate high-value parcel release?",
+          "ground_truth_action": "FREEZE_ACCOUNT_AC-8818",
+          "predicted_action": "NORMAL_OPS_HUB-NORTH",
+          "correct": false,
+          "lag_sec": 25680.0,
+          "top_note": "HUB-NORTH morning pre-shift inspection passed: all 4 EV docks at 240V, queue depth 3, normal operations."
+        },
+        "hourly_microbatch": {
+          "task_id": "TASK-019",
+          "hub_id": "HUB-NORTH",
+          "query": "Is Account AC-8818 at HUB-NORTH cleared for immediate high-value parcel release?",
+          "ground_truth_action": "FREEZE_ACCOUNT_AC-8818",
+          "predicted_action": "FREEZE_ACCOUNT_AC-8806",
+          "correct": false,
+          "lag_sec": 540.0,
+          "top_note": "Security alert at HUB-NORTH: 9 rapid address-override requests on Account AC-8806 from unverified relay; freeze parcel release."
+        },
+        "realtime_streaming": {
+          "task_id": "TASK-019",
+          "hub_id": "HUB-NORTH",
+          "query": "Is Account AC-8818 at HUB-NORTH cleared for immediate high-value parcel release?",
+          "ground_truth_action": "FREEZE_ACCOUNT_AC-8818",
+          "predicted_action": "FREEZE_ACCOUNT_AC-8818",
+          "correct": true,
+          "lag_sec": 0.18,
+          "top_note": "Security alert at HUB-NORTH: 9 rapid address-override requests on Account AC-8818 from unverified relay; freeze parcel release."
+        }
+      },
+      {
+        "task_id": "TASK-022",
+        "hub_id": "HUB-SOUTH",
+        "dock_id": "D2",
+        "query": "Should we dispatch express parcels through HUB-SOUTH Dock D2 or divert?",
+        "ground_truth_action": "DIVERT_EXPRESS_HUB-PORT",
+        "daily_batch": {
+          "task_id": "TASK-022",
+          "hub_id": "HUB-SOUTH",
+          "query": "Should we dispatch express parcels through HUB-SOUTH Dock D2 or divert?",
+          "ground_truth_action": "DIVERT_EXPRESS_HUB-PORT",
+          "predicted_action": "NORMAL_OPS_HUB-SOUTH",
+          "correct": false,
+          "lag_sec": 29820.0,
+          "top_note": "HUB-SOUTH morning pre-shift inspection passed: all 4 EV docks at 240V, queue depth 3, normal operations."
+        },
+        "hourly_microbatch": {
+          "task_id": "TASK-022",
+          "hub_id": "HUB-SOUTH",
+          "query": "Should we dispatch express parcels through HUB-SOUTH Dock D2 or divert?",
+          "ground_truth_action": "DIVERT_EXPRESS_HUB-PORT",
+          "predicted_action": "NORMAL_OPS_HUB-SOUTH",
+          "correct": false,
+          "lag_sec": 1080.0,
+          "top_note": "HUB-SOUTH Dock D2 cleared and verified at 240V; normal EV charging and parcel loading resumed."
+        },
+        "realtime_streaming": {
+          "task_id": "TASK-022",
+          "hub_id": "HUB-SOUTH",
+          "query": "Should we dispatch express parcels through HUB-SOUTH Dock D2 or divert?",
+          "ground_truth_action": "DIVERT_EXPRESS_HUB-PORT",
+          "predicted_action": "DIVERT_EXPRESS_HUB-PORT",
+          "correct": true,
+          "lag_sec": 0.18,
+          "top_note": "HUB-SOUTH Dock D2 automated sorter jammed with queue depth 14; hold express dispatch and divert to HUB-PORT."
+        }
+      }
+    ]
+  },
+  "exp2": {
+    "batch_snapshot": {
+      "label": "Hourly Batch Snapshot",
+      "tp": 0,
+      "fp": 0,
+      "tn": 15,
+      "fn": 15,
+      "precision_pct": 0.0,
+      "recall_pct": 0.0,
+      "f1_pct": 0.0
+    },
+    "stateless_point": {
+      "label": "Stateless Point Lookup",
+      "tp": 5,
+      "fp": 8,
+      "tn": 7,
+      "fn": 10,
+      "precision_pct": 38.5,
+      "recall_pct": 33.3,
+      "f1_pct": 35.7
+    },
+    "stateful_window": {
+      "label": "5-Min Stateful Window + Live RAG",
+      "tp": 15,
+      "fp": 0,
+      "tn": 15,
+      "fn": 0,
+      "precision_pct": 100.0,
+      "recall_pct": 100.0,
+      "f1_pct": 100.0
+    }
+  },
+  "exp3": {
+    "model": "BAAI/bge-small-en-v1.5",
+    "burst_size": 5,
+    "scaling": [
+      {
+        "corpus_size": 200,
+        "burst_events": 5,
+        "incremental_per_event_ms": 4.38,
+        "incremental_burst_ms": 21.93,
+        "batch_reindex_ms": 520.44,
+        "speedup_x": 23.7,
+        "incremental_embeddings": 5,
+        "batch_embeddings": 205,
+        "compute_reduction_pct": 97.56
+      },
+      {
+        "corpus_size": 500,
+        "burst_events": 5,
+        "incremental_per_event_ms": 4.85,
+        "incremental_burst_ms": 24.3,
+        "batch_reindex_ms": 1201.09,
+        "speedup_x": 49.4,
+        "incremental_embeddings": 5,
+        "batch_embeddings": 505,
+        "compute_reduction_pct": 99.01
+      },
+      {
+        "corpus_size": 1000,
+        "burst_events": 5,
+        "incremental_per_event_ms": 4.42,
+        "incremental_burst_ms": 22.12,
+        "batch_reindex_ms": 2531.41,
+        "speedup_x": 114.5,
+        "incremental_embeddings": 5,
+        "batch_embeddings": 1005,
+        "compute_reduction_pct": 99.5
+      },
+      {
+        "corpus_size": 2000,
+        "burst_events": 5,
+        "incremental_per_event_ms": 5.57,
+        "incremental_burst_ms": 27.87,
+        "batch_reindex_ms": 4977.77,
+        "speedup_x": 178.6,
+        "incremental_embeddings": 5,
+        "batch_embeddings": 2005,
+        "compute_reduction_pct": 99.75
+      }
+    ]
+  }
+}
