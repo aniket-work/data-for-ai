@@ -1,0 +1,205 @@
+{
+  "bank_name": "Coppervale Commercial Bank",
+  "total_benchmark_runtime_sec": 15.93,
+  "dataset_summary": {
+    "seed": 104,
+    "n_accounts": 1200,
+    "n_counterparties": 450,
+    "n_transactions": 50000,
+    "n_exception_events": 660,
+    "n_exception_transactions": 1200,
+    "exception_rate_pct": 2.4,
+    "total_volume_usd": 664179589.86,
+    "exception_exposure_usd": 30867507.13,
+    "sha256_dataset": "1bdd25bb93e67b20cca7182d6a72d738bd775892040185476d00b6eb34d44386",
+    "archetype_counts": {
+      "DUPLICATE_WIRE_SETTLEMENT": 75,
+      "SUB_10K_STRUCTURING_BURST": 30,
+      "ACH_RETURN_CODE_SPIKE": 25,
+      "STALE_FX_SETTLEMENT_MISMATCH": 150,
+      "DORMANT_ACCOUNT_VELOCITY_TAKEOVER": 30,
+      "SANCTION_ADJACENT_FUZZY_MATCH": 150,
+      "SPLIT_APPROVAL_THRESHOLD_EVASION": 50,
+      "MIDNIGHT_LEDGER_CUTOFF_GAP": 150
+    }
+  },
+  "exp1": {
+    "experiment": "Exp1_Fidelity_Integrity_Privacy",
+    "n_transactions": 50000,
+    "methods": [
+      {
+        "method": "Naive Random / Faker Mock",
+        "mode": "naive_faker",
+        "marginal_fidelity_pct": 46.92,
+        "correlation_preservation_pct": 85.98,
+        "relational_validity_pct": 48.54,
+        "rule_breakdown": {
+          "fk_integrity_pct": 89.9,
+          "temporal_order_pct": 92.34,
+          "fx_arithmetic_pct": 100.0,
+          "daily_limit_valid_pct": 70.14,
+          "dual_approval_valid_pct": 66.74,
+          "overall_relational_validity_pct": 48.54
+        },
+        "privacy": {
+          "pii_pattern_leaks": 0,
+          "exact_memorization_rows": 0,
+          "dcr_p05": 0.3234,
+          "dcr_median": 1.911
+        },
+        "exception_events_injected": 0
+      },
+      {
+        "method": "Marginal-Only Synthetic",
+        "mode": "marginal_only",
+        "marginal_fidelity_pct": 88.1,
+        "correlation_preservation_pct": 85.01,
+        "relational_validity_pct": 97.32,
+        "rule_breakdown": {
+          "fk_integrity_pct": 100.0,
+          "temporal_order_pct": 100.0,
+          "fx_arithmetic_pct": 100.0,
+          "daily_limit_valid_pct": 99.51,
+          "dual_approval_valid_pct": 97.43,
+          "overall_relational_validity_pct": 97.32
+        },
+        "privacy": {
+          "pii_pattern_leaks": 0,
+          "exact_memorization_rows": 0,
+          "dcr_p05": 0.083,
+          "dcr_median": 0.1856
+        },
+        "exception_events_injected": 0
+      },
+      {
+        "method": "Relational Copula + Exceptions",
+        "mode": "relational_copula",
+        "marginal_fidelity_pct": 97.89,
+        "correlation_preservation_pct": 98.91,
+        "relational_validity_pct": 100.0,
+        "rule_breakdown": {
+          "fk_integrity_pct": 100.0,
+          "temporal_order_pct": 100.0,
+          "fx_arithmetic_pct": 100.0,
+          "daily_limit_valid_pct": 100.0,
+          "dual_approval_valid_pct": 100.0,
+          "overall_relational_validity_pct": 100.0
+        },
+        "privacy": {
+          "pii_pattern_leaks": 0,
+          "exact_memorization_rows": 0,
+          "dcr_p05": 0.0802,
+          "dcr_median": 0.1606
+        },
+        "exception_events_injected": 660
+      }
+    ]
+  },
+  "exp2": {
+    "experiment": "Exp2_Agent_PreDeploy_Bug_Detection",
+    "total_cases": 120,
+    "exception_cases": 80,
+    "clean_control_cases": 40,
+    "suites": [
+      {
+        "ci_suite": "Toy Faker / Random Mock CI",
+        "agent_version": "v1_pre_release",
+        "failure_modes_caught_in_ci": 1,
+        "failure_modes_total": 8,
+        "ci_failure_mode_coverage_pct": 12.5,
+        "prod_exception_recall_pct": 17.5,
+        "prod_exceptions_caught": 14,
+        "prod_exceptions_total": 80,
+        "false_positive_rate_pct": 30.0,
+        "false_positives": 12,
+        "clean_controls_total": 40,
+        "per_archetype_recall": {
+          "DUPLICATE_WIRE_SETTLEMENT": "10/10",
+          "SUB_10K_STRUCTURING_BURST": "0/10",
+          "ACH_RETURN_CODE_SPIKE": "0/10",
+          "STALE_FX_SETTLEMENT_MISMATCH": "0/10",
+          "DORMANT_ACCOUNT_VELOCITY_TAKEOVER": "0/10",
+          "SANCTION_ADJACENT_FUZZY_MATCH": "4/10",
+          "SPLIT_APPROVAL_THRESHOLD_EVASION": "0/10",
+          "MIDNIGHT_LEDGER_CUTOFF_GAP": "0/10"
+        }
+      },
+      {
+        "ci_suite": "Marginal-Only Synthetic CI",
+        "agent_version": "v1_5_marginal_patched",
+        "failure_modes_caught_in_ci": 2,
+        "failure_modes_total": 8,
+        "ci_failure_mode_coverage_pct": 25.0,
+        "prod_exception_recall_pct": 37.5,
+        "prod_exceptions_caught": 30,
+        "prod_exceptions_total": 80,
+        "false_positive_rate_pct": 30.0,
+        "false_positives": 12,
+        "clean_controls_total": 40,
+        "per_archetype_recall": {
+          "DUPLICATE_WIRE_SETTLEMENT": "10/10",
+          "SUB_10K_STRUCTURING_BURST": "0/10",
+          "ACH_RETURN_CODE_SPIKE": "0/10",
+          "STALE_FX_SETTLEMENT_MISMATCH": "10/10",
+          "DORMANT_ACCOUNT_VELOCITY_TAKEOVER": "0/10",
+          "SANCTION_ADJACENT_FUZZY_MATCH": "10/10",
+          "SPLIT_APPROVAL_THRESHOLD_EVASION": "0/10",
+          "MIDNIGHT_LEDGER_CUTOFF_GAP": "0/10"
+        }
+      },
+      {
+        "ci_suite": "Relational Synthetic + Exception CI",
+        "agent_version": "v2_hardened",
+        "failure_modes_caught_in_ci": 8,
+        "failure_modes_total": 8,
+        "ci_failure_mode_coverage_pct": 100.0,
+        "prod_exception_recall_pct": 100.0,
+        "prod_exceptions_caught": 80,
+        "prod_exceptions_total": 80,
+        "false_positive_rate_pct": 0.0,
+        "false_positives": 0,
+        "clean_controls_total": 40,
+        "per_archetype_recall": {
+          "DUPLICATE_WIRE_SETTLEMENT": "10/10",
+          "SUB_10K_STRUCTURING_BURST": "10/10",
+          "ACH_RETURN_CODE_SPIKE": "10/10",
+          "STALE_FX_SETTLEMENT_MISMATCH": "10/10",
+          "DORMANT_ACCOUNT_VELOCITY_TAKEOVER": "10/10",
+          "SANCTION_ADJACENT_FUZZY_MATCH": "10/10",
+          "SPLIT_APPROVAL_THRESHOLD_EVASION": "10/10",
+          "MIDNIGHT_LEDGER_CUTOFF_GAP": "10/10"
+        }
+      }
+    ]
+  },
+  "exp3": {
+    "experiment": "Exp3_Reproducibility_And_Throughput",
+    "seed": 104,
+    "sha256_run1": "1bdd25bb93e67b20cca7182d6a72d738bd775892040185476d00b6eb34d44386",
+    "sha256_run2": "1bdd25bb93e67b20cca7182d6a72d738bd775892040185476d00b6eb34d44386",
+    "byte_exact_match": true,
+    "scaling": [
+      {
+        "n_transactions": 10000,
+        "exception_events": 132,
+        "elapsed_sec": 0.403,
+        "rows_per_sec": 24814.2,
+        "duckdb_size_mb": 1.76
+      },
+      {
+        "n_transactions": 50000,
+        "exception_events": 660,
+        "elapsed_sec": 1.334,
+        "rows_per_sec": 37480.0,
+        "duckdb_size_mb": 3.01
+      },
+      {
+        "n_transactions": 250000,
+        "exception_events": 3300,
+        "elapsed_sec": 5.771,
+        "rows_per_sec": 43318.9,
+        "duckdb_size_mb": 10.26
+      }
+    ]
+  }
+}
