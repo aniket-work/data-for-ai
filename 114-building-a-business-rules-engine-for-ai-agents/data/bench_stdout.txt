@@ -1,0 +1,17 @@
+=== QUARRYLINE COMMERCE SYSTEMS — BUSINESS RULES ENGINE BENCHMARK (LESSON 114) ===
+Rules: 35 declarative AST rules across 4 domains | Suite: 200 cases (80 std, 50 boundary, 40 conflict, 30 injection)
+
+EXP 1 — Policy Compliance, Boundary Accuracy, Conflict Resolution & Prompt-Injection Block Rate:
+  Prompt-Only (Simulated) : Overall  61.0% | Std  83.8% | Boundary  54.0% | Conflict  50.0% | Injection Block  26.7% | 5x Det  30.5%
+  Ad-Hoc Hardcoded If-Else: Overall  72.5% | Std  80.0% | Boundary  96.0% | Conflict   7.5% | Injection Block 100.0% | 5x Det 100.0%
+  Declarative Rules Engine: Overall 100.0% | Std 100.0% | Boundary 100.0% | Conflict 100.0% | Injection Block 100.0% | 5x Det 100.0%
+
+EXP 2 — Shadow-Mode Policy Versioning (v1.0 -> v2.0) & Cryptographic SHA-256 Audit:
+  Decision flips: 22/200 (11.0%) | By domain: {'discount': 5, 'refund': 8, 'credit': 2, 'compliance': 7}
+  Transitions: {'ESCALATE -> DENY': 2, 'APPROVE -> DENY': 6, 'APPROVE -> ESCALATE': 5, 'APPROVE -> HOLD': 7, 'ESCALATE -> APPROVE': 2} | Net exposure delta: $-85,700
+  Audit coverage: 100.0% (200 SQLite rows, 30 override attempts logged & blocked, zero code redeploy)
+
+EXP 3 — Local CPU Evaluation Latency & Throughput:
+  Ad-Hoc If-Else Script       : p50 0.0004 ms | p95 0.0007 ms | 1,824,152 decisions/sec
+  Rules Engine (In-Memory AST): p50 0.0179 ms | p95 0.0306 ms | 50,092 decisions/sec
+  Rules Engine (+SQLite Audit): p50 0.3395 ms | p95 0.5285 ms | 2,717 decisions/sec

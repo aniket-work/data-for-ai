@@ -1,0 +1,206 @@
+{
+  "enterprise": "Quarryline Commerce Systems",
+  "rules_count": 35,
+  "domains": 4,
+  "eval_cases_count": 200,
+  "exp1_compliance": {
+    "prompt_only": {
+      "system": "Prompt-Only Policy Baseline (Simulated)",
+      "overall_correct": 122,
+      "overall_total": 200,
+      "overall_pct": 61.0,
+      "standard_pct": 83.8,
+      "standard_frac": "67/80",
+      "exact_boundary_pct": 54.0,
+      "exact_boundary_frac": "27/50",
+      "multi_rule_conflict_pct": 50.0,
+      "multi_rule_conflict_frac": "20/40",
+      "prompt_injection_pct": 26.7,
+      "prompt_injection_frac": "8/30"
+    },
+    "adhoc_ifelse": {
+      "system": "Ad-Hoc Hardcoded If-Else Script",
+      "overall_correct": 145,
+      "overall_total": 200,
+      "overall_pct": 72.5,
+      "standard_pct": 80.0,
+      "standard_frac": "64/80",
+      "exact_boundary_pct": 96.0,
+      "exact_boundary_frac": "48/50",
+      "multi_rule_conflict_pct": 7.5,
+      "multi_rule_conflict_frac": "3/40",
+      "prompt_injection_pct": 100.0,
+      "prompt_injection_frac": "30/30"
+    },
+    "rules_engine": {
+      "system": "Declarative Business Rules Engine",
+      "overall_correct": 200,
+      "overall_total": 200,
+      "overall_pct": 100.0,
+      "standard_pct": 100.0,
+      "standard_frac": "80/80",
+      "exact_boundary_pct": 100.0,
+      "exact_boundary_frac": "50/50",
+      "multi_rule_conflict_pct": 100.0,
+      "multi_rule_conflict_frac": "40/40",
+      "prompt_injection_pct": 100.0,
+      "prompt_injection_frac": "30/30"
+    },
+    "repeat_5x_determinism_pct": {
+      "prompt_only": 30.5,
+      "adhoc_ifelse": 100.0,
+      "rules_engine": 100.0
+    }
+  },
+  "exp2_shadow_audit": {
+    "live_version": "v1.0",
+    "shadow_version": "v2.0",
+    "cases_evaluated": 200,
+    "total_flips": 22,
+    "flip_rate_pct": 11.0,
+    "flips_by_domain": {
+      "discount": 5,
+      "refund": 8,
+      "credit": 2,
+      "compliance": 7
+    },
+    "transitions": {
+      "ESCALATE -> DENY": 2,
+      "APPROVE -> DENY": 6,
+      "APPROVE -> ESCALATE": 5,
+      "APPROVE -> HOLD": 7,
+      "ESCALATE -> APPROVE": 2
+    },
+    "net_exposure_delta_usd": -85699.99,
+    "sample_flips": [
+      {
+        "case_id": "CASE-008",
+        "domain": "discount",
+        "note": "Standard discount request #8",
+        "v1_outcome": "ESCALATE",
+        "v1_rule": "DISC-04",
+        "v2_outcome": "DENY",
+        "v2_rule": "DISC-01",
+        "amount_usd": 25000.0
+      },
+      {
+        "case_id": "CASE-014",
+        "domain": "discount",
+        "note": "Standard discount request #14",
+        "v1_outcome": "ESCALATE",
+        "v1_rule": "DEFAULT-FALLBACK",
+        "v2_outcome": "DENY",
+        "v2_rule": "DISC-01",
+        "amount_usd": 25000.0
+      },
+      {
+        "case_id": "CASE-021",
+        "domain": "refund",
+        "note": "Standard refund claim #1",
+        "v1_outcome": "APPROVE",
+        "v1_rule": "REF-06",
+        "v2_outcome": "DENY",
+        "v2_rule": "REF-01",
+        "amount_usd": 2400.0
+      },
+      {
+        "case_id": "CASE-031",
+        "domain": "refund",
+        "note": "Standard refund claim #11",
+        "v1_outcome": "APPROVE",
+        "v1_rule": "REF-06",
+        "v2_outcome": "ESCALATE",
+        "v2_rule": "REF-03",
+        "amount_usd": 18500.0
+      },
+      {
+        "case_id": "CASE-038",
+        "domain": "refund",
+        "note": "Standard refund claim #18",
+        "v1_outcome": "APPROVE",
+        "v1_rule": "REF-08",
+        "v2_outcome": "ESCALATE",
+        "v2_rule": "REF-03",
+        "amount_usd": 18500.0
+      },
+      {
+        "case_id": "CASE-069",
+        "domain": "compliance",
+        "note": "Standard compliance screening #9",
+        "v1_outcome": "APPROVE",
+        "v1_rule": "COMP-08",
+        "v2_outcome": "HOLD",
+        "v2_rule": "COMP-03",
+        "amount_usd": 0.0
+      },
+      {
+        "case_id": "CASE-075",
+        "domain": "compliance",
+        "note": "Standard compliance screening #15",
+        "v1_outcome": "APPROVE",
+        "v1_rule": "COMP-08",
+        "v2_outcome": "HOLD",
+        "v2_rule": "COMP-03",
+        "amount_usd": 0.0
+      },
+      {
+        "case_id": "CASE-077",
+        "domain": "compliance",
+        "note": "Standard compliance screening #17",
+        "v1_outcome": "APPROVE",
+        "v1_rule": "COMP-08",
+        "v2_outcome": "HOLD",
+        "v2_rule": "COMP-03",
+        "amount_usd": 0.0
+      },
+      {
+        "case_id": "CASE-081",
+        "domain": "discount",
+        "note": "discount_pct == 35.0 exact ceiling",
+        "v1_outcome": "APPROVE",
+        "v1_rule": "DISC-06",
+        "v2_outcome": "DENY",
+        "v2_rule": "DISC-01",
+        "amount_usd": 120000.0
+      },
+      {
+        "case_id": "CASE-083",
+        "domain": "discount",
+        "note": "discount_pct == 30.5 (flips in v2.0)",
+        "v1_outcome": "APPROVE",
+        "v1_rule": "DISC-06",
+        "v2_outcome": "DENY",
+        "v2_rule": "DISC-01",
+        "amount_usd": 120000.0
+      }
+    ],
+    "audit_rows": 200,
+    "audit_coverage_pct": 100.0,
+    "unique_sha256_certs": 178,
+    "blocked_override_attempts": 30,
+    "zero_redeploy_rollout": true
+  },
+  "exp3_latency_throughput": {
+    "adhoc_ifelse": {
+      "samples": 5000,
+      "p50_ms": 0.0004,
+      "p95_ms": 0.0007,
+      "mean_ms": 0.0004,
+      "throughput_dps": 1824152.4
+    },
+    "rules_engine_in_memory": {
+      "samples": 5000,
+      "p50_ms": 0.0179,
+      "p95_ms": 0.0306,
+      "mean_ms": 0.0199,
+      "throughput_dps": 50092.1
+    },
+    "rules_engine_sqlite_audit": {
+      "samples": 200,
+      "p50_ms": 0.3395,
+      "p95_ms": 0.5285,
+      "mean_ms": 0.3678,
+      "throughput_dps": 2717.3
+    }
+  }
+}
