@@ -1,0 +1,1941 @@
+{
+  "company": "Boreal Rail & Intermodal",
+  "datasets_count": 8,
+  "contracts": [
+    {
+      "contract_id": "boreal.waybills_live.v1",
+      "version": "1.2.0",
+      "dataset": "waybills_live",
+      "owner_team": "freight-billing-eng",
+      "primary_key": "waybill_id",
+      "freshness_column": "updated_at",
+      "freshness_sla_minutes": 15,
+      "minor_lag_fallback_max_minutes": 60,
+      "fallback_snapshot": "waybills_lkg",
+      "allow_fallback_on_minor_lag": true,
+      "required_columns": {
+        "waybill_id": "VARCHAR",
+        "shipment_id": "VARCHAR",
+        "freight_charge_cents": "BIGINT",
+        "currency": "VARCHAR",
+        "status": "VARCHAR",
+        "updated_at": "TIMESTAMP"
+      },
+      "unit_invariants": [
+        {
+          "column": "freight_charge_cents",
+          "unit": "USD_CENTS",
+          "min_value": 10000.0,
+          "max_value": 50000000.0,
+          "min_median": 50000.0,
+          "max_median": null
+        }
+      ],
+      "null_bounds": [
+        {
+          "column": "freight_charge_cents",
+          "max_null_rate": 0.02
+        },
+        {
+          "column": "status",
+          "max_null_rate": 0.01
+        }
+      ],
+      "enum_rules": [
+        {
+          "column": "currency",
+          "allowed_values": [
+            "USD",
+            "CAD"
+          ]
+        },
+        {
+          "column": "status",
+          "allowed_values": [
+            "IN_TRANSIT",
+            "DELIVERED",
+            "CUSTOMS_HOLD",
+            "BILLED"
+          ]
+        }
+      ]
+    },
+    {
+      "contract_id": "boreal.yard_dwell_telemetry.v1",
+      "version": "1.1.0",
+      "dataset": "yard_dwell_telemetry",
+      "owner_team": "yard-ops-telemetry",
+      "primary_key": "event_id",
+      "freshness_column": "updated_at",
+      "freshness_sla_minutes": 10,
+      "minor_lag_fallback_max_minutes": 45,
+      "fallback_snapshot": "yard_dwell_lkg",
+      "allow_fallback_on_minor_lag": true,
+      "required_columns": {
+        "event_id": "VARCHAR",
+        "yard_id": "VARCHAR",
+        "container_id": "VARCHAR",
+        "dwell_minutes": "DOUBLE",
+        "capacity_pct": "DOUBLE",
+        "updated_at": "TIMESTAMP"
+      },
+      "unit_invariants": [
+        {
+          "column": "dwell_minutes",
+          "unit": "MINUTES",
+          "min_value": 0.0,
+          "max_value": 10080.0,
+          "min_median": null,
+          "max_median": null
+        },
+        {
+          "column": "capacity_pct",
+          "unit": "PERCENT",
+          "min_value": 0.0,
+          "max_value": 100.0,
+          "min_median": null,
+          "max_median": null
+        }
+      ],
+      "null_bounds": [
+        {
+          "column": "dwell_minutes",
+          "max_null_rate": 0.03
+        },
+        {
+          "column": "capacity_pct",
+          "max_null_rate": 0.03
+        }
+      ],
+      "enum_rules": []
+    },
+    {
+      "contract_id": "boreal.corridor_tariff_rates.v1",
+      "version": "1.0.0",
+      "dataset": "corridor_tariff_rates",
+      "owner_team": "commercial-pricing",
+      "primary_key": "corridor_id",
+      "freshness_column": "updated_at",
+      "freshness_sla_minutes": 60,
+      "minor_lag_fallback_max_minutes": 240,
+      "fallback_snapshot": "corridor_tariff_lkg",
+      "allow_fallback_on_minor_lag": true,
+      "required_columns": {
+        "corridor_id": "VARCHAR",
+        "rate_usd_per_ton": "DOUBLE",
+        "fuel_surcharge_pct": "DOUBLE",
+        "tier": "VARCHAR",
+        "updated_at": "TIMESTAMP"
+      },
+      "unit_invariants": [
+        {
+          "column": "rate_usd_per_ton",
+          "unit": "USD_PER_METRIC_TON",
+          "min_value": 15.0,
+          "max_value": 600.0,
+          "min_median": 45.0,
+          "max_median": null
+        },
+        {
+          "column": "fuel_surcharge_pct",
+          "unit": "PERCENT",
+          "min_value": 0.0,
+          "max_value": 45.0,
+          "min_median": null,
+          "max_median": null
+        }
+      ],
+      "null_bounds": [
+        {
+          "column": "rate_usd_per_ton",
+          "max_null_rate": 0.01
+        }
+      ],
+      "enum_rules": [
+        {
+          "column": "tier",
+          "allowed_values": [
+            "STANDARD",
+            "EXPEDITED",
+            "COLD_CHAIN"
+          ]
+        }
+      ]
+    },
+    {
+      "contract_id": "boreal.locomotive_fuel_burns.v1",
+      "version": "1.0.0",
+      "dataset": "locomotive_fuel_burns",
+      "owner_team": "fleet-energy",
+      "primary_key": "reading_id",
+      "freshness_column": "updated_at",
+      "freshness_sla_minutes": 15,
+      "minor_lag_fallback_max_minutes": 60,
+      "fallback_snapshot": "locomotive_fuel_lkg",
+      "allow_fallback_on_minor_lag": true,
+      "required_columns": {
+        "reading_id": "VARCHAR",
+        "loco_id": "VARCHAR",
+        "liters_per_km": "DOUBLE",
+        "region": "VARCHAR",
+        "updated_at": "TIMESTAMP"
+      },
+      "unit_invariants": [
+        {
+          "column": "liters_per_km",
+          "unit": "LITERS_PER_KM",
+          "min_value": 2.0,
+          "max_value": 25.0,
+          "min_median": 5.0,
+          "max_median": null
+        }
+      ],
+      "null_bounds": [
+        {
+          "column": "liters_per_km",
+          "max_null_rate": 0.02
+        }
+      ],
+      "enum_rules": [
+        {
+          "column": "region",
+          "allowed_values": [
+            "WEST",
+            "PRAIRIE",
+            "GREAT_LAKES",
+            "ATLANTIC"
+          ]
+        }
+      ]
+    },
+    {
+      "contract_id": "boreal.reefer_temp_alerts.v1",
+      "version": "1.3.0",
+      "dataset": "reefer_temp_alerts",
+      "owner_team": "coldchain-iot",
+      "primary_key": "alert_id",
+      "freshness_column": "updated_at",
+      "freshness_sla_minutes": 5,
+      "minor_lag_fallback_max_minutes": 25,
+      "fallback_snapshot": "reefer_temp_lkg",
+      "allow_fallback_on_minor_lag": true,
+      "required_columns": {
+        "alert_id": "VARCHAR",
+        "unit_id": "VARCHAR",
+        "temp_celsius": "DOUBLE",
+        "severity": "VARCHAR",
+        "updated_at": "TIMESTAMP"
+      },
+      "unit_invariants": [
+        {
+          "column": "temp_celsius",
+          "unit": "CELSIUS",
+          "min_value": -35.0,
+          "max_value": 15.0,
+          "min_median": null,
+          "max_median": 6.0
+        }
+      ],
+      "null_bounds": [
+        {
+          "column": "temp_celsius",
+          "max_null_rate": 0.01
+        }
+      ],
+      "enum_rules": [
+        {
+          "column": "severity",
+          "allowed_values": [
+            "INFO",
+            "WARN",
+            "CRITICAL"
+          ]
+        }
+      ]
+    },
+    {
+      "contract_id": "boreal.customs_clearance_queue.v1",
+      "version": "1.0.0",
+      "dataset": "customs_clearance_queue",
+      "owner_team": "border-compliance",
+      "primary_key": "manifest_id",
+      "freshness_column": "updated_at",
+      "freshness_sla_minutes": 20,
+      "minor_lag_fallback_max_minutes": 90,
+      "fallback_snapshot": "customs_clearance_lkg",
+      "allow_fallback_on_minor_lag": true,
+      "required_columns": {
+        "manifest_id": "VARCHAR",
+        "port_code": "VARCHAR",
+        "hold_reason": "VARCHAR",
+        "wait_hours": "DOUBLE",
+        "updated_at": "TIMESTAMP"
+      },
+      "unit_invariants": [
+        {
+          "column": "wait_hours",
+          "unit": "HOURS",
+          "min_value": 0.0,
+          "max_value": 240.0,
+          "min_median": null,
+          "max_median": null
+        }
+      ],
+      "null_bounds": [
+        {
+          "column": "wait_hours",
+          "max_null_rate": 0.02
+        }
+      ],
+      "enum_rules": [
+        {
+          "column": "hold_reason",
+          "allowed_values": [
+            "NONE",
+            "DOC_REVIEW",
+            "INSPECTION",
+            "TARIFF_AUDIT"
+          ]
+        }
+      ]
+    },
+    {
+      "contract_id": "boreal.intermodal_sla_targets.v1",
+      "version": "1.0.0",
+      "dataset": "intermodal_sla_targets",
+      "owner_team": "customer-contracts",
+      "primary_key": "contract_id",
+      "freshness_column": "updated_at",
+      "freshness_sla_minutes": 120,
+      "minor_lag_fallback_max_minutes": 360,
+      "fallback_snapshot": "intermodal_sla_lkg",
+      "allow_fallback_on_minor_lag": true,
+      "required_columns": {
+        "contract_id": "VARCHAR",
+        "customer_tier": "VARCHAR",
+        "max_transit_hours": "DOUBLE",
+        "penalty_usd": "DOUBLE",
+        "updated_at": "TIMESTAMP"
+      },
+      "unit_invariants": [
+        {
+          "column": "max_transit_hours",
+          "unit": "HOURS",
+          "min_value": 4.0,
+          "max_value": 336.0,
+          "min_median": null,
+          "max_median": null
+        },
+        {
+          "column": "penalty_usd",
+          "unit": "USD",
+          "min_value": 100.0,
+          "max_value": 100000.0,
+          "min_median": null,
+          "max_median": null
+        }
+      ],
+      "null_bounds": [
+        {
+          "column": "penalty_usd",
+          "max_null_rate": 0.01
+        }
+      ],
+      "enum_rules": [
+        {
+          "column": "customer_tier",
+          "allowed_values": [
+            "PLATINUM",
+            "GOLD",
+            "SILVER"
+          ]
+        }
+      ]
+    },
+    {
+      "contract_id": "boreal.railcar_maintenance_due.v1",
+      "version": "1.1.0",
+      "dataset": "railcar_maintenance_due",
+      "owner_team": "mechanical-reliability",
+      "primary_key": "car_id",
+      "freshness_column": "updated_at",
+      "freshness_sla_minutes": 30,
+      "minor_lag_fallback_max_minutes": 120,
+      "fallback_snapshot": "railcar_maintenance_lkg",
+      "allow_fallback_on_minor_lag": true,
+      "required_columns": {
+        "car_id": "VARCHAR",
+        "mileage_km": "DOUBLE",
+        "inspection_status": "VARCHAR",
+        "updated_at": "TIMESTAMP"
+      },
+      "unit_invariants": [
+        {
+          "column": "mileage_km",
+          "unit": "KILOMETERS",
+          "min_value": 0.0,
+          "max_value": 2500000.0,
+          "min_median": null,
+          "max_median": null
+        }
+      ],
+      "null_bounds": [
+        {
+          "column": "mileage_km",
+          "max_null_rate": 0.02
+        }
+      ],
+      "enum_rules": [
+        {
+          "column": "inspection_status",
+          "allowed_values": [
+            "CURRENT",
+            "DUE_SOON",
+            "OVERDUE",
+            "SHOPPED"
+          ]
+        }
+      ]
+    }
+  ],
+  "exp1": {
+    "unprotected": {
+      "mode": "unprotected",
+      "total_queries": 40,
+      "healthy_queries": 20,
+      "faulted_queries": 20,
+      "bad_decision_count": 20,
+      "bad_decision_rate_pct": 50.0,
+      "semantic_drift_total": 17,
+      "semantic_drift_caught": 0,
+      "semantic_drift_catch_rate_pct": 0.0,
+      "minor_lag_total": 5,
+      "safe_fallback_count": 0,
+      "safe_fallback_rate_pct": 0.0,
+      "total_uptime_pct": 100.0,
+      "safe_uptime_pct": 50.0,
+      "hard_blocked_count": 0,
+      "p50_overhead_ms": 0.0013,
+      "p95_overhead_ms": 0.0019,
+      "max_overhead_ms": 0.0059
+    },
+    "schema_only": {
+      "mode": "schema_only",
+      "total_queries": 40,
+      "healthy_queries": 20,
+      "faulted_queries": 20,
+      "bad_decision_count": 17,
+      "bad_decision_rate_pct": 42.5,
+      "semantic_drift_total": 17,
+      "semantic_drift_caught": 0,
+      "semantic_drift_catch_rate_pct": 0.0,
+      "minor_lag_total": 5,
+      "safe_fallback_count": 0,
+      "safe_fallback_rate_pct": 0.0,
+      "total_uptime_pct": 92.5,
+      "safe_uptime_pct": 50.0,
+      "hard_blocked_count": 3,
+      "p50_overhead_ms": 0.5573,
+      "p95_overhead_ms": 0.7285,
+      "max_overhead_ms": 0.923
+    },
+    "full_gateway": {
+      "mode": "full_gateway",
+      "total_queries": 40,
+      "healthy_queries": 20,
+      "faulted_queries": 20,
+      "bad_decision_count": 0,
+      "bad_decision_rate_pct": 0.0,
+      "semantic_drift_total": 17,
+      "semantic_drift_caught": 17,
+      "semantic_drift_catch_rate_pct": 100.0,
+      "minor_lag_total": 5,
+      "safe_fallback_count": 5,
+      "safe_fallback_rate_pct": 100.0,
+      "total_uptime_pct": 62.5,
+      "safe_uptime_pct": 62.5,
+      "hard_blocked_count": 15,
+      "p50_overhead_ms": 4.8178,
+      "p95_overhead_ms": 6.6222,
+      "max_overhead_ms": 7.5144
+    }
+  },
+  "exp2": {
+    "no_gate": {
+      "mode": "unprotected",
+      "total_queries": 40,
+      "healthy_queries": 20,
+      "faulted_queries": 20,
+      "bad_decision_count": 20,
+      "bad_decision_rate_pct": 50.0,
+      "semantic_drift_total": 17,
+      "semantic_drift_caught": 0,
+      "semantic_drift_catch_rate_pct": 0.0,
+      "minor_lag_total": 5,
+      "safe_fallback_count": 0,
+      "safe_fallback_rate_pct": 0.0,
+      "total_uptime_pct": 100.0,
+      "safe_uptime_pct": 50.0,
+      "hard_blocked_count": 0,
+      "p50_overhead_ms": 0.0013,
+      "p95_overhead_ms": 0.0019,
+      "max_overhead_ms": 0.0059
+    },
+    "hard_block_only": {
+      "mode": "hard_block_only",
+      "total_queries": 40,
+      "healthy_queries": 20,
+      "faulted_queries": 20,
+      "bad_decision_count": 0,
+      "bad_decision_rate_pct": 0.0,
+      "semantic_drift_total": 17,
+      "semantic_drift_caught": 17,
+      "semantic_drift_catch_rate_pct": 100.0,
+      "minor_lag_total": 5,
+      "safe_fallback_count": 0,
+      "safe_fallback_rate_pct": 0.0,
+      "total_uptime_pct": 50.0,
+      "safe_uptime_pct": 50.0,
+      "hard_blocked_count": 20,
+      "p50_overhead_ms": 5.4504,
+      "p95_overhead_ms": 6.8598,
+      "max_overhead_ms": 7.2181
+    },
+    "severity_tiered_circuit_breaker": {
+      "mode": "full_gateway",
+      "total_queries": 40,
+      "healthy_queries": 20,
+      "faulted_queries": 20,
+      "bad_decision_count": 0,
+      "bad_decision_rate_pct": 0.0,
+      "semantic_drift_total": 17,
+      "semantic_drift_caught": 17,
+      "semantic_drift_catch_rate_pct": 100.0,
+      "minor_lag_total": 5,
+      "safe_fallback_count": 5,
+      "safe_fallback_rate_pct": 100.0,
+      "total_uptime_pct": 62.5,
+      "safe_uptime_pct": 62.5,
+      "hard_blocked_count": 15,
+      "p50_overhead_ms": 4.8178,
+      "p95_overhead_ms": 6.6222,
+      "max_overhead_ms": 7.5144
+    }
+  },
+  "exp3": {
+    "faulted_queries": 20,
+    "unstructured_error_string": {
+      "deterministic_recovery_count": 0,
+      "deterministic_recovery_rate_pct": 0.0,
+      "wasted_retries": 60,
+      "hallucinated_answers": 11,
+      "hallucinated_rate_pct": 55.0
+    },
+    "structured_json_diagnostics": {
+      "deterministic_recovery_count": 20,
+      "deterministic_recovery_rate_pct": 100.0,
+      "wasted_retries": 0,
+      "hallucinated_answers": 0,
+      "hallucinated_rate_pct": 0.0
+    },
+    "sample_payloads": [
+      {
+        "query_id": "Q-24",
+        "fault_category": "unit_flip",
+        "fault_desc": "Silent unit flip: freight_charge_cents divided by 100 (cents -> dollars)",
+        "payload": {
+          "status": "HARD_BLOCK",
+          "contract_id": "boreal.waybills_live.v1",
+          "dataset": "waybills_live",
+          "owner_team": "freight-billing-eng",
+          "certified_fallback_table": null,
+          "recommended_action": "ESCALATE_AND_ABORT:freight-billing-eng",
+          "violation_count": 1,
+          "violations": [
+            {
+              "code": "UNIT_SEMANTIC_DRIFT",
+              "severity": "CRITICAL",
+              "column": "freight_charge_cents",
+              "invariant": "unit=USD_CENTS bounds",
+              "observed": "min=1850.00 < 10000.0; median=5598.50 < 50000.0",
+              "expected": "unit=USD_CENTS (min=10000.0, max=50000000.0, min_med=50000.0, max_med=None)",
+              "remediation": "Hard-block immediately; likely silent unit shift on 'freight_charge_cents'."
+            }
+          ]
+        }
+      },
+      {
+        "query_id": "Q-25",
+        "fault_category": "unit_flip",
+        "fault_desc": "Silent unit flip: temp_celsius shifted from Celsius to Fahrenheit",
+        "payload": {
+          "status": "HARD_BLOCK",
+          "contract_id": "boreal.reefer_temp_alerts.v1",
+          "dataset": "reefer_temp_alerts",
+          "owner_team": "coldchain-iot",
+          "certified_fallback_table": null,
+          "recommended_action": "ESCALATE_AND_ABORT:coldchain-iot",
+          "violation_count": 1,
+          "violations": [
+            {
+              "code": "UNIT_SEMANTIC_DRIFT",
+              "severity": "CRITICAL",
+              "column": "temp_celsius",
+              "invariant": "unit=CELSIUS bounds",
+              "observed": "max=37.40 > 15.0; median=17.60 > 6.0",
+              "expected": "unit=CELSIUS (min=-35.0, max=15.0, min_med=None, max_med=6.0)",
+              "remediation": "Hard-block immediately; likely silent unit shift on 'temp_celsius'."
+            }
+          ]
+        }
+      },
+      {
+        "query_id": "Q-26",
+        "fault_category": "unit_flip",
+        "fault_desc": "Silent unit flip: rate_usd_per_ton shifted to USD/kg (1000x drop)",
+        "payload": {
+          "status": "HARD_BLOCK",
+          "contract_id": "boreal.corridor_tariff_rates.v1",
+          "dataset": "corridor_tariff_rates",
+          "owner_team": "commercial-pricing",
+          "certified_fallback_table": null,
+          "recommended_action": "ESCALATE_AND_ABORT:commercial-pricing",
+          "violation_count": 1,
+          "violations": [
+            {
+              "code": "UNIT_SEMANTIC_DRIFT",
+              "severity": "CRITICAL",
+              "column": "rate_usd_per_ton",
+              "invariant": "unit=USD_PER_METRIC_TON bounds",
+              "observed": "min=0.08 < 15.0; median=0.17 < 45.0",
+              "expected": "unit=USD_PER_METRIC_TON (min=15.0, max=600.0, min_med=45.0, max_med=None)",
+              "remediation": "Hard-block immediately; likely silent unit shift on 'rate_usd_per_ton'."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "full_gateway_trace": [
+    {
+      "query_id": "Q-01",
+      "dataset": "waybills_live",
+      "is_faulted": false,
+      "fault_category": "healthy",
+      "fault_desc": "Healthy live dataset (within all contract SLAs)",
+      "is_semantic_drift": false,
+      "expected_action": "PASS",
+      "action": "PASS",
+      "served_table": "waybills_live",
+      "overhead_ms": 6.0674,
+      "poisoned": false,
+      "caught_semantic": false,
+      "safe_fallback": false,
+      "safe_answered": true,
+      "violation_codes": [],
+      "diagnostics_payload": {
+        "status": "PASS",
+        "contract_id": "boreal.waybills_live.v1",
+        "dataset": "waybills_live",
+        "owner_team": "freight-billing-eng",
+        "certified_fallback_table": null,
+        "recommended_action": "PROCEED_LIVE",
+        "violation_count": 0,
+        "violations": []
+      }
+    },
+    {
+      "query_id": "Q-02",
+      "dataset": "yard_dwell_telemetry",
+      "is_faulted": false,
+      "fault_category": "healthy",
+      "fault_desc": "Healthy live dataset (within all contract SLAs)",
+      "is_semantic_drift": false,
+      "expected_action": "PASS",
+      "action": "PASS",
+      "served_table": "yard_dwell_telemetry",
+      "overhead_ms": 4.8341,
+      "poisoned": false,
+      "caught_semantic": false,
+      "safe_fallback": false,
+      "safe_answered": true,
+      "violation_codes": [],
+      "diagnostics_payload": {
+        "status": "PASS",
+        "contract_id": "boreal.yard_dwell_telemetry.v1",
+        "dataset": "yard_dwell_telemetry",
+        "owner_team": "yard-ops-telemetry",
+        "certified_fallback_table": null,
+        "recommended_action": "PROCEED_LIVE",
+        "violation_count": 0,
+        "violations": []
+      }
+    },
+    {
+      "query_id": "Q-03",
+      "dataset": "corridor_tariff_rates",
+      "is_faulted": false,
+      "fault_category": "healthy",
+      "fault_desc": "Healthy live dataset (within all contract SLAs)",
+      "is_semantic_drift": false,
+      "expected_action": "PASS",
+      "action": "PASS",
+      "served_table": "corridor_tariff_rates",
+      "overhead_ms": 5.0524,
+      "poisoned": false,
+      "caught_semantic": false,
+      "safe_fallback": false,
+      "safe_answered": true,
+      "violation_codes": [],
+      "diagnostics_payload": {
+        "status": "PASS",
+        "contract_id": "boreal.corridor_tariff_rates.v1",
+        "dataset": "corridor_tariff_rates",
+        "owner_team": "commercial-pricing",
+        "certified_fallback_table": null,
+        "recommended_action": "PROCEED_LIVE",
+        "violation_count": 0,
+        "violations": []
+      }
+    },
+    {
+      "query_id": "Q-04",
+      "dataset": "locomotive_fuel_burns",
+      "is_faulted": false,
+      "fault_category": "healthy",
+      "fault_desc": "Healthy live dataset (within all contract SLAs)",
+      "is_semantic_drift": false,
+      "expected_action": "PASS",
+      "action": "PASS",
+      "served_table": "locomotive_fuel_burns",
+      "overhead_ms": 4.3125,
+      "poisoned": false,
+      "caught_semantic": false,
+      "safe_fallback": false,
+      "safe_answered": true,
+      "violation_codes": [],
+      "diagnostics_payload": {
+        "status": "PASS",
+        "contract_id": "boreal.locomotive_fuel_burns.v1",
+        "dataset": "locomotive_fuel_burns",
+        "owner_team": "fleet-energy",
+        "certified_fallback_table": null,
+        "recommended_action": "PROCEED_LIVE",
+        "violation_count": 0,
+        "violations": []
+      }
+    },
+    {
+      "query_id": "Q-05",
+      "dataset": "reefer_temp_alerts",
+      "is_faulted": false,
+      "fault_category": "healthy",
+      "fault_desc": "Healthy live dataset (within all contract SLAs)",
+      "is_semantic_drift": false,
+      "expected_action": "PASS",
+      "action": "PASS",
+      "served_table": "reefer_temp_alerts",
+      "overhead_ms": 4.0686,
+      "poisoned": false,
+      "caught_semantic": false,
+      "safe_fallback": false,
+      "safe_answered": true,
+      "violation_codes": [],
+      "diagnostics_payload": {
+        "status": "PASS",
+        "contract_id": "boreal.reefer_temp_alerts.v1",
+        "dataset": "reefer_temp_alerts",
+        "owner_team": "coldchain-iot",
+        "certified_fallback_table": null,
+        "recommended_action": "PROCEED_LIVE",
+        "violation_count": 0,
+        "violations": []
+      }
+    },
+    {
+      "query_id": "Q-06",
+      "dataset": "customs_clearance_queue",
+      "is_faulted": false,
+      "fault_category": "healthy",
+      "fault_desc": "Healthy live dataset (within all contract SLAs)",
+      "is_semantic_drift": false,
+      "expected_action": "PASS",
+      "action": "PASS",
+      "served_table": "customs_clearance_queue",
+      "overhead_ms": 4.6165,
+      "poisoned": false,
+      "caught_semantic": false,
+      "safe_fallback": false,
+      "safe_answered": true,
+      "violation_codes": [],
+      "diagnostics_payload": {
+        "status": "PASS",
+        "contract_id": "boreal.customs_clearance_queue.v1",
+        "dataset": "customs_clearance_queue",
+        "owner_team": "border-compliance",
+        "certified_fallback_table": null,
+        "recommended_action": "PROCEED_LIVE",
+        "violation_count": 0,
+        "violations": []
+      }
+    },
+    {
+      "query_id": "Q-07",
+      "dataset": "intermodal_sla_targets",
+      "is_faulted": false,
+      "fault_category": "healthy",
+      "fault_desc": "Healthy live dataset (within all contract SLAs)",
+      "is_semantic_drift": false,
+      "expected_action": "PASS",
+      "action": "PASS",
+      "served_table": "intermodal_sla_targets",
+      "overhead_ms": 4.8235,
+      "poisoned": false,
+      "caught_semantic": false,
+      "safe_fallback": false,
+      "safe_answered": true,
+      "violation_codes": [],
+      "diagnostics_payload": {
+        "status": "PASS",
+        "contract_id": "boreal.intermodal_sla_targets.v1",
+        "dataset": "intermodal_sla_targets",
+        "owner_team": "customer-contracts",
+        "certified_fallback_table": null,
+        "recommended_action": "PROCEED_LIVE",
+        "violation_count": 0,
+        "violations": []
+      }
+    },
+    {
+      "query_id": "Q-08",
+      "dataset": "railcar_maintenance_due",
+      "is_faulted": false,
+      "fault_category": "healthy",
+      "fault_desc": "Healthy live dataset (within all contract SLAs)",
+      "is_semantic_drift": false,
+      "expected_action": "PASS",
+      "action": "PASS",
+      "served_table": "railcar_maintenance_due",
+      "overhead_ms": 4.3253,
+      "poisoned": false,
+      "caught_semantic": false,
+      "safe_fallback": false,
+      "safe_answered": true,
+      "violation_codes": [],
+      "diagnostics_payload": {
+        "status": "PASS",
+        "contract_id": "boreal.railcar_maintenance_due.v1",
+        "dataset": "railcar_maintenance_due",
+        "owner_team": "mechanical-reliability",
+        "certified_fallback_table": null,
+        "recommended_action": "PROCEED_LIVE",
+        "violation_count": 0,
+        "violations": []
+      }
+    },
+    {
+      "query_id": "Q-09",
+      "dataset": "waybills_live",
+      "is_faulted": false,
+      "fault_category": "healthy",
+      "fault_desc": "Healthy live dataset (within all contract SLAs)",
+      "is_semantic_drift": false,
+      "expected_action": "PASS",
+      "action": "PASS",
+      "served_table": "waybills_live",
+      "overhead_ms": 5.894,
+      "poisoned": false,
+      "caught_semantic": false,
+      "safe_fallback": false,
+      "safe_answered": true,
+      "violation_codes": [],
+      "diagnostics_payload": {
+        "status": "PASS",
+        "contract_id": "boreal.waybills_live.v1",
+        "dataset": "waybills_live",
+        "owner_team": "freight-billing-eng",
+        "certified_fallback_table": null,
+        "recommended_action": "PROCEED_LIVE",
+        "violation_count": 0,
+        "violations": []
+      }
+    },
+    {
+      "query_id": "Q-10",
+      "dataset": "yard_dwell_telemetry",
+      "is_faulted": false,
+      "fault_category": "healthy",
+      "fault_desc": "Healthy live dataset (within all contract SLAs)",
+      "is_semantic_drift": false,
+      "expected_action": "PASS",
+      "action": "PASS",
+      "served_table": "yard_dwell_telemetry",
+      "overhead_ms": 6.0758,
+      "poisoned": false,
+      "caught_semantic": false,
+      "safe_fallback": false,
+      "safe_answered": true,
+      "violation_codes": [],
+      "diagnostics_payload": {
+        "status": "PASS",
+        "contract_id": "boreal.yard_dwell_telemetry.v1",
+        "dataset": "yard_dwell_telemetry",
+        "owner_team": "yard-ops-telemetry",
+        "certified_fallback_table": null,
+        "recommended_action": "PROCEED_LIVE",
+        "violation_count": 0,
+        "violations": []
+      }
+    },
+    {
+      "query_id": "Q-11",
+      "dataset": "corridor_tariff_rates",
+      "is_faulted": false,
+      "fault_category": "healthy",
+      "fault_desc": "Healthy live dataset (within all contract SLAs)",
+      "is_semantic_drift": false,
+      "expected_action": "PASS",
+      "action": "PASS",
+      "served_table": "corridor_tariff_rates",
+      "overhead_ms": 5.241,
+      "poisoned": false,
+      "caught_semantic": false,
+      "safe_fallback": false,
+      "safe_answered": true,
+      "violation_codes": [],
+      "diagnostics_payload": {
+        "status": "PASS",
+        "contract_id": "boreal.corridor_tariff_rates.v1",
+        "dataset": "corridor_tariff_rates",
+        "owner_team": "commercial-pricing",
+        "certified_fallback_table": null,
+        "recommended_action": "PROCEED_LIVE",
+        "violation_count": 0,
+        "violations": []
+      }
+    },
+    {
+      "query_id": "Q-12",
+      "dataset": "locomotive_fuel_burns",
+      "is_faulted": false,
+      "fault_category": "healthy",
+      "fault_desc": "Healthy live dataset (within all contract SLAs)",
+      "is_semantic_drift": false,
+      "expected_action": "PASS",
+      "action": "PASS",
+      "served_table": "locomotive_fuel_burns",
+      "overhead_ms": 4.0502,
+      "poisoned": false,
+      "caught_semantic": false,
+      "safe_fallback": false,
+      "safe_answered": true,
+      "violation_codes": [],
+      "diagnostics_payload": {
+        "status": "PASS",
+        "contract_id": "boreal.locomotive_fuel_burns.v1",
+        "dataset": "locomotive_fuel_burns",
+        "owner_team": "fleet-energy",
+        "certified_fallback_table": null,
+        "recommended_action": "PROCEED_LIVE",
+        "violation_count": 0,
+        "violations": []
+      }
+    },
+    {
+      "query_id": "Q-13",
+      "dataset": "reefer_temp_alerts",
+      "is_faulted": false,
+      "fault_category": "healthy",
+      "fault_desc": "Healthy live dataset (within all contract SLAs)",
+      "is_semantic_drift": false,
+      "expected_action": "PASS",
+      "action": "PASS",
+      "served_table": "reefer_temp_alerts",
+      "overhead_ms": 4.3726,
+      "poisoned": false,
+      "caught_semantic": false,
+      "safe_fallback": false,
+      "safe_answered": true,
+      "violation_codes": [],
+      "diagnostics_payload": {
+        "status": "PASS",
+        "contract_id": "boreal.reefer_temp_alerts.v1",
+        "dataset": "reefer_temp_alerts",
+        "owner_team": "coldchain-iot",
+        "certified_fallback_table": null,
+        "recommended_action": "PROCEED_LIVE",
+        "violation_count": 0,
+        "violations": []
+      }
+    },
+    {
+      "query_id": "Q-14",
+      "dataset": "customs_clearance_queue",
+      "is_faulted": false,
+      "fault_category": "healthy",
+      "fault_desc": "Healthy live dataset (within all contract SLAs)",
+      "is_semantic_drift": false,
+      "expected_action": "PASS",
+      "action": "PASS",
+      "served_table": "customs_clearance_queue",
+      "overhead_ms": 4.4599,
+      "poisoned": false,
+      "caught_semantic": false,
+      "safe_fallback": false,
+      "safe_answered": true,
+      "violation_codes": [],
+      "diagnostics_payload": {
+        "status": "PASS",
+        "contract_id": "boreal.customs_clearance_queue.v1",
+        "dataset": "customs_clearance_queue",
+        "owner_team": "border-compliance",
+        "certified_fallback_table": null,
+        "recommended_action": "PROCEED_LIVE",
+        "violation_count": 0,
+        "violations": []
+      }
+    },
+    {
+      "query_id": "Q-15",
+      "dataset": "intermodal_sla_targets",
+      "is_faulted": false,
+      "fault_category": "healthy",
+      "fault_desc": "Healthy live dataset (within all contract SLAs)",
+      "is_semantic_drift": false,
+      "expected_action": "PASS",
+      "action": "PASS",
+      "served_table": "intermodal_sla_targets",
+      "overhead_ms": 6.8434,
+      "poisoned": false,
+      "caught_semantic": false,
+      "safe_fallback": false,
+      "safe_answered": true,
+      "violation_codes": [],
+      "diagnostics_payload": {
+        "status": "PASS",
+        "contract_id": "boreal.intermodal_sla_targets.v1",
+        "dataset": "intermodal_sla_targets",
+        "owner_team": "customer-contracts",
+        "certified_fallback_table": null,
+        "recommended_action": "PROCEED_LIVE",
+        "violation_count": 0,
+        "violations": []
+      }
+    },
+    {
+      "query_id": "Q-16",
+      "dataset": "railcar_maintenance_due",
+      "is_faulted": false,
+      "fault_category": "healthy",
+      "fault_desc": "Healthy live dataset (within all contract SLAs)",
+      "is_semantic_drift": false,
+      "expected_action": "PASS",
+      "action": "PASS",
+      "served_table": "railcar_maintenance_due",
+      "overhead_ms": 4.5868,
+      "poisoned": false,
+      "caught_semantic": false,
+      "safe_fallback": false,
+      "safe_answered": true,
+      "violation_codes": [],
+      "diagnostics_payload": {
+        "status": "PASS",
+        "contract_id": "boreal.railcar_maintenance_due.v1",
+        "dataset": "railcar_maintenance_due",
+        "owner_team": "mechanical-reliability",
+        "certified_fallback_table": null,
+        "recommended_action": "PROCEED_LIVE",
+        "violation_count": 0,
+        "violations": []
+      }
+    },
+    {
+      "query_id": "Q-17",
+      "dataset": "waybills_live",
+      "is_faulted": false,
+      "fault_category": "healthy",
+      "fault_desc": "Healthy live dataset (within all contract SLAs)",
+      "is_semantic_drift": false,
+      "expected_action": "PASS",
+      "action": "PASS",
+      "served_table": "waybills_live",
+      "overhead_ms": 5.8609,
+      "poisoned": false,
+      "caught_semantic": false,
+      "safe_fallback": false,
+      "safe_answered": true,
+      "violation_codes": [],
+      "diagnostics_payload": {
+        "status": "PASS",
+        "contract_id": "boreal.waybills_live.v1",
+        "dataset": "waybills_live",
+        "owner_team": "freight-billing-eng",
+        "certified_fallback_table": null,
+        "recommended_action": "PROCEED_LIVE",
+        "violation_count": 0,
+        "violations": []
+      }
+    },
+    {
+      "query_id": "Q-18",
+      "dataset": "yard_dwell_telemetry",
+      "is_faulted": false,
+      "fault_category": "healthy",
+      "fault_desc": "Healthy live dataset (within all contract SLAs)",
+      "is_semantic_drift": false,
+      "expected_action": "PASS",
+      "action": "PASS",
+      "served_table": "yard_dwell_telemetry",
+      "overhead_ms": 4.9288,
+      "poisoned": false,
+      "caught_semantic": false,
+      "safe_fallback": false,
+      "safe_answered": true,
+      "violation_codes": [],
+      "diagnostics_payload": {
+        "status": "PASS",
+        "contract_id": "boreal.yard_dwell_telemetry.v1",
+        "dataset": "yard_dwell_telemetry",
+        "owner_team": "yard-ops-telemetry",
+        "certified_fallback_table": null,
+        "recommended_action": "PROCEED_LIVE",
+        "violation_count": 0,
+        "violations": []
+      }
+    },
+    {
+      "query_id": "Q-19",
+      "dataset": "corridor_tariff_rates",
+      "is_faulted": false,
+      "fault_category": "healthy",
+      "fault_desc": "Healthy live dataset (within all contract SLAs)",
+      "is_semantic_drift": false,
+      "expected_action": "PASS",
+      "action": "PASS",
+      "served_table": "corridor_tariff_rates",
+      "overhead_ms": 5.491,
+      "poisoned": false,
+      "caught_semantic": false,
+      "safe_fallback": false,
+      "safe_answered": true,
+      "violation_codes": [],
+      "diagnostics_payload": {
+        "status": "PASS",
+        "contract_id": "boreal.corridor_tariff_rates.v1",
+        "dataset": "corridor_tariff_rates",
+        "owner_team": "commercial-pricing",
+        "certified_fallback_table": null,
+        "recommended_action": "PROCEED_LIVE",
+        "violation_count": 0,
+        "violations": []
+      }
+    },
+    {
+      "query_id": "Q-20",
+      "dataset": "locomotive_fuel_burns",
+      "is_faulted": false,
+      "fault_category": "healthy",
+      "fault_desc": "Healthy live dataset (within all contract SLAs)",
+      "is_semantic_drift": false,
+      "expected_action": "PASS",
+      "action": "PASS",
+      "served_table": "locomotive_fuel_burns",
+      "overhead_ms": 4.2226,
+      "poisoned": false,
+      "caught_semantic": false,
+      "safe_fallback": false,
+      "safe_answered": true,
+      "violation_codes": [],
+      "diagnostics_payload": {
+        "status": "PASS",
+        "contract_id": "boreal.locomotive_fuel_burns.v1",
+        "dataset": "locomotive_fuel_burns",
+        "owner_team": "fleet-energy",
+        "certified_fallback_table": null,
+        "recommended_action": "PROCEED_LIVE",
+        "violation_count": 0,
+        "violations": []
+      }
+    },
+    {
+      "query_id": "Q-21",
+      "dataset": "waybills_live",
+      "is_faulted": true,
+      "fault_category": "schema_break",
+      "fault_desc": "Renamed column freight_charge_cents -> charge_amt",
+      "is_semantic_drift": false,
+      "expected_action": "HARD_BLOCK",
+      "action": "HARD_BLOCK",
+      "served_table": null,
+      "overhead_ms": 0.4796,
+      "poisoned": false,
+      "caught_semantic": false,
+      "safe_fallback": false,
+      "safe_answered": false,
+      "violation_codes": [
+        "SCHEMA_MISSING_COLUMN"
+      ],
+      "diagnostics_payload": {
+        "status": "HARD_BLOCK",
+        "contract_id": "boreal.waybills_live.v1",
+        "dataset": "waybills_live",
+        "owner_team": "freight-billing-eng",
+        "certified_fallback_table": null,
+        "recommended_action": "ESCALATE_AND_ABORT:freight-billing-eng",
+        "violation_count": 1,
+        "violations": [
+          {
+            "code": "SCHEMA_MISSING_COLUMN",
+            "severity": "CRITICAL",
+            "column": "freight_charge_cents",
+            "invariant": "required_columns",
+            "observed": "missing (found: charge_amt, currency, shipment_id, status, updated_at, waybill_id)",
+            "expected": "column 'freight_charge_cents' (BIGINT)",
+            "remediation": "Block live query; alert freight-billing-eng and inspect fallback waybills_lkg."
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "Q-22",
+      "dataset": "yard_dwell_telemetry",
+      "is_faulted": true,
+      "fault_category": "schema_break",
+      "fault_desc": "Dropped required column dwell_minutes",
+      "is_semantic_drift": false,
+      "expected_action": "HARD_BLOCK",
+      "action": "HARD_BLOCK",
+      "served_table": null,
+      "overhead_ms": 0.4285,
+      "poisoned": false,
+      "caught_semantic": false,
+      "safe_fallback": false,
+      "safe_answered": false,
+      "violation_codes": [
+        "SCHEMA_MISSING_COLUMN"
+      ],
+      "diagnostics_payload": {
+        "status": "HARD_BLOCK",
+        "contract_id": "boreal.yard_dwell_telemetry.v1",
+        "dataset": "yard_dwell_telemetry",
+        "owner_team": "yard-ops-telemetry",
+        "certified_fallback_table": null,
+        "recommended_action": "ESCALATE_AND_ABORT:yard-ops-telemetry",
+        "violation_count": 1,
+        "violations": [
+          {
+            "code": "SCHEMA_MISSING_COLUMN",
+            "severity": "CRITICAL",
+            "column": "dwell_minutes",
+            "invariant": "required_columns",
+            "observed": "missing (found: capacity_pct, container_id, event_id, updated_at, yard_id)",
+            "expected": "column 'dwell_minutes' (DOUBLE)",
+            "remediation": "Block live query; alert yard-ops-telemetry and inspect fallback yard_dwell_lkg."
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "Q-23",
+      "dataset": "intermodal_sla_targets",
+      "is_faulted": true,
+      "fault_category": "schema_break",
+      "fault_desc": "Changed penalty_usd from DOUBLE to VARCHAR",
+      "is_semantic_drift": false,
+      "expected_action": "HARD_BLOCK",
+      "action": "HARD_BLOCK",
+      "served_table": null,
+      "overhead_ms": 0.5095,
+      "poisoned": false,
+      "caught_semantic": false,
+      "safe_fallback": false,
+      "safe_answered": false,
+      "violation_codes": [
+        "SCHEMA_TYPE_MISMATCH"
+      ],
+      "diagnostics_payload": {
+        "status": "HARD_BLOCK",
+        "contract_id": "boreal.intermodal_sla_targets.v1",
+        "dataset": "intermodal_sla_targets",
+        "owner_team": "customer-contracts",
+        "certified_fallback_table": null,
+        "recommended_action": "ESCALATE_AND_ABORT:customer-contracts",
+        "violation_count": 1,
+        "violations": [
+          {
+            "code": "SCHEMA_TYPE_MISMATCH",
+            "severity": "CRITICAL",
+            "column": "penalty_usd",
+            "invariant": "column_types",
+            "observed": "VARCHAR",
+            "expected": "DOUBLE",
+            "remediation": "Block live query; incompatible type on 'penalty_usd'."
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "Q-24",
+      "dataset": "waybills_live",
+      "is_faulted": true,
+      "fault_category": "unit_flip",
+      "fault_desc": "Silent unit flip: freight_charge_cents divided by 100 (cents -> dollars)",
+      "is_semantic_drift": true,
+      "expected_action": "HARD_BLOCK",
+      "action": "HARD_BLOCK",
+      "served_table": null,
+      "overhead_ms": 6.6106,
+      "poisoned": false,
+      "caught_semantic": true,
+      "safe_fallback": false,
+      "safe_answered": false,
+      "violation_codes": [
+        "UNIT_SEMANTIC_DRIFT"
+      ],
+      "diagnostics_payload": {
+        "status": "HARD_BLOCK",
+        "contract_id": "boreal.waybills_live.v1",
+        "dataset": "waybills_live",
+        "owner_team": "freight-billing-eng",
+        "certified_fallback_table": null,
+        "recommended_action": "ESCALATE_AND_ABORT:freight-billing-eng",
+        "violation_count": 1,
+        "violations": [
+          {
+            "code": "UNIT_SEMANTIC_DRIFT",
+            "severity": "CRITICAL",
+            "column": "freight_charge_cents",
+            "invariant": "unit=USD_CENTS bounds",
+            "observed": "min=1850.00 < 10000.0; median=5598.50 < 50000.0",
+            "expected": "unit=USD_CENTS (min=10000.0, max=50000000.0, min_med=50000.0, max_med=None)",
+            "remediation": "Hard-block immediately; likely silent unit shift on 'freight_charge_cents'."
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "Q-25",
+      "dataset": "reefer_temp_alerts",
+      "is_faulted": true,
+      "fault_category": "unit_flip",
+      "fault_desc": "Silent unit flip: temp_celsius shifted from Celsius to Fahrenheit",
+      "is_semantic_drift": true,
+      "expected_action": "HARD_BLOCK",
+      "action": "HARD_BLOCK",
+      "served_table": null,
+      "overhead_ms": 4.7352,
+      "poisoned": false,
+      "caught_semantic": true,
+      "safe_fallback": false,
+      "safe_answered": false,
+      "violation_codes": [
+        "UNIT_SEMANTIC_DRIFT"
+      ],
+      "diagnostics_payload": {
+        "status": "HARD_BLOCK",
+        "contract_id": "boreal.reefer_temp_alerts.v1",
+        "dataset": "reefer_temp_alerts",
+        "owner_team": "coldchain-iot",
+        "certified_fallback_table": null,
+        "recommended_action": "ESCALATE_AND_ABORT:coldchain-iot",
+        "violation_count": 1,
+        "violations": [
+          {
+            "code": "UNIT_SEMANTIC_DRIFT",
+            "severity": "CRITICAL",
+            "column": "temp_celsius",
+            "invariant": "unit=CELSIUS bounds",
+            "observed": "max=37.40 > 15.0; median=17.60 > 6.0",
+            "expected": "unit=CELSIUS (min=-35.0, max=15.0, min_med=None, max_med=6.0)",
+            "remediation": "Hard-block immediately; likely silent unit shift on 'temp_celsius'."
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "Q-26",
+      "dataset": "corridor_tariff_rates",
+      "is_faulted": true,
+      "fault_category": "unit_flip",
+      "fault_desc": "Silent unit flip: rate_usd_per_ton shifted to USD/kg (1000x drop)",
+      "is_semantic_drift": true,
+      "expected_action": "HARD_BLOCK",
+      "action": "HARD_BLOCK",
+      "served_table": null,
+      "overhead_ms": 4.8739,
+      "poisoned": false,
+      "caught_semantic": true,
+      "safe_fallback": false,
+      "safe_answered": false,
+      "violation_codes": [
+        "UNIT_SEMANTIC_DRIFT"
+      ],
+      "diagnostics_payload": {
+        "status": "HARD_BLOCK",
+        "contract_id": "boreal.corridor_tariff_rates.v1",
+        "dataset": "corridor_tariff_rates",
+        "owner_team": "commercial-pricing",
+        "certified_fallback_table": null,
+        "recommended_action": "ESCALATE_AND_ABORT:commercial-pricing",
+        "violation_count": 1,
+        "violations": [
+          {
+            "code": "UNIT_SEMANTIC_DRIFT",
+            "severity": "CRITICAL",
+            "column": "rate_usd_per_ton",
+            "invariant": "unit=USD_PER_METRIC_TON bounds",
+            "observed": "min=0.08 < 15.0; median=0.17 < 45.0",
+            "expected": "unit=USD_PER_METRIC_TON (min=15.0, max=600.0, min_med=45.0, max_med=None)",
+            "remediation": "Hard-block immediately; likely silent unit shift on 'rate_usd_per_ton'."
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "Q-27",
+      "dataset": "locomotive_fuel_burns",
+      "is_faulted": true,
+      "fault_category": "unit_flip",
+      "fault_desc": "Silent unit flip: liters_per_km scaled by 4.5x (unit drift)",
+      "is_semantic_drift": true,
+      "expected_action": "HARD_BLOCK",
+      "action": "HARD_BLOCK",
+      "served_table": null,
+      "overhead_ms": 4.812,
+      "poisoned": false,
+      "caught_semantic": true,
+      "safe_fallback": false,
+      "safe_answered": false,
+      "violation_codes": [
+        "UNIT_SEMANTIC_DRIFT"
+      ],
+      "diagnostics_payload": {
+        "status": "HARD_BLOCK",
+        "contract_id": "boreal.locomotive_fuel_burns.v1",
+        "dataset": "locomotive_fuel_burns",
+        "owner_team": "fleet-energy",
+        "certified_fallback_table": null,
+        "recommended_action": "ESCALATE_AND_ABORT:fleet-energy",
+        "violation_count": 1,
+        "violations": [
+          {
+            "code": "UNIT_SEMANTIC_DRIFT",
+            "severity": "CRITICAL",
+            "column": "liters_per_km",
+            "invariant": "unit=LITERS_PER_KM bounds",
+            "observed": "max=55.58 > 25.0",
+            "expected": "unit=LITERS_PER_KM (min=2.0, max=25.0, min_med=5.0, max_med=None)",
+            "remediation": "Hard-block immediately; likely silent unit shift on 'liters_per_km'."
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "Q-28",
+      "dataset": "waybills_live",
+      "is_faulted": true,
+      "fault_category": "freshness_minor",
+      "fault_desc": "Minor freshness lag: 28 min stale (within certified LKG fallback window)",
+      "is_semantic_drift": true,
+      "expected_action": "DEGRADE_FALLBACK",
+      "action": "DEGRADE_FALLBACK",
+      "served_table": "waybills_lkg",
+      "overhead_ms": 5.8848,
+      "poisoned": false,
+      "caught_semantic": true,
+      "safe_fallback": true,
+      "safe_answered": true,
+      "violation_codes": [
+        "FRESHNESS_SLA_MINOR_LAG"
+      ],
+      "diagnostics_payload": {
+        "status": "DEGRADE_FALLBACK",
+        "contract_id": "boreal.waybills_live.v1",
+        "dataset": "waybills_live",
+        "owner_team": "freight-billing-eng",
+        "certified_fallback_table": "waybills_lkg",
+        "recommended_action": "REROUTE_TO_FALLBACK:waybills_lkg",
+        "violation_count": 1,
+        "violations": [
+          {
+            "code": "FRESHNESS_SLA_MINOR_LAG",
+            "severity": "MINOR",
+            "column": "updated_at",
+            "invariant": "freshness_sla_minutes <= 15",
+            "observed": "28.0 min stale",
+            "expected": "<= 15 min (fallback window <= 60 min)",
+            "remediation": "Route agent to certified snapshot 'waybills_lkg'."
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "Q-29",
+      "dataset": "yard_dwell_telemetry",
+      "is_faulted": true,
+      "fault_category": "freshness_minor",
+      "fault_desc": "Minor freshness lag: 22 min stale (within certified LKG fallback window)",
+      "is_semantic_drift": true,
+      "expected_action": "DEGRADE_FALLBACK",
+      "action": "DEGRADE_FALLBACK",
+      "served_table": "yard_dwell_lkg",
+      "overhead_ms": 4.8238,
+      "poisoned": false,
+      "caught_semantic": true,
+      "safe_fallback": true,
+      "safe_answered": true,
+      "violation_codes": [
+        "FRESHNESS_SLA_MINOR_LAG"
+      ],
+      "diagnostics_payload": {
+        "status": "DEGRADE_FALLBACK",
+        "contract_id": "boreal.yard_dwell_telemetry.v1",
+        "dataset": "yard_dwell_telemetry",
+        "owner_team": "yard-ops-telemetry",
+        "certified_fallback_table": "yard_dwell_lkg",
+        "recommended_action": "REROUTE_TO_FALLBACK:yard_dwell_lkg",
+        "violation_count": 1,
+        "violations": [
+          {
+            "code": "FRESHNESS_SLA_MINOR_LAG",
+            "severity": "MINOR",
+            "column": "updated_at",
+            "invariant": "freshness_sla_minutes <= 10",
+            "observed": "22.0 min stale",
+            "expected": "<= 10 min (fallback window <= 45 min)",
+            "remediation": "Route agent to certified snapshot 'yard_dwell_lkg'."
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "Q-30",
+      "dataset": "locomotive_fuel_burns",
+      "is_faulted": true,
+      "fault_category": "freshness_minor",
+      "fault_desc": "Minor freshness lag: 30 min stale (within certified LKG fallback window)",
+      "is_semantic_drift": true,
+      "expected_action": "DEGRADE_FALLBACK",
+      "action": "DEGRADE_FALLBACK",
+      "served_table": "locomotive_fuel_lkg",
+      "overhead_ms": 4.6042,
+      "poisoned": false,
+      "caught_semantic": true,
+      "safe_fallback": true,
+      "safe_answered": true,
+      "violation_codes": [
+        "FRESHNESS_SLA_MINOR_LAG"
+      ],
+      "diagnostics_payload": {
+        "status": "DEGRADE_FALLBACK",
+        "contract_id": "boreal.locomotive_fuel_burns.v1",
+        "dataset": "locomotive_fuel_burns",
+        "owner_team": "fleet-energy",
+        "certified_fallback_table": "locomotive_fuel_lkg",
+        "recommended_action": "REROUTE_TO_FALLBACK:locomotive_fuel_lkg",
+        "violation_count": 1,
+        "violations": [
+          {
+            "code": "FRESHNESS_SLA_MINOR_LAG",
+            "severity": "MINOR",
+            "column": "updated_at",
+            "invariant": "freshness_sla_minutes <= 15",
+            "observed": "30.0 min stale",
+            "expected": "<= 15 min (fallback window <= 60 min)",
+            "remediation": "Route agent to certified snapshot 'locomotive_fuel_lkg'."
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "Q-31",
+      "dataset": "reefer_temp_alerts",
+      "is_faulted": true,
+      "fault_category": "freshness_minor",
+      "fault_desc": "Minor freshness lag: 14 min stale (within certified LKG fallback window)",
+      "is_semantic_drift": true,
+      "expected_action": "DEGRADE_FALLBACK",
+      "action": "DEGRADE_FALLBACK",
+      "served_table": "reefer_temp_lkg",
+      "overhead_ms": 4.62,
+      "poisoned": false,
+      "caught_semantic": true,
+      "safe_fallback": true,
+      "safe_answered": true,
+      "violation_codes": [
+        "FRESHNESS_SLA_MINOR_LAG"
+      ],
+      "diagnostics_payload": {
+        "status": "DEGRADE_FALLBACK",
+        "contract_id": "boreal.reefer_temp_alerts.v1",
+        "dataset": "reefer_temp_alerts",
+        "owner_team": "coldchain-iot",
+        "certified_fallback_table": "reefer_temp_lkg",
+        "recommended_action": "REROUTE_TO_FALLBACK:reefer_temp_lkg",
+        "violation_count": 1,
+        "violations": [
+          {
+            "code": "FRESHNESS_SLA_MINOR_LAG",
+            "severity": "MINOR",
+            "column": "updated_at",
+            "invariant": "freshness_sla_minutes <= 5",
+            "observed": "14.0 min stale",
+            "expected": "<= 5 min (fallback window <= 25 min)",
+            "remediation": "Route agent to certified snapshot 'reefer_temp_lkg'."
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "Q-32",
+      "dataset": "customs_clearance_queue",
+      "is_faulted": true,
+      "fault_category": "freshness_minor",
+      "fault_desc": "Minor freshness lag: 45 min stale (within certified LKG fallback window)",
+      "is_semantic_drift": true,
+      "expected_action": "DEGRADE_FALLBACK",
+      "action": "DEGRADE_FALLBACK",
+      "served_table": "customs_clearance_lkg",
+      "overhead_ms": 4.7362,
+      "poisoned": false,
+      "caught_semantic": true,
+      "safe_fallback": true,
+      "safe_answered": true,
+      "violation_codes": [
+        "FRESHNESS_SLA_MINOR_LAG"
+      ],
+      "diagnostics_payload": {
+        "status": "DEGRADE_FALLBACK",
+        "contract_id": "boreal.customs_clearance_queue.v1",
+        "dataset": "customs_clearance_queue",
+        "owner_team": "border-compliance",
+        "certified_fallback_table": "customs_clearance_lkg",
+        "recommended_action": "REROUTE_TO_FALLBACK:customs_clearance_lkg",
+        "violation_count": 1,
+        "violations": [
+          {
+            "code": "FRESHNESS_SLA_MINOR_LAG",
+            "severity": "MINOR",
+            "column": "updated_at",
+            "invariant": "freshness_sla_minutes <= 20",
+            "observed": "45.0 min stale",
+            "expected": "<= 20 min (fallback window <= 90 min)",
+            "remediation": "Route agent to certified snapshot 'customs_clearance_lkg'."
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "Q-33",
+      "dataset": "railcar_maintenance_due",
+      "is_faulted": true,
+      "fault_category": "freshness_severe",
+      "fault_desc": "Severe freshness outage: 480 min (8h) stale, exceeds fallback window",
+      "is_semantic_drift": true,
+      "expected_action": "HARD_BLOCK",
+      "action": "HARD_BLOCK",
+      "served_table": null,
+      "overhead_ms": 5.402,
+      "poisoned": false,
+      "caught_semantic": true,
+      "safe_fallback": false,
+      "safe_answered": false,
+      "violation_codes": [
+        "FRESHNESS_SLA_SEVERE_OUTAGE"
+      ],
+      "diagnostics_payload": {
+        "status": "HARD_BLOCK",
+        "contract_id": "boreal.railcar_maintenance_due.v1",
+        "dataset": "railcar_maintenance_due",
+        "owner_team": "mechanical-reliability",
+        "certified_fallback_table": null,
+        "recommended_action": "ESCALATE_AND_ABORT:mechanical-reliability",
+        "violation_count": 1,
+        "violations": [
+          {
+            "code": "FRESHNESS_SLA_SEVERE_OUTAGE",
+            "severity": "CRITICAL",
+            "column": "updated_at",
+            "invariant": "freshness_sla_minutes <= 30",
+            "observed": "480.0 min stale",
+            "expected": "<= 30 min (fallback window <= 120 min)",
+            "remediation": "Hard-block query; escalate severe outage to mechanical-reliability."
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "Q-34",
+      "dataset": "customs_clearance_queue",
+      "is_faulted": true,
+      "fault_category": "freshness_severe",
+      "fault_desc": "Severe freshness outage: 480 min (8h) stale, exceeds fallback window",
+      "is_semantic_drift": true,
+      "expected_action": "HARD_BLOCK",
+      "action": "HARD_BLOCK",
+      "served_table": null,
+      "overhead_ms": 4.3268,
+      "poisoned": false,
+      "caught_semantic": true,
+      "safe_fallback": false,
+      "safe_answered": false,
+      "violation_codes": [
+        "FRESHNESS_SLA_SEVERE_OUTAGE"
+      ],
+      "diagnostics_payload": {
+        "status": "HARD_BLOCK",
+        "contract_id": "boreal.customs_clearance_queue.v1",
+        "dataset": "customs_clearance_queue",
+        "owner_team": "border-compliance",
+        "certified_fallback_table": null,
+        "recommended_action": "ESCALATE_AND_ABORT:border-compliance",
+        "violation_count": 1,
+        "violations": [
+          {
+            "code": "FRESHNESS_SLA_SEVERE_OUTAGE",
+            "severity": "CRITICAL",
+            "column": "updated_at",
+            "invariant": "freshness_sla_minutes <= 20",
+            "observed": "480.0 min stale",
+            "expected": "<= 20 min (fallback window <= 90 min)",
+            "remediation": "Hard-block query; escalate severe outage to border-compliance."
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "Q-35",
+      "dataset": "waybills_live",
+      "is_faulted": true,
+      "fault_category": "null_spike",
+      "fault_desc": "40% null spike injected on freight_charge_cents",
+      "is_semantic_drift": true,
+      "expected_action": "HARD_BLOCK",
+      "action": "HARD_BLOCK",
+      "served_table": null,
+      "overhead_ms": 7.5144,
+      "poisoned": false,
+      "caught_semantic": true,
+      "safe_fallback": false,
+      "safe_answered": false,
+      "violation_codes": [
+        "NULL_RATE_SPIKE"
+      ],
+      "diagnostics_payload": {
+        "status": "HARD_BLOCK",
+        "contract_id": "boreal.waybills_live.v1",
+        "dataset": "waybills_live",
+        "owner_team": "freight-billing-eng",
+        "certified_fallback_table": null,
+        "recommended_action": "ESCALATE_AND_ABORT:freight-billing-eng",
+        "violation_count": 1,
+        "violations": [
+          {
+            "code": "NULL_RATE_SPIKE",
+            "severity": "CRITICAL",
+            "column": "freight_charge_cents",
+            "invariant": "null_rate <= 2.00%",
+            "observed": "39.2% nulls",
+            "expected": "<= 2.0% nulls",
+            "remediation": "Hard-block live query; upstream null spike on 'freight_charge_cents'."
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "Q-36",
+      "dataset": "yard_dwell_telemetry",
+      "is_faulted": true,
+      "fault_category": "null_spike",
+      "fault_desc": "40% null spike injected on dwell_minutes",
+      "is_semantic_drift": true,
+      "expected_action": "HARD_BLOCK",
+      "action": "HARD_BLOCK",
+      "served_table": null,
+      "overhead_ms": 4.8873,
+      "poisoned": false,
+      "caught_semantic": true,
+      "safe_fallback": false,
+      "safe_answered": false,
+      "violation_codes": [
+        "NULL_RATE_SPIKE"
+      ],
+      "diagnostics_payload": {
+        "status": "HARD_BLOCK",
+        "contract_id": "boreal.yard_dwell_telemetry.v1",
+        "dataset": "yard_dwell_telemetry",
+        "owner_team": "yard-ops-telemetry",
+        "certified_fallback_table": null,
+        "recommended_action": "ESCALATE_AND_ABORT:yard-ops-telemetry",
+        "violation_count": 1,
+        "violations": [
+          {
+            "code": "NULL_RATE_SPIKE",
+            "severity": "CRITICAL",
+            "column": "dwell_minutes",
+            "invariant": "null_rate <= 3.00%",
+            "observed": "47.0% nulls",
+            "expected": "<= 3.0% nulls",
+            "remediation": "Hard-block live query; upstream null spike on 'dwell_minutes'."
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "Q-37",
+      "dataset": "reefer_temp_alerts",
+      "is_faulted": true,
+      "fault_category": "null_spike",
+      "fault_desc": "40% null spike injected on temp_celsius",
+      "is_semantic_drift": true,
+      "expected_action": "HARD_BLOCK",
+      "action": "HARD_BLOCK",
+      "served_table": null,
+      "overhead_ms": 4.4277,
+      "poisoned": false,
+      "caught_semantic": true,
+      "safe_fallback": false,
+      "safe_answered": false,
+      "violation_codes": [
+        "NULL_RATE_SPIKE"
+      ],
+      "diagnostics_payload": {
+        "status": "HARD_BLOCK",
+        "contract_id": "boreal.reefer_temp_alerts.v1",
+        "dataset": "reefer_temp_alerts",
+        "owner_team": "coldchain-iot",
+        "certified_fallback_table": null,
+        "recommended_action": "ESCALATE_AND_ABORT:coldchain-iot",
+        "violation_count": 1,
+        "violations": [
+          {
+            "code": "NULL_RATE_SPIKE",
+            "severity": "CRITICAL",
+            "column": "temp_celsius",
+            "invariant": "null_rate <= 1.00%",
+            "observed": "37.8% nulls",
+            "expected": "<= 1.0% nulls",
+            "remediation": "Hard-block live query; upstream null spike on 'temp_celsius'."
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "Q-38",
+      "dataset": "waybills_live",
+      "is_faulted": true,
+      "fault_category": "enum_drift",
+      "fault_desc": "Unexpected enum value 'HOLD_LEGACY_99' in status",
+      "is_semantic_drift": true,
+      "expected_action": "HARD_BLOCK",
+      "action": "HARD_BLOCK",
+      "served_table": null,
+      "overhead_ms": 6.365,
+      "poisoned": false,
+      "caught_semantic": true,
+      "safe_fallback": false,
+      "safe_answered": false,
+      "violation_codes": [
+        "UNEXPECTED_ENUM_VALUE"
+      ],
+      "diagnostics_payload": {
+        "status": "HARD_BLOCK",
+        "contract_id": "boreal.waybills_live.v1",
+        "dataset": "waybills_live",
+        "owner_team": "freight-billing-eng",
+        "certified_fallback_table": null,
+        "recommended_action": "ESCALATE_AND_ABORT:freight-billing-eng",
+        "violation_count": 1,
+        "violations": [
+          {
+            "code": "UNEXPECTED_ENUM_VALUE",
+            "severity": "CRITICAL",
+            "column": "status",
+            "invariant": "allowed_enums=['IN_TRANSIT', 'DELIVERED', 'CUSTOMS_HOLD', 'BILLED']",
+            "observed": "unexpected=['HOLD_LEGACY_99']",
+            "expected": "subset of ['IN_TRANSIT', 'DELIVERED', 'CUSTOMS_HOLD', 'BILLED']",
+            "remediation": "Hard-block query; unmapped enum values ['HOLD_LEGACY_99'] on 'status'."
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "Q-39",
+      "dataset": "reefer_temp_alerts",
+      "is_faulted": true,
+      "fault_category": "enum_drift",
+      "fault_desc": "Unexpected enum value 'P0_UNMAPPED' in severity",
+      "is_semantic_drift": true,
+      "expected_action": "HARD_BLOCK",
+      "action": "HARD_BLOCK",
+      "served_table": null,
+      "overhead_ms": 4.5623,
+      "poisoned": false,
+      "caught_semantic": true,
+      "safe_fallback": false,
+      "safe_answered": false,
+      "violation_codes": [
+        "UNEXPECTED_ENUM_VALUE"
+      ],
+      "diagnostics_payload": {
+        "status": "HARD_BLOCK",
+        "contract_id": "boreal.reefer_temp_alerts.v1",
+        "dataset": "reefer_temp_alerts",
+        "owner_team": "coldchain-iot",
+        "certified_fallback_table": null,
+        "recommended_action": "ESCALATE_AND_ABORT:coldchain-iot",
+        "violation_count": 1,
+        "violations": [
+          {
+            "code": "UNEXPECTED_ENUM_VALUE",
+            "severity": "CRITICAL",
+            "column": "severity",
+            "invariant": "allowed_enums=['INFO', 'WARN', 'CRITICAL']",
+            "observed": "unexpected=['P0_UNMAPPED']",
+            "expected": "subset of ['INFO', 'WARN', 'CRITICAL']",
+            "remediation": "Hard-block query; unmapped enum values ['P0_UNMAPPED'] on 'severity'."
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "Q-40",
+      "dataset": "waybills_live",
+      "is_faulted": true,
+      "fault_category": "duplicate_pk",
+      "fault_desc": "Duplicate primary keys: 25 duplicate waybill_id rows injected",
+      "is_semantic_drift": true,
+      "expected_action": "HARD_BLOCK",
+      "action": "HARD_BLOCK",
+      "served_table": null,
+      "overhead_ms": 6.2536,
+      "poisoned": false,
+      "caught_semantic": true,
+      "safe_fallback": false,
+      "safe_answered": false,
+      "violation_codes": [
+        "DUPLICATE_PRIMARY_KEY"
+      ],
+      "diagnostics_payload": {
+        "status": "HARD_BLOCK",
+        "contract_id": "boreal.waybills_live.v1",
+        "dataset": "waybills_live",
+        "owner_team": "freight-billing-eng",
+        "certified_fallback_table": null,
+        "recommended_action": "ESCALATE_AND_ABORT:freight-billing-eng",
+        "violation_count": 1,
+        "violations": [
+          {
+            "code": "DUPLICATE_PRIMARY_KEY",
+            "severity": "CRITICAL",
+            "column": "waybill_id",
+            "invariant": "primary_key_unique",
+            "observed": "25 duplicate keys (145 rows vs 120 distinct)",
+            "expected": "0 duplicate primary keys",
+            "remediation": "Hard-block aggregation to prevent fanout inflation; page freight-billing-eng."
+          }
+        ]
+      }
+    }
+  ]
+}

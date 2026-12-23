@@ -1,0 +1,33 @@
+contract_id: boreal.locomotive_fuel_burns.v1
+version: 1.0.0
+dataset: locomotive_fuel_burns
+owner_team: fleet-energy
+primary_key: reading_id
+freshness_column: updated_at
+freshness_sla_minutes: 15
+minor_lag_fallback_max_minutes: 60
+fallback_snapshot: locomotive_fuel_lkg
+allow_fallback_on_minor_lag: true
+required_columns:
+  reading_id: VARCHAR
+  loco_id: VARCHAR
+  liters_per_km: DOUBLE
+  region: VARCHAR
+  updated_at: TIMESTAMP
+unit_invariants:
+- column: liters_per_km
+  unit: LITERS_PER_KM
+  min_value: 2.0
+  max_value: 25.0
+  min_median: 5.0
+  max_median: null
+null_bounds:
+- column: liters_per_km
+  max_null_rate: 0.02
+enum_rules:
+- column: region
+  allowed_values:
+  - WEST
+  - PRAIRIE
+  - GREAT_LAKES
+  - ATLANTIC

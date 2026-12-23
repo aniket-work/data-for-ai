@@ -1,0 +1,40 @@
+contract_id: boreal.waybills_live.v1
+version: 1.2.0
+dataset: waybills_live
+owner_team: freight-billing-eng
+primary_key: waybill_id
+freshness_column: updated_at
+freshness_sla_minutes: 15
+minor_lag_fallback_max_minutes: 60
+fallback_snapshot: waybills_lkg
+allow_fallback_on_minor_lag: true
+required_columns:
+  waybill_id: VARCHAR
+  shipment_id: VARCHAR
+  freight_charge_cents: BIGINT
+  currency: VARCHAR
+  status: VARCHAR
+  updated_at: TIMESTAMP
+unit_invariants:
+- column: freight_charge_cents
+  unit: USD_CENTS
+  min_value: 10000.0
+  max_value: 50000000.0
+  min_median: 50000.0
+  max_median: null
+null_bounds:
+- column: freight_charge_cents
+  max_null_rate: 0.02
+- column: status
+  max_null_rate: 0.01
+enum_rules:
+- column: currency
+  allowed_values:
+  - USD
+  - CAD
+- column: status
+  allowed_values:
+  - IN_TRANSIT
+  - DELIVERED
+  - CUSTOMS_HOLD
+  - BILLED

@@ -1,0 +1,33 @@
+contract_id: boreal.customs_clearance_queue.v1
+version: 1.0.0
+dataset: customs_clearance_queue
+owner_team: border-compliance
+primary_key: manifest_id
+freshness_column: updated_at
+freshness_sla_minutes: 20
+minor_lag_fallback_max_minutes: 90
+fallback_snapshot: customs_clearance_lkg
+allow_fallback_on_minor_lag: true
+required_columns:
+  manifest_id: VARCHAR
+  port_code: VARCHAR
+  hold_reason: VARCHAR
+  wait_hours: DOUBLE
+  updated_at: TIMESTAMP
+unit_invariants:
+- column: wait_hours
+  unit: HOURS
+  min_value: 0.0
+  max_value: 240.0
+  min_median: null
+  max_median: null
+null_bounds:
+- column: wait_hours
+  max_null_rate: 0.02
+enum_rules:
+- column: hold_reason
+  allowed_values:
+  - NONE
+  - DOC_REVIEW
+  - INSPECTION
+  - TARIFF_AUDIT

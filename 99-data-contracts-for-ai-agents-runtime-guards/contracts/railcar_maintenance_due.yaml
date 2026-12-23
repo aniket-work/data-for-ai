@@ -1,0 +1,32 @@
+contract_id: boreal.railcar_maintenance_due.v1
+version: 1.1.0
+dataset: railcar_maintenance_due
+owner_team: mechanical-reliability
+primary_key: car_id
+freshness_column: updated_at
+freshness_sla_minutes: 30
+minor_lag_fallback_max_minutes: 120
+fallback_snapshot: railcar_maintenance_lkg
+allow_fallback_on_minor_lag: true
+required_columns:
+  car_id: VARCHAR
+  mileage_km: DOUBLE
+  inspection_status: VARCHAR
+  updated_at: TIMESTAMP
+unit_invariants:
+- column: mileage_km
+  unit: KILOMETERS
+  min_value: 0.0
+  max_value: 2500000.0
+  min_median: null
+  max_median: null
+null_bounds:
+- column: mileage_km
+  max_null_rate: 0.02
+enum_rules:
+- column: inspection_status
+  allowed_values:
+  - CURRENT
+  - DUE_SOON
+  - OVERDUE
+  - SHOPPED

@@ -1,0 +1,36 @@
+contract_id: boreal.yard_dwell_telemetry.v1
+version: 1.1.0
+dataset: yard_dwell_telemetry
+owner_team: yard-ops-telemetry
+primary_key: event_id
+freshness_column: updated_at
+freshness_sla_minutes: 10
+minor_lag_fallback_max_minutes: 45
+fallback_snapshot: yard_dwell_lkg
+allow_fallback_on_minor_lag: true
+required_columns:
+  event_id: VARCHAR
+  yard_id: VARCHAR
+  container_id: VARCHAR
+  dwell_minutes: DOUBLE
+  capacity_pct: DOUBLE
+  updated_at: TIMESTAMP
+unit_invariants:
+- column: dwell_minutes
+  unit: MINUTES
+  min_value: 0.0
+  max_value: 10080.0
+  min_median: null
+  max_median: null
+- column: capacity_pct
+  unit: PERCENT
+  min_value: 0.0
+  max_value: 100.0
+  min_median: null
+  max_median: null
+null_bounds:
+- column: dwell_minutes
+  max_null_rate: 0.03
+- column: capacity_pct
+  max_null_rate: 0.03
+enum_rules: []

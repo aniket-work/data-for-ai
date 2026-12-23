@@ -1,0 +1,38 @@
+contract_id: boreal.intermodal_sla_targets.v1
+version: 1.0.0
+dataset: intermodal_sla_targets
+owner_team: customer-contracts
+primary_key: contract_id
+freshness_column: updated_at
+freshness_sla_minutes: 120
+minor_lag_fallback_max_minutes: 360
+fallback_snapshot: intermodal_sla_lkg
+allow_fallback_on_minor_lag: true
+required_columns:
+  contract_id: VARCHAR
+  customer_tier: VARCHAR
+  max_transit_hours: DOUBLE
+  penalty_usd: DOUBLE
+  updated_at: TIMESTAMP
+unit_invariants:
+- column: max_transit_hours
+  unit: HOURS
+  min_value: 4.0
+  max_value: 336.0
+  min_median: null
+  max_median: null
+- column: penalty_usd
+  unit: USD
+  min_value: 100.0
+  max_value: 100000.0
+  min_median: null
+  max_median: null
+null_bounds:
+- column: penalty_usd
+  max_null_rate: 0.01
+enum_rules:
+- column: customer_tier
+  allowed_values:
+  - PLATINUM
+  - GOLD
+  - SILVER

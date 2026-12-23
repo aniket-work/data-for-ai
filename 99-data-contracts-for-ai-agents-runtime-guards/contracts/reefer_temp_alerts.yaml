@@ -1,0 +1,32 @@
+contract_id: boreal.reefer_temp_alerts.v1
+version: 1.3.0
+dataset: reefer_temp_alerts
+owner_team: coldchain-iot
+primary_key: alert_id
+freshness_column: updated_at
+freshness_sla_minutes: 5
+minor_lag_fallback_max_minutes: 25
+fallback_snapshot: reefer_temp_lkg
+allow_fallback_on_minor_lag: true
+required_columns:
+  alert_id: VARCHAR
+  unit_id: VARCHAR
+  temp_celsius: DOUBLE
+  severity: VARCHAR
+  updated_at: TIMESTAMP
+unit_invariants:
+- column: temp_celsius
+  unit: CELSIUS
+  min_value: -35.0
+  max_value: 15.0
+  min_median: null
+  max_median: 6.0
+null_bounds:
+- column: temp_celsius
+  max_null_rate: 0.01
+enum_rules:
+- column: severity
+  allowed_values:
+  - INFO
+  - WARN
+  - CRITICAL

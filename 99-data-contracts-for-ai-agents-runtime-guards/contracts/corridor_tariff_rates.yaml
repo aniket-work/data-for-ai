@@ -1,0 +1,38 @@
+contract_id: boreal.corridor_tariff_rates.v1
+version: 1.0.0
+dataset: corridor_tariff_rates
+owner_team: commercial-pricing
+primary_key: corridor_id
+freshness_column: updated_at
+freshness_sla_minutes: 60
+minor_lag_fallback_max_minutes: 240
+fallback_snapshot: corridor_tariff_lkg
+allow_fallback_on_minor_lag: true
+required_columns:
+  corridor_id: VARCHAR
+  rate_usd_per_ton: DOUBLE
+  fuel_surcharge_pct: DOUBLE
+  tier: VARCHAR
+  updated_at: TIMESTAMP
+unit_invariants:
+- column: rate_usd_per_ton
+  unit: USD_PER_METRIC_TON
+  min_value: 15.0
+  max_value: 600.0
+  min_median: 45.0
+  max_median: null
+- column: fuel_surcharge_pct
+  unit: PERCENT
+  min_value: 0.0
+  max_value: 45.0
+  min_median: null
+  max_median: null
+null_bounds:
+- column: rate_usd_per_ton
+  max_null_rate: 0.01
+enum_rules:
+- column: tier
+  allowed_values:
+  - STANDARD
+  - EXPEDITED
+  - COLD_CHAIN

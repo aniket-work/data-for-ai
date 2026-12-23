@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Boreal Rail · Runtime Agent Data Contract Gateway</title>
+<style>
+  :root {
+    --bg: #080d1a; --panel: #10182d; --panel2: #15203a; --border: #253659;
+    --text: #f1f5f9; --muted: #94a3b8;
+    --cyan: #38bdf8; --emerald: #10b981; --amber: #f59e0b; --rose: #f43f5e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 22px 28px; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 20px; }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .badge { background: rgba(56,189,248,0.14); border: 1px solid var(--cyan); color: var(--cyan); font-weight: 700; font-size: 12px; padding: 4px 10px; border-radius: 999px; letter-spacing: 0.6px; }
+  h1 { font-size: 22px; font-weight: 800; letter-spacing: -0.3px; }
+  .subtitle { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+  .kpi { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; }
+  .kpi .lbl { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.7px; font-weight: 700; }
+  .kpi .val { font-size: 28px; font-weight: 800; margin-top: 4px; }
+  .kpi .sub { color: var(--muted); font-size: 12px; margin-top: 3px; }
+  .c-emerald { color: var(--emerald); } .c-cyan { color: var(--cyan); } .c-amber { color: var(--amber); } .c-rose { color: var(--rose); }
+  .grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+  .card h2 { font-size: 15px; font-weight: 700; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .btn { background: var(--panel2); border: 1px solid var(--border); color: var(--text); font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 8px; cursor: pointer; }
+  .btn.active, .btn:hover { border-color: var(--cyan); color: var(--cyan); }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th { text-align: left; color: var(--muted); font-size: 11px; text-transform: uppercase; padding: 8px 6px; border-bottom: 1px solid var(--border); }
+  td { padding: 8px 6px; border-bottom: 1px solid rgba(37,54,89,0.5); vertical-align: middle; }
+  .pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+  .p-pass { background: rgba(16,185,129,0.16); color: var(--emerald); border: 1px solid rgba(16,185,129,0.4); }
+  .p-fb { background: rgba(245,158,11,0.16); color: var(--amber); border: 1px solid rgba(245,158,11,0.4); }
+  .p-blk { background: rgba(244,63,94,0.16); color: var(--rose); border: 1px solid rgba(244,63,94,0.4); }
+  pre { background: #060a14; border: 1px solid var(--border); border-radius: 8px; padding: 12px; font-family: "DejaVu Sans Mono", monospace; font-size: 11.5px; color: #cbd5e1; overflow-x: auto; max-height: 290px; line-height: 1.45; }
+  .sla-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
+  .sla-item { background: var(--panel2); border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; font-size: 12px; }
+  .sla-item .name { font-weight: 700; color: var(--cyan); font-family: "DejaVu Sans Mono", monospace; font-size: 11.5px; }
+  .sla-item .meta { color: var(--muted); font-size: 11px; margin-top: 3px; }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">
+      <span class="badge">RUNTIME CONTRACT GATEWAY · PORT 8601</span>
+      <div>
+        <h1>Boreal Rail &amp; Intermodal — Agent Runtime Data Contract Gateway</h1>
+        <div class="subtitle">Consumer-side runtime enforcement: Schema · Freshness SLA · Unit Invariants · Null Bounds · Enums · PK Uniqueness</div>
+      </div>
+    </div>
+    <span class="pill p-pass">CIRCUIT BREAKER ARMED · 8 CONTRACTS ACTIVE</span>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="lbl">Bad-Decision / Poisoned Prompt</div><div class="val c-emerald" id="k-bad">0.0%</div><div class="sub">Down from 50.0% unprotected &amp; 42.5% schema-only</div></div>
+    <div class="kpi"><div class="lbl">Silent Semantic-Drift Catch</div><div class="val c-cyan" id="k-sem">100.0%</div><div class="sub">17 / 17 caught (unit flips, SLA lags, nulls, enums, PKs)</div></div>
+    <div class="kpi"><div class="lbl">Tiered Safe Uptime</div><div class="val c-amber" id="k-up">62.5%</div><div class="sub">20 live PASS + 5 certified LKG DEGRADE_FALLBACK</div></div>
+    <div class="kpi"><div class="lbl">p95 Gateway Overhead</div><div class="val c-cyan" id="k-lat">6.62 ms</div><div class="sub">100% local DuckDB CPU · 0 wasted agent retries</div></div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Live Agent Tool-Call Circuit-Breaker Trace <span style="color:var(--muted);font-size:12px;font-weight:500;">40-Query Benchmark Sample</span></h2>
+      <table>
+        <thead><tr><th>Query</th><th>Dataset</th><th>Injected State</th><th>Action</th><th>Served Table</th><th>ms</th></tr></thead>
+        <tbody id="trace-body"></tbody>
+      </table>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <div class="card">
+        <h2>Interactive Contract Gate Simulator &amp; JSON Diagnostics</h2>
+        <div class="tabs">
+          <button class="btn active" id="btn-unit_flip" onclick="runSim('unit_flip', this)">Unit Flip (¢ → $)</button>
+          <button class="btn" id="btn-minor_lag" onclick="runSim('minor_lag', this)">Minor Lag (Fallback)</button>
+          <button class="btn" id="btn-null_spike" onclick="runSim('null_spike', this)">40% Null Spike</button>
+          <button class="btn" id="btn-duplicate_pk" onclick="runSim('duplicate_pk', this)">Duplicate PKs</button>
+          <button class="btn" id="btn-healthy" onclick="runSim('healthy', this)">Healthy Live</button>
+        </div>
+        <div id="sim-status" style="font-size:12px;margin-bottom:8px;color:var(--muted);">Loading simulation...</div>
+        <pre id="sim-json">{}</pre>
+      </div>
+      <div class="card">
+        <h2>Active Consumer Contracts (8 DuckDB Datasets)</h2>
+        <div class="sla-grid" id="sla-grid"></div>
+      </div>
+    </div>
+  </div>
+
+<script>
+async function init() {
+  const data = window.__BOOTSTRAP_SNAPSHOT__ || await (await fetch('/api/snapshot')).json();
+  const fg = data.exp1.full_gateway;
+  document.getElementById('k-bad').textContent = fg.bad_decision_rate_pct.toFixed(1) + '%';
+  document.getElementById('k-sem').textContent = fg.semantic_drift_catch_rate_pct.toFixed(1) + '%';
+  document.getElementById('k-up').textContent = fg.safe_uptime_pct.toFixed(1) + '%';
+  document.getElementById('k-lat').textContent = fg.p95_overhead_ms.toFixed(2) + ' ms';
+
+  const trace = data.full_gateway_trace;
+  const rows = [trace[0], trace[4], trace[20], trace[23], trace[24], trace[27], trace[28], trace[32], trace[34], trace[37], trace[39]];
+  const tb = document.getElementById('trace-body');
+  tb.innerHTML = rows.map(function(r) {
+    const cls = r.action === 'PASS' ? 'p-pass' : (r.action === 'DEGRADE_FALLBACK' ? 'p-fb' : 'p-blk');
+    const served = r.served_table ? r.served_table : '-- blocked --';
+    return '<tr>' +
+      '<td><b>' + r.query_id + '</b></td>' +
+      '<td style="font-family:monospace;font-size:11.5px;color:#38bdf8">' + r.dataset + '</td>' +
+      '<td style="color:#cbd5e1">' + r.fault_desc.slice(0, 48) + '</td>' +
+      '<td><span class="pill ' + cls + '">' + r.action + '</span></td>' +
+      '<td style="font-family:monospace;font-size:11.5px">' + served + '</td>' +
+      '<td>' + r.overhead_ms.toFixed(2) + '</td>' +
+      '</tr>';
+  }).join('');
+
+  const sg = document.getElementById('sla-grid');
+  sg.innerHTML = data.contracts.map(function(c) {
+    return '<div class="sla-item">' +
+      '<div class="name">' + c.dataset + '</div>' +
+      '<div class="meta">SLA <= ' + c.freshness_sla_minutes + 'm · Fallback: ' + c.fallback_snapshot + ' · PK: ' + c.primary_key + '</div>' +
+      '</div>';
+  }).join('');
+
+  if (window.__BOOTSTRAP_SIM__) {
+    const s = window.__BOOTSTRAP_SIM__;
+    const btn = document.getElementById('btn-' + s.scenario) || document.querySelector('.btn.active');
+    renderSim(s, btn);
+  } else {
+    runSim('unit_flip', document.getElementById('btn-unit_flip'));
+  }
+}
+
+function renderSim(data, el) {
+  document.querySelectorAll('.btn').forEach(function(b) { b.classList.remove('active'); });
+  if (el) el.classList.add('active');
+  const d = data.decision;
+  const cls = d.action === 'PASS' ? 'p-pass' : (d.action === 'DEGRADE_FALLBACK' ? 'p-fb' : 'p-blk');
+  document.getElementById('sim-status').innerHTML = '<span class="pill ' + cls + '">' + d.action + '</span> &nbsp; <b>' + data.fault_desc + '</b> (' + d.overhead_ms.toFixed(2) + ' ms)';
+  document.getElementById('sim-json').textContent = JSON.stringify(d.diagnostics_payload, null, 2);
+}
+
+async function runSim(scenario, el) {
+  const res = await fetch('/api/simulate/' + scenario);
+  const data = await res.json();
+  renderSim(data, el);
+}
+
+init();
+<\/script>
+</body>
+</html>
