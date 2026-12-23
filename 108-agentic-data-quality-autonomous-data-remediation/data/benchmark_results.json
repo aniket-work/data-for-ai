@@ -1,0 +1,117 @@
+{
+  "company": "Ferncrest Global Commerce",
+  "baseline_clean_mart": {
+    "mart_rows": 120,
+    "total_orders": 11265,
+    "total_revenue_usd": 25457101.4,
+    "distinct_days": 30,
+    "null_region_orders": 0,
+    "zero_or_null_buckets": 0
+  },
+  "exp1": {
+    "total_incidents": 24,
+    "failure_classes": 6,
+    "static_alerts": {
+      "incidents": 24,
+      "root_cause_correct": 0,
+      "root_cause_accuracy_pct": 0.0,
+      "patch_verified": 0,
+      "verified_patch_success_pct": 0.0,
+      "downstream_corrupted": 21,
+      "downstream_corruption_rate_pct": 87.5,
+      "median_time_ms": 60.91,
+      "p95_time_ms": 64.42,
+      "total_leaked_rows": 51016,
+      "max_revenue_error_pct": 100.0,
+      "median_revenue_error_pct": 3.41
+    },
+    "blind_autofix": {
+      "incidents": 24,
+      "root_cause_correct": 4,
+      "root_cause_accuracy_pct": 16.7,
+      "patch_verified": 4,
+      "verified_patch_success_pct": 16.7,
+      "downstream_corrupted": 20,
+      "downstream_corruption_rate_pct": 83.3,
+      "median_time_ms": 70.16,
+      "p95_time_ms": 73.42,
+      "total_leaked_rows": 50833,
+      "max_revenue_error_pct": 100.0,
+      "median_revenue_error_pct": 11.91
+    },
+    "agentic_sandboxed": {
+      "incidents": 24,
+      "root_cause_correct": 24,
+      "root_cause_accuracy_pct": 100.0,
+      "patch_verified": 24,
+      "verified_patch_success_pct": 100.0,
+      "downstream_corrupted": 0,
+      "downstream_corruption_rate_pct": 0.0,
+      "median_time_ms": 212.69,
+      "p95_time_ms": 256.34,
+      "total_leaked_rows": 0,
+      "max_revenue_error_pct": 1.01,
+      "median_revenue_error_pct": 0.0
+    }
+  },
+  "exp2": {
+    "total_upstream_corrupted_rows": 51213,
+    "quarantined_rows_blocked": 51213,
+    "unguarded_leaked_rows": 51016,
+    "blind_autofix_leaked_rows": 50833,
+    "agentic_leaked_rows": 0,
+    "blast_radius_reduction_pct": 100.0,
+    "unguarded_max_revenue_err_pct": 100.0,
+    "blind_max_revenue_err_pct": 100.0,
+    "agentic_max_revenue_err_pct": 1.01,
+    "per_class_quarantine": {
+      "column_rename_drift": {
+        "incidents": 4,
+        "unguarded_leaked_rows": 48000,
+        "quarantined_rows": 48000,
+        "agentic_leaked_rows": 0
+      },
+      "currency_unit_100x_bug": {
+        "incidents": 4,
+        "unguarded_leaked_rows": 364,
+        "quarantined_rows": 364,
+        "agentic_leaked_rows": 0
+      },
+      "duplicate_pk_replay": {
+        "incidents": 4,
+        "unguarded_leaked_rows": 165,
+        "quarantined_rows": 190,
+        "agentic_leaked_rows": 0
+      },
+      "join_key_null_spike": {
+        "incidents": 4,
+        "unguarded_leaked_rows": 208,
+        "quarantined_rows": 380,
+        "agentic_leaked_rows": 0
+      },
+      "missing_partition_gap": {
+        "incidents": 4,
+        "unguarded_leaked_rows": 2000,
+        "quarantined_rows": 2000,
+        "agentic_leaked_rows": 0
+      },
+      "stale_fx_distortion": {
+        "incidents": 4,
+        "unguarded_leaked_rows": 279,
+        "quarantined_rows": 279,
+        "agentic_leaked_rows": 0
+      }
+    }
+  },
+  "exp3": {
+    "total_incidents": 24,
+    "tier1_auto_heal_count": 12,
+    "tier1_auto_healed_verified": 12,
+    "tier1_rollback_verified": 12,
+    "tier2_human_pr_count": 12,
+    "tier2_pr_diffs_with_proof": 12,
+    "tier2_unauthorized_prod_writes": 0,
+    "tier_routing_accuracy_pct": 100.0,
+    "audit_and_rollback_safety_pct": 100.0
+  }
+}
