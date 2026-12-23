@@ -1,0 +1,73 @@
+api_version: data-mesh.bramwell.example/v1
+kind: AIDataProduct
+product_id: dp_warehouse_stock_risk
+name: Certified Stockout & Safety-Stock Risk
+version: 2.0.1
+status: certified
+domain: supply-chain
+domain_name: Supply Chain & Inventory
+owner:
+  team: sc-data-team
+  contact: sc-data-team@bramwell.example
+  escalation_channel: '#mesh-supply-chain'
+description: Sellable warehouse inventory excluding damaged bins, computing days-of-supply
+  and stockout risk scores by SKU family and region.
+keywords:
+- inventory
+- stockout
+- safety stock
+- warehouse
+- days of supply
+- sku
+- backorder
+- stock risk
+- shortage
+semantic_glossary:
+  sellable_qty: on_hand_qty - damaged_qty across active SKUs only
+  days_of_supply: sellable_qty / NULLIF(daily_burn_qty, 0)
+  stockout_risk_flag: True when sellable_qty < safety_stock_qty or days_of_supply
+    < 14
+output_port:
+  format: parquet
+  uri: data/products/dp_warehouse_stock_risk/output_port.parquet
+  row_count: 864
+  primary_key:
+  - sku_id
+  - region_code
+  - month_key
+  certified_join_keys:
+  - region_code
+  - month_key
+  schema:
+  - column: sku_id
+    type: VARCHAR
+  - column: sku_family
+    type: VARCHAR
+  - column: region_code
+    type: VARCHAR
+  - column: month_key
+    type: VARCHAR
+  - column: sellable_qty
+    type: INTEGER
+  - column: safety_stock_qty
+    type: INTEGER
+  - column: days_of_supply
+    type: DOUBLE
+  - column: stockout_risk_flag
+    type: BOOLEAN
+sla:
+  max_freshness_minutes: 45
+  current_freshness_minutes: 15
+  min_completeness_pct: 99.5
+  current_completeness_pct: 99.91
+  max_null_key_pct: 0.0
+  current_null_key_pct: 0.0
+  last_refreshed_utc: '2026-12-23T19:45:00+00:00'
+  quality_status: HEALTHY
+governance:
+  allowed_agent_scopes:
+  - ops-agent
+  - exec-agent
+  - cross-domain-analyst
+  pii_classification: none_operational
+  row_policy: active_skus_only

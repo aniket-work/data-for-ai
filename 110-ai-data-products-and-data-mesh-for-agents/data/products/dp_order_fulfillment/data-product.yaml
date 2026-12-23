@@ -1,0 +1,73 @@
+api_version: data-mesh.bramwell.example/v1
+kind: AIDataProduct
+product_id: dp_order_fulfillment
+name: Certified On-Time In-Full (OTIF) Fulfillment
+version: 3.1.0
+status: certified
+domain: supply-chain
+domain_name: Supply Chain & Inventory
+owner:
+  team: sc-data-team
+  contact: sc-data-team@bramwell.example
+  escalation_channel: '#mesh-supply-chain'
+description: Deduplicated shipment delivery performance measuring On-Time In-Full
+  (OTIF) rate and delivery lead times using verified carrier delivery scans.
+keywords:
+- otif
+- fulfillment
+- shipment
+- delivery
+- lead time
+- on-time
+- in-full
+- supply chain
+- logistics
+- carrier delay
+semantic_glossary:
+  otif_pct: Percentage of delivered non-cancelled orders arriving on or before promised_days
+    AND in_full_flag = true
+  avg_lead_days: Mean calendar days from order release to verified carrier delivery
+    scan
+  exclusions: Excludes cancelled labels, internal warehouse transfers, and duplicate
+    scans
+output_port:
+  format: parquet
+  uri: data/products/dp_order_fulfillment/output_port.parquet
+  row_count: 1200
+  primary_key:
+  - account_id
+  - month_key
+  certified_join_keys:
+  - account_id
+  - month_key
+  - region_code
+  schema:
+  - column: account_id
+    type: VARCHAR
+  - column: month_key
+    type: VARCHAR
+  - column: region_code
+    type: VARCHAR
+  - column: shipment_count
+    type: INTEGER
+  - column: otif_pct
+    type: DOUBLE
+  - column: avg_lead_days
+    type: DOUBLE
+sla:
+  max_freshness_minutes: 60
+  current_freshness_minutes: 22
+  min_completeness_pct: 99.0
+  current_completeness_pct: 99.79
+  max_null_key_pct: 0.0
+  current_null_key_pct: 0.0
+  last_refreshed_utc: '2026-12-23T19:38:00+00:00'
+  quality_status: HEALTHY
+governance:
+  allowed_agent_scopes:
+  - ops-agent
+  - exec-agent
+  - cs-agent
+  - cross-domain-analyst
+  pii_classification: none_operational
+  row_policy: all_regions_active

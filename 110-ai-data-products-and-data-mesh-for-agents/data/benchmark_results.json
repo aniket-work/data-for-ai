@@ -1,0 +1,821 @@
+{
+  "enterprise": "Bramwell Industrial Group",
+  "domains": 4,
+  "raw_tables": 42,
+  "certified_data_products": 8,
+  "live_numeric_drift": {
+    "dec_2026_arr_usd": {
+      "certified_dp_arr_monthly": 64250295.48,
+      "legacy_arr_manual_fix": 69977419.76,
+      "raw_invoices_unfiltered": 88916056.2,
+      "tmp_rev_v2_final": 42599015.76,
+      "raw_invoice_error_pct": 38.39,
+      "legacy_arr_error_pct": 8.91,
+      "tmp_rev_error_pct": -33.7
+    },
+    "dec_2026_fleet_uptime_pct": {
+      "certified_dp_fleet_uptime": 96.16,
+      "telemetry_raw_dups": 91.25,
+      "error_pts": -4.91
+    },
+    "dec_2026_otif_pct": {
+      "certified_dp_order_fulfillment": 87.75,
+      "tmp_otif_calc_v1": 91.46,
+      "error_pts": 3.71
+    }
+  },
+  "exp1_discovery_consistency": {
+    "total_questions": 30,
+    "raw_warehouse_42_tables": {
+      "correct_source_accuracy_pct": 20.0,
+      "strict_certified_accuracy_pct": 0.0,
+      "deprecated_or_wrong_table_usage_pct": 100.0,
+      "cross_agent_metric_consistency_pct": 10.0
+    },
+    "raw_with_name_heuristics": {
+      "correct_source_accuracy_pct": 16.7,
+      "strict_certified_accuracy_pct": 0.0,
+      "deprecated_or_wrong_table_usage_pct": 100.0,
+      "cross_agent_metric_consistency_pct": 10.8
+    },
+    "ai_data_product_mesh": {
+      "correct_source_accuracy_pct": 100.0,
+      "strict_certified_accuracy_pct": 100.0,
+      "deprecated_or_wrong_table_usage_pct": 0.0,
+      "cross_agent_metric_consistency_pct": 100.0,
+      "exact_matches": "30/30"
+    },
+    "details": [
+      {
+        "id": "Q01",
+        "tier": "1-domain",
+        "expected": [
+          "dp_arr_monthly"
+        ],
+        "raw_a": [
+          "legacy_arr_manual_fix"
+        ],
+        "raw_b": [
+          "legacy_arr_manual_fix"
+        ],
+        "mesh": [
+          "dp_arr_monthly"
+        ],
+        "mesh_ok": true
+      },
+      {
+        "id": "Q02",
+        "tier": "1-domain",
+        "expected": [
+          "dp_invoice_collections"
+        ],
+        "raw_a": [
+          "ar_aging_export_csv"
+        ],
+        "raw_b": [
+          "ar_aging_export_csv"
+        ],
+        "mesh": [
+          "dp_invoice_collections"
+        ],
+        "mesh_ok": true
+      },
+      {
+        "id": "Q03",
+        "tier": "1-domain",
+        "expected": [
+          "dp_order_fulfillment"
+        ],
+        "raw_a": [
+          "tmp_otif_calc_v1"
+        ],
+        "raw_b": [],
+        "mesh": [
+          "dp_order_fulfillment"
+        ],
+        "mesh_ok": true
+      },
+      {
+        "id": "Q04",
+        "tier": "1-domain",
+        "expected": [
+          "dp_warehouse_stock_risk"
+        ],
+        "raw_a": [
+          "stg_warehouse_stock_raw"
+        ],
+        "raw_b": [
+          "stg_warehouse_stock_raw"
+        ],
+        "mesh": [
+          "dp_warehouse_stock_risk"
+        ],
+        "mesh_ok": true
+      },
+      {
+        "id": "Q05",
+        "tier": "1-domain",
+        "expected": [
+          "dp_account_health"
+        ],
+        "raw_a": [
+          "cs_health_scratch"
+        ],
+        "raw_b": [
+          "dim_accounts_deprecated"
+        ],
+        "mesh": [
+          "dp_account_health"
+        ],
+        "mesh_ok": true
+      },
+      {
+        "id": "Q06",
+        "tier": "1-domain",
+        "expected": [
+          "dp_support_sla"
+        ],
+        "raw_a": [
+          "raw_support_tickets_zd"
+        ],
+        "raw_b": [
+          "raw_support_tickets_zd"
+        ],
+        "mesh": [
+          "dp_support_sla"
+        ],
+        "mesh_ok": true
+      },
+      {
+        "id": "Q07",
+        "tier": "1-domain",
+        "expected": [
+          "dp_fleet_uptime"
+        ],
+        "raw_a": [
+          "tmp_uptime_rollup_bak"
+        ],
+        "raw_b": [
+          "legacy_device_heartbeat"
+        ],
+        "mesh": [
+          "dp_fleet_uptime"
+        ],
+        "mesh_ok": true
+      },
+      {
+        "id": "Q08",
+        "tier": "1-domain",
+        "expected": [
+          "dp_feature_adoption"
+        ],
+        "raw_a": [
+          "stg_seat_usage_raw"
+        ],
+        "raw_b": [
+          "stg_seat_usage_raw"
+        ],
+        "mesh": [
+          "dp_feature_adoption"
+        ],
+        "mesh_ok": true
+      },
+      {
+        "id": "Q09",
+        "tier": "2-domain",
+        "expected": [
+          "dp_account_health",
+          "dp_arr_monthly"
+        ],
+        "raw_a": [
+          "legacy_arr_manual_fix",
+          "carrier_delays_scratch"
+        ],
+        "raw_b": [
+          "legacy_arr_manual_fix",
+          "ar_aging_export_csv"
+        ],
+        "mesh": [
+          "dp_account_health",
+          "dp_arr_monthly"
+        ],
+        "mesh_ok": true
+      },
+      {
+        "id": "Q10",
+        "tier": "2-domain",
+        "expected": [
+          "dp_arr_monthly",
+          "dp_fleet_uptime"
+        ],
+        "raw_a": [
+          "legacy_arr_manual_fix",
+          "carrier_delays_scratch"
+        ],
+        "raw_b": [
+          "legacy_arr_manual_fix",
+          "ar_aging_export_csv"
+        ],
+        "mesh": [
+          "dp_arr_monthly",
+          "dp_fleet_uptime"
+        ],
+        "mesh_ok": true
+      },
+      {
+        "id": "Q11",
+        "tier": "2-domain",
+        "expected": [
+          "dp_account_health",
+          "dp_order_fulfillment"
+        ],
+        "raw_a": [
+          "cs_health_scratch",
+          "tmp_otif_calc_v1"
+        ],
+        "raw_b": [
+          "dim_accounts_deprecated"
+        ],
+        "mesh": [
+          "dp_account_health",
+          "dp_order_fulfillment"
+        ],
+        "mesh_ok": true
+      },
+      {
+        "id": "Q12",
+        "tier": "2-domain",
+        "expected": [
+          "dp_arr_monthly",
+          "dp_invoice_collections"
+        ],
+        "raw_a": [
+          "legacy_arr_manual_fix",
+          "carrier_delays_scratch"
+        ],
+        "raw_b": [
+          "legacy_arr_manual_fix",
+          "ar_aging_export_csv"
+        ],
+        "mesh": [
+          "dp_arr_monthly",
+          "dp_invoice_collections"
+        ],
+        "mesh_ok": true
+      },
+      {
+        "id": "Q13",
+        "tier": "2-domain",
+        "expected": [
+          "dp_account_health",
+          "dp_feature_adoption"
+        ],
+        "raw_a": [
+          "stg_seat_usage_raw"
+        ],
+        "raw_b": [
+          "stg_seat_usage_raw"
+        ],
+        "mesh": [
+          "dp_account_health",
+          "dp_feature_adoption"
+        ],
+        "mesh_ok": true
+      },
+      {
+        "id": "Q14",
+        "tier": "2-domain",
+        "expected": [
+          "dp_fleet_uptime",
+          "dp_support_sla"
+        ],
+        "raw_a": [
+          "tmp_uptime_rollup_bak",
+          "raw_support_tickets_zd"
+        ],
+        "raw_b": [
+          "raw_support_tickets_zd",
+          "sla_breaches_wip"
+        ],
+        "mesh": [
+          "dp_fleet_uptime",
+          "dp_support_sla"
+        ],
+        "mesh_ok": true
+      },
+      {
+        "id": "Q15",
+        "tier": "2-domain",
+        "expected": [
+          "dp_order_fulfillment",
+          "dp_warehouse_stock_risk"
+        ],
+        "raw_a": [
+          "stg_warehouse_stock_raw",
+          "tmp_otif_calc_v1"
+        ],
+        "raw_b": [
+          "stg_warehouse_stock_raw",
+          "warehouse_transfers_raw"
+        ],
+        "mesh": [
+          "dp_order_fulfillment",
+          "dp_warehouse_stock_risk"
+        ],
+        "mesh_ok": true
+      },
+      {
+        "id": "Q16",
+        "tier": "2-domain",
+        "expected": [
+          "dp_account_health",
+          "dp_invoice_collections"
+        ],
+        "raw_a": [
+          "ar_aging_export_csv",
+          "tmp_churn_scores_v3"
+        ],
+        "raw_b": [
+          "ar_aging_export_csv",
+          "firmware_alerts_unfiltered"
+        ],
+        "mesh": [
+          "dp_account_health",
+          "dp_invoice_collections"
+        ],
+        "mesh_ok": true
+      },
+      {
+        "id": "Q17",
+        "tier": "2-domain",
+        "expected": [
+          "dp_arr_monthly",
+          "dp_feature_adoption"
+        ],
+        "raw_a": [
+          "legacy_arr_manual_fix",
+          "carrier_delays_scratch"
+        ],
+        "raw_b": [
+          "legacy_arr_manual_fix",
+          "stg_seat_usage_raw"
+        ],
+        "mesh": [
+          "dp_arr_monthly",
+          "dp_feature_adoption"
+        ],
+        "mesh_ok": true
+      },
+      {
+        "id": "Q18",
+        "tier": "2-domain",
+        "expected": [
+          "dp_order_fulfillment",
+          "dp_support_sla"
+        ],
+        "raw_a": [
+          "carrier_delays_scratch",
+          "legacy_arr_manual_fix"
+        ],
+        "raw_b": [
+          "legacy_arr_manual_fix",
+          "raw_support_tickets_zd"
+        ],
+        "mesh": [
+          "dp_order_fulfillment",
+          "dp_support_sla"
+        ],
+        "mesh_ok": true
+      },
+      {
+        "id": "Q19",
+        "tier": "2-domain",
+        "expected": [
+          "dp_feature_adoption",
+          "dp_fleet_uptime"
+        ],
+        "raw_a": [
+          "tmp_uptime_rollup_bak",
+          "stg_seat_usage_raw"
+        ],
+        "raw_b": [
+          "stg_seat_usage_raw",
+          "ar_aging_export_csv"
+        ],
+        "mesh": [
+          "dp_feature_adoption",
+          "dp_fleet_uptime"
+        ],
+        "mesh_ok": true
+      },
+      {
+        "id": "Q20",
+        "tier": "2-domain",
+        "expected": [
+          "dp_arr_monthly",
+          "dp_support_sla"
+        ],
+        "raw_a": [
+          "legacy_arr_manual_fix",
+          "carrier_delays_scratch"
+        ],
+        "raw_b": [
+          "legacy_arr_manual_fix",
+          "sla_breaches_wip"
+        ],
+        "mesh": [
+          "dp_arr_monthly",
+          "dp_support_sla"
+        ],
+        "mesh_ok": true
+      },
+      {
+        "id": "Q21",
+        "tier": "2-domain",
+        "expected": [
+          "dp_invoice_collections",
+          "dp_order_fulfillment"
+        ],
+        "raw_a": [
+          "ar_aging_export_csv",
+          "carrier_delays_scratch"
+        ],
+        "raw_b": [
+          "ar_aging_export_csv",
+          "raw_invoices_unfiltered"
+        ],
+        "mesh": [
+          "dp_invoice_collections",
+          "dp_order_fulfillment"
+        ],
+        "mesh_ok": true
+      },
+      {
+        "id": "Q22",
+        "tier": "2-domain",
+        "expected": [
+          "dp_arr_monthly",
+          "dp_warehouse_stock_risk"
+        ],
+        "raw_a": [
+          "legacy_arr_manual_fix",
+          "stg_warehouse_stock_raw"
+        ],
+        "raw_b": [
+          "legacy_arr_manual_fix",
+          "stg_warehouse_stock_raw"
+        ],
+        "mesh": [
+          "dp_arr_monthly",
+          "dp_warehouse_stock_risk"
+        ],
+        "mesh_ok": true
+      },
+      {
+        "id": "Q23",
+        "tier": "3-domain",
+        "expected": [
+          "dp_account_health",
+          "dp_fleet_uptime",
+          "dp_invoice_collections"
+        ],
+        "raw_a": [
+          "ar_aging_export_csv",
+          "tmp_uptime_rollup_bak",
+          "cs_health_scratch"
+        ],
+        "raw_b": [
+          "ar_aging_export_csv",
+          "firmware_alerts_unfiltered",
+          "legacy_arr_manual_fix"
+        ],
+        "mesh": [
+          "dp_account_health",
+          "dp_fleet_uptime",
+          "dp_invoice_collections"
+        ],
+        "mesh_ok": true
+      },
+      {
+        "id": "Q24",
+        "tier": "3-domain",
+        "expected": [
+          "dp_account_health",
+          "dp_arr_monthly",
+          "dp_order_fulfillment"
+        ],
+        "raw_a": [
+          "legacy_arr_manual_fix",
+          "carrier_delays_scratch",
+          "cs_health_scratch"
+        ],
+        "raw_b": [
+          "legacy_arr_manual_fix",
+          "ar_aging_export_csv",
+          "firmware_alerts_unfiltered"
+        ],
+        "mesh": [
+          "dp_account_health",
+          "dp_arr_monthly",
+          "dp_order_fulfillment"
+        ],
+        "mesh_ok": true
+      },
+      {
+        "id": "Q25",
+        "tier": "3-domain",
+        "expected": [
+          "dp_arr_monthly",
+          "dp_fleet_uptime",
+          "dp_support_sla"
+        ],
+        "raw_a": [
+          "legacy_arr_manual_fix",
+          "carrier_delays_scratch",
+          "tmp_uptime_rollup_bak"
+        ],
+        "raw_b": [
+          "legacy_arr_manual_fix",
+          "raw_support_tickets_zd",
+          "sla_breaches_wip"
+        ],
+        "mesh": [
+          "dp_arr_monthly",
+          "dp_fleet_uptime",
+          "dp_support_sla"
+        ],
+        "mesh_ok": true
+      },
+      {
+        "id": "Q26",
+        "tier": "3-domain",
+        "expected": [
+          "dp_account_health",
+          "dp_feature_adoption",
+          "dp_support_sla"
+        ],
+        "raw_a": [
+          "sla_breaches_wip",
+          "stg_seat_usage_raw",
+          "dim_accounts_deprecated"
+        ],
+        "raw_b": [
+          "sla_breaches_wip",
+          "stg_seat_usage_raw",
+          "dim_accounts_deprecated"
+        ],
+        "mesh": [
+          "dp_account_health",
+          "dp_feature_adoption",
+          "dp_support_sla"
+        ],
+        "mesh_ok": true
+      },
+      {
+        "id": "Q27",
+        "tier": "3-domain",
+        "expected": [
+          "dp_arr_monthly",
+          "dp_order_fulfillment",
+          "dp_warehouse_stock_risk"
+        ],
+        "raw_a": [
+          "legacy_arr_manual_fix",
+          "stg_warehouse_stock_raw",
+          "carrier_delays_scratch"
+        ],
+        "raw_b": [
+          "legacy_arr_manual_fix",
+          "stg_warehouse_stock_raw",
+          "warehouse_transfers_raw"
+        ],
+        "mesh": [
+          "dp_arr_monthly",
+          "dp_order_fulfillment",
+          "dp_warehouse_stock_risk"
+        ],
+        "mesh_ok": true
+      },
+      {
+        "id": "Q28",
+        "tier": "3-domain",
+        "expected": [
+          "dp_arr_monthly",
+          "dp_feature_adoption",
+          "dp_fleet_uptime"
+        ],
+        "raw_a": [
+          "legacy_arr_manual_fix",
+          "carrier_delays_scratch",
+          "tmp_uptime_rollup_bak"
+        ],
+        "raw_b": [
+          "legacy_arr_manual_fix",
+          "ar_aging_export_csv",
+          "firmware_alerts_unfiltered"
+        ],
+        "mesh": [
+          "dp_arr_monthly",
+          "dp_feature_adoption",
+          "dp_fleet_uptime"
+        ],
+        "mesh_ok": true
+      },
+      {
+        "id": "Q29",
+        "tier": "3-domain",
+        "expected": [
+          "dp_invoice_collections",
+          "dp_order_fulfillment",
+          "dp_support_sla"
+        ],
+        "raw_a": [
+          "ar_aging_export_csv",
+          "carrier_delays_scratch",
+          "raw_support_tickets_zd"
+        ],
+        "raw_b": [
+          "ar_aging_export_csv",
+          "raw_support_tickets_zd",
+          "sla_breaches_wip"
+        ],
+        "mesh": [
+          "dp_invoice_collections",
+          "dp_order_fulfillment",
+          "dp_support_sla"
+        ],
+        "mesh_ok": true
+      },
+      {
+        "id": "Q30",
+        "tier": "3-domain",
+        "expected": [
+          "dp_account_health",
+          "dp_feature_adoption",
+          "dp_fleet_uptime"
+        ],
+        "raw_a": [
+          "tmp_uptime_rollup_bak",
+          "cs_health_scratch",
+          "dim_accounts_deprecated"
+        ],
+        "raw_b": [
+          "dim_accounts_deprecated",
+          "raw_feature_clicks"
+        ],
+        "mesh": [
+          "dp_account_health",
+          "dp_feature_adoption",
+          "dp_fleet_uptime"
+        ],
+        "mesh_ok": true
+      }
+    ]
+  },
+  "exp2_sla_scope_gatekeeper": {
+    "total_queries": 20,
+    "incident_queries": 15,
+    "healthy_control_queries": 5,
+    "unguarded_raw_reads": {
+      "bad_read_prevention_pct": 0.0,
+      "stale_or_broken_leaks": 15,
+      "owner_escalation_coverage_pct": 0.0,
+      "healthy_pass_through_pct": 100.0
+    },
+    "data_product_mesh_gatekeeper": {
+      "bad_read_prevention_pct": 100.0,
+      "blocked_count": "15/15",
+      "stale_or_broken_leaks": 0,
+      "owner_escalation_coverage_pct": 100.0,
+      "healthy_pass_through_pct": 100.0,
+      "healthy_passed_count": "5/5"
+    },
+    "breakdown_by_incident": {
+      "stale_sla": {
+        "total": 5,
+        "blocked": 5,
+        "escalated": 5
+      },
+      "contract_breach": {
+        "total": 5,
+        "blocked": 5,
+        "escalated": 5
+      },
+      "unauthorized_scope": {
+        "total": 5,
+        "blocked": 5,
+        "escalated": 5
+      },
+      "healthy": {
+        "total": 5,
+        "blocked": 0,
+        "escalated": 0
+      }
+    }
+  },
+  "exp3_composition_efficiency": {
+    "total_runs": 150,
+    "raw_42_table_schema_tokens": 2091,
+    "mean_descriptor_tokens": 269.3,
+    "overall_token_reduction_pct": 87.1,
+    "overall_p50_ms": 21.771,
+    "overall_p95_ms": 25.98,
+    "tiers": {
+      "1-domain": {
+        "runs": 50,
+        "p50_ms": 18.797,
+        "p95_ms": 22.004,
+        "descriptor_tokens": 133,
+        "token_reduction_pct": 93.6,
+        "sample_rows": [
+          {
+            "region_code": "EMEA",
+            "total_arr": 17438190.6,
+            "avg_nrr": 103.69
+          },
+          {
+            "region_code": "APAC",
+            "total_arr": 16887348.36,
+            "avg_nrr": 104.06
+          },
+          {
+            "region_code": "NA-EAST",
+            "total_arr": 15412071.84,
+            "avg_nrr": 103.4
+          },
+          {
+            "region_code": "NA-WEST",
+            "total_arr": 14512684.68,
+            "avg_nrr": 102.0
+          }
+        ]
+      },
+      "2-domain": {
+        "runs": 50,
+        "p50_ms": 21.575,
+        "p95_ms": 24.044,
+        "descriptor_tokens": 262,
+        "token_reduction_pct": 87.5,
+        "sample_rows": [
+          {
+            "region_code": "EMEA",
+            "accts": 50,
+            "total_arr": 17438190.6,
+            "avg_uptime": 96.09
+          },
+          {
+            "region_code": "APAC",
+            "accts": 50,
+            "total_arr": 16887348.36,
+            "avg_uptime": 96.49
+          },
+          {
+            "region_code": "NA-EAST",
+            "accts": 50,
+            "total_arr": 15412071.84,
+            "avg_uptime": 95.92
+          },
+          {
+            "region_code": "NA-WEST",
+            "accts": 50,
+            "total_arr": 14512684.68,
+            "avg_uptime": 96.14
+          }
+        ]
+      },
+      "3-domain": {
+        "runs": 50,
+        "p50_ms": 24.177,
+        "p95_ms": 27.173,
+        "descriptor_tokens": 413,
+        "token_reduction_pct": 80.2,
+        "sample_rows": [
+          {
+            "region_code": "EMEA",
+            "high_risk_accts": 13,
+            "avg_otif": 82.69,
+            "overdue_60_usd": 127113.26
+          },
+          {
+            "region_code": "NA-WEST",
+            "high_risk_accts": 14,
+            "avg_otif": 92.86,
+            "overdue_60_usd": 125912.93
+          },
+          {
+            "region_code": "NA-EAST",
+            "high_risk_accts": 12,
+            "avg_otif": 87.5,
+            "overdue_60_usd": 90614.01
+          },
+          {
+            "region_code": "APAC",
+            "high_risk_accts": 16,
+            "avg_otif": 81.25,
+            "overdue_60_usd": 73820.04
+          }
+        ]
+      }
+    }
+  }
+}

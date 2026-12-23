@@ -1,0 +1,72 @@
+api_version: data-mesh.bramwell.example/v1
+kind: AIDataProduct
+product_id: dp_account_health
+name: Certified Account Health & Renewal Risk
+version: 2.2.0
+status: certified
+domain: customer-success
+domain_name: Customer Success
+owner:
+  team: cs-data-team
+  contact: cs-data-team@bramwell.example
+  escalation_channel: '#mesh-customer-success'
+description: Standardized 0-100 account health score, verified renewal risk tier,
+  and expansion eligibility with zero contact PII.
+keywords:
+- account health
+- health score
+- renewal
+- churn
+- retention
+- at risk
+- customer success
+- csm
+- expansion tier
+semantic_glossary:
+  health_score: Normalized 0-100 composite score combining adoption, support SLA,
+    and executive sponsor engagement
+  renewal_risk_tier: 'Deterministic tier: High (<55), Medium (55-74), Low (>=75)'
+  exclusions: Strips all customer email/phone PII and unverified scratch CSM notes
+output_port:
+  format: parquet
+  uri: data/products/dp_account_health/output_port.parquet
+  row_count: 1200
+  primary_key:
+  - account_id
+  - month_key
+  certified_join_keys:
+  - account_id
+  - month_key
+  - region_code
+  schema:
+  - column: account_id
+    type: VARCHAR
+  - column: month_key
+    type: VARCHAR
+  - column: region_code
+    type: VARCHAR
+  - column: segment
+    type: VARCHAR
+  - column: health_score
+    type: DOUBLE
+  - column: renewal_risk_tier
+    type: VARCHAR
+  - column: expansion_tier
+    type: VARCHAR
+sla:
+  max_freshness_minutes: 90
+  current_freshness_minutes: 27
+  min_completeness_pct: 99.0
+  current_completeness_pct: 99.85
+  max_null_key_pct: 0.0
+  current_null_key_pct: 0.0
+  last_refreshed_utc: '2026-12-23T19:33:00+00:00'
+  quality_status: HEALTHY
+governance:
+  allowed_agent_scopes:
+  - cs-agent
+  - exec-agent
+  - finance-agent
+  - cross-domain-analyst
+  pii_classification: pii_redacted
+  row_policy: pii_columns_removed

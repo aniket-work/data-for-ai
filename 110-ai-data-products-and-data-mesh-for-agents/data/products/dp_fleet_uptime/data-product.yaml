@@ -1,0 +1,70 @@
+api_version: data-mesh.bramwell.example/v1
+kind: AIDataProduct
+product_id: dp_fleet_uptime
+name: Certified Connected-Equipment Fleet Uptime
+version: 3.0.0
+status: certified
+domain: product-telemetry
+domain_name: Product Telemetry
+owner:
+  team: telemetry-data-team
+  contact: telemetry-data-team@bramwell.example
+  escalation_channel: '#mesh-product-telemetry'
+description: Deduplicated IoT machinery uptime percentage and anomaly rate per account-month
+  excluding scheduled maintenance windows and gateway retry duplicates.
+keywords:
+- uptime
+- fleet
+- telemetry
+- iot
+- sensor
+- machine
+- equipment
+- downtime
+- anomaly
+- reliability
+semantic_glossary:
+  fleet_uptime_pct: Mean operational uptime % across active customer devices excluding
+    scheduled maintenance windows
+  anomaly_rate_per_device: Verified hardware anomalies per active device after removing
+    duplicate gateway retries
+output_port:
+  format: parquet
+  uri: data/products/dp_fleet_uptime/output_port.parquet
+  row_count: 1200
+  primary_key:
+  - account_id
+  - month_key
+  certified_join_keys:
+  - account_id
+  - month_key
+  - region_code
+  schema:
+  - column: account_id
+    type: VARCHAR
+  - column: month_key
+    type: VARCHAR
+  - column: region_code
+    type: VARCHAR
+  - column: fleet_uptime_pct
+    type: DOUBLE
+  - column: anomaly_rate_per_device
+    type: DOUBLE
+sla:
+  max_freshness_minutes: 30
+  current_freshness_minutes: 11
+  min_completeness_pct: 99.5
+  current_completeness_pct: 99.96
+  max_null_key_pct: 0.0
+  current_null_key_pct: 0.0
+  last_refreshed_utc: '2026-12-23T19:49:00+00:00'
+  quality_status: HEALTHY
+governance:
+  allowed_agent_scopes:
+  - telemetry-agent
+  - ops-agent
+  - cs-agent
+  - exec-agent
+  - cross-domain-analyst
+  pii_classification: none_machine_data
+  row_policy: production_devices_only

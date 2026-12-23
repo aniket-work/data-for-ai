@@ -1,0 +1,69 @@
+api_version: data-mesh.bramwell.example/v1
+kind: AIDataProduct
+product_id: dp_invoice_collections
+name: Certified Accounts Receivable & DSO Aging
+version: 1.9.0
+status: certified
+domain: revenue-billing
+domain_name: Revenue & Billing
+owner:
+  team: rev-data-team
+  contact: rev-data-team@bramwell.example
+  escalation_channel: '#mesh-revenue-billing'
+description: Certified accounts receivable balances, Days Sales Outstanding (DSO),
+  and 60-plus-day overdue exposure by account and month.
+keywords:
+- accounts receivable
+- ar
+- dso
+- overdue
+- collections
+- aging
+- unpaid
+- invoices
+- credit risk
+- late payment
+semantic_glossary:
+  ar_balance_usd: Open posted invoice balance in USD excluding disputed/voided memos
+  dso_days: Weighted average days sales outstanding across open invoices
+  overdue_60_usd: Open balance strictly more than 60 days past payment terms
+output_port:
+  format: parquet
+  uri: data/products/dp_invoice_collections/output_port.parquet
+  row_count: 1200
+  primary_key:
+  - account_id
+  - month_key
+  certified_join_keys:
+  - account_id
+  - month_key
+  - region_code
+  schema:
+  - column: account_id
+    type: VARCHAR
+  - column: month_key
+    type: VARCHAR
+  - column: region_code
+    type: VARCHAR
+  - column: ar_balance_usd
+    type: DOUBLE
+  - column: dso_days
+    type: DOUBLE
+  - column: overdue_60_usd
+    type: DOUBLE
+sla:
+  max_freshness_minutes: 120
+  current_freshness_minutes: 34
+  min_completeness_pct: 99.0
+  current_completeness_pct: 99.88
+  max_null_key_pct: 0.0
+  current_null_key_pct: 0.0
+  last_refreshed_utc: '2026-12-23T19:26:00+00:00'
+  quality_status: HEALTHY
+governance:
+  allowed_agent_scopes:
+  - finance-agent
+  - exec-agent
+  - cross-domain-analyst
+  pii_classification: confidential_financial
+  row_policy: finance_and_exec_cleared

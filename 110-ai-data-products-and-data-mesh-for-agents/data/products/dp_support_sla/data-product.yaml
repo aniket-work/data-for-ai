@@ -1,0 +1,70 @@
+api_version: data-mesh.bramwell.example/v1
+kind: AIDataProduct
+product_id: dp_support_sla
+name: Certified Support Ticket SLA Compliance
+version: 1.6.2
+status: certified
+domain: customer-success
+domain_name: Customer Success
+owner:
+  team: cs-data-team
+  contact: cs-data-team@bramwell.example
+  escalation_channel: '#mesh-customer-success'
+description: Filtered B2B support ticket volume, first-response SLA compliance rate,
+  and executive escalation rate excluding spam and internal test tickets.
+keywords:
+- support
+- ticket
+- sla
+- escalation
+- first response
+- zendesk
+- breach
+- incident
+- sev1
+semantic_glossary:
+  sla_compliance_pct: Percentage of non-internal customer tickets meeting priority
+    first_response_hrs <= sla_target_hrs
+  escalation_rate_pct: Percentage of valid customer tickets escalated to engineering
+    or executive desk
+output_port:
+  format: parquet
+  uri: data/products/dp_support_sla/output_port.parquet
+  row_count: 1200
+  primary_key:
+  - account_id
+  - month_key
+  certified_join_keys:
+  - account_id
+  - month_key
+  - region_code
+  schema:
+  - column: account_id
+    type: VARCHAR
+  - column: month_key
+    type: VARCHAR
+  - column: region_code
+    type: VARCHAR
+  - column: ticket_count
+    type: INTEGER
+  - column: sla_compliance_pct
+    type: DOUBLE
+  - column: escalation_rate_pct
+    type: DOUBLE
+sla:
+  max_freshness_minutes: 60
+  current_freshness_minutes: 19
+  min_completeness_pct: 99.0
+  current_completeness_pct: 99.92
+  max_null_key_pct: 0.0
+  current_null_key_pct: 0.0
+  last_refreshed_utc: '2026-12-23T19:41:00+00:00'
+  quality_status: HEALTHY
+governance:
+  allowed_agent_scopes:
+  - cs-agent
+  - ops-agent
+  - exec-agent
+  - cross-domain-analyst
+  pii_classification: none_aggregated
+  row_policy: external_tickets_only

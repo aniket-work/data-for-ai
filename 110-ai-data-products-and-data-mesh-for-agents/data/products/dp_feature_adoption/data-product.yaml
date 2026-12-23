@@ -1,0 +1,72 @@
+api_version: data-mesh.bramwell.example/v1
+kind: AIDataProduct
+product_id: dp_feature_adoption
+name: Certified SaaS Module Utilization & Seat Adoption
+version: 1.8.0
+status: certified
+domain: product-telemetry
+domain_name: Product Telemetry
+owner:
+  team: telemetry-data-team
+  contact: telemetry-data-team@bramwell.example
+  escalation_channel: '#mesh-product-telemetry'
+description: Bot-filtered active operator seats, licensed seat utilization percentage,
+  and predictive-maintenance module adoption by account and month.
+keywords:
+- adoption
+- utilization
+- feature
+- module
+- seats
+- active users
+- saas
+- usage
+- engagement
+- operator
+semantic_glossary:
+  seat_utilization_pct: Bot-filtered active_seats / NULLIF(licensed_seats, 0) * 100
+  active_modules_count: Distinct commercial SaaS modules with >= 5 human operator
+    sessions in month
+output_port:
+  format: parquet
+  uri: data/products/dp_feature_adoption/output_port.parquet
+  row_count: 1200
+  primary_key:
+  - account_id
+  - month_key
+  certified_join_keys:
+  - account_id
+  - month_key
+  - region_code
+  schema:
+  - column: account_id
+    type: VARCHAR
+  - column: month_key
+    type: VARCHAR
+  - column: region_code
+    type: VARCHAR
+  - column: active_seats
+    type: INTEGER
+  - column: licensed_seats
+    type: INTEGER
+  - column: seat_utilization_pct
+    type: DOUBLE
+  - column: active_modules_count
+    type: INTEGER
+sla:
+  max_freshness_minutes: 60
+  current_freshness_minutes: 24
+  min_completeness_pct: 99.0
+  current_completeness_pct: 99.89
+  max_null_key_pct: 0.0
+  current_null_key_pct: 0.0
+  last_refreshed_utc: '2026-12-23T19:36:00+00:00'
+  quality_status: HEALTHY
+governance:
+  allowed_agent_scopes:
+  - telemetry-agent
+  - cs-agent
+  - exec-agent
+  - cross-domain-analyst
+  pii_classification: none_aggregated
+  row_policy: human_operators_only
