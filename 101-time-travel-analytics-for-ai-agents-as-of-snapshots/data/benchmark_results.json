@@ -1,0 +1,317 @@
+{
+  "company": "Vespera Maritime Logistics",
+  "table": "freight_revenue_ledger",
+  "total_snapshots": 12,
+  "max_rows": 120000,
+  "q1_board_example": {
+    "query": "Q1 Board Close \u2014 Total Net Revenue",
+    "as_of_date": "2026-03-31",
+    "true_as_of_v3_usd": 1172059414.21,
+    "naive_where_date_usd": 1165487231.0,
+    "mutable_latest_usd": 1991102614.93,
+    "naive_silent_drift_usd": -6572183.21,
+    "naive_silent_drift_pct": -0.56
+  },
+  "exp1": {
+    "mutable_latest": {
+      "exact_repro_count": 0,
+      "total_queries": 30,
+      "exact_repro_pct": 0.0,
+      "mean_abs_error_usd": 298019609.68,
+      "max_abs_error_usd": 1486472440.67,
+      "mean_pct_error": 90.0,
+      "max_pct_error": 294.86,
+      "p50_latency_ms": 20.98,
+      "p95_latency_ms": 26.57
+    },
+    "naive_where_date": {
+      "exact_repro_count": 0,
+      "total_queries": 30,
+      "exact_repro_pct": 0.0,
+      "mean_abs_error_usd": 2483113.82,
+      "max_abs_error_usd": 6992356.48,
+      "mean_pct_error": 0.65,
+      "max_pct_error": 2.75,
+      "p50_latency_ms": 22.67,
+      "p95_latency_ms": 28.42
+    },
+    "as_of_snapshot": {
+      "exact_repro_count": 30,
+      "total_queries": 30,
+      "exact_repro_pct": 100.0,
+      "mean_abs_error_usd": 0.0,
+      "max_abs_error_usd": 0.0,
+      "mean_pct_error": 0.0,
+      "max_pct_error": 0.0,
+      "p50_latency_ms": 20.62,
+      "p95_latency_ms": 23.71
+    }
+  },
+  "exp2": {
+    "total_investigations": 20,
+    "unpinned": {
+      "consistent_count": 0,
+      "consistency_pct": 0.0,
+      "mean_step_drift_usd": 269830861.34,
+      "max_step_drift_usd": 332401183.8
+    },
+    "snapshot_pinned": {
+      "consistent_count": 20,
+      "consistency_pct": 100.0,
+      "mean_step_drift_usd": 0.0,
+      "max_step_drift_usd": 0.0,
+      "p95_3step_total_ms": 72.08
+    }
+  },
+  "exp3": {
+    "v8_baseline_revenue_usd": 1997848621.4,
+    "v9_corrupted_revenue_usd": 2026150261.79,
+    "v10_rollback_revenue_usd": 1997848621.4,
+    "v9_inflation_usd": 28301640.39,
+    "v9_margin_loss_usd": -4053611.11,
+    "detected_corrupted_rows": 4100,
+    "expected_corrupted_rows": 4100,
+    "detection_recall_pct": 100.0,
+    "diff_p50_ms": 155.44,
+    "diff_p95_ms": 163.51,
+    "by_lane": [
+      {
+        "trade_lane": "Asia-Europe",
+        "changed_rows": 3420,
+        "net_rev_delta_usd": 28301640.39,
+        "margin_delta_usd": 0.0
+      },
+      {
+        "trade_lane": "Trans-Pacific",
+        "changed_rows": 680,
+        "net_rev_delta_usd": 0.0,
+        "margin_delta_usd": -4053611.11
+      }
+    ],
+    "rollback_residual_diff_rows": 0,
+    "rollback_checksum_match": true,
+    "rollback_zero_copy": true,
+    "samples": [
+      {
+        "shipment_id": 27757,
+        "event_date": "2026-01-15",
+        "trade_lane": "Asia-Europe",
+        "rev_before": 44102.02,
+        "rev_after": 63947.93,
+        "rev_delta": 19845.91,
+        "margin_before": 13757.6,
+        "margin_after": 13757.6,
+        "status_after": "ETL_FX_BUG"
+      },
+      {
+        "shipment_id": 33429,
+        "event_date": "2026-02-03",
+        "trade_lane": "Asia-Europe",
+        "rev_before": 43895.86,
+        "rev_after": 63649.0,
+        "rev_delta": 19753.14,
+        "margin_before": 14143.78,
+        "margin_after": 14143.78,
+        "status_after": "ETL_FX_BUG"
+      },
+      {
+        "shipment_id": 10284,
+        "event_date": "2026-01-30",
+        "trade_lane": "Asia-Europe",
+        "rev_before": 43826.11,
+        "rev_after": 63547.86,
+        "rev_delta": 19721.75,
+        "margin_before": 13637.45,
+        "margin_after": 13637.45,
+        "status_after": "ETL_FX_BUG"
+      },
+      {
+        "shipment_id": 104786,
+        "event_date": "2026-06-14",
+        "trade_lane": "Asia-Europe",
+        "rev_before": 43701.66,
+        "rev_after": 63367.41,
+        "rev_delta": 19665.75,
+        "margin_before": 14186.41,
+        "margin_after": 14186.41,
+        "status_after": "ETL_FX_BUG"
+      },
+      {
+        "shipment_id": 56814,
+        "event_date": "2026-03-22",
+        "trade_lane": "Asia-Europe",
+        "rev_before": 43689.37,
+        "rev_after": 63349.59,
+        "rev_delta": 19660.22,
+        "margin_before": 11841.76,
+        "margin_after": 11841.76,
+        "status_after": "ETL_FX_BUG"
+      }
+    ]
+  },
+  "snapshots": [
+    {
+      "version": 1,
+      "snapshot_id": "snap-001-9b365ac1",
+      "committed_at": "2026-01-31T23:59:00Z",
+      "as_of_date": "2026-01-31",
+      "description": "January Close \u2014 Initial 30,000 shipments",
+      "parquet_relpath": "snapshots/v001/part.parquet",
+      "row_count": 30000,
+      "total_net_revenue_usd": 504630174.26,
+      "total_margin_usd": 146262473.91,
+      "checksum": "9b365ac1888243f0",
+      "zero_copy_rollback_of": null
+    },
+    {
+      "version": 2,
+      "snapshot_id": "snap-002-82c5da91",
+      "committed_at": "2026-02-28T23:59:00Z",
+      "as_of_date": "2026-02-28",
+      "description": "February Close + 420 late Jan demurrage credits",
+      "parquet_relpath": "snapshots/v002/part.parquet",
+      "row_count": 50000,
+      "total_net_revenue_usd": 838998549.09,
+      "total_margin_usd": 242583763.69,
+      "checksum": "82c5da91365a2455",
+      "zero_copy_rollback_of": null
+    },
+    {
+      "version": 3,
+      "snapshot_id": "snap-003-006c7354",
+      "committed_at": "2026-03-31T23:59:00Z",
+      "as_of_date": "2026-03-31",
+      "description": "Q1 Board Close (Official Q1 Reported Numbers)",
+      "parquet_relpath": "snapshots/v003/part.parquet",
+      "row_count": 70000,
+      "total_net_revenue_usd": 1172059414.21,
+      "total_margin_usd": 339185334.06,
+      "checksum": "006c73542535b3a8",
+      "zero_copy_rollback_of": null,
+      "milestone": "Q1_BOARD_CLOSE"
+    },
+    {
+      "version": 4,
+      "snapshot_id": "snap-004-89f7b469",
+      "committed_at": "2026-04-15T18:00:00Z",
+      "as_of_date": "2026-04-15",
+      "description": "Retroactive Q1 FX restatement on 2,850 EUR/JPY rows + Apr batch 1",
+      "parquet_relpath": "snapshots/v004/part.parquet",
+      "row_count": 80000,
+      "total_net_revenue_usd": 1335811683.8,
+      "total_margin_usd": 384444905.6,
+      "checksum": "89f7b469985a2bec",
+      "zero_copy_rollback_of": null
+    },
+    {
+      "version": 5,
+      "snapshot_id": "snap-005-39c1b53c",
+      "committed_at": "2026-04-30T23:59:00Z",
+      "as_of_date": "2026-04-30",
+      "description": "Late Q1 customs refunds on 1,150 rows + Apr batch 2",
+      "parquet_relpath": "snapshots/v005/part.parquet",
+      "row_count": 90000,
+      "total_net_revenue_usd": 1498473959.1,
+      "total_margin_usd": 429180582.15,
+      "checksum": "39c1b53ce489f122",
+      "zero_copy_rollback_of": null
+    },
+    {
+      "version": 6,
+      "snapshot_id": "snap-006-bc180404",
+      "committed_at": "2026-05-31T23:59:00Z",
+      "as_of_date": "2026-05-31",
+      "description": "May Close + carrier fuel surcharge backfill on 900 Q1 rows",
+      "parquet_relpath": "snapshots/v006/part.parquet",
+      "row_count": 100000,
+      "total_net_revenue_usd": 1666229177.17,
+      "total_margin_usd": 478257443.62,
+      "checksum": "bc1804042576685b",
+      "zero_copy_rollback_of": null
+    },
+    {
+      "version": 7,
+      "snapshot_id": "snap-007-6535efc2",
+      "committed_at": "2026-06-30T23:59:00Z",
+      "as_of_date": "2026-06-30",
+      "description": "Q2 Board Close + 1,600 Q1/Q2 customer rebate true-ups",
+      "parquet_relpath": "snapshots/v007/part.parquet",
+      "row_count": 110000,
+      "total_net_revenue_usd": 1830875142.9,
+      "total_margin_usd": 524921235.22,
+      "checksum": "6535efc2f10268ab",
+      "zero_copy_rollback_of": null,
+      "milestone": "Q2_BOARD_CLOSE"
+    },
+    {
+      "version": 8,
+      "snapshot_id": "snap-008-244bfde7",
+      "committed_at": "2026-07-31T23:59:00Z",
+      "as_of_date": "2026-07-31",
+      "description": "July Close \u2014 120,000 rows clean baseline",
+      "parquet_relpath": "snapshots/v008/part.parquet",
+      "row_count": 120000,
+      "total_net_revenue_usd": 1997848621.4,
+      "total_margin_usd": 573397753.48,
+      "checksum": "244bfde726fa5fd9",
+      "zero_copy_rollback_of": null
+    },
+    {
+      "version": 9,
+      "snapshot_id": "snap-009-c1a1e0e0",
+      "committed_at": "2026-08-14T09:15:00Z",
+      "as_of_date": "2026-08-14",
+      "description": "INCIDENT: Bad FX ETL push corrupts 4,100 rows (+45% Asia-Europe)",
+      "parquet_relpath": "snapshots/v009/part.parquet",
+      "row_count": 120000,
+      "total_net_revenue_usd": 2026150261.79,
+      "total_margin_usd": 569344142.37,
+      "checksum": "c1a1e0e0d6d7c1f5",
+      "zero_copy_rollback_of": null,
+      "milestone": "BAD_ETL_INCIDENT",
+      "corrupted_rows": 4100
+    },
+    {
+      "version": 10,
+      "snapshot_id": "snap-010-244bfde7",
+      "committed_at": "2026-08-14T11:20:00Z",
+      "as_of_date": "2026-08-14",
+      "description": "ROLLBACK: Zero-copy manifest pointer restored to v8",
+      "parquet_relpath": "snapshots/v008/part.parquet",
+      "row_count": 120000,
+      "total_net_revenue_usd": 1997848621.4,
+      "total_margin_usd": 573397753.48,
+      "checksum": "244bfde726fa5fd9",
+      "zero_copy_rollback_of": 8,
+      "milestone": "ZERO_COPY_ROLLBACK"
+    },
+    {
+      "version": 11,
+      "snapshot_id": "snap-011-042ba9a2",
+      "committed_at": "2026-09-30T23:59:00Z",
+      "as_of_date": "2026-09-30",
+      "description": "Q3 Board Close \u2014 Fixed FX job + 2,100 late Q2 credit memos",
+      "parquet_relpath": "snapshots/v011/part.parquet",
+      "row_count": 120000,
+      "total_net_revenue_usd": 1993933682.69,
+      "total_margin_usd": 569482814.77,
+      "checksum": "042ba9a2bd1c11e0",
+      "zero_copy_rollback_of": null,
+      "milestone": "Q3_BOARD_CLOSE"
+    },
+    {
+      "version": 12,
+      "snapshot_id": "snap-012-56915961",
+      "committed_at": "2026-10-31T23:59:00Z",
+      "as_of_date": "2026-10-31",
+      "description": "Latest State \u2014 Q3 port-fee reclassification on 1,950 rows",
+      "parquet_relpath": "snapshots/v012/part.parquet",
+      "row_count": 120000,
+      "total_net_revenue_usd": 1991102614.93,
+      "total_margin_usd": 566651747.01,
+      "checksum": "56915961b2bcb94d",
+      "zero_copy_rollback_of": null,
+      "milestone": "LATEST_STATE"
+    }
+  ]
+}
