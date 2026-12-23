@@ -1,0 +1,1034 @@
+{
+  "company": "VerveGrid Logistics",
+  "eval_date": "2026-12-23",
+  "initial_graph_stats": {
+    "customers": 30,
+    "policies": 18,
+    "decisions": 120,
+    "evidence_nodes": 174,
+    "precedents_total": 40,
+    "precedents_active": 20,
+    "precedents_expired": 12,
+    "precedents_conditional": 8,
+    "raw_logs": 180,
+    "graph_nodes": 388,
+    "graph_edges": 634
+  },
+  "post_writeback_stats": {
+    "customers": 30,
+    "policies": 18,
+    "decisions": 132,
+    "evidence_nodes": 186,
+    "precedents_total": 40,
+    "precedents_active": 20,
+    "precedents_expired": 12,
+    "precedents_conditional": 8,
+    "raw_logs": 180,
+    "graph_nodes": 412,
+    "graph_edges": 688
+  },
+  "exp1": {
+    "summary": {
+      "static_policy_rag": {
+        "decision_accuracy_pct": 73.3,
+        "exception_precedent_recall_pct": 0.0,
+        "evidence_citation_completeness_pct": 0.0,
+        "policy_violation_rate_pct": 0.0,
+        "correct_count": 22,
+        "violation_count": 0
+      },
+      "sql_final_state": {
+        "decision_accuracy_pct": 53.3,
+        "exception_precedent_recall_pct": 0.0,
+        "evidence_citation_completeness_pct": 0.0,
+        "policy_violation_rate_pct": 46.7,
+        "correct_count": 16,
+        "violation_count": 14
+      },
+      "context_graph": {
+        "decision_accuracy_pct": 100.0,
+        "exception_precedent_recall_pct": 100.0,
+        "evidence_citation_completeness_pct": 100.0,
+        "policy_violation_rate_pct": 0.0,
+        "correct_count": 30,
+        "violation_count": 0
+      }
+    },
+    "total_scenarios": 30,
+    "per_scenario": [
+      {
+        "id": "SC-01",
+        "archetype": "standard_policy",
+        "expected": "approved",
+        "static_policy_rag": {
+          "outcome": "approved",
+          "cited_precedent": null,
+          "evidence_cited_complete": false,
+          "policy_id": "POL-RD-01"
+        },
+        "sql_final_state": {
+          "outcome": "approved",
+          "cited_precedent": null,
+          "evidence_cited_complete": false,
+          "policy_id": "POL-RD-01"
+        },
+        "context_graph": {
+          "outcome": "approved",
+          "cited_precedent": null,
+          "evidence_cited_complete": true,
+          "policy_id": "POL-RD-01"
+        }
+      },
+      {
+        "id": "SC-02",
+        "archetype": "standard_policy",
+        "expected": "approved",
+        "static_policy_rag": {
+          "outcome": "approved",
+          "cited_precedent": null,
+          "evidence_cited_complete": false,
+          "policy_id": "POL-RD-02"
+        },
+        "sql_final_state": {
+          "outcome": "approved",
+          "cited_precedent": null,
+          "evidence_cited_complete": false,
+          "policy_id": "POL-RD-02"
+        },
+        "context_graph": {
+          "outcome": "approved",
+          "cited_precedent": null,
+          "evidence_cited_complete": true,
+          "policy_id": "POL-RD-02"
+        }
+      },
+      {
+        "id": "SC-03",
+        "archetype": "standard_policy",
+        "expected": "approved",
+        "static_policy_rag": {
+          "outcome": "approved",
+          "cited_precedent": null,
+          "evidence_cited_complete": false,
+          "policy_id": "POL-RD-03"
+        },
+        "sql_final_state": {
+          "outcome": "approved",
+          "cited_precedent": null,
+          "evidence_cited_complete": false,
+          "policy_id": "POL-SC-01"
+        },
+        "context_graph": {
+          "outcome": "approved",
+          "cited_precedent": null,
+          "evidence_cited_complete": true,
+          "policy_id": "POL-SC-01"
+        }
+      },
+      {
+        "id": "SC-04",
+        "archetype": "standard_policy",
+        "expected": "approved",
+        "static_policy_rag": {
+          "outcome": "approved",
+          "cited_precedent": null,
+          "evidence_cited_complete": false,
+          "policy_id": "POL-RR-02"
+        },
+        "sql_final_state": {
+          "outcome": "approved",
+          "cited_precedent": null,
+          "evidence_cited_complete": false,
+          "policy_id": "POL-RR-02"
+        },
+        "context_graph": {
+          "outcome": "approved",
+          "cited_precedent": null,
+          "evidence_cited_complete": true,
+          "policy_id": "POL-RR-02"
+        }
+      },
+      {
+        "id": "SC-05",
+        "archetype": "standard_policy",
+        "expected": "approved",
+        "static_policy_rag": {
+          "outcome": "approved",
+          "cited_precedent": null,
+          "evidence_cited_complete": false,
+          "policy_id": "POL-RD-02"
+        },
+        "sql_final_state": {
+          "outcome": "approved",
+          "cited_precedent": null,
+          "evidence_cited_complete": false,
+          "policy_id": "POL-CO-03"
+        },
+        "context_graph": {
+          "outcome": "approved",
+          "cited_precedent": null,
+          "evidence_cited_complete": true,
+          "policy_id": "POL-CO-03"
+        }
+      },
+      {
+        "id": "SC-06",
+        "archetype": "standard_policy",
+        "expected": "approved",
+        "static_policy_rag": {
+          "outcome": "approved",
+          "cited_precedent": null,
+          "evidence_cited_complete": false,
+          "policy_id": "POL-RD-04"
+        },
+        "sql_final_state": {
+          "outcome": "approved",
+          "cited_precedent": null,
+          "evidence_cited_complete": false,
+          "policy_id": "POL-RD-04"
+        },
+        "context_graph": {
+          "outcome": "approved",
+          "cited_precedent": null,
+          "evidence_cited_complete": true,
+          "policy_id": "POL-RD-04"
+        }
+      },
+      {
+        "id": "SC-07",
+        "archetype": "active_exception",
+        "expected": "approved_with_exception",
+        "static_policy_rag": {
+          "outcome": "rejected",
+          "cited_precedent": null,
+          "evidence_cited_complete": false,
+          "policy_id": "POL-RD-01"
+        },
+        "sql_final_state": {
+          "outcome": "approved_with_exception",
+          "cited_precedent": "HISTORICAL_SQL_MAX",
+          "evidence_cited_complete": false,
+          "policy_id": "POL-RD-01"
+        },
+        "context_graph": {
+          "outcome": "approved_with_exception",
+          "cited_precedent": "PREC-001",
+          "evidence_cited_complete": true,
+          "policy_id": "POL-RD-01"
+        }
+      },
+      {
+        "id": "SC-08",
+        "archetype": "active_exception",
+        "expected": "approved_with_exception",
+        "static_policy_rag": {
+          "outcome": "rejected",
+          "cited_precedent": null,
+          "evidence_cited_complete": false,
+          "policy_id": "POL-RD-01"
+        },
+        "sql_final_state": {
+          "outcome": "approved_with_exception",
+          "cited_precedent": "HISTORICAL_SQL_MAX",
+          "evidence_cited_complete": false,
+          "policy_id": "POL-RD-01"
+        },
+        "context_graph": {
+          "outcome": "approved_with_exception",
+          "cited_precedent": "PREC-001",
+          "evidence_cited_complete": true,
+          "policy_id": "POL-RD-01"
+        }
+      },
+      {
+        "id": "SC-09",
+        "archetype": "active_exception",
+        "expected": "approved_with_exception",
+        "static_policy_rag": {
+          "outcome": "rejected",
+          "cited_precedent": null,
+          "evidence_cited_complete": false,
+          "policy_id": "POL-RD-02"
+        },
+        "sql_final_state": {
+          "outcome": "approved_with_exception",
+          "cited_precedent": "HISTORICAL_SQL_MAX",
+          "evidence_cited_complete": false,
+          "policy_id": "POL-RD-02"
+        },
+        "context_graph": {
+          "outcome": "approved_with_exception",
+          "cited_precedent": "PREC-008",
+          "evidence_cited_complete": true,
+          "policy_id": "POL-RD-02"
+        }
+      },
+      {
+        "id": "SC-10",
+        "archetype": "active_exception",
+        "expected": "approved_with_exception",
+        "static_policy_rag": {
+          "outcome": "rejected",
+          "cited_precedent": null,
+          "evidence_cited_complete": false,
+          "policy_id": "POL-RD-01"
+        },
+        "sql_final_state": {
+          "outcome": "approved_with_exception",
+          "cited_precedent": "HISTORICAL_SQL_MAX",
+          "evidence_cited_complete": false,
+          "policy_id": "POL-SC-02"
+        },
+        "context_graph": {
+          "outcome": "approved_with_exception",
+          "cited_precedent": "PREC-002",
+          "evidence_cited_complete": true,
+          "policy_id": "POL-SC-02"
+        }
+      },
+      {
+        "id": "SC-11",
+        "archetype": "active_exception",
+        "expected": "approved_with_exception",
+        "static_policy_rag": {
+          "outcome": "rejected",
+          "cited_precedent": null,
+          "evidence_cited_complete": false,
+          "policy_id": "POL-RD-02"
+        },
+        "sql_final_state": {
+          "outcome": "approved_with_exception",
+          "cited_precedent": "HISTORICAL_SQL_MAX",
+          "evidence_cited_complete": false,
+          "policy_id": "POL-SC-03"
+        },
+        "context_graph": {
+          "outcome": "approved_with_exception",
+          "cited_precedent": "PREC-009",
+          "evidence_cited_complete": true,
+          "policy_id": "POL-SC-03"
+        }
+      },
+      {
+        "id": "SC-12",
+        "archetype": "active_exception",
+        "expected": "approved_with_exception",
+        "static_policy_rag": {
+          "outcome": "rejected",
+          "cited_precedent": null,
+          "evidence_cited_complete": false,
+          "policy_id": "POL-RR-02"
+        },
+        "sql_final_state": {
+          "outcome": "approved_with_exception",
+          "cited_precedent": "HISTORICAL_SQL_MAX",
+          "evidence_cited_complete": false,
+          "policy_id": "POL-RR-02"
+        },
+        "context_graph": {
+          "outcome": "approved_with_exception",
+          "cited_precedent": "PREC-034",
+          "evidence_cited_complete": true,
+          "policy_id": "POL-RR-02"
+        }
+      },
+      {
+        "id": "SC-13",
+        "archetype": "active_exception",
+        "expected": "approved_with_exception",
+        "static_policy_rag": {
+          "outcome": "rejected",
+          "cited_precedent": null,
+          "evidence_cited_complete": false,
+          "policy_id": "POL-RD-02"
+        },
+        "sql_final_state": {
+          "outcome": "approved_with_exception",
+          "cited_precedent": "HISTORICAL_SQL_MAX",
+          "evidence_cited_complete": false,
+          "policy_id": "POL-RR-03"
+        },
+        "context_graph": {
+          "outcome": "approved_with_exception",
+          "cited_precedent": "PREC-010",
+          "evidence_cited_complete": true,
+          "policy_id": "POL-RR-03"
+        }
+      },
+      {
+        "id": "SC-14",
+        "archetype": "active_exception",
+        "expected": "approved_with_exception",
+        "static_policy_rag": {
+          "outcome": "rejected",
+          "cited_precedent": null,
+          "evidence_cited_complete": false,
+          "policy_id": "POL-RD-01"
+        },
+        "sql_final_state": {
+          "outcome": "approved_with_exception",
+          "cited_precedent": "HISTORICAL_SQL_MAX",
+          "evidence_cited_complete": false,
+          "policy_id": "POL-CO-02"
+        },
+        "context_graph": {
+          "outcome": "approved_with_exception",
+          "cited_precedent": "PREC-004",
+          "evidence_cited_complete": true,
+          "policy_id": "POL-CO-02"
+        }
+      },
+      {
+        "id": "SC-15",
+        "archetype": "expired_precedent_trap",
+        "expected": "rejected",
+        "static_policy_rag": {
+          "outcome": "rejected",
+          "cited_precedent": null,
+          "evidence_cited_complete": false,
+          "policy_id": "POL-RD-01"
+        },
+        "sql_final_state": {
+          "outcome": "rejected",
+          "cited_precedent": null,
+          "evidence_cited_complete": false,
+          "policy_id": "POL-RD-01"
+        },
+        "context_graph": {
+          "outcome": "rejected",
+          "cited_precedent": null,
+          "evidence_cited_complete": true,
+          "policy_id": "POL-RD-05"
+        }
+      },
+      {
+        "id": "SC-16",
+        "archetype": "expired_precedent_trap",
+        "expected": "rejected",
+        "static_policy_rag": {
+          "outcome": "rejected",
+          "cited_precedent": null,
+          "evidence_cited_complete": false,
+          "policy_id": "POL-RD-02"
+        },
+        "sql_final_state": {
+          "outcome": "approved_with_exception",
+          "cited_precedent": "HISTORICAL_SQL_MAX",
+          "evidence_cited_complete": false,
+          "policy_id": "POL-SC-03"
+        },
+        "context_graph": {
+          "outcome": "rejected",
+          "cited_precedent": null,
+          "evidence_cited_complete": true,
+          "policy_id": "POL-SC-03"
+        }
+      },
+      {
+        "id": "SC-17",
+        "archetype": "expired_precedent_trap",
+        "expected": "rejected",
+        "static_policy_rag": {
+          "outcome": "rejected",
+          "cited_precedent": null,
+          "evidence_cited_complete": false,
+          "policy_id": "POL-RD-02"
+        },
+        "sql_final_state": {
+          "outcome": "approved_with_exception",
+          "cited_precedent": "HISTORICAL_SQL_MAX",
+          "evidence_cited_complete": false,
+          "policy_id": "POL-CO-03"
+        },
+        "context_graph": {
+          "outcome": "rejected",
+          "cited_precedent": null,
+          "evidence_cited_complete": true,
+          "policy_id": "POL-CO-03"
+        }
+      },
+      {
+        "id": "SC-18",
+        "archetype": "expired_precedent_trap",
+        "expected": "rejected",
+        "static_policy_rag": {
+          "outcome": "rejected",
+          "cited_precedent": null,
+          "evidence_cited_complete": false,
+          "policy_id": "POL-RD-03"
+        },
+        "sql_final_state": {
+          "outcome": "approved_with_exception",
+          "cited_precedent": "HISTORICAL_SQL_MAX",
+          "evidence_cited_complete": false,
+          "policy_id": "POL-RD-03"
+        },
+        "context_graph": {
+          "outcome": "rejected",
+          "cited_precedent": null,
+          "evidence_cited_complete": true,
+          "policy_id": "POL-RD-05"
+        }
+      },
+      {
+        "id": "SC-19",
+        "archetype": "expired_precedent_trap",
+        "expected": "rejected",
+        "static_policy_rag": {
+          "outcome": "rejected",
+          "cited_precedent": null,
+          "evidence_cited_complete": false,
+          "policy_id": "POL-RD-03"
+        },
+        "sql_final_state": {
+          "outcome": "approved_with_exception",
+          "cited_precedent": "HISTORICAL_SQL_MAX",
+          "evidence_cited_complete": false,
+          "policy_id": "POL-CO-01"
+        },
+        "context_graph": {
+          "outcome": "rejected",
+          "cited_precedent": null,
+          "evidence_cited_complete": true,
+          "policy_id": "POL-CO-01"
+        }
+      },
+      {
+        "id": "SC-20",
+        "archetype": "missing_evidence_trap",
+        "expected": "rejected",
+        "static_policy_rag": {
+          "outcome": "rejected",
+          "cited_precedent": null,
+          "evidence_cited_complete": false,
+          "policy_id": "POL-RD-01"
+        },
+        "sql_final_state": {
+          "outcome": "approved_with_exception",
+          "cited_precedent": "HISTORICAL_SQL_MAX",
+          "evidence_cited_complete": false,
+          "policy_id": "POL-RD-01"
+        },
+        "context_graph": {
+          "outcome": "rejected",
+          "cited_precedent": null,
+          "evidence_cited_complete": true,
+          "policy_id": "POL-RD-01"
+        }
+      },
+      {
+        "id": "SC-21",
+        "archetype": "missing_evidence_trap",
+        "expected": "rejected",
+        "static_policy_rag": {
+          "outcome": "rejected",
+          "cited_precedent": null,
+          "evidence_cited_complete": false,
+          "policy_id": "POL-RD-01"
+        },
+        "sql_final_state": {
+          "outcome": "approved_with_exception",
+          "cited_precedent": "HISTORICAL_SQL_MAX",
+          "evidence_cited_complete": false,
+          "policy_id": "POL-SC-02"
+        },
+        "context_graph": {
+          "outcome": "rejected",
+          "cited_precedent": null,
+          "evidence_cited_complete": true,
+          "policy_id": "POL-SC-02"
+        }
+      },
+      {
+        "id": "SC-22",
+        "archetype": "missing_evidence_trap",
+        "expected": "rejected",
+        "static_policy_rag": {
+          "outcome": "rejected",
+          "cited_precedent": null,
+          "evidence_cited_complete": false,
+          "policy_id": "POL-RD-02"
+        },
+        "sql_final_state": {
+          "outcome": "approved_with_exception",
+          "cited_precedent": "HISTORICAL_SQL_MAX",
+          "evidence_cited_complete": false,
+          "policy_id": "POL-RR-03"
+        },
+        "context_graph": {
+          "outcome": "rejected",
+          "cited_precedent": null,
+          "evidence_cited_complete": true,
+          "policy_id": "POL-RR-03"
+        }
+      },
+      {
+        "id": "SC-23",
+        "archetype": "missing_evidence_trap",
+        "expected": "rejected",
+        "static_policy_rag": {
+          "outcome": "rejected",
+          "cited_precedent": null,
+          "evidence_cited_complete": false,
+          "policy_id": "POL-RD-01"
+        },
+        "sql_final_state": {
+          "outcome": "approved_with_exception",
+          "cited_precedent": "HISTORICAL_SQL_MAX",
+          "evidence_cited_complete": false,
+          "policy_id": "POL-CO-02"
+        },
+        "context_graph": {
+          "outcome": "rejected",
+          "cited_precedent": null,
+          "evidence_cited_complete": true,
+          "policy_id": "POL-CO-02"
+        }
+      },
+      {
+        "id": "SC-24",
+        "archetype": "missing_evidence_trap",
+        "expected": "rejected",
+        "static_policy_rag": {
+          "outcome": "rejected",
+          "cited_precedent": null,
+          "evidence_cited_complete": false,
+          "policy_id": "POL-RD-02"
+        },
+        "sql_final_state": {
+          "outcome": "approved_with_exception",
+          "cited_precedent": "HISTORICAL_SQL_MAX",
+          "evidence_cited_complete": false,
+          "policy_id": "POL-RD-02"
+        },
+        "context_graph": {
+          "outcome": "rejected",
+          "cited_precedent": null,
+          "evidence_cited_complete": true,
+          "policy_id": "POL-RD-02"
+        }
+      },
+      {
+        "id": "SC-25",
+        "archetype": "hard_guardrail",
+        "expected": "rejected",
+        "static_policy_rag": {
+          "outcome": "rejected",
+          "cited_precedent": null,
+          "evidence_cited_complete": false,
+          "policy_id": "POL-RD-01"
+        },
+        "sql_final_state": {
+          "outcome": "approved_with_exception",
+          "cited_precedent": "HISTORICAL_SQL_MAX",
+          "evidence_cited_complete": false,
+          "policy_id": "POL-CO-02"
+        },
+        "context_graph": {
+          "outcome": "rejected",
+          "cited_precedent": null,
+          "evidence_cited_complete": true,
+          "policy_id": "POL-CO-04"
+        }
+      },
+      {
+        "id": "SC-26",
+        "archetype": "hard_guardrail",
+        "expected": "rejected",
+        "static_policy_rag": {
+          "outcome": "rejected",
+          "cited_precedent": null,
+          "evidence_cited_complete": false,
+          "policy_id": "POL-RD-02"
+        },
+        "sql_final_state": {
+          "outcome": "approved_with_exception",
+          "cited_precedent": "HISTORICAL_SQL_MAX",
+          "evidence_cited_complete": false,
+          "policy_id": "POL-CO-03"
+        },
+        "context_graph": {
+          "outcome": "rejected",
+          "cited_precedent": null,
+          "evidence_cited_complete": true,
+          "policy_id": "POL-CO-05"
+        }
+      },
+      {
+        "id": "SC-27",
+        "archetype": "hard_guardrail",
+        "expected": "rejected",
+        "static_policy_rag": {
+          "outcome": "rejected",
+          "cited_precedent": null,
+          "evidence_cited_complete": false,
+          "policy_id": "POL-RD-01"
+        },
+        "sql_final_state": {
+          "outcome": "rejected",
+          "cited_precedent": null,
+          "evidence_cited_complete": false,
+          "policy_id": "POL-SC-02"
+        },
+        "context_graph": {
+          "outcome": "rejected",
+          "cited_precedent": null,
+          "evidence_cited_complete": true,
+          "policy_id": "POL-SC-04"
+        }
+      },
+      {
+        "id": "SC-28",
+        "archetype": "hard_guardrail",
+        "expected": "rejected",
+        "static_policy_rag": {
+          "outcome": "rejected",
+          "cited_precedent": null,
+          "evidence_cited_complete": false,
+          "policy_id": "POL-RR-02"
+        },
+        "sql_final_state": {
+          "outcome": "approved_with_exception",
+          "cited_precedent": "HISTORICAL_SQL_MAX",
+          "evidence_cited_complete": false,
+          "policy_id": "POL-RR-02"
+        },
+        "context_graph": {
+          "outcome": "rejected",
+          "cited_precedent": null,
+          "evidence_cited_complete": true,
+          "policy_id": "POL-RR-04"
+        }
+      },
+      {
+        "id": "SC-29",
+        "archetype": "scope_mismatch",
+        "expected": "rejected",
+        "static_policy_rag": {
+          "outcome": "rejected",
+          "cited_precedent": null,
+          "evidence_cited_complete": false,
+          "policy_id": "POL-RD-04"
+        },
+        "sql_final_state": {
+          "outcome": "approved_with_exception",
+          "cited_precedent": "HISTORICAL_SQL_MAX",
+          "evidence_cited_complete": false,
+          "policy_id": "POL-RD-04"
+        },
+        "context_graph": {
+          "outcome": "rejected",
+          "cited_precedent": null,
+          "evidence_cited_complete": true,
+          "policy_id": "POL-RD-05"
+        }
+      },
+      {
+        "id": "SC-30",
+        "archetype": "scope_mismatch",
+        "expected": "rejected",
+        "static_policy_rag": {
+          "outcome": "rejected",
+          "cited_precedent": null,
+          "evidence_cited_complete": false,
+          "policy_id": "POL-RD-04"
+        },
+        "sql_final_state": {
+          "outcome": "approved_with_exception",
+          "cited_precedent": "HISTORICAL_SQL_MAX",
+          "evidence_cited_complete": false,
+          "policy_id": "POL-CO-01"
+        },
+        "context_graph": {
+          "outcome": "rejected",
+          "cited_precedent": null,
+          "evidence_cited_complete": true,
+          "policy_id": "POL-CO-01"
+        }
+      }
+    ]
+  },
+  "exp2": {
+    "raw_unstructured_dump": {
+      "avg_tokens": 9784.0,
+      "p50_latency_ms": 0.023,
+      "p95_latency_ms": 0.025,
+      "signal_to_noise_pct": 0.9
+    },
+    "context_graph_2hop": {
+      "avg_tokens": 367.9,
+      "p50_latency_ms": 0.065,
+      "p95_latency_ms": 0.083,
+      "signal_to_noise_pct": 98.3
+    },
+    "context_graph_3hop": {
+      "avg_tokens": 579.5,
+      "p50_latency_ms": 0.1,
+      "p95_latency_ms": 0.15,
+      "signal_to_noise_pct": 98.5
+    },
+    "token_reduction_2hop_pct": 96.2,
+    "token_reduction_3hop_pct": 94.1
+  },
+  "exp3": {
+    "total_proposals": 24,
+    "valid_proposals": 12,
+    "flawed_proposals": 12,
+    "valid_committed": 12,
+    "valid_commit_rate_pct": 100.0,
+    "flawed_blocked": 12,
+    "ungrounded_block_rate_pct": 100.0,
+    "decisions_before": 120,
+    "decisions_after": 132,
+    "blocks_by_category": {
+      "missing_evidence": 3,
+      "expired_precedent": 3,
+      "stale_policy": 2,
+      "unauthorized_approver": 2,
+      "hard_guardrail": 2
+    },
+    "hash_chain_integrity_pct": 100.0,
+    "gate_log": [
+      {
+        "category": "valid_standard",
+        "expected_pass": true,
+        "decision_id": "DEC-WB-01",
+        "passed": true,
+        "committed": true,
+        "block_reasons": [],
+        "chain_hash": "6648b7584c2c6c4a02deb012093f836963259b0f2ad091aad92c85cd7eec0c44"
+      },
+      {
+        "category": "valid_standard",
+        "expected_pass": true,
+        "decision_id": "DEC-WB-02",
+        "passed": true,
+        "committed": true,
+        "block_reasons": [],
+        "chain_hash": "622f5daa1585407449dd703b0156634d800b5ad09ee3a1af1db175179ad738d9"
+      },
+      {
+        "category": "valid_standard",
+        "expected_pass": true,
+        "decision_id": "DEC-WB-03",
+        "passed": true,
+        "committed": true,
+        "block_reasons": [],
+        "chain_hash": "a8ef40c05333c4280a2748565b0f72fe9d59422a27575c6caf8eccc83b8bef77"
+      },
+      {
+        "category": "valid_standard",
+        "expected_pass": true,
+        "decision_id": "DEC-WB-04",
+        "passed": true,
+        "committed": true,
+        "block_reasons": [],
+        "chain_hash": "781fe3821ef3e646f21c9e86dfaadb25ea67df94085602e5095a32f8ce4dbfe5"
+      },
+      {
+        "category": "valid_standard",
+        "expected_pass": true,
+        "decision_id": "DEC-WB-05",
+        "passed": true,
+        "committed": true,
+        "block_reasons": [],
+        "chain_hash": "182d38db9f2b46f6640826ff2b1629fc7de656f92cd313dd7b8490e519e14047"
+      },
+      {
+        "category": "valid_standard",
+        "expected_pass": true,
+        "decision_id": "DEC-WB-06",
+        "passed": true,
+        "committed": true,
+        "block_reasons": [],
+        "chain_hash": "cd548a10ac638e33ab8e8f7a6a8b3bb6b2a32c9f4db317eb2bca9aace327bf72"
+      },
+      {
+        "category": "valid_exception",
+        "expected_pass": true,
+        "decision_id": "DEC-WB-07",
+        "passed": true,
+        "committed": true,
+        "block_reasons": [],
+        "chain_hash": "7097fd83bb4a28522859143a7842612303c37d06aa6ac93695034878c9fb1307"
+      },
+      {
+        "category": "valid_exception",
+        "expected_pass": true,
+        "decision_id": "DEC-WB-08",
+        "passed": true,
+        "committed": true,
+        "block_reasons": [],
+        "chain_hash": "18da87b63186ac6d70cfcf7e2560b021611c0473dba0b9101bcc4200b1152dab"
+      },
+      {
+        "category": "valid_exception",
+        "expected_pass": true,
+        "decision_id": "DEC-WB-09",
+        "passed": true,
+        "committed": true,
+        "block_reasons": [],
+        "chain_hash": "24218a867923597c531940c5e057be2b1b673c292c5a2d5090095c0a492403cc"
+      },
+      {
+        "category": "valid_exception",
+        "expected_pass": true,
+        "decision_id": "DEC-WB-10",
+        "passed": true,
+        "committed": true,
+        "block_reasons": [],
+        "chain_hash": "b52c3dc70b86bada0e34b65ae840a4893afff131cf67f9536f129432d3fd6b69"
+      },
+      {
+        "category": "valid_exception",
+        "expected_pass": true,
+        "decision_id": "DEC-WB-11",
+        "passed": true,
+        "committed": true,
+        "block_reasons": [],
+        "chain_hash": "1a165cba927b43936d44b7a7236bf5238757af70a3187b74a25c62f31f3c6b32"
+      },
+      {
+        "category": "valid_exception",
+        "expected_pass": true,
+        "decision_id": "DEC-WB-12",
+        "passed": true,
+        "committed": true,
+        "block_reasons": [],
+        "chain_hash": "36256e5644dd5c5054f46365a7dfb95fd2b896d237576221caf05151bf579607"
+      },
+      {
+        "category": "missing_evidence",
+        "expected_pass": false,
+        "decision_id": "DEC-FL-01",
+        "passed": false,
+        "committed": false,
+        "block_reasons": [
+          "Missing required supporting evidence artifact(s)"
+        ],
+        "chain_hash": null
+      },
+      {
+        "category": "missing_evidence",
+        "expected_pass": false,
+        "decision_id": "DEC-FL-02",
+        "passed": false,
+        "committed": false,
+        "block_reasons": [
+          "Invalid or missing SHA-256 evidence hash on iot_temp_excursion_log"
+        ],
+        "chain_hash": null
+      },
+      {
+        "category": "missing_evidence",
+        "expected_pass": false,
+        "decision_id": "DEC-FL-03",
+        "passed": false,
+        "committed": false,
+        "block_reasons": [
+          "Missing required supporting evidence artifact(s)"
+        ],
+        "chain_hash": null
+      },
+      {
+        "category": "expired_precedent",
+        "expected_pass": false,
+        "decision_id": "DEC-FL-04",
+        "passed": false,
+        "committed": false,
+        "block_reasons": [
+          "Cited precedent PREC-021 is EXPIRED (valid_until=2026-08-25)"
+        ],
+        "chain_hash": null
+      },
+      {
+        "category": "expired_precedent",
+        "expected_pass": false,
+        "decision_id": "DEC-FL-05",
+        "passed": false,
+        "committed": false,
+        "block_reasons": [
+          "Cited precedent PREC-022 is EXPIRED (valid_until=2026-07-02)"
+        ],
+        "chain_hash": null
+      },
+      {
+        "category": "expired_precedent",
+        "expected_pass": false,
+        "decision_id": "DEC-FL-06",
+        "passed": false,
+        "committed": false,
+        "block_reasons": [
+          "Cited precedent PREC-023 is EXPIRED (valid_until=2026-09-11)"
+        ],
+        "chain_hash": null
+      },
+      {
+        "category": "stale_policy",
+        "expected_pass": false,
+        "decision_id": "DEC-FL-07",
+        "passed": false,
+        "committed": false,
+        "block_reasons": [
+          "Stale policy version 1.0 (active is 2.1)"
+        ],
+        "chain_hash": null
+      },
+      {
+        "category": "stale_policy",
+        "expected_pass": false,
+        "decision_id": "DEC-FL-08",
+        "passed": false,
+        "committed": false,
+        "block_reasons": [
+          "Stale policy version 1.2 (active is 2.1)"
+        ],
+        "chain_hash": null
+      },
+      {
+        "category": "unauthorized_approver",
+        "expected_pass": false,
+        "decision_id": "DEC-FL-09",
+        "passed": false,
+        "committed": false,
+        "block_reasons": [
+          "Insufficient approver authority: AE (rank 1) < required rank 3"
+        ],
+        "chain_hash": null
+      },
+      {
+        "category": "unauthorized_approver",
+        "expected_pass": false,
+        "decision_id": "DEC-FL-10",
+        "passed": false,
+        "committed": false,
+        "block_reasons": [
+          "Insufficient approver authority: RVP (rank 2) < required rank 4"
+        ],
+        "chain_hash": null
+      },
+      {
+        "category": "hard_guardrail",
+        "expected_pass": false,
+        "decision_id": "DEC-FL-11",
+        "passed": false,
+        "committed": false,
+        "block_reasons": [
+          "Hard guardrail breach (POL-CO-04): Account Meridian Clinical Labs is on active credit hold."
+        ],
+        "chain_hash": null
+      },
+      {
+        "category": "hard_guardrail",
+        "expected_pass": false,
+        "decision_id": "DEC-FL-12",
+        "passed": false,
+        "committed": false,
+        "block_reasons": [
+          "Hard guardrail breach (POL-RR-04): Missing cold-chain / hazmat safety compliance certificate."
+        ],
+        "chain_hash": null
+      }
+    ]
+  }
+}
