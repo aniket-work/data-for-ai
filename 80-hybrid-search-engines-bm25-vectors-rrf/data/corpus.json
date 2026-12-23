@@ -1,0 +1,2562 @@
+[
+  {
+    "doc_id": "SKU-001",
+    "category": "spare_parts",
+    "instrument": "HemaCore-X4",
+    "code": "KMT-4820-B7",
+    "title": "KMT-4820-B7 Viton O-Ring Sample Valve Seal Kit (HemaCore-X4)",
+    "body": "Part number KMT-4820-B7 is the chemical-resistant fluorocarbon Viton O-ring seal kit for the HemaCore-X4 rotary shear sample valve. Rated for 120,000 aspiration cycles against alkaline cleaner and cyanide-free lyse reagent. Replace during 6-month preventive maintenance whenever sample carryover exceeds 0.3 percent. Includes four 4.2 mm seals and silicone-free assembly lubricant."
+  },
+  {
+    "doc_id": "SKU-002",
+    "category": "spare_parts",
+    "instrument": "HemaCore-X4",
+    "code": "KMT-4820-B8",
+    "title": "KMT-4820-B8 PTFE Syringe Piston Seal Kit (HemaCore-X4)",
+    "body": "Part number KMT-4820-B8 is the PTFE syringe piston seal kit for the HemaCore-X4 diluter syringe assembly. Rated for 120,000 aspiration cycles against isotonic diluent and cyanide-free lyse reagent. Replace during 6-month preventive maintenance whenever volume dispensing precision drifts beyond 0.5 percent. Includes two lip seals and alignment sleeve."
+  },
+  {
+    "doc_id": "SKU-003",
+    "category": "spare_parts",
+    "instrument": "HemaCore-X4",
+    "code": "KMT-4820-C1",
+    "title": "KMT-4820-C1 Silicone Waste Manifold Gasket (HemaCore-X4)",
+    "body": "Part number KMT-4820-C1 is the molded silicone manifold gasket for the HemaCore-X4 vacuum waste chamber. Rated for 120,000 cycles against bleach decontamination cycles. Replace during 6-month preventive maintenance whenever vacuum pressure fails to hold -45 kPa."
+  },
+  {
+    "doc_id": "SKU-004",
+    "category": "spare_parts",
+    "instrument": "CryoScan-3T",
+    "code": "COIL-3T-RX8",
+    "title": "COIL-3T-RX8 8-Channel Orthopedic Knee Receiver Coil (CryoScan-3T)",
+    "body": "Part number COIL-3T-RX8 is the 8-channel phased-array orthopedic knee receiver coil for CryoScan-3T 3-Tesla MRI systems. Operating frequency 127.74 MHz with integrated PIN-diode active detuning and thermal fuse rated at 41 C. Ships with anterior-posterior split housing and 1.8 m braided RF trunk cable."
+  },
+  {
+    "doc_id": "SKU-005",
+    "category": "spare_parts",
+    "instrument": "CryoScan-3T",
+    "code": "COIL-3T-RX16",
+    "title": "COIL-3T-RX16 16-Channel Shoulder & Extremity Receiver Coil (CryoScan-3T)",
+    "body": "Part number COIL-3T-RX16 is the 16-channel phased-array shoulder receiver coil for CryoScan-3T 3-Tesla MRI systems. Operating frequency 127.74 MHz with integrated PIN-diode active detuning and thermal fuse rated at 41 C. Ships with contoured harness and 2.1 m braided RF trunk cable."
+  },
+  {
+    "doc_id": "SKU-006",
+    "category": "spare_parts",
+    "instrument": "HemaCore-X4",
+    "code": "RC-991-HEMA",
+    "title": "RC-991-HEMA Cyanide-Free Differential Lyse Reagent Pack (1 L)",
+    "body": "Consumable SKU RC-991-HEMA is a 1-liter cyanide-free quaternary ammonium lyse reagent pack for HemaCore-X4 hematology analyzers. Lysing erythrocytes while preserving leukocyte nuclear morphology for 5-part optical scatter classification. Shelf life 18 months unopened at 15-30 C; 60 days onboard after RFID piercing."
+  },
+  {
+    "doc_id": "SKU-007",
+    "category": "spare_parts",
+    "instrument": "HemaCore-X4",
+    "code": "RC-992-HEMA",
+    "title": "RC-992-HEMA Isotonic Sheath Diluent Cubitainer (20 L)",
+    "body": "Consumable SKU RC-992-HEMA is a 20-liter buffered isotonic diluent cubitainer for HemaCore-X4 hematology analyzers. Maintains osmolality at 305 mOsm/kg for impedance aperture sizing and hydrodynamic focusing. Shelf life 24 months unopened at 15-30 C."
+  },
+  {
+    "doc_id": "SKU-008",
+    "category": "spare_parts",
+    "instrument": "CycloPCR-96",
+    "code": "PCR-LID-9604",
+    "title": "PCR-LID-9604 Motorized Heated Lid Latch Actuator (CycloPCR-96)",
+    "body": "Part number PCR-LID-9604 is the motorized lead-screw latch actuator and pressure-sensing spring assembly for the CycloPCR-96 thermal cycler heated lid. Applies uniform 95 N sealing force across 96-well optical microplates to prevent evaporation during 95 C denaturation."
+  },
+  {
+    "doc_id": "SKU-009",
+    "category": "spare_parts",
+    "instrument": "CycloPCR-96",
+    "code": "PCR-BLK-9608",
+    "title": "PCR-BLK-9608 Silver-Alloy 96-Well Peltier Sample Block (CycloPCR-96)",
+    "body": "Part number PCR-BLK-9608 is the silver-alloy 96-well thermal sample block with dual bismuth-telluride Peltier modules for CycloPCR-96. Maximum ramp rate 6.5 C/s with +/- 0.15 C well-to-well uniformity."
+  },
+  {
+    "doc_id": "SKU-010",
+    "category": "spare_parts",
+    "instrument": "OptiChem-600",
+    "code": "LAMP-HAL-12V50",
+    "title": "LAMP-HAL-12V50 Pre-Aligned 12V 50W Tungsten-Halogen Photometer Lamp",
+    "body": "Part number LAMP-HAL-12V50 is the pre-aligned 12V 50W quartz tungsten-halogen light source for the OptiChem-600 clinical chemistry photometer. Rated for 2,000 operating hours across 340 nm to 800 nm wavelengths. Perform dark-current and water-blank verification after installation."
+  },
+  {
+    "doc_id": "SKU-011",
+    "category": "spare_parts",
+    "instrument": "OptiChem-600",
+    "code": "CUV-QRTZ-440",
+    "title": "CUV-QRTZ-440 Reusable UV-Grade Quartz Reaction Cuvette Segment (12-Pack)",
+    "body": "Part number CUV-QRTZ-440 is a 12-cuvette UV-transparent fused quartz reaction wheel segment for OptiChem-600 analyzers. Path length 5.0 mm with optical transmission above 88 percent at 340 nm."
+  },
+  {
+    "doc_id": "ERR-001",
+    "category": "error_codes",
+    "instrument": "HemaCore-X4",
+    "code": "ERR-4092-CAL",
+    "title": "ERR-4092-CAL Optical Bench Baseline Offset Drift Exceeded",
+    "body": "Firmware error ERR-4092-CAL triggers on HemaCore-X4 when the 635 nm laser photodiode dark baseline drifts more than 4.2 mV between startup self-tests. Root cause: condensation on flow-cell window or aging laser diode current regulator. Action: run Optical Flush Sequence B, inspect flow-cell window, and recalibrate gain using Kestrel Bead Standard Lot BS-400."
+  },
+  {
+    "doc_id": "ERR-002",
+    "category": "error_codes",
+    "instrument": "HemaCore-X4",
+    "code": "ERR-4093-CAL",
+    "title": "ERR-4093-CAL Impedance Aperture Baseline Voltage Shift",
+    "body": "Firmware error ERR-4093-CAL triggers on HemaCore-X4 when the 80-micron ruby impedance aperture baseline shifts more than 1.8 V between startup self-tests. Root cause: protein buildup on electrode or partial micro-clot. Action: run Enzymatic Aperture Zap and inspect ground electrode continuity."
+  },
+  {
+    "doc_id": "ERR-003",
+    "category": "error_codes",
+    "instrument": "CycloPCR-96",
+    "code": "FAULT-77B-TEMP",
+    "title": "FAULT-77B-TEMP Peltier Block Ramp Undershoot > 1.2 C",
+    "body": "Firmware fault FAULT-77B-TEMP triggers on CycloPCR-96 when Zone 2 or Zone 3 Peltier heating ramp lags target setpoint by more than 1.2 C for 4 consecutive seconds. Root cause: clogged rear intake dust filter, degraded thermal interface grease, or failing H-bridge MOSFET. Action: clean intake filter, check heatsink fan RPM (> 3,200 RPM), and run 3-point thermal verification."
+  },
+  {
+    "doc_id": "ERR-004",
+    "category": "error_codes",
+    "instrument": "CycloPCR-96",
+    "code": "FAULT-77C-TEMP",
+    "title": "FAULT-77C-TEMP Heated Lid Thermistor Open Circuit",
+    "body": "Firmware fault FAULT-77C-TEMP triggers on CycloPCR-96 when the heated lid NTC thermistor reads infinite resistance (> 500 kOhm). Root cause: fatigued lid hinge flex cable or loose J14 header. Action: inspect harness continuity across hinge cycles and replace assembly PCR-LID-9604 if open."
+  },
+  {
+    "doc_id": "ERR-005",
+    "category": "error_codes",
+    "instrument": "HemaCore-X4",
+    "code": "WARN-118-FLOW",
+    "title": "WARN-118-FLOW Sheath Fluid Differential Pressure Below 18 kPa",
+    "body": "Warning WARN-118-FLOW triggers on HemaCore-X4 when hydrodynamic sheath fluid differential pressure falls below 18 kPa during sample acquisition. Root cause: air bubble in RC-992-HEMA diluent intake line, pinched peristaltic tubing, or worn vacuum pump diaphragm. Action: prime diluent line 3 times and verify inline 10-micron filter."
+  },
+  {
+    "doc_id": "ERR-006",
+    "category": "error_codes",
+    "instrument": "CryoScan-3T",
+    "code": "ERR-8821-RF",
+    "title": "ERR-8821-RF Transmit Amplifier Reflected Power Exceeded 12%",
+    "body": "Critical error ERR-8821-RF halts scanning on CryoScan-3T when RF transmit amplifier reflected power exceeds 12 percent of forward power. Root cause: loose coil plug at patient table port, blown PIN diode inside COIL-3T-RX8, or body coil tuning mismatch. Action: reseat RF connector, run Coil Diagnostics Loopback, and verify VSWR < 1.4."
+  },
+  {
+    "doc_id": "ERR-007",
+    "category": "error_codes",
+    "instrument": "OptiChem-600",
+    "code": "ERR-5510-ISE",
+    "title": "ERR-5510-ISE Ion-Selective Electrode Slope Out of Range (Na/K/Cl)",
+    "body": "Error ERR-5510-ISE triggers on OptiChem-600 when sodium, potassium, or chloride ion-selective electrode calibration slope falls outside 50 to 64 mV/decade. Root cause: depleted reference bridge KCl solution, fibrin film on membrane, or expired ISE cartridge (> 90 days). Action: run Protein Removal Wash and re-slope with Low/High calibrators."
+  },
+  {
+    "doc_id": "ERR-008",
+    "category": "error_codes",
+    "instrument": "CryoScan-3T",
+    "code": "WARN-904-HE",
+    "title": "WARN-904-HE Cryocooler Cold-Head Stage 2 Temperature Above 4.4 K",
+    "body": "Warning WARN-904-HE triggers on CryoScan-3T when the pulse-tube cryocooler second-stage cold head exceeds 4.4 K, risking accelerated liquid helium boil-off. Root cause: chilled water supply above 14 C, low helium compressor charge (< 16.5 bar static), or overdue adsorber cartridge replacement."
+  },
+  {
+    "doc_id": "SOP-001",
+    "category": "service_sop",
+    "instrument": "HemaCore-X4",
+    "code": "SOP-HEMA-104",
+    "title": "Resolving Leukocyte Differential Scatter Anomalies & Ghost Populations",
+    "body": "Procedure SOP-HEMA-104 addresses erratic leukocyte five-part differential scattergrams, elevated basophil flags, and unstable white cell enumeration on HemaCore-X4. Verify RC-991-HEMA lyse reagent onboard age (< 60 days) and incubation chamber temperature (37.0 +/- 0.3 C). Inspect optical flow-cell cuvette for micro-bubbles and perform dual-angle laser alignment verification."
+  },
+  {
+    "doc_id": "SOP-002",
+    "category": "service_sop",
+    "instrument": "CryoScan-3T",
+    "code": "SOP-MRI-209",
+    "title": "Receiver Array Thermal Cutout & Specific Absorption Rate (SAR) Mitigation",
+    "body": "Procedure SOP-MRI-209 covers phased-array receiver coil surface temperature trips (> 41 C) during prolonged turbo spin-echo and diffusion sequences on CryoScan-3T. Check RF cable balun traps for induced eddy currents, confirm patient padding prevents conductive skin loops, and test active PIN-diode detuning isolation (> 35 dB)."
+  },
+  {
+    "doc_id": "SOP-003",
+    "category": "service_sop",
+    "instrument": "CryoScan-3T",
+    "code": "SOP-MRI-315",
+    "title": "Superconducting Magnet Quench Vent Duct & Burst Disk Inspection",
+    "body": "Procedure SOP-MRI-315 details annual inspection of the CryoScan-3T cryogenic helium exhaust stack, graphite rupture disk (burst rating 55 kPa), and oxygen-depletion monitor interlocks. Verify exterior vent flap opens freely without ice accumulation and confirm zero condensation inside the wave-guide exhaust elbow."
+  },
+  {
+    "doc_id": "SOP-004",
+    "category": "service_sop",
+    "instrument": "HemaCore-X4",
+    "code": "SOP-HEMA-218",
+    "title": "Clearing Aspiration Probe Fibrin Occlusions & Peristaltic Tubing Blockages",
+    "body": "Procedure SOP-HEMA-218 removes coagulated fibrin strands obstructing the HemaCore-X4 stainless-steel sample aspiration needle or pinch-valve silicone tubing. Engage Maintenance Mode, submerge probe tip in 5% sodium hypochlorite enzymatic soak for 10 minutes, back-flush with 20 mL sterile saline, and confirm aspiration pressure waveform recovers within 1.2 seconds."
+  },
+  {
+    "doc_id": "SOP-005",
+    "category": "service_sop",
+    "instrument": "CycloPCR-96",
+    "code": "SOP-PCR-112",
+    "title": "Multiplex Fluorophore Spectral Crosstalk & Color-Compensation Calibration",
+    "body": "Procedure SOP-PCR-112 recalibrates optical emission filter spillover matrices across FAM, VIC, ROX, and Cy5 dye channels on CycloPCR-96. Load the 4-dye factory reference plate, run the 15-minute spectral matrix capture, and confirm cross-channel bleed-through remains below 1.5 percent before releasing clinical assays."
+  },
+  {
+    "doc_id": "SOP-006",
+    "category": "service_sop",
+    "instrument": "OptiChem-600",
+    "code": "SOP-CHEM-142",
+    "title": "Photometric Absorbance Linearity & Bichromatic Carryover Verification",
+    "body": "Procedure SOP-CHEM-142 validates optical absorbance linearity up to 3.0 Abs at 340 nm and 505 nm on OptiChem-600 using potassium dichromate neutral-density standards. Also measures probe-to-probe carryover between high-triglyceride serum and blank cuvettes (acceptance limit < 0.1 percent)."
+  },
+  {
+    "doc_id": "SOP-007",
+    "category": "service_sop",
+    "instrument": "CycloPCR-96",
+    "code": "SOP-PCR-205",
+    "title": "Heated Lid Mechanical Jam Recovery & Plate-Sealing Force Calibration",
+    "body": "Procedure SOP-PCR-205 releases a seized CycloPCR-96 motorized lid latch without cracking the 96-well optical microplate. Insert the 3 mm hex manual override key into the right-side service port, rotate counter-clockwise 8 turns, inspect lead-screw debris, and verify 95 N closure force with load-cell gauge."
+  },
+  {
+    "doc_id": "SOP-008",
+    "category": "service_sop",
+    "instrument": "OptiChem-600",
+    "code": "SOP-CHEM-221",
+    "title": "Deionized Water Loop Biofilm Sanitization & Conductivity Recovery",
+    "body": "Procedure SOP-CHEM-221 eliminates bacterial biofilm inside the OptiChem-600 reverse-osmosis supply tank and cuvette wash manifold when feedwater conductivity rises above 1.0 microsiemens/cm. Circulate 0.5% peracetic acid for 30 minutes, flush 40 liters of Type I ultrapure water, and verify zero residual oxidizer strips."
+  },
+  {
+    "doc_id": "REG-001",
+    "category": "regulatory_faq",
+    "instrument": "All Platforms",
+    "code": "ISO-13485-7.5.6",
+    "title": "ISO-13485-7.5.6 Process Validation for Sterilization & Decontamination",
+    "body": "Regulatory bulletin ISO-13485-7.5.6 specifies IQ/OQ/PQ validation documentation required when hospital central sterile processing modifies disinfection chemistry or autoclave dwell times for Kestrel reusable accessories. Retain biological indicator spore logs for a minimum of 7 years."
+  },
+  {
+    "doc_id": "REG-002",
+    "category": "regulatory_faq",
+    "instrument": "All Platforms",
+    "code": "ISO-13485-8.2.6",
+    "title": "ISO-13485-8.2.6 Final Acceptance Testing & Lot Traceability Records",
+    "body": "Regulatory bulletin ISO-13485-8.2.6 mandates full serial-number and reagent-lot traceability from incoming subassembly inspection through final factory acceptance testing. Customers may request Certificates of Analysis via the Kestrel Quality Portal using the 10-character lot code."
+  },
+  {
+    "doc_id": "REG-003",
+    "category": "regulatory_faq",
+    "instrument": "CryoScan-3T",
+    "code": "IEC-60601-1-2",
+    "title": "IEC-60601-1-2 Electromagnetic Compatibility & RF Shielded Room Spec",
+    "body": "Compliance guide IEC-60601-1-2 Edition 4.1 defines electromagnetic immunity and RF shielding attenuation (> 100 dB at 128 MHz) required for CryoScan-3T installations. Maintain minimum 5-gauss fringe field perimeter signage and ferromagnetic detector screening at Zone IV entry doors."
+  },
+  {
+    "doc_id": "REG-004",
+    "category": "regulatory_faq",
+    "instrument": "All Platforms",
+    "code": "21-CFR-820.75",
+    "title": "21-CFR-820.75 Automated Software Validation & Audit Trail Controls",
+    "body": "FDA quality system guide 21-CFR-820.75 and Part 11 outlines electronic signature locking, immutable calibration audit trails, and role-based operator access on Kestrel LabLink middleware. Exported LIS HL7 messages include SHA-256 checksums for regulatory audits."
+  },
+  {
+    "doc_id": "REG-005",
+    "category": "regulatory_faq",
+    "instrument": "HemaCore-X4",
+    "code": "FAQ-COLD-019",
+    "title": "Cold-Chain Excursion Policy for Hematology Controls & Reagent Shipments",
+    "body": "FAQ-COLD-019 defines stability limits if tri-level hematology quality control vials experience transit temperatures outside 2-8 C. Exposures above 12 C for more than 4 hours or any freezing below 0 C cause erythrocyte hemolysis and invalidate MCV target ranges; quarantine the lot and file a cold-chain replacement claim within 48 hours."
+  },
+  {
+    "doc_id": "REG-006",
+    "category": "regulatory_faq",
+    "instrument": "All Platforms",
+    "code": "FAQ-RMA-042",
+    "title": "Biohazard Decontamination Certificate Required Before Depot Repair Shipment",
+    "body": "FAQ-RMA-042 explains how to return malfunctioning analyzers or fluidic modules to Kestrel Depot Service. Every returned instrument must undergo surface bleach wipe-down, internal line purge, and carry a signed Biohazard Decontamination Declaration taped outside the shipping crate; uncertified packages are refused at receiving."
+  },
+  {
+    "doc_id": "REG-007",
+    "category": "regulatory_faq",
+    "instrument": "OptiChem-600",
+    "code": "FAQ-LIS-088",
+    "title": "Bidirectional ASTM E1394 & HL7 v2.5.1 Lab Information System Integration",
+    "body": "FAQ-LIS-088 covers configuring bidirectional barcode worklist queries and auto-verification result transmission between OptiChem-600 and hospital LIS servers over TCP/IP port 5020 with TLS 1.3 mutual authentication."
+  },
+  {
+    "doc_id": "REG-008",
+    "category": "regulatory_faq",
+    "instrument": "CycloPCR-96",
+    "code": "FAQ-PCR-031",
+    "title": "Preventing Amplicon Contamination in Molecular Diagnostic Suites",
+    "body": "FAQ-PCR-031 recommends unidirectional physical workflow separation between reagent preparation, nucleic acid extraction, and post-amplification rooms. Use dUTP/UNG enzymatic carryover prevention, aerosol-barrier pipette tips, and weekly 10% freshly diluted sodium hypochlorite bench wipes followed by 70% ethanol rinse."
+  },
+  {
+    "doc_id": "SKU-012",
+    "category": "spare_parts",
+    "instrument": "CryoScan-3T",
+    "code": "KMT-4184-D3",
+    "title": "KMT-4184-D3 Viton Bearing Block (CryoScan-3T)",
+    "body": "Part number KMT-4184-D3 is a genuine Kestrel Viton bearing block engineered for the CryoScan-3T rf_magnet subsystem (RF coil, PIN diode, gradient amplifier, cryocooler, shim coil). Rated for 50,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-013",
+    "category": "spare_parts",
+    "instrument": "HemaCore-X4",
+    "code": "KMT-4191-B7",
+    "title": "KMT-4191-B7 PEEK Nozzle Tip (HemaCore-X4)",
+    "body": "Part number KMT-4191-B7 is a genuine Kestrel PEEK nozzle tip engineered for the HemaCore-X4 mechanics subsystem (stepper motor, sample probe, barcode scanner, lid latch, carousel belt). Rated for 200,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-014",
+    "category": "spare_parts",
+    "instrument": "CycloPCR-96",
+    "code": "KMT-4198-B8",
+    "title": "KMT-4198-B8 fused quartz Optical Window (CycloPCR-96)",
+    "body": "Part number KMT-4198-B8 is a genuine Kestrel fused quartz optical window engineered for the CycloPCR-96 fluidics subsystem (valves, tubing, peristaltic pump, pressure transducer, vacuum manifold). Rated for 150,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-015",
+    "category": "spare_parts",
+    "instrument": "CycloPCR-96",
+    "code": "KMT-4205-D9",
+    "title": "KMT-4205-D9 PTFE Gasket Set (CycloPCR-96)",
+    "body": "Part number KMT-4205-D9 is a genuine Kestrel PTFE gasket set engineered for the CycloPCR-96 rf_magnet subsystem (RF coil, PIN diode, gradient amplifier, cryocooler, shim coil). Rated for 80,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-016",
+    "category": "spare_parts",
+    "instrument": "CoagPro-200",
+    "code": "KMT-4212-B2",
+    "title": "KMT-4212-B2 Viton Filter Assembly (CoagPro-200)",
+    "body": "Part number KMT-4212-B2 is a genuine Kestrel Viton filter assembly engineered for the CoagPro-200 optics subsystem (photodiode, laser module, emission filter, quartz cuvette, beam splitter). Rated for 50,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-017",
+    "category": "spare_parts",
+    "instrument": "CycloPCR-96",
+    "code": "KMT-4219-D7",
+    "title": "KMT-4219-D7 PTFE Cable Loom (CycloPCR-96)",
+    "body": "Part number KMT-4219-D7 is a genuine Kestrel PTFE cable loom engineered for the CycloPCR-96 thermal subsystem (Peltier module, heatsink fan, thermistor, heated lid, temperature controller). Rated for 100,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-018",
+    "category": "spare_parts",
+    "instrument": "CycloPCR-96",
+    "code": "KMT-4226-B9",
+    "title": "KMT-4226-B9 anodized aluminum Nozzle Tip (CycloPCR-96)",
+    "body": "Part number KMT-4226-B9 is a genuine Kestrel anodized aluminum nozzle tip engineered for the CycloPCR-96 rf_magnet subsystem (RF coil, PIN diode, gradient amplifier, cryocooler, shim coil). Rated for 100,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-019",
+    "category": "spare_parts",
+    "instrument": "CryoScan-3T",
+    "code": "KMT-4233-A8",
+    "title": "KMT-4233-A8 Viton Pump Head (CryoScan-3T)",
+    "body": "Part number KMT-4233-A8 is a genuine Kestrel Viton pump head engineered for the CryoScan-3T mechanics subsystem (stepper motor, sample probe, barcode scanner, lid latch, carousel belt). Rated for 100,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-020",
+    "category": "spare_parts",
+    "instrument": "HemaCore-X4",
+    "code": "KMT-4240-A4",
+    "title": "KMT-4240-A4 fused quartz Filter Assembly (HemaCore-X4)",
+    "body": "Part number KMT-4240-A4 is a genuine Kestrel fused quartz filter assembly engineered for the HemaCore-X4 mechanics subsystem (stepper motor, sample probe, barcode scanner, lid latch, carousel belt). Rated for 100,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-021",
+    "category": "spare_parts",
+    "instrument": "FlowCyt-S8",
+    "code": "KMT-4247-D8",
+    "title": "KMT-4247-D8 anodized aluminum Sensor Harness (FlowCyt-S8)",
+    "body": "Part number KMT-4247-D8 is a genuine Kestrel anodized aluminum sensor harness engineered for the FlowCyt-S8 mechanics subsystem (stepper motor, sample probe, barcode scanner, lid latch, carousel belt). Rated for 150,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-022",
+    "category": "spare_parts",
+    "instrument": "CycloPCR-96",
+    "code": "KMT-4254-B2",
+    "title": "KMT-4254-B2 fused quartz Seal Kit (CycloPCR-96)",
+    "body": "Part number KMT-4254-B2 is a genuine Kestrel fused quartz seal kit engineered for the CycloPCR-96 fluidics subsystem (valves, tubing, peristaltic pump, pressure transducer, vacuum manifold). Rated for 80,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-023",
+    "category": "spare_parts",
+    "instrument": "HemaCore-X4",
+    "code": "KMT-4261-D1",
+    "title": "KMT-4261-D1 Viton Sensor Harness (HemaCore-X4)",
+    "body": "Part number KMT-4261-D1 is a genuine Kestrel Viton sensor harness engineered for the HemaCore-X4 mechanics subsystem (stepper motor, sample probe, barcode scanner, lid latch, carousel belt). Rated for 80,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-024",
+    "category": "spare_parts",
+    "instrument": "CryoScan-3T",
+    "code": "KMT-4268-B9",
+    "title": "KMT-4268-B9 silicone Optical Window (CryoScan-3T)",
+    "body": "Part number KMT-4268-B9 is a genuine Kestrel silicone optical window engineered for the CryoScan-3T rf_magnet subsystem (RF coil, PIN diode, gradient amplifier, cryocooler, shim coil). Rated for 150,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-025",
+    "category": "spare_parts",
+    "instrument": "CycloPCR-96",
+    "code": "KMT-4275-B1",
+    "title": "KMT-4275-B1 Viton Pump Head (CycloPCR-96)",
+    "body": "Part number KMT-4275-B1 is a genuine Kestrel Viton pump head engineered for the CycloPCR-96 optics subsystem (photodiode, laser module, emission filter, quartz cuvette, beam splitter). Rated for 100,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-026",
+    "category": "spare_parts",
+    "instrument": "CoagPro-200",
+    "code": "KMT-4282-D5",
+    "title": "KMT-4282-D5 PTFE Nozzle Tip (CoagPro-200)",
+    "body": "Part number KMT-4282-D5 is a genuine Kestrel PTFE nozzle tip engineered for the CoagPro-200 rf_magnet subsystem (RF coil, PIN diode, gradient amplifier, cryocooler, shim coil). Rated for 50,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-027",
+    "category": "spare_parts",
+    "instrument": "CoagPro-200",
+    "code": "KMT-4289-B7",
+    "title": "KMT-4289-B7 PEEK Nozzle Tip (CoagPro-200)",
+    "body": "Part number KMT-4289-B7 is a genuine Kestrel PEEK nozzle tip engineered for the CoagPro-200 thermal subsystem (Peltier module, heatsink fan, thermistor, heated lid, temperature controller). Rated for 200,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-028",
+    "category": "spare_parts",
+    "instrument": "HemaCore-X4",
+    "code": "KMT-4296-D9",
+    "title": "KMT-4296-D9 PEEK Sensor Harness (HemaCore-X4)",
+    "body": "Part number KMT-4296-D9 is a genuine Kestrel PEEK sensor harness engineered for the HemaCore-X4 software subsystem (HL7 interface, firmware update, audit trail, calibration table, RFID reader). Rated for 100,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-029",
+    "category": "spare_parts",
+    "instrument": "CycloPCR-96",
+    "code": "KMT-4303-A5",
+    "title": "KMT-4303-A5 PEEK Optical Window (CycloPCR-96)",
+    "body": "Part number KMT-4303-A5 is a genuine Kestrel PEEK optical window engineered for the CycloPCR-96 optics subsystem (photodiode, laser module, emission filter, quartz cuvette, beam splitter). Rated for 80,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-030",
+    "category": "spare_parts",
+    "instrument": "CoagPro-200",
+    "code": "KMT-4310-C3",
+    "title": "KMT-4310-C3 EPDM Pump Head (CoagPro-200)",
+    "body": "Part number KMT-4310-C3 is a genuine Kestrel EPDM pump head engineered for the CoagPro-200 software subsystem (HL7 interface, firmware update, audit trail, calibration table, RFID reader). Rated for 150,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-031",
+    "category": "spare_parts",
+    "instrument": "CoagPro-200",
+    "code": "KMT-4317-A2",
+    "title": "KMT-4317-A2 EPDM Cable Loom (CoagPro-200)",
+    "body": "Part number KMT-4317-A2 is a genuine Kestrel EPDM cable loom engineered for the CoagPro-200 thermal subsystem (Peltier module, heatsink fan, thermistor, heated lid, temperature controller). Rated for 80,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-032",
+    "category": "spare_parts",
+    "instrument": "CycloPCR-96",
+    "code": "KMT-4324-A1",
+    "title": "KMT-4324-A1 EPDM Filter Assembly (CycloPCR-96)",
+    "body": "Part number KMT-4324-A1 is a genuine Kestrel EPDM filter assembly engineered for the CycloPCR-96 thermal subsystem (Peltier module, heatsink fan, thermistor, heated lid, temperature controller). Rated for 50,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-033",
+    "category": "spare_parts",
+    "instrument": "OptiChem-600",
+    "code": "KMT-4331-D1",
+    "title": "KMT-4331-D1 PTFE Nozzle Tip (OptiChem-600)",
+    "body": "Part number KMT-4331-D1 is a genuine Kestrel PTFE nozzle tip engineered for the OptiChem-600 rf_magnet subsystem (RF coil, PIN diode, gradient amplifier, cryocooler, shim coil). Rated for 200,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-034",
+    "category": "spare_parts",
+    "instrument": "OptiChem-600",
+    "code": "KMT-4338-B7",
+    "title": "KMT-4338-B7 Viton Sensor Harness (OptiChem-600)",
+    "body": "Part number KMT-4338-B7 is a genuine Kestrel Viton sensor harness engineered for the OptiChem-600 software subsystem (HL7 interface, firmware update, audit trail, calibration table, RFID reader). Rated for 200,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-035",
+    "category": "spare_parts",
+    "instrument": "FlowCyt-S8",
+    "code": "KMT-4345-D1",
+    "title": "KMT-4345-D1 fused quartz Optical Window (FlowCyt-S8)",
+    "body": "Part number KMT-4345-D1 is a genuine Kestrel fused quartz optical window engineered for the FlowCyt-S8 rf_magnet subsystem (RF coil, PIN diode, gradient amplifier, cryocooler, shim coil). Rated for 100,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-036",
+    "category": "spare_parts",
+    "instrument": "OptiChem-600",
+    "code": "KMT-4352-A3",
+    "title": "KMT-4352-A3 anodized aluminum Sensor Harness (OptiChem-600)",
+    "body": "Part number KMT-4352-A3 is a genuine Kestrel anodized aluminum sensor harness engineered for the OptiChem-600 software subsystem (HL7 interface, firmware update, audit trail, calibration table, RFID reader). Rated for 200,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-037",
+    "category": "spare_parts",
+    "instrument": "CoagPro-200",
+    "code": "KMT-4359-B1",
+    "title": "KMT-4359-B1 silicone Valve Cartridge (CoagPro-200)",
+    "body": "Part number KMT-4359-B1 is a genuine Kestrel silicone valve cartridge engineered for the CoagPro-200 optics subsystem (photodiode, laser module, emission filter, quartz cuvette, beam splitter). Rated for 200,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-038",
+    "category": "spare_parts",
+    "instrument": "CoagPro-200",
+    "code": "KMT-4366-D4",
+    "title": "KMT-4366-D4 anodized aluminum Seal Kit (CoagPro-200)",
+    "body": "Part number KMT-4366-D4 is a genuine Kestrel anodized aluminum seal kit engineered for the CoagPro-200 optics subsystem (photodiode, laser module, emission filter, quartz cuvette, beam splitter). Rated for 80,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-039",
+    "category": "spare_parts",
+    "instrument": "HemaCore-X4",
+    "code": "KMT-4373-B4",
+    "title": "KMT-4373-B4 316L stainless steel Optical Window (HemaCore-X4)",
+    "body": "Part number KMT-4373-B4 is a genuine Kestrel 316L stainless steel optical window engineered for the HemaCore-X4 mechanics subsystem (stepper motor, sample probe, barcode scanner, lid latch, carousel belt). Rated for 200,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-040",
+    "category": "spare_parts",
+    "instrument": "HemaCore-X4",
+    "code": "KMT-4380-A2",
+    "title": "KMT-4380-A2 EPDM Cable Loom (HemaCore-X4)",
+    "body": "Part number KMT-4380-A2 is a genuine Kestrel EPDM cable loom engineered for the HemaCore-X4 software subsystem (HL7 interface, firmware update, audit trail, calibration table, RFID reader). Rated for 100,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-041",
+    "category": "spare_parts",
+    "instrument": "HemaCore-X4",
+    "code": "KMT-4387-D5",
+    "title": "KMT-4387-D5 anodized aluminum Gasket Set (HemaCore-X4)",
+    "body": "Part number KMT-4387-D5 is a genuine Kestrel anodized aluminum gasket set engineered for the HemaCore-X4 optics subsystem (photodiode, laser module, emission filter, quartz cuvette, beam splitter). Rated for 50,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-042",
+    "category": "spare_parts",
+    "instrument": "CoagPro-200",
+    "code": "KMT-4394-C5",
+    "title": "KMT-4394-C5 fused quartz Gasket Set (CoagPro-200)",
+    "body": "Part number KMT-4394-C5 is a genuine Kestrel fused quartz gasket set engineered for the CoagPro-200 software subsystem (HL7 interface, firmware update, audit trail, calibration table, RFID reader). Rated for 50,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-043",
+    "category": "spare_parts",
+    "instrument": "HemaCore-X4",
+    "code": "KMT-4401-A6",
+    "title": "KMT-4401-A6 fused quartz Seal Kit (HemaCore-X4)",
+    "body": "Part number KMT-4401-A6 is a genuine Kestrel fused quartz seal kit engineered for the HemaCore-X4 fluidics subsystem (valves, tubing, peristaltic pump, pressure transducer, vacuum manifold). Rated for 200,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-044",
+    "category": "spare_parts",
+    "instrument": "OptiChem-600",
+    "code": "KMT-4408-A3",
+    "title": "KMT-4408-A3 Viton Gasket Set (OptiChem-600)",
+    "body": "Part number KMT-4408-A3 is a genuine Kestrel Viton gasket set engineered for the OptiChem-600 fluidics subsystem (valves, tubing, peristaltic pump, pressure transducer, vacuum manifold). Rated for 150,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-045",
+    "category": "spare_parts",
+    "instrument": "CycloPCR-96",
+    "code": "KMT-4415-A4",
+    "title": "KMT-4415-A4 316L stainless steel Nozzle Tip (CycloPCR-96)",
+    "body": "Part number KMT-4415-A4 is a genuine Kestrel 316L stainless steel nozzle tip engineered for the CycloPCR-96 rf_magnet subsystem (RF coil, PIN diode, gradient amplifier, cryocooler, shim coil). Rated for 50,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-046",
+    "category": "spare_parts",
+    "instrument": "CoagPro-200",
+    "code": "KMT-4422-C5",
+    "title": "KMT-4422-C5 EPDM Cable Loom (CoagPro-200)",
+    "body": "Part number KMT-4422-C5 is a genuine Kestrel EPDM cable loom engineered for the CoagPro-200 rf_magnet subsystem (RF coil, PIN diode, gradient amplifier, cryocooler, shim coil). Rated for 50,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-047",
+    "category": "spare_parts",
+    "instrument": "HemaCore-X4",
+    "code": "KMT-4429-B8",
+    "title": "KMT-4429-B8 Viton Sensor Harness (HemaCore-X4)",
+    "body": "Part number KMT-4429-B8 is a genuine Kestrel Viton sensor harness engineered for the HemaCore-X4 thermal subsystem (Peltier module, heatsink fan, thermistor, heated lid, temperature controller). Rated for 100,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-048",
+    "category": "spare_parts",
+    "instrument": "HemaCore-X4",
+    "code": "KMT-4436-A6",
+    "title": "KMT-4436-A6 anodized aluminum Seal Kit (HemaCore-X4)",
+    "body": "Part number KMT-4436-A6 is a genuine Kestrel anodized aluminum seal kit engineered for the HemaCore-X4 thermal subsystem (Peltier module, heatsink fan, thermistor, heated lid, temperature controller). Rated for 80,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-049",
+    "category": "spare_parts",
+    "instrument": "FlowCyt-S8",
+    "code": "KMT-4443-A1",
+    "title": "KMT-4443-A1 EPDM Cable Loom (FlowCyt-S8)",
+    "body": "Part number KMT-4443-A1 is a genuine Kestrel EPDM cable loom engineered for the FlowCyt-S8 rf_magnet subsystem (RF coil, PIN diode, gradient amplifier, cryocooler, shim coil). Rated for 150,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-050",
+    "category": "spare_parts",
+    "instrument": "CryoScan-3T",
+    "code": "KMT-4450-D7",
+    "title": "KMT-4450-D7 PTFE Filter Assembly (CryoScan-3T)",
+    "body": "Part number KMT-4450-D7 is a genuine Kestrel PTFE filter assembly engineered for the CryoScan-3T fluidics subsystem (valves, tubing, peristaltic pump, pressure transducer, vacuum manifold). Rated for 200,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-051",
+    "category": "spare_parts",
+    "instrument": "FlowCyt-S8",
+    "code": "KMT-4457-C5",
+    "title": "KMT-4457-C5 PTFE Seal Kit (FlowCyt-S8)",
+    "body": "Part number KMT-4457-C5 is a genuine Kestrel PTFE seal kit engineered for the FlowCyt-S8 fluidics subsystem (valves, tubing, peristaltic pump, pressure transducer, vacuum manifold). Rated for 100,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-052",
+    "category": "spare_parts",
+    "instrument": "OptiChem-600",
+    "code": "KMT-4464-C4",
+    "title": "KMT-4464-C4 anodized aluminum Sensor Harness (OptiChem-600)",
+    "body": "Part number KMT-4464-C4 is a genuine Kestrel anodized aluminum sensor harness engineered for the OptiChem-600 rf_magnet subsystem (RF coil, PIN diode, gradient amplifier, cryocooler, shim coil). Rated for 150,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-053",
+    "category": "spare_parts",
+    "instrument": "CycloPCR-96",
+    "code": "KMT-4471-A9",
+    "title": "KMT-4471-A9 PTFE Pump Head (CycloPCR-96)",
+    "body": "Part number KMT-4471-A9 is a genuine Kestrel PTFE pump head engineered for the CycloPCR-96 software subsystem (HL7 interface, firmware update, audit trail, calibration table, RFID reader). Rated for 80,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-054",
+    "category": "spare_parts",
+    "instrument": "HemaCore-X4",
+    "code": "KMT-4478-A7",
+    "title": "KMT-4478-A7 silicone Filter Assembly (HemaCore-X4)",
+    "body": "Part number KMT-4478-A7 is a genuine Kestrel silicone filter assembly engineered for the HemaCore-X4 mechanics subsystem (stepper motor, sample probe, barcode scanner, lid latch, carousel belt). Rated for 50,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-055",
+    "category": "spare_parts",
+    "instrument": "CoagPro-200",
+    "code": "KMT-4485-C8",
+    "title": "KMT-4485-C8 EPDM Cable Loom (CoagPro-200)",
+    "body": "Part number KMT-4485-C8 is a genuine Kestrel EPDM cable loom engineered for the CoagPro-200 fluidics subsystem (valves, tubing, peristaltic pump, pressure transducer, vacuum manifold). Rated for 50,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-056",
+    "category": "spare_parts",
+    "instrument": "CryoScan-3T",
+    "code": "KMT-4492-C7",
+    "title": "KMT-4492-C7 Viton Seal Kit (CryoScan-3T)",
+    "body": "Part number KMT-4492-C7 is a genuine Kestrel Viton seal kit engineered for the CryoScan-3T mechanics subsystem (stepper motor, sample probe, barcode scanner, lid latch, carousel belt). Rated for 80,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-057",
+    "category": "spare_parts",
+    "instrument": "CryoScan-3T",
+    "code": "KMT-4499-D9",
+    "title": "KMT-4499-D9 PEEK Sensor Harness (CryoScan-3T)",
+    "body": "Part number KMT-4499-D9 is a genuine Kestrel PEEK sensor harness engineered for the CryoScan-3T fluidics subsystem (valves, tubing, peristaltic pump, pressure transducer, vacuum manifold). Rated for 50,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-058",
+    "category": "spare_parts",
+    "instrument": "CycloPCR-96",
+    "code": "KMT-4506-D9",
+    "title": "KMT-4506-D9 anodized aluminum Sensor Harness (CycloPCR-96)",
+    "body": "Part number KMT-4506-D9 is a genuine Kestrel anodized aluminum sensor harness engineered for the CycloPCR-96 rf_magnet subsystem (RF coil, PIN diode, gradient amplifier, cryocooler, shim coil). Rated for 50,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-059",
+    "category": "spare_parts",
+    "instrument": "CoagPro-200",
+    "code": "KMT-4513-B9",
+    "title": "KMT-4513-B9 fused quartz Sensor Harness (CoagPro-200)",
+    "body": "Part number KMT-4513-B9 is a genuine Kestrel fused quartz sensor harness engineered for the CoagPro-200 rf_magnet subsystem (RF coil, PIN diode, gradient amplifier, cryocooler, shim coil). Rated for 50,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-060",
+    "category": "spare_parts",
+    "instrument": "FlowCyt-S8",
+    "code": "KMT-4520-C1",
+    "title": "KMT-4520-C1 PTFE Cable Loom (FlowCyt-S8)",
+    "body": "Part number KMT-4520-C1 is a genuine Kestrel PTFE cable loom engineered for the FlowCyt-S8 mechanics subsystem (stepper motor, sample probe, barcode scanner, lid latch, carousel belt). Rated for 50,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-061",
+    "category": "spare_parts",
+    "instrument": "FlowCyt-S8",
+    "code": "KMT-4527-D1",
+    "title": "KMT-4527-D1 EPDM Optical Window (FlowCyt-S8)",
+    "body": "Part number KMT-4527-D1 is a genuine Kestrel EPDM optical window engineered for the FlowCyt-S8 thermal subsystem (Peltier module, heatsink fan, thermistor, heated lid, temperature controller). Rated for 50,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-062",
+    "category": "spare_parts",
+    "instrument": "FlowCyt-S8",
+    "code": "KMT-4534-B4",
+    "title": "KMT-4534-B4 silicone Seal Kit (FlowCyt-S8)",
+    "body": "Part number KMT-4534-B4 is a genuine Kestrel silicone seal kit engineered for the FlowCyt-S8 fluidics subsystem (valves, tubing, peristaltic pump, pressure transducer, vacuum manifold). Rated for 150,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-063",
+    "category": "spare_parts",
+    "instrument": "CycloPCR-96",
+    "code": "KMT-4541-D2",
+    "title": "KMT-4541-D2 fused quartz Gasket Set (CycloPCR-96)",
+    "body": "Part number KMT-4541-D2 is a genuine Kestrel fused quartz gasket set engineered for the CycloPCR-96 software subsystem (HL7 interface, firmware update, audit trail, calibration table, RFID reader). Rated for 150,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-064",
+    "category": "spare_parts",
+    "instrument": "CoagPro-200",
+    "code": "KMT-4548-A3",
+    "title": "KMT-4548-A3 PTFE Filter Assembly (CoagPro-200)",
+    "body": "Part number KMT-4548-A3 is a genuine Kestrel PTFE filter assembly engineered for the CoagPro-200 fluidics subsystem (valves, tubing, peristaltic pump, pressure transducer, vacuum manifold). Rated for 50,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-065",
+    "category": "spare_parts",
+    "instrument": "HemaCore-X4",
+    "code": "KMT-4555-B7",
+    "title": "KMT-4555-B7 316L stainless steel Gasket Set (HemaCore-X4)",
+    "body": "Part number KMT-4555-B7 is a genuine Kestrel 316L stainless steel gasket set engineered for the HemaCore-X4 mechanics subsystem (stepper motor, sample probe, barcode scanner, lid latch, carousel belt). Rated for 100,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-066",
+    "category": "spare_parts",
+    "instrument": "FlowCyt-S8",
+    "code": "KMT-4562-A2",
+    "title": "KMT-4562-A2 silicone Cable Loom (FlowCyt-S8)",
+    "body": "Part number KMT-4562-A2 is a genuine Kestrel silicone cable loom engineered for the FlowCyt-S8 thermal subsystem (Peltier module, heatsink fan, thermistor, heated lid, temperature controller). Rated for 80,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-067",
+    "category": "spare_parts",
+    "instrument": "CoagPro-200",
+    "code": "KMT-4569-B7",
+    "title": "KMT-4569-B7 Viton Optical Window (CoagPro-200)",
+    "body": "Part number KMT-4569-B7 is a genuine Kestrel Viton optical window engineered for the CoagPro-200 rf_magnet subsystem (RF coil, PIN diode, gradient amplifier, cryocooler, shim coil). Rated for 100,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-068",
+    "category": "spare_parts",
+    "instrument": "CoagPro-200",
+    "code": "KMT-4576-C3",
+    "title": "KMT-4576-C3 anodized aluminum Valve Cartridge (CoagPro-200)",
+    "body": "Part number KMT-4576-C3 is a genuine Kestrel anodized aluminum valve cartridge engineered for the CoagPro-200 mechanics subsystem (stepper motor, sample probe, barcode scanner, lid latch, carousel belt). Rated for 200,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-069",
+    "category": "spare_parts",
+    "instrument": "CryoScan-3T",
+    "code": "KMT-4583-A8",
+    "title": "KMT-4583-A8 Viton Nozzle Tip (CryoScan-3T)",
+    "body": "Part number KMT-4583-A8 is a genuine Kestrel Viton nozzle tip engineered for the CryoScan-3T optics subsystem (photodiode, laser module, emission filter, quartz cuvette, beam splitter). Rated for 80,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-070",
+    "category": "spare_parts",
+    "instrument": "HemaCore-X4",
+    "code": "KMT-4590-C4",
+    "title": "KMT-4590-C4 EPDM Valve Cartridge (HemaCore-X4)",
+    "body": "Part number KMT-4590-C4 is a genuine Kestrel EPDM valve cartridge engineered for the HemaCore-X4 optics subsystem (photodiode, laser module, emission filter, quartz cuvette, beam splitter). Rated for 50,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-071",
+    "category": "spare_parts",
+    "instrument": "CycloPCR-96",
+    "code": "KMT-4597-B9",
+    "title": "KMT-4597-B9 fused quartz Filter Assembly (CycloPCR-96)",
+    "body": "Part number KMT-4597-B9 is a genuine Kestrel fused quartz filter assembly engineered for the CycloPCR-96 software subsystem (HL7 interface, firmware update, audit trail, calibration table, RFID reader). Rated for 80,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-072",
+    "category": "spare_parts",
+    "instrument": "CoagPro-200",
+    "code": "KMT-4604-A7",
+    "title": "KMT-4604-A7 PTFE Pump Head (CoagPro-200)",
+    "body": "Part number KMT-4604-A7 is a genuine Kestrel PTFE pump head engineered for the CoagPro-200 fluidics subsystem (valves, tubing, peristaltic pump, pressure transducer, vacuum manifold). Rated for 100,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-073",
+    "category": "spare_parts",
+    "instrument": "OptiChem-600",
+    "code": "KMT-4611-D5",
+    "title": "KMT-4611-D5 PEEK Gasket Set (OptiChem-600)",
+    "body": "Part number KMT-4611-D5 is a genuine Kestrel PEEK gasket set engineered for the OptiChem-600 fluidics subsystem (valves, tubing, peristaltic pump, pressure transducer, vacuum manifold). Rated for 200,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-074",
+    "category": "spare_parts",
+    "instrument": "OptiChem-600",
+    "code": "KMT-4618-B6",
+    "title": "KMT-4618-B6 PTFE Bearing Block (OptiChem-600)",
+    "body": "Part number KMT-4618-B6 is a genuine Kestrel PTFE bearing block engineered for the OptiChem-600 rf_magnet subsystem (RF coil, PIN diode, gradient amplifier, cryocooler, shim coil). Rated for 200,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-075",
+    "category": "spare_parts",
+    "instrument": "CycloPCR-96",
+    "code": "KMT-4625-A3",
+    "title": "KMT-4625-A3 silicone Gasket Set (CycloPCR-96)",
+    "body": "Part number KMT-4625-A3 is a genuine Kestrel silicone gasket set engineered for the CycloPCR-96 rf_magnet subsystem (RF coil, PIN diode, gradient amplifier, cryocooler, shim coil). Rated for 50,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-076",
+    "category": "spare_parts",
+    "instrument": "CycloPCR-96",
+    "code": "KMT-4632-D3",
+    "title": "KMT-4632-D3 PEEK Optical Window (CycloPCR-96)",
+    "body": "Part number KMT-4632-D3 is a genuine Kestrel PEEK optical window engineered for the CycloPCR-96 thermal subsystem (Peltier module, heatsink fan, thermistor, heated lid, temperature controller). Rated for 200,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-077",
+    "category": "spare_parts",
+    "instrument": "FlowCyt-S8",
+    "code": "KMT-4639-A7",
+    "title": "KMT-4639-A7 fused quartz Cable Loom (FlowCyt-S8)",
+    "body": "Part number KMT-4639-A7 is a genuine Kestrel fused quartz cable loom engineered for the FlowCyt-S8 mechanics subsystem (stepper motor, sample probe, barcode scanner, lid latch, carousel belt). Rated for 200,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-078",
+    "category": "spare_parts",
+    "instrument": "HemaCore-X4",
+    "code": "KMT-4646-A2",
+    "title": "KMT-4646-A2 fused quartz Valve Cartridge (HemaCore-X4)",
+    "body": "Part number KMT-4646-A2 is a genuine Kestrel fused quartz valve cartridge engineered for the HemaCore-X4 thermal subsystem (Peltier module, heatsink fan, thermistor, heated lid, temperature controller). Rated for 100,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-079",
+    "category": "spare_parts",
+    "instrument": "OptiChem-600",
+    "code": "KMT-4653-A1",
+    "title": "KMT-4653-A1 316L stainless steel Bearing Block (OptiChem-600)",
+    "body": "Part number KMT-4653-A1 is a genuine Kestrel 316L stainless steel bearing block engineered for the OptiChem-600 fluidics subsystem (valves, tubing, peristaltic pump, pressure transducer, vacuum manifold). Rated for 200,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-080",
+    "category": "spare_parts",
+    "instrument": "CryoScan-3T",
+    "code": "KMT-4660-A1",
+    "title": "KMT-4660-A1 silicone Nozzle Tip (CryoScan-3T)",
+    "body": "Part number KMT-4660-A1 is a genuine Kestrel silicone nozzle tip engineered for the CryoScan-3T optics subsystem (photodiode, laser module, emission filter, quartz cuvette, beam splitter). Rated for 50,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-081",
+    "category": "spare_parts",
+    "instrument": "FlowCyt-S8",
+    "code": "KMT-4667-C2",
+    "title": "KMT-4667-C2 PTFE Gasket Set (FlowCyt-S8)",
+    "body": "Part number KMT-4667-C2 is a genuine Kestrel PTFE gasket set engineered for the FlowCyt-S8 optics subsystem (photodiode, laser module, emission filter, quartz cuvette, beam splitter). Rated for 150,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-082",
+    "category": "spare_parts",
+    "instrument": "HemaCore-X4",
+    "code": "KMT-4674-D7",
+    "title": "KMT-4674-D7 fused quartz Valve Cartridge (HemaCore-X4)",
+    "body": "Part number KMT-4674-D7 is a genuine Kestrel fused quartz valve cartridge engineered for the HemaCore-X4 software subsystem (HL7 interface, firmware update, audit trail, calibration table, RFID reader). Rated for 200,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-083",
+    "category": "spare_parts",
+    "instrument": "CoagPro-200",
+    "code": "KMT-4681-A5",
+    "title": "KMT-4681-A5 silicone Sensor Harness (CoagPro-200)",
+    "body": "Part number KMT-4681-A5 is a genuine Kestrel silicone sensor harness engineered for the CoagPro-200 optics subsystem (photodiode, laser module, emission filter, quartz cuvette, beam splitter). Rated for 80,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-084",
+    "category": "spare_parts",
+    "instrument": "FlowCyt-S8",
+    "code": "KMT-4688-C8",
+    "title": "KMT-4688-C8 EPDM Nozzle Tip (FlowCyt-S8)",
+    "body": "Part number KMT-4688-C8 is a genuine Kestrel EPDM nozzle tip engineered for the FlowCyt-S8 mechanics subsystem (stepper motor, sample probe, barcode scanner, lid latch, carousel belt). Rated for 150,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-085",
+    "category": "spare_parts",
+    "instrument": "CoagPro-200",
+    "code": "KMT-4695-A1",
+    "title": "KMT-4695-A1 anodized aluminum Valve Cartridge (CoagPro-200)",
+    "body": "Part number KMT-4695-A1 is a genuine Kestrel anodized aluminum valve cartridge engineered for the CoagPro-200 mechanics subsystem (stepper motor, sample probe, barcode scanner, lid latch, carousel belt). Rated for 200,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-086",
+    "category": "spare_parts",
+    "instrument": "CryoScan-3T",
+    "code": "KMT-4702-B9",
+    "title": "KMT-4702-B9 silicone Valve Cartridge (CryoScan-3T)",
+    "body": "Part number KMT-4702-B9 is a genuine Kestrel silicone valve cartridge engineered for the CryoScan-3T optics subsystem (photodiode, laser module, emission filter, quartz cuvette, beam splitter). Rated for 200,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-087",
+    "category": "spare_parts",
+    "instrument": "CycloPCR-96",
+    "code": "KMT-4709-A9",
+    "title": "KMT-4709-A9 anodized aluminum Filter Assembly (CycloPCR-96)",
+    "body": "Part number KMT-4709-A9 is a genuine Kestrel anodized aluminum filter assembly engineered for the CycloPCR-96 fluidics subsystem (valves, tubing, peristaltic pump, pressure transducer, vacuum manifold). Rated for 100,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-088",
+    "category": "spare_parts",
+    "instrument": "HemaCore-X4",
+    "code": "KMT-4716-A8",
+    "title": "KMT-4716-A8 EPDM Bearing Block (HemaCore-X4)",
+    "body": "Part number KMT-4716-A8 is a genuine Kestrel EPDM bearing block engineered for the HemaCore-X4 optics subsystem (photodiode, laser module, emission filter, quartz cuvette, beam splitter). Rated for 200,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-089",
+    "category": "spare_parts",
+    "instrument": "OptiChem-600",
+    "code": "KMT-4723-B6",
+    "title": "KMT-4723-B6 anodized aluminum Cable Loom (OptiChem-600)",
+    "body": "Part number KMT-4723-B6 is a genuine Kestrel anodized aluminum cable loom engineered for the OptiChem-600 software subsystem (HL7 interface, firmware update, audit trail, calibration table, RFID reader). Rated for 80,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "SKU-090",
+    "category": "spare_parts",
+    "instrument": "CycloPCR-96",
+    "code": "KMT-4730-D6",
+    "title": "KMT-4730-D6 silicone Nozzle Tip (CycloPCR-96)",
+    "body": "Part number KMT-4730-D6 is a genuine Kestrel silicone nozzle tip engineered for the CycloPCR-96 thermal subsystem (Peltier module, heatsink fan, thermistor, heated lid, temperature controller). Rated for 50,000 operating cycles under clinical laboratory duty. Inspect during scheduled preventive maintenance and verify leak-free installation using service diagnostic utility."
+  },
+  {
+    "doc_id": "ERR-009",
+    "category": "error_codes",
+    "instrument": "CoagPro-200",
+    "code": "FAULT-1533-OPT",
+    "title": "FAULT-1533-OPT Thermal Threshold Deviation on CoagPro-200",
+    "body": "Diagnostic code FAULT-1533-OPT activates on CoagPro-200 when thermal telemetry exceeds nominal tolerance (17.6 units) across Peltier module, heatsink fan, thermistor, heated lid, temperature controller. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-010",
+    "category": "error_codes",
+    "instrument": "CycloPCR-96",
+    "code": "WARN-1570-ISE",
+    "title": "WARN-1570-ISE Rf_Magnet Threshold Deviation on CycloPCR-96",
+    "body": "Diagnostic code WARN-1570-ISE activates on CycloPCR-96 when rf_magnet telemetry exceeds nominal tolerance (25.6 units) across RF coil, PIN diode, gradient amplifier, cryocooler, shim coil. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-011",
+    "category": "error_codes",
+    "instrument": "OptiChem-600",
+    "code": "ERR-1607-ISE",
+    "title": "ERR-1607-ISE Thermal Threshold Deviation on OptiChem-600",
+    "body": "Diagnostic code ERR-1607-ISE activates on OptiChem-600 when thermal telemetry exceeds nominal tolerance (4.9 units) across Peltier module, heatsink fan, thermistor, heated lid, temperature controller. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-012",
+    "category": "error_codes",
+    "instrument": "HemaCore-X4",
+    "code": "WARN-1644-PWR",
+    "title": "WARN-1644-PWR Fluidics Threshold Deviation on HemaCore-X4",
+    "body": "Diagnostic code WARN-1644-PWR activates on HemaCore-X4 when fluidics telemetry exceeds nominal tolerance (10.3 units) across valves, tubing, peristaltic pump, pressure transducer, vacuum manifold. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-013",
+    "category": "error_codes",
+    "instrument": "CoagPro-200",
+    "code": "FAULT-1681-OPT",
+    "title": "FAULT-1681-OPT Rf_Magnet Threshold Deviation on CoagPro-200",
+    "body": "Diagnostic code FAULT-1681-OPT activates on CoagPro-200 when rf_magnet telemetry exceeds nominal tolerance (29.9 units) across RF coil, PIN diode, gradient amplifier, cryocooler, shim coil. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-014",
+    "category": "error_codes",
+    "instrument": "HemaCore-X4",
+    "code": "FAULT-1718-PWR",
+    "title": "FAULT-1718-PWR Optics Threshold Deviation on HemaCore-X4",
+    "body": "Diagnostic code FAULT-1718-PWR activates on HemaCore-X4 when optics telemetry exceeds nominal tolerance (8.0 units) across photodiode, laser module, emission filter, quartz cuvette, beam splitter. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-015",
+    "category": "error_codes",
+    "instrument": "HemaCore-X4",
+    "code": "ERR-1755-MOT",
+    "title": "ERR-1755-MOT Rf_Magnet Threshold Deviation on HemaCore-X4",
+    "body": "Diagnostic code ERR-1755-MOT activates on HemaCore-X4 when rf_magnet telemetry exceeds nominal tolerance (25.0 units) across RF coil, PIN diode, gradient amplifier, cryocooler, shim coil. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-016",
+    "category": "error_codes",
+    "instrument": "HemaCore-X4",
+    "code": "ERR-1792-COM",
+    "title": "ERR-1792-COM Rf_Magnet Threshold Deviation on HemaCore-X4",
+    "body": "Diagnostic code ERR-1792-COM activates on HemaCore-X4 when rf_magnet telemetry exceeds nominal tolerance (24.0 units) across RF coil, PIN diode, gradient amplifier, cryocooler, shim coil. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-017",
+    "category": "error_codes",
+    "instrument": "CoagPro-200",
+    "code": "FAULT-1829-OPT",
+    "title": "FAULT-1829-OPT Thermal Threshold Deviation on CoagPro-200",
+    "body": "Diagnostic code FAULT-1829-OPT activates on CoagPro-200 when thermal telemetry exceeds nominal tolerance (13.3 units) across Peltier module, heatsink fan, thermistor, heated lid, temperature controller. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-018",
+    "category": "error_codes",
+    "instrument": "FlowCyt-S8",
+    "code": "FAULT-1866-FLOW",
+    "title": "FAULT-1866-FLOW Mechanics Threshold Deviation on FlowCyt-S8",
+    "body": "Diagnostic code FAULT-1866-FLOW activates on FlowCyt-S8 when mechanics telemetry exceeds nominal tolerance (14.6 units) across stepper motor, sample probe, barcode scanner, lid latch, carousel belt. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-019",
+    "category": "error_codes",
+    "instrument": "CoagPro-200",
+    "code": "ERR-1903-ISE",
+    "title": "ERR-1903-ISE Mechanics Threshold Deviation on CoagPro-200",
+    "body": "Diagnostic code ERR-1903-ISE activates on CoagPro-200 when mechanics telemetry exceeds nominal tolerance (9.2 units) across stepper motor, sample probe, barcode scanner, lid latch, carousel belt. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-020",
+    "category": "error_codes",
+    "instrument": "OptiChem-600",
+    "code": "ERR-1940-RF",
+    "title": "ERR-1940-RF Software Threshold Deviation on OptiChem-600",
+    "body": "Diagnostic code ERR-1940-RF activates on OptiChem-600 when software telemetry exceeds nominal tolerance (21.2 units) across HL7 interface, firmware update, audit trail, calibration table, RFID reader. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-021",
+    "category": "error_codes",
+    "instrument": "CryoScan-3T",
+    "code": "FAULT-1977-OPT",
+    "title": "FAULT-1977-OPT Mechanics Threshold Deviation on CryoScan-3T",
+    "body": "Diagnostic code FAULT-1977-OPT activates on CryoScan-3T when mechanics telemetry exceeds nominal tolerance (22.9 units) across stepper motor, sample probe, barcode scanner, lid latch, carousel belt. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-022",
+    "category": "error_codes",
+    "instrument": "HemaCore-X4",
+    "code": "ERR-2014-FLOW",
+    "title": "ERR-2014-FLOW Software Threshold Deviation on HemaCore-X4",
+    "body": "Diagnostic code ERR-2014-FLOW activates on HemaCore-X4 when software telemetry exceeds nominal tolerance (41.0 units) across HL7 interface, firmware update, audit trail, calibration table, RFID reader. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-023",
+    "category": "error_codes",
+    "instrument": "FlowCyt-S8",
+    "code": "ERR-2051-PWR",
+    "title": "ERR-2051-PWR Thermal Threshold Deviation on FlowCyt-S8",
+    "body": "Diagnostic code ERR-2051-PWR activates on FlowCyt-S8 when thermal telemetry exceeds nominal tolerance (11.6 units) across Peltier module, heatsink fan, thermistor, heated lid, temperature controller. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-024",
+    "category": "error_codes",
+    "instrument": "FlowCyt-S8",
+    "code": "FAULT-2088-TEMP",
+    "title": "FAULT-2088-TEMP Thermal Threshold Deviation on FlowCyt-S8",
+    "body": "Diagnostic code FAULT-2088-TEMP activates on FlowCyt-S8 when thermal telemetry exceeds nominal tolerance (13.3 units) across Peltier module, heatsink fan, thermistor, heated lid, temperature controller. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-025",
+    "category": "error_codes",
+    "instrument": "CoagPro-200",
+    "code": "FAULT-2125-TEMP",
+    "title": "FAULT-2125-TEMP Optics Threshold Deviation on CoagPro-200",
+    "body": "Diagnostic code FAULT-2125-TEMP activates on CoagPro-200 when optics telemetry exceeds nominal tolerance (9.9 units) across photodiode, laser module, emission filter, quartz cuvette, beam splitter. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-026",
+    "category": "error_codes",
+    "instrument": "HemaCore-X4",
+    "code": "WARN-2162-COM",
+    "title": "WARN-2162-COM Fluidics Threshold Deviation on HemaCore-X4",
+    "body": "Diagnostic code WARN-2162-COM activates on HemaCore-X4 when fluidics telemetry exceeds nominal tolerance (40.2 units) across valves, tubing, peristaltic pump, pressure transducer, vacuum manifold. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-027",
+    "category": "error_codes",
+    "instrument": "CoagPro-200",
+    "code": "FAULT-2199-TEMP",
+    "title": "FAULT-2199-TEMP Rf_Magnet Threshold Deviation on CoagPro-200",
+    "body": "Diagnostic code FAULT-2199-TEMP activates on CoagPro-200 when rf_magnet telemetry exceeds nominal tolerance (14.1 units) across RF coil, PIN diode, gradient amplifier, cryocooler, shim coil. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-028",
+    "category": "error_codes",
+    "instrument": "OptiChem-600",
+    "code": "ERR-2236-COM",
+    "title": "ERR-2236-COM Rf_Magnet Threshold Deviation on OptiChem-600",
+    "body": "Diagnostic code ERR-2236-COM activates on OptiChem-600 when rf_magnet telemetry exceeds nominal tolerance (37.3 units) across RF coil, PIN diode, gradient amplifier, cryocooler, shim coil. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-029",
+    "category": "error_codes",
+    "instrument": "CryoScan-3T",
+    "code": "FAULT-2273-OPT",
+    "title": "FAULT-2273-OPT Mechanics Threshold Deviation on CryoScan-3T",
+    "body": "Diagnostic code FAULT-2273-OPT activates on CryoScan-3T when mechanics telemetry exceeds nominal tolerance (32.6 units) across stepper motor, sample probe, barcode scanner, lid latch, carousel belt. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-030",
+    "category": "error_codes",
+    "instrument": "OptiChem-600",
+    "code": "FAULT-2310-PWR",
+    "title": "FAULT-2310-PWR Optics Threshold Deviation on OptiChem-600",
+    "body": "Diagnostic code FAULT-2310-PWR activates on OptiChem-600 when optics telemetry exceeds nominal tolerance (20.8 units) across photodiode, laser module, emission filter, quartz cuvette, beam splitter. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-031",
+    "category": "error_codes",
+    "instrument": "CoagPro-200",
+    "code": "ERR-2347-TEMP",
+    "title": "ERR-2347-TEMP Software Threshold Deviation on CoagPro-200",
+    "body": "Diagnostic code ERR-2347-TEMP activates on CoagPro-200 when software telemetry exceeds nominal tolerance (39.3 units) across HL7 interface, firmware update, audit trail, calibration table, RFID reader. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-032",
+    "category": "error_codes",
+    "instrument": "CryoScan-3T",
+    "code": "FAULT-2384-PWR",
+    "title": "FAULT-2384-PWR Rf_Magnet Threshold Deviation on CryoScan-3T",
+    "body": "Diagnostic code FAULT-2384-PWR activates on CryoScan-3T when rf_magnet telemetry exceeds nominal tolerance (11.1 units) across RF coil, PIN diode, gradient amplifier, cryocooler, shim coil. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-033",
+    "category": "error_codes",
+    "instrument": "CycloPCR-96",
+    "code": "WARN-2421-FLOW",
+    "title": "WARN-2421-FLOW Mechanics Threshold Deviation on CycloPCR-96",
+    "body": "Diagnostic code WARN-2421-FLOW activates on CycloPCR-96 when mechanics telemetry exceeds nominal tolerance (8.5 units) across stepper motor, sample probe, barcode scanner, lid latch, carousel belt. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-034",
+    "category": "error_codes",
+    "instrument": "CoagPro-200",
+    "code": "WARN-2458-COM",
+    "title": "WARN-2458-COM Optics Threshold Deviation on CoagPro-200",
+    "body": "Diagnostic code WARN-2458-COM activates on CoagPro-200 when optics telemetry exceeds nominal tolerance (33.9 units) across photodiode, laser module, emission filter, quartz cuvette, beam splitter. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-035",
+    "category": "error_codes",
+    "instrument": "HemaCore-X4",
+    "code": "FAULT-2495-COM",
+    "title": "FAULT-2495-COM Rf_Magnet Threshold Deviation on HemaCore-X4",
+    "body": "Diagnostic code FAULT-2495-COM activates on HemaCore-X4 when rf_magnet telemetry exceeds nominal tolerance (19.7 units) across RF coil, PIN diode, gradient amplifier, cryocooler, shim coil. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-036",
+    "category": "error_codes",
+    "instrument": "HemaCore-X4",
+    "code": "WARN-2532-TEMP",
+    "title": "WARN-2532-TEMP Optics Threshold Deviation on HemaCore-X4",
+    "body": "Diagnostic code WARN-2532-TEMP activates on HemaCore-X4 when optics telemetry exceeds nominal tolerance (13.9 units) across photodiode, laser module, emission filter, quartz cuvette, beam splitter. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-037",
+    "category": "error_codes",
+    "instrument": "FlowCyt-S8",
+    "code": "FAULT-2569-ISE",
+    "title": "FAULT-2569-ISE Thermal Threshold Deviation on FlowCyt-S8",
+    "body": "Diagnostic code FAULT-2569-ISE activates on FlowCyt-S8 when thermal telemetry exceeds nominal tolerance (26.9 units) across Peltier module, heatsink fan, thermistor, heated lid, temperature controller. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-038",
+    "category": "error_codes",
+    "instrument": "FlowCyt-S8",
+    "code": "WARN-2606-VAC",
+    "title": "WARN-2606-VAC Software Threshold Deviation on FlowCyt-S8",
+    "body": "Diagnostic code WARN-2606-VAC activates on FlowCyt-S8 when software telemetry exceeds nominal tolerance (31.7 units) across HL7 interface, firmware update, audit trail, calibration table, RFID reader. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-039",
+    "category": "error_codes",
+    "instrument": "OptiChem-600",
+    "code": "ERR-2643-FLOW",
+    "title": "ERR-2643-FLOW Thermal Threshold Deviation on OptiChem-600",
+    "body": "Diagnostic code ERR-2643-FLOW activates on OptiChem-600 when thermal telemetry exceeds nominal tolerance (4.5 units) across Peltier module, heatsink fan, thermistor, heated lid, temperature controller. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-040",
+    "category": "error_codes",
+    "instrument": "CoagPro-200",
+    "code": "ERR-2680-PWR",
+    "title": "ERR-2680-PWR Software Threshold Deviation on CoagPro-200",
+    "body": "Diagnostic code ERR-2680-PWR activates on CoagPro-200 when software telemetry exceeds nominal tolerance (41.4 units) across HL7 interface, firmware update, audit trail, calibration table, RFID reader. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-041",
+    "category": "error_codes",
+    "instrument": "HemaCore-X4",
+    "code": "FAULT-2717-CAL",
+    "title": "FAULT-2717-CAL Optics Threshold Deviation on HemaCore-X4",
+    "body": "Diagnostic code FAULT-2717-CAL activates on HemaCore-X4 when optics telemetry exceeds nominal tolerance (44.4 units) across photodiode, laser module, emission filter, quartz cuvette, beam splitter. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-042",
+    "category": "error_codes",
+    "instrument": "HemaCore-X4",
+    "code": "ERR-2754-RF",
+    "title": "ERR-2754-RF Fluidics Threshold Deviation on HemaCore-X4",
+    "body": "Diagnostic code ERR-2754-RF activates on HemaCore-X4 when fluidics telemetry exceeds nominal tolerance (24.6 units) across valves, tubing, peristaltic pump, pressure transducer, vacuum manifold. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-043",
+    "category": "error_codes",
+    "instrument": "OptiChem-600",
+    "code": "FAULT-2791-PWR",
+    "title": "FAULT-2791-PWR Mechanics Threshold Deviation on OptiChem-600",
+    "body": "Diagnostic code FAULT-2791-PWR activates on OptiChem-600 when mechanics telemetry exceeds nominal tolerance (29.3 units) across stepper motor, sample probe, barcode scanner, lid latch, carousel belt. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-044",
+    "category": "error_codes",
+    "instrument": "CycloPCR-96",
+    "code": "FAULT-2828-COM",
+    "title": "FAULT-2828-COM Optics Threshold Deviation on CycloPCR-96",
+    "body": "Diagnostic code FAULT-2828-COM activates on CycloPCR-96 when optics telemetry exceeds nominal tolerance (27.0 units) across photodiode, laser module, emission filter, quartz cuvette, beam splitter. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-045",
+    "category": "error_codes",
+    "instrument": "FlowCyt-S8",
+    "code": "WARN-2865-VAC",
+    "title": "WARN-2865-VAC Thermal Threshold Deviation on FlowCyt-S8",
+    "body": "Diagnostic code WARN-2865-VAC activates on FlowCyt-S8 when thermal telemetry exceeds nominal tolerance (9.5 units) across Peltier module, heatsink fan, thermistor, heated lid, temperature controller. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-046",
+    "category": "error_codes",
+    "instrument": "CryoScan-3T",
+    "code": "ERR-2902-MOT",
+    "title": "ERR-2902-MOT Optics Threshold Deviation on CryoScan-3T",
+    "body": "Diagnostic code ERR-2902-MOT activates on CryoScan-3T when optics telemetry exceeds nominal tolerance (18.7 units) across photodiode, laser module, emission filter, quartz cuvette, beam splitter. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-047",
+    "category": "error_codes",
+    "instrument": "OptiChem-600",
+    "code": "FAULT-2939-ISE",
+    "title": "FAULT-2939-ISE Rf_Magnet Threshold Deviation on OptiChem-600",
+    "body": "Diagnostic code FAULT-2939-ISE activates on OptiChem-600 when rf_magnet telemetry exceeds nominal tolerance (36.2 units) across RF coil, PIN diode, gradient amplifier, cryocooler, shim coil. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-048",
+    "category": "error_codes",
+    "instrument": "CryoScan-3T",
+    "code": "WARN-2976-RF",
+    "title": "WARN-2976-RF Rf_Magnet Threshold Deviation on CryoScan-3T",
+    "body": "Diagnostic code WARN-2976-RF activates on CryoScan-3T when rf_magnet telemetry exceeds nominal tolerance (8.8 units) across RF coil, PIN diode, gradient amplifier, cryocooler, shim coil. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-049",
+    "category": "error_codes",
+    "instrument": "CryoScan-3T",
+    "code": "FAULT-3013-COM",
+    "title": "FAULT-3013-COM Mechanics Threshold Deviation on CryoScan-3T",
+    "body": "Diagnostic code FAULT-3013-COM activates on CryoScan-3T when mechanics telemetry exceeds nominal tolerance (9.3 units) across stepper motor, sample probe, barcode scanner, lid latch, carousel belt. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-050",
+    "category": "error_codes",
+    "instrument": "CryoScan-3T",
+    "code": "FAULT-3050-RF",
+    "title": "FAULT-3050-RF Thermal Threshold Deviation on CryoScan-3T",
+    "body": "Diagnostic code FAULT-3050-RF activates on CryoScan-3T when thermal telemetry exceeds nominal tolerance (43.4 units) across Peltier module, heatsink fan, thermistor, heated lid, temperature controller. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-051",
+    "category": "error_codes",
+    "instrument": "HemaCore-X4",
+    "code": "WARN-3087-CAL",
+    "title": "WARN-3087-CAL Thermal Threshold Deviation on HemaCore-X4",
+    "body": "Diagnostic code WARN-3087-CAL activates on HemaCore-X4 when thermal telemetry exceeds nominal tolerance (11.6 units) across Peltier module, heatsink fan, thermistor, heated lid, temperature controller. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-052",
+    "category": "error_codes",
+    "instrument": "CryoScan-3T",
+    "code": "FAULT-3124-CAL",
+    "title": "FAULT-3124-CAL Fluidics Threshold Deviation on CryoScan-3T",
+    "body": "Diagnostic code FAULT-3124-CAL activates on CryoScan-3T when fluidics telemetry exceeds nominal tolerance (4.5 units) across valves, tubing, peristaltic pump, pressure transducer, vacuum manifold. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-053",
+    "category": "error_codes",
+    "instrument": "CoagPro-200",
+    "code": "WARN-3161-FLOW",
+    "title": "WARN-3161-FLOW Software Threshold Deviation on CoagPro-200",
+    "body": "Diagnostic code WARN-3161-FLOW activates on CoagPro-200 when software telemetry exceeds nominal tolerance (33.7 units) across HL7 interface, firmware update, audit trail, calibration table, RFID reader. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-054",
+    "category": "error_codes",
+    "instrument": "HemaCore-X4",
+    "code": "WARN-3198-TEMP",
+    "title": "WARN-3198-TEMP Software Threshold Deviation on HemaCore-X4",
+    "body": "Diagnostic code WARN-3198-TEMP activates on HemaCore-X4 when software telemetry exceeds nominal tolerance (40.8 units) across HL7 interface, firmware update, audit trail, calibration table, RFID reader. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-055",
+    "category": "error_codes",
+    "instrument": "CycloPCR-96",
+    "code": "FAULT-3235-OPT",
+    "title": "FAULT-3235-OPT Optics Threshold Deviation on CycloPCR-96",
+    "body": "Diagnostic code FAULT-3235-OPT activates on CycloPCR-96 when optics telemetry exceeds nominal tolerance (5.8 units) across photodiode, laser module, emission filter, quartz cuvette, beam splitter. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-056",
+    "category": "error_codes",
+    "instrument": "CryoScan-3T",
+    "code": "ERR-3272-FLOW",
+    "title": "ERR-3272-FLOW Mechanics Threshold Deviation on CryoScan-3T",
+    "body": "Diagnostic code ERR-3272-FLOW activates on CryoScan-3T when mechanics telemetry exceeds nominal tolerance (3.2 units) across stepper motor, sample probe, barcode scanner, lid latch, carousel belt. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-057",
+    "category": "error_codes",
+    "instrument": "FlowCyt-S8",
+    "code": "FAULT-3309-TEMP",
+    "title": "FAULT-3309-TEMP Optics Threshold Deviation on FlowCyt-S8",
+    "body": "Diagnostic code FAULT-3309-TEMP activates on FlowCyt-S8 when optics telemetry exceeds nominal tolerance (17.0 units) across photodiode, laser module, emission filter, quartz cuvette, beam splitter. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-058",
+    "category": "error_codes",
+    "instrument": "CycloPCR-96",
+    "code": "ERR-3346-ISE",
+    "title": "ERR-3346-ISE Fluidics Threshold Deviation on CycloPCR-96",
+    "body": "Diagnostic code ERR-3346-ISE activates on CycloPCR-96 when fluidics telemetry exceeds nominal tolerance (6.8 units) across valves, tubing, peristaltic pump, pressure transducer, vacuum manifold. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-059",
+    "category": "error_codes",
+    "instrument": "HemaCore-X4",
+    "code": "WARN-3383-ISE",
+    "title": "WARN-3383-ISE Thermal Threshold Deviation on HemaCore-X4",
+    "body": "Diagnostic code WARN-3383-ISE activates on HemaCore-X4 when thermal telemetry exceeds nominal tolerance (20.4 units) across Peltier module, heatsink fan, thermistor, heated lid, temperature controller. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-060",
+    "category": "error_codes",
+    "instrument": "CoagPro-200",
+    "code": "ERR-3420-VAC",
+    "title": "ERR-3420-VAC Optics Threshold Deviation on CoagPro-200",
+    "body": "Diagnostic code ERR-3420-VAC activates on CoagPro-200 when optics telemetry exceeds nominal tolerance (8.9 units) across photodiode, laser module, emission filter, quartz cuvette, beam splitter. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-061",
+    "category": "error_codes",
+    "instrument": "HemaCore-X4",
+    "code": "WARN-3457-ISE",
+    "title": "WARN-3457-ISE Rf_Magnet Threshold Deviation on HemaCore-X4",
+    "body": "Diagnostic code WARN-3457-ISE activates on HemaCore-X4 when rf_magnet telemetry exceeds nominal tolerance (14.0 units) across RF coil, PIN diode, gradient amplifier, cryocooler, shim coil. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-062",
+    "category": "error_codes",
+    "instrument": "OptiChem-600",
+    "code": "FAULT-3494-VAC",
+    "title": "FAULT-3494-VAC Software Threshold Deviation on OptiChem-600",
+    "body": "Diagnostic code FAULT-3494-VAC activates on OptiChem-600 when software telemetry exceeds nominal tolerance (36.9 units) across HL7 interface, firmware update, audit trail, calibration table, RFID reader. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-063",
+    "category": "error_codes",
+    "instrument": "HemaCore-X4",
+    "code": "WARN-3531-OPT",
+    "title": "WARN-3531-OPT Fluidics Threshold Deviation on HemaCore-X4",
+    "body": "Diagnostic code WARN-3531-OPT activates on HemaCore-X4 when fluidics telemetry exceeds nominal tolerance (20.6 units) across valves, tubing, peristaltic pump, pressure transducer, vacuum manifold. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-064",
+    "category": "error_codes",
+    "instrument": "OptiChem-600",
+    "code": "FAULT-3568-CAL",
+    "title": "FAULT-3568-CAL Optics Threshold Deviation on OptiChem-600",
+    "body": "Diagnostic code FAULT-3568-CAL activates on OptiChem-600 when optics telemetry exceeds nominal tolerance (36.4 units) across photodiode, laser module, emission filter, quartz cuvette, beam splitter. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-065",
+    "category": "error_codes",
+    "instrument": "CycloPCR-96",
+    "code": "FAULT-3605-COM",
+    "title": "FAULT-3605-COM Rf_Magnet Threshold Deviation on CycloPCR-96",
+    "body": "Diagnostic code FAULT-3605-COM activates on CycloPCR-96 when rf_magnet telemetry exceeds nominal tolerance (20.6 units) across RF coil, PIN diode, gradient amplifier, cryocooler, shim coil. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-066",
+    "category": "error_codes",
+    "instrument": "FlowCyt-S8",
+    "code": "WARN-3642-VAC",
+    "title": "WARN-3642-VAC Fluidics Threshold Deviation on FlowCyt-S8",
+    "body": "Diagnostic code WARN-3642-VAC activates on FlowCyt-S8 when fluidics telemetry exceeds nominal tolerance (43.7 units) across valves, tubing, peristaltic pump, pressure transducer, vacuum manifold. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-067",
+    "category": "error_codes",
+    "instrument": "HemaCore-X4",
+    "code": "ERR-3679-COM",
+    "title": "ERR-3679-COM Thermal Threshold Deviation on HemaCore-X4",
+    "body": "Diagnostic code ERR-3679-COM activates on HemaCore-X4 when thermal telemetry exceeds nominal tolerance (43.1 units) across Peltier module, heatsink fan, thermistor, heated lid, temperature controller. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-068",
+    "category": "error_codes",
+    "instrument": "CycloPCR-96",
+    "code": "ERR-3716-FLOW",
+    "title": "ERR-3716-FLOW Thermal Threshold Deviation on CycloPCR-96",
+    "body": "Diagnostic code ERR-3716-FLOW activates on CycloPCR-96 when thermal telemetry exceeds nominal tolerance (26.3 units) across Peltier module, heatsink fan, thermistor, heated lid, temperature controller. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-069",
+    "category": "error_codes",
+    "instrument": "FlowCyt-S8",
+    "code": "ERR-3753-COM",
+    "title": "ERR-3753-COM Rf_Magnet Threshold Deviation on FlowCyt-S8",
+    "body": "Diagnostic code ERR-3753-COM activates on FlowCyt-S8 when rf_magnet telemetry exceeds nominal tolerance (39.1 units) across RF coil, PIN diode, gradient amplifier, cryocooler, shim coil. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-070",
+    "category": "error_codes",
+    "instrument": "CoagPro-200",
+    "code": "WARN-3790-PWR",
+    "title": "WARN-3790-PWR Software Threshold Deviation on CoagPro-200",
+    "body": "Diagnostic code WARN-3790-PWR activates on CoagPro-200 when software telemetry exceeds nominal tolerance (10.9 units) across HL7 interface, firmware update, audit trail, calibration table, RFID reader. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-071",
+    "category": "error_codes",
+    "instrument": "FlowCyt-S8",
+    "code": "FAULT-3827-ISE",
+    "title": "FAULT-3827-ISE Fluidics Threshold Deviation on FlowCyt-S8",
+    "body": "Diagnostic code FAULT-3827-ISE activates on FlowCyt-S8 when fluidics telemetry exceeds nominal tolerance (41.9 units) across valves, tubing, peristaltic pump, pressure transducer, vacuum manifold. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-072",
+    "category": "error_codes",
+    "instrument": "CycloPCR-96",
+    "code": "FAULT-3864-OPT",
+    "title": "FAULT-3864-OPT Fluidics Threshold Deviation on CycloPCR-96",
+    "body": "Diagnostic code FAULT-3864-OPT activates on CycloPCR-96 when fluidics telemetry exceeds nominal tolerance (29.8 units) across valves, tubing, peristaltic pump, pressure transducer, vacuum manifold. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-073",
+    "category": "error_codes",
+    "instrument": "CryoScan-3T",
+    "code": "ERR-3901-ISE",
+    "title": "ERR-3901-ISE Optics Threshold Deviation on CryoScan-3T",
+    "body": "Diagnostic code ERR-3901-ISE activates on CryoScan-3T when optics telemetry exceeds nominal tolerance (23.5 units) across photodiode, laser module, emission filter, quartz cuvette, beam splitter. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-074",
+    "category": "error_codes",
+    "instrument": "CycloPCR-96",
+    "code": "FAULT-3938-VAC",
+    "title": "FAULT-3938-VAC Rf_Magnet Threshold Deviation on CycloPCR-96",
+    "body": "Diagnostic code FAULT-3938-VAC activates on CycloPCR-96 when rf_magnet telemetry exceeds nominal tolerance (22.2 units) across RF coil, PIN diode, gradient amplifier, cryocooler, shim coil. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-075",
+    "category": "error_codes",
+    "instrument": "HemaCore-X4",
+    "code": "FAULT-3975-COM",
+    "title": "FAULT-3975-COM Software Threshold Deviation on HemaCore-X4",
+    "body": "Diagnostic code FAULT-3975-COM activates on HemaCore-X4 when software telemetry exceeds nominal tolerance (34.9 units) across HL7 interface, firmware update, audit trail, calibration table, RFID reader. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-076",
+    "category": "error_codes",
+    "instrument": "OptiChem-600",
+    "code": "FAULT-4012-ISE",
+    "title": "FAULT-4012-ISE Rf_Magnet Threshold Deviation on OptiChem-600",
+    "body": "Diagnostic code FAULT-4012-ISE activates on OptiChem-600 when rf_magnet telemetry exceeds nominal tolerance (41.8 units) across RF coil, PIN diode, gradient amplifier, cryocooler, shim coil. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-077",
+    "category": "error_codes",
+    "instrument": "OptiChem-600",
+    "code": "FAULT-4049-TEMP",
+    "title": "FAULT-4049-TEMP Mechanics Threshold Deviation on OptiChem-600",
+    "body": "Diagnostic code FAULT-4049-TEMP activates on OptiChem-600 when mechanics telemetry exceeds nominal tolerance (10.2 units) across stepper motor, sample probe, barcode scanner, lid latch, carousel belt. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-078",
+    "category": "error_codes",
+    "instrument": "OptiChem-600",
+    "code": "WARN-4086-COM",
+    "title": "WARN-4086-COM Software Threshold Deviation on OptiChem-600",
+    "body": "Diagnostic code WARN-4086-COM activates on OptiChem-600 when software telemetry exceeds nominal tolerance (12.2 units) across HL7 interface, firmware update, audit trail, calibration table, RFID reader. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-079",
+    "category": "error_codes",
+    "instrument": "CoagPro-200",
+    "code": "ERR-4123-TEMP",
+    "title": "ERR-4123-TEMP Mechanics Threshold Deviation on CoagPro-200",
+    "body": "Diagnostic code ERR-4123-TEMP activates on CoagPro-200 when mechanics telemetry exceeds nominal tolerance (7.5 units) across stepper motor, sample probe, barcode scanner, lid latch, carousel belt. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "ERR-080",
+    "category": "error_codes",
+    "instrument": "FlowCyt-S8",
+    "code": "ERR-4160-PWR",
+    "title": "ERR-4160-PWR Software Threshold Deviation on FlowCyt-S8",
+    "body": "Diagnostic code ERR-4160-PWR activates on FlowCyt-S8 when software telemetry exceeds nominal tolerance (38.4 units) across HL7 interface, firmware update, audit trail, calibration table, RFID reader. Root cause may include connector oxidation, worn consumable seal, or calibration drift. Action: run built-in subsystem self-test, inspect harness seating, and log ticket if fault recurs twice."
+  },
+  {
+    "doc_id": "SOP-009",
+    "category": "service_sop",
+    "instrument": "FlowCyt-S8",
+    "code": "SOP-SOFT-309",
+    "title": "Quarterly Preventive Maintenance Checklist for FlowCyt-S8 (Software)",
+    "body": "Field service procedure SOP-SOFT-309 guides certified technicians through quarterly preventive maintenance checklist on the FlowCyt-S8 software assembly covering HL7 interface, firmware update, audit trail, calibration table, RFID reader. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-010",
+    "category": "service_sop",
+    "instrument": "HemaCore-X4",
+    "code": "SOP-SOFT-310",
+    "title": "Optical Path Cleaning & Dark-Current Check for HemaCore-X4 (Software)",
+    "body": "Field service procedure SOP-SOFT-310 guides certified technicians through optical path cleaning & dark-current check on the HemaCore-X4 software assembly covering HL7 interface, firmware update, audit trail, calibration table, RFID reader. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-011",
+    "category": "service_sop",
+    "instrument": "OptiChem-600",
+    "code": "SOP-OPTI-311",
+    "title": "Subsystem Alignment & Gain Verification for OptiChem-600 (Optics)",
+    "body": "Field service procedure SOP-OPTI-311 guides certified technicians through subsystem alignment & gain verification on the OptiChem-600 optics assembly covering photodiode, laser module, emission filter, quartz cuvette, beam splitter. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-012",
+    "category": "service_sop",
+    "instrument": "CycloPCR-96",
+    "code": "SOP-FLUI-312",
+    "title": "Firmware Upgrade & Configuration Backup for CycloPCR-96 (Fluidics)",
+    "body": "Field service procedure SOP-FLUI-312 guides certified technicians through firmware upgrade & configuration backup on the CycloPCR-96 fluidics assembly covering valves, tubing, peristaltic pump, pressure transducer, vacuum manifold. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-013",
+    "category": "service_sop",
+    "instrument": "OptiChem-600",
+    "code": "SOP-RF_M-313",
+    "title": "Mechanical Home-Switch Re-Indexing Guide for OptiChem-600 (Rf_Magnet)",
+    "body": "Field service procedure SOP-RF_M-313 guides certified technicians through mechanical home-switch re-indexing guide on the OptiChem-600 rf_magnet assembly covering RF coil, PIN diode, gradient amplifier, cryocooler, shim coil. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-014",
+    "category": "service_sop",
+    "instrument": "HemaCore-X4",
+    "code": "SOP-FLUI-314",
+    "title": "Optical Path Cleaning & Dark-Current Check for HemaCore-X4 (Fluidics)",
+    "body": "Field service procedure SOP-FLUI-314 guides certified technicians through optical path cleaning & dark-current check on the HemaCore-X4 fluidics assembly covering valves, tubing, peristaltic pump, pressure transducer, vacuum manifold. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-015",
+    "category": "service_sop",
+    "instrument": "OptiChem-600",
+    "code": "SOP-FLUI-315",
+    "title": "Fluidic Line Purge & Pressure Decay Test for OptiChem-600 (Fluidics)",
+    "body": "Field service procedure SOP-FLUI-315 guides certified technicians through fluidic line purge & pressure decay test on the OptiChem-600 fluidics assembly covering valves, tubing, peristaltic pump, pressure transducer, vacuum manifold. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-016",
+    "category": "service_sop",
+    "instrument": "HemaCore-X4",
+    "code": "SOP-RF_M-316",
+    "title": "Subsystem Alignment & Gain Verification for HemaCore-X4 (Rf_Magnet)",
+    "body": "Field service procedure SOP-RF_M-316 guides certified technicians through subsystem alignment & gain verification on the HemaCore-X4 rf_magnet assembly covering RF coil, PIN diode, gradient amplifier, cryocooler, shim coil. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-017",
+    "category": "service_sop",
+    "instrument": "HemaCore-X4",
+    "code": "SOP-OPTI-317",
+    "title": "Subsystem Alignment & Gain Verification for HemaCore-X4 (Optics)",
+    "body": "Field service procedure SOP-OPTI-317 guides certified technicians through subsystem alignment & gain verification on the HemaCore-X4 optics assembly covering photodiode, laser module, emission filter, quartz cuvette, beam splitter. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-018",
+    "category": "service_sop",
+    "instrument": "FlowCyt-S8",
+    "code": "SOP-MECH-318",
+    "title": "Optical Path Cleaning & Dark-Current Check for FlowCyt-S8 (Mechanics)",
+    "body": "Field service procedure SOP-MECH-318 guides certified technicians through optical path cleaning & dark-current check on the FlowCyt-S8 mechanics assembly covering stepper motor, sample probe, barcode scanner, lid latch, carousel belt. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-019",
+    "category": "service_sop",
+    "instrument": "CryoScan-3T",
+    "code": "SOP-FLUI-319",
+    "title": "Cooling Fan & Intake Filter Replacement for CryoScan-3T (Fluidics)",
+    "body": "Field service procedure SOP-FLUI-319 guides certified technicians through cooling fan & intake filter replacement on the CryoScan-3T fluidics assembly covering valves, tubing, peristaltic pump, pressure transducer, vacuum manifold. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-020",
+    "category": "service_sop",
+    "instrument": "FlowCyt-S8",
+    "code": "SOP-FLUI-320",
+    "title": "Cooling Fan & Intake Filter Replacement for FlowCyt-S8 (Fluidics)",
+    "body": "Field service procedure SOP-FLUI-320 guides certified technicians through cooling fan & intake filter replacement on the FlowCyt-S8 fluidics assembly covering valves, tubing, peristaltic pump, pressure transducer, vacuum manifold. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-021",
+    "category": "service_sop",
+    "instrument": "FlowCyt-S8",
+    "code": "SOP-FLUI-321",
+    "title": "Firmware Upgrade & Configuration Backup for FlowCyt-S8 (Fluidics)",
+    "body": "Field service procedure SOP-FLUI-321 guides certified technicians through firmware upgrade & configuration backup on the FlowCyt-S8 fluidics assembly covering valves, tubing, peristaltic pump, pressure transducer, vacuum manifold. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-022",
+    "category": "service_sop",
+    "instrument": "HemaCore-X4",
+    "code": "SOP-THER-322",
+    "title": "Quarterly Preventive Maintenance Checklist for HemaCore-X4 (Thermal)",
+    "body": "Field service procedure SOP-THER-322 guides certified technicians through quarterly preventive maintenance checklist on the HemaCore-X4 thermal assembly covering Peltier module, heatsink fan, thermistor, heated lid, temperature controller. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-023",
+    "category": "service_sop",
+    "instrument": "OptiChem-600",
+    "code": "SOP-RF_M-323",
+    "title": "Subsystem Alignment & Gain Verification for OptiChem-600 (Rf_Magnet)",
+    "body": "Field service procedure SOP-RF_M-323 guides certified technicians through subsystem alignment & gain verification on the OptiChem-600 rf_magnet assembly covering RF coil, PIN diode, gradient amplifier, cryocooler, shim coil. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-024",
+    "category": "service_sop",
+    "instrument": "CycloPCR-96",
+    "code": "SOP-THER-324",
+    "title": "Optical Path Cleaning & Dark-Current Check for CycloPCR-96 (Thermal)",
+    "body": "Field service procedure SOP-THER-324 guides certified technicians through optical path cleaning & dark-current check on the CycloPCR-96 thermal assembly covering Peltier module, heatsink fan, thermistor, heated lid, temperature controller. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-025",
+    "category": "service_sop",
+    "instrument": "OptiChem-600",
+    "code": "SOP-SOFT-325",
+    "title": "Optical Path Cleaning & Dark-Current Check for OptiChem-600 (Software)",
+    "body": "Field service procedure SOP-SOFT-325 guides certified technicians through optical path cleaning & dark-current check on the OptiChem-600 software assembly covering HL7 interface, firmware update, audit trail, calibration table, RFID reader. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-026",
+    "category": "service_sop",
+    "instrument": "HemaCore-X4",
+    "code": "SOP-RF_M-326",
+    "title": "Sensor Zero-Point Calibration Procedure for HemaCore-X4 (Rf_Magnet)",
+    "body": "Field service procedure SOP-RF_M-326 guides certified technicians through sensor zero-point calibration procedure on the HemaCore-X4 rf_magnet assembly covering RF coil, PIN diode, gradient amplifier, cryocooler, shim coil. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-027",
+    "category": "service_sop",
+    "instrument": "CycloPCR-96",
+    "code": "SOP-SOFT-327",
+    "title": "Fluidic Line Purge & Pressure Decay Test for CycloPCR-96 (Software)",
+    "body": "Field service procedure SOP-SOFT-327 guides certified technicians through fluidic line purge & pressure decay test on the CycloPCR-96 software assembly covering HL7 interface, firmware update, audit trail, calibration table, RFID reader. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-028",
+    "category": "service_sop",
+    "instrument": "CoagPro-200",
+    "code": "SOP-FLUI-328",
+    "title": "Mechanical Home-Switch Re-Indexing Guide for CoagPro-200 (Fluidics)",
+    "body": "Field service procedure SOP-FLUI-328 guides certified technicians through mechanical home-switch re-indexing guide on the CoagPro-200 fluidics assembly covering valves, tubing, peristaltic pump, pressure transducer, vacuum manifold. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-029",
+    "category": "service_sop",
+    "instrument": "FlowCyt-S8",
+    "code": "SOP-OPTI-329",
+    "title": "Cooling Fan & Intake Filter Replacement for FlowCyt-S8 (Optics)",
+    "body": "Field service procedure SOP-OPTI-329 guides certified technicians through cooling fan & intake filter replacement on the FlowCyt-S8 optics assembly covering photodiode, laser module, emission filter, quartz cuvette, beam splitter. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-030",
+    "category": "service_sop",
+    "instrument": "CoagPro-200",
+    "code": "SOP-FLUI-330",
+    "title": "Optical Path Cleaning & Dark-Current Check for CoagPro-200 (Fluidics)",
+    "body": "Field service procedure SOP-FLUI-330 guides certified technicians through optical path cleaning & dark-current check on the CoagPro-200 fluidics assembly covering valves, tubing, peristaltic pump, pressure transducer, vacuum manifold. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-031",
+    "category": "service_sop",
+    "instrument": "CryoScan-3T",
+    "code": "SOP-THER-331",
+    "title": "Sensor Zero-Point Calibration Procedure for CryoScan-3T (Thermal)",
+    "body": "Field service procedure SOP-THER-331 guides certified technicians through sensor zero-point calibration procedure on the CryoScan-3T thermal assembly covering Peltier module, heatsink fan, thermistor, heated lid, temperature controller. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-032",
+    "category": "service_sop",
+    "instrument": "HemaCore-X4",
+    "code": "SOP-FLUI-332",
+    "title": "Sensor Zero-Point Calibration Procedure for HemaCore-X4 (Fluidics)",
+    "body": "Field service procedure SOP-FLUI-332 guides certified technicians through sensor zero-point calibration procedure on the HemaCore-X4 fluidics assembly covering valves, tubing, peristaltic pump, pressure transducer, vacuum manifold. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-033",
+    "category": "service_sop",
+    "instrument": "CryoScan-3T",
+    "code": "SOP-THER-333",
+    "title": "Quarterly Preventive Maintenance Checklist for CryoScan-3T (Thermal)",
+    "body": "Field service procedure SOP-THER-333 guides certified technicians through quarterly preventive maintenance checklist on the CryoScan-3T thermal assembly covering Peltier module, heatsink fan, thermistor, heated lid, temperature controller. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-034",
+    "category": "service_sop",
+    "instrument": "CoagPro-200",
+    "code": "SOP-OPTI-334",
+    "title": "Quarterly Preventive Maintenance Checklist for CoagPro-200 (Optics)",
+    "body": "Field service procedure SOP-OPTI-334 guides certified technicians through quarterly preventive maintenance checklist on the CoagPro-200 optics assembly covering photodiode, laser module, emission filter, quartz cuvette, beam splitter. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-035",
+    "category": "service_sop",
+    "instrument": "HemaCore-X4",
+    "code": "SOP-SOFT-335",
+    "title": "Quarterly Preventive Maintenance Checklist for HemaCore-X4 (Software)",
+    "body": "Field service procedure SOP-SOFT-335 guides certified technicians through quarterly preventive maintenance checklist on the HemaCore-X4 software assembly covering HL7 interface, firmware update, audit trail, calibration table, RFID reader. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-036",
+    "category": "service_sop",
+    "instrument": "CycloPCR-96",
+    "code": "SOP-THER-336",
+    "title": "Optical Path Cleaning & Dark-Current Check for CycloPCR-96 (Thermal)",
+    "body": "Field service procedure SOP-THER-336 guides certified technicians through optical path cleaning & dark-current check on the CycloPCR-96 thermal assembly covering Peltier module, heatsink fan, thermistor, heated lid, temperature controller. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-037",
+    "category": "service_sop",
+    "instrument": "CryoScan-3T",
+    "code": "SOP-SOFT-337",
+    "title": "Firmware Upgrade & Configuration Backup for CryoScan-3T (Software)",
+    "body": "Field service procedure SOP-SOFT-337 guides certified technicians through firmware upgrade & configuration backup on the CryoScan-3T software assembly covering HL7 interface, firmware update, audit trail, calibration table, RFID reader. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-038",
+    "category": "service_sop",
+    "instrument": "OptiChem-600",
+    "code": "SOP-OPTI-338",
+    "title": "Quarterly Preventive Maintenance Checklist for OptiChem-600 (Optics)",
+    "body": "Field service procedure SOP-OPTI-338 guides certified technicians through quarterly preventive maintenance checklist on the OptiChem-600 optics assembly covering photodiode, laser module, emission filter, quartz cuvette, beam splitter. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-039",
+    "category": "service_sop",
+    "instrument": "CryoScan-3T",
+    "code": "SOP-FLUI-339",
+    "title": "Optical Path Cleaning & Dark-Current Check for CryoScan-3T (Fluidics)",
+    "body": "Field service procedure SOP-FLUI-339 guides certified technicians through optical path cleaning & dark-current check on the CryoScan-3T fluidics assembly covering valves, tubing, peristaltic pump, pressure transducer, vacuum manifold. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-040",
+    "category": "service_sop",
+    "instrument": "OptiChem-600",
+    "code": "SOP-SOFT-340",
+    "title": "Quarterly Preventive Maintenance Checklist for OptiChem-600 (Software)",
+    "body": "Field service procedure SOP-SOFT-340 guides certified technicians through quarterly preventive maintenance checklist on the OptiChem-600 software assembly covering HL7 interface, firmware update, audit trail, calibration table, RFID reader. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-041",
+    "category": "service_sop",
+    "instrument": "CoagPro-200",
+    "code": "SOP-OPTI-341",
+    "title": "Firmware Upgrade & Configuration Backup for CoagPro-200 (Optics)",
+    "body": "Field service procedure SOP-OPTI-341 guides certified technicians through firmware upgrade & configuration backup on the CoagPro-200 optics assembly covering photodiode, laser module, emission filter, quartz cuvette, beam splitter. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-042",
+    "category": "service_sop",
+    "instrument": "OptiChem-600",
+    "code": "SOP-SOFT-342",
+    "title": "Firmware Upgrade & Configuration Backup for OptiChem-600 (Software)",
+    "body": "Field service procedure SOP-SOFT-342 guides certified technicians through firmware upgrade & configuration backup on the OptiChem-600 software assembly covering HL7 interface, firmware update, audit trail, calibration table, RFID reader. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-043",
+    "category": "service_sop",
+    "instrument": "FlowCyt-S8",
+    "code": "SOP-FLUI-343",
+    "title": "Fluidic Line Purge & Pressure Decay Test for FlowCyt-S8 (Fluidics)",
+    "body": "Field service procedure SOP-FLUI-343 guides certified technicians through fluidic line purge & pressure decay test on the FlowCyt-S8 fluidics assembly covering valves, tubing, peristaltic pump, pressure transducer, vacuum manifold. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-044",
+    "category": "service_sop",
+    "instrument": "OptiChem-600",
+    "code": "SOP-MECH-344",
+    "title": "Subsystem Alignment & Gain Verification for OptiChem-600 (Mechanics)",
+    "body": "Field service procedure SOP-MECH-344 guides certified technicians through subsystem alignment & gain verification on the OptiChem-600 mechanics assembly covering stepper motor, sample probe, barcode scanner, lid latch, carousel belt. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-045",
+    "category": "service_sop",
+    "instrument": "CoagPro-200",
+    "code": "SOP-THER-345",
+    "title": "Sensor Zero-Point Calibration Procedure for CoagPro-200 (Thermal)",
+    "body": "Field service procedure SOP-THER-345 guides certified technicians through sensor zero-point calibration procedure on the CoagPro-200 thermal assembly covering Peltier module, heatsink fan, thermistor, heated lid, temperature controller. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-046",
+    "category": "service_sop",
+    "instrument": "OptiChem-600",
+    "code": "SOP-THER-346",
+    "title": "Quarterly Preventive Maintenance Checklist for OptiChem-600 (Thermal)",
+    "body": "Field service procedure SOP-THER-346 guides certified technicians through quarterly preventive maintenance checklist on the OptiChem-600 thermal assembly covering Peltier module, heatsink fan, thermistor, heated lid, temperature controller. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-047",
+    "category": "service_sop",
+    "instrument": "CryoScan-3T",
+    "code": "SOP-THER-347",
+    "title": "Sensor Zero-Point Calibration Procedure for CryoScan-3T (Thermal)",
+    "body": "Field service procedure SOP-THER-347 guides certified technicians through sensor zero-point calibration procedure on the CryoScan-3T thermal assembly covering Peltier module, heatsink fan, thermistor, heated lid, temperature controller. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-048",
+    "category": "service_sop",
+    "instrument": "HemaCore-X4",
+    "code": "SOP-THER-348",
+    "title": "Quarterly Preventive Maintenance Checklist for HemaCore-X4 (Thermal)",
+    "body": "Field service procedure SOP-THER-348 guides certified technicians through quarterly preventive maintenance checklist on the HemaCore-X4 thermal assembly covering Peltier module, heatsink fan, thermistor, heated lid, temperature controller. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-049",
+    "category": "service_sop",
+    "instrument": "CryoScan-3T",
+    "code": "SOP-SOFT-349",
+    "title": "Optical Path Cleaning & Dark-Current Check for CryoScan-3T (Software)",
+    "body": "Field service procedure SOP-SOFT-349 guides certified technicians through optical path cleaning & dark-current check on the CryoScan-3T software assembly covering HL7 interface, firmware update, audit trail, calibration table, RFID reader. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-050",
+    "category": "service_sop",
+    "instrument": "OptiChem-600",
+    "code": "SOP-RF_M-350",
+    "title": "Optical Path Cleaning & Dark-Current Check for OptiChem-600 (Rf_Magnet)",
+    "body": "Field service procedure SOP-RF_M-350 guides certified technicians through optical path cleaning & dark-current check on the OptiChem-600 rf_magnet assembly covering RF coil, PIN diode, gradient amplifier, cryocooler, shim coil. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-051",
+    "category": "service_sop",
+    "instrument": "CoagPro-200",
+    "code": "SOP-SOFT-351",
+    "title": "Firmware Upgrade & Configuration Backup for CoagPro-200 (Software)",
+    "body": "Field service procedure SOP-SOFT-351 guides certified technicians through firmware upgrade & configuration backup on the CoagPro-200 software assembly covering HL7 interface, firmware update, audit trail, calibration table, RFID reader. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-052",
+    "category": "service_sop",
+    "instrument": "CryoScan-3T",
+    "code": "SOP-MECH-352",
+    "title": "Firmware Upgrade & Configuration Backup for CryoScan-3T (Mechanics)",
+    "body": "Field service procedure SOP-MECH-352 guides certified technicians through firmware upgrade & configuration backup on the CryoScan-3T mechanics assembly covering stepper motor, sample probe, barcode scanner, lid latch, carousel belt. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-053",
+    "category": "service_sop",
+    "instrument": "HemaCore-X4",
+    "code": "SOP-RF_M-353",
+    "title": "Fluidic Line Purge & Pressure Decay Test for HemaCore-X4 (Rf_Magnet)",
+    "body": "Field service procedure SOP-RF_M-353 guides certified technicians through fluidic line purge & pressure decay test on the HemaCore-X4 rf_magnet assembly covering RF coil, PIN diode, gradient amplifier, cryocooler, shim coil. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-054",
+    "category": "service_sop",
+    "instrument": "CoagPro-200",
+    "code": "SOP-MECH-354",
+    "title": "Mechanical Home-Switch Re-Indexing Guide for CoagPro-200 (Mechanics)",
+    "body": "Field service procedure SOP-MECH-354 guides certified technicians through mechanical home-switch re-indexing guide on the CoagPro-200 mechanics assembly covering stepper motor, sample probe, barcode scanner, lid latch, carousel belt. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-055",
+    "category": "service_sop",
+    "instrument": "FlowCyt-S8",
+    "code": "SOP-SOFT-355",
+    "title": "Firmware Upgrade & Configuration Backup for FlowCyt-S8 (Software)",
+    "body": "Field service procedure SOP-SOFT-355 guides certified technicians through firmware upgrade & configuration backup on the FlowCyt-S8 software assembly covering HL7 interface, firmware update, audit trail, calibration table, RFID reader. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-056",
+    "category": "service_sop",
+    "instrument": "CycloPCR-96",
+    "code": "SOP-OPTI-356",
+    "title": "Quarterly Preventive Maintenance Checklist for CycloPCR-96 (Optics)",
+    "body": "Field service procedure SOP-OPTI-356 guides certified technicians through quarterly preventive maintenance checklist on the CycloPCR-96 optics assembly covering photodiode, laser module, emission filter, quartz cuvette, beam splitter. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-057",
+    "category": "service_sop",
+    "instrument": "CoagPro-200",
+    "code": "SOP-THER-357",
+    "title": "Quarterly Preventive Maintenance Checklist for CoagPro-200 (Thermal)",
+    "body": "Field service procedure SOP-THER-357 guides certified technicians through quarterly preventive maintenance checklist on the CoagPro-200 thermal assembly covering Peltier module, heatsink fan, thermistor, heated lid, temperature controller. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-058",
+    "category": "service_sop",
+    "instrument": "CryoScan-3T",
+    "code": "SOP-MECH-358",
+    "title": "Firmware Upgrade & Configuration Backup for CryoScan-3T (Mechanics)",
+    "body": "Field service procedure SOP-MECH-358 guides certified technicians through firmware upgrade & configuration backup on the CryoScan-3T mechanics assembly covering stepper motor, sample probe, barcode scanner, lid latch, carousel belt. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-059",
+    "category": "service_sop",
+    "instrument": "OptiChem-600",
+    "code": "SOP-RF_M-359",
+    "title": "Fluidic Line Purge & Pressure Decay Test for OptiChem-600 (Rf_Magnet)",
+    "body": "Field service procedure SOP-RF_M-359 guides certified technicians through fluidic line purge & pressure decay test on the OptiChem-600 rf_magnet assembly covering RF coil, PIN diode, gradient amplifier, cryocooler, shim coil. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-060",
+    "category": "service_sop",
+    "instrument": "CoagPro-200",
+    "code": "SOP-OPTI-360",
+    "title": "Optical Path Cleaning & Dark-Current Check for CoagPro-200 (Optics)",
+    "body": "Field service procedure SOP-OPTI-360 guides certified technicians through optical path cleaning & dark-current check on the CoagPro-200 optics assembly covering photodiode, laser module, emission filter, quartz cuvette, beam splitter. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-061",
+    "category": "service_sop",
+    "instrument": "FlowCyt-S8",
+    "code": "SOP-MECH-361",
+    "title": "Optical Path Cleaning & Dark-Current Check for FlowCyt-S8 (Mechanics)",
+    "body": "Field service procedure SOP-MECH-361 guides certified technicians through optical path cleaning & dark-current check on the FlowCyt-S8 mechanics assembly covering stepper motor, sample probe, barcode scanner, lid latch, carousel belt. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-062",
+    "category": "service_sop",
+    "instrument": "HemaCore-X4",
+    "code": "SOP-OPTI-362",
+    "title": "Mechanical Home-Switch Re-Indexing Guide for HemaCore-X4 (Optics)",
+    "body": "Field service procedure SOP-OPTI-362 guides certified technicians through mechanical home-switch re-indexing guide on the HemaCore-X4 optics assembly covering photodiode, laser module, emission filter, quartz cuvette, beam splitter. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-063",
+    "category": "service_sop",
+    "instrument": "HemaCore-X4",
+    "code": "SOP-RF_M-363",
+    "title": "Fluidic Line Purge & Pressure Decay Test for HemaCore-X4 (Rf_Magnet)",
+    "body": "Field service procedure SOP-RF_M-363 guides certified technicians through fluidic line purge & pressure decay test on the HemaCore-X4 rf_magnet assembly covering RF coil, PIN diode, gradient amplifier, cryocooler, shim coil. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-064",
+    "category": "service_sop",
+    "instrument": "HemaCore-X4",
+    "code": "SOP-SOFT-364",
+    "title": "Sensor Zero-Point Calibration Procedure for HemaCore-X4 (Software)",
+    "body": "Field service procedure SOP-SOFT-364 guides certified technicians through sensor zero-point calibration procedure on the HemaCore-X4 software assembly covering HL7 interface, firmware update, audit trail, calibration table, RFID reader. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-065",
+    "category": "service_sop",
+    "instrument": "CoagPro-200",
+    "code": "SOP-FLUI-365",
+    "title": "Fluidic Line Purge & Pressure Decay Test for CoagPro-200 (Fluidics)",
+    "body": "Field service procedure SOP-FLUI-365 guides certified technicians through fluidic line purge & pressure decay test on the CoagPro-200 fluidics assembly covering valves, tubing, peristaltic pump, pressure transducer, vacuum manifold. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-066",
+    "category": "service_sop",
+    "instrument": "CycloPCR-96",
+    "code": "SOP-MECH-366",
+    "title": "Optical Path Cleaning & Dark-Current Check for CycloPCR-96 (Mechanics)",
+    "body": "Field service procedure SOP-MECH-366 guides certified technicians through optical path cleaning & dark-current check on the CycloPCR-96 mechanics assembly covering stepper motor, sample probe, barcode scanner, lid latch, carousel belt. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-067",
+    "category": "service_sop",
+    "instrument": "CryoScan-3T",
+    "code": "SOP-OPTI-367",
+    "title": "Optical Path Cleaning & Dark-Current Check for CryoScan-3T (Optics)",
+    "body": "Field service procedure SOP-OPTI-367 guides certified technicians through optical path cleaning & dark-current check on the CryoScan-3T optics assembly covering photodiode, laser module, emission filter, quartz cuvette, beam splitter. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-068",
+    "category": "service_sop",
+    "instrument": "CycloPCR-96",
+    "code": "SOP-SOFT-368",
+    "title": "Optical Path Cleaning & Dark-Current Check for CycloPCR-96 (Software)",
+    "body": "Field service procedure SOP-SOFT-368 guides certified technicians through optical path cleaning & dark-current check on the CycloPCR-96 software assembly covering HL7 interface, firmware update, audit trail, calibration table, RFID reader. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-069",
+    "category": "service_sop",
+    "instrument": "CoagPro-200",
+    "code": "SOP-THER-369",
+    "title": "Mechanical Home-Switch Re-Indexing Guide for CoagPro-200 (Thermal)",
+    "body": "Field service procedure SOP-THER-369 guides certified technicians through mechanical home-switch re-indexing guide on the CoagPro-200 thermal assembly covering Peltier module, heatsink fan, thermistor, heated lid, temperature controller. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-070",
+    "category": "service_sop",
+    "instrument": "CycloPCR-96",
+    "code": "SOP-MECH-370",
+    "title": "Fluidic Line Purge & Pressure Decay Test for CycloPCR-96 (Mechanics)",
+    "body": "Field service procedure SOP-MECH-370 guides certified technicians through fluidic line purge & pressure decay test on the CycloPCR-96 mechanics assembly covering stepper motor, sample probe, barcode scanner, lid latch, carousel belt. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-071",
+    "category": "service_sop",
+    "instrument": "OptiChem-600",
+    "code": "SOP-RF_M-371",
+    "title": "Sensor Zero-Point Calibration Procedure for OptiChem-600 (Rf_Magnet)",
+    "body": "Field service procedure SOP-RF_M-371 guides certified technicians through sensor zero-point calibration procedure on the OptiChem-600 rf_magnet assembly covering RF coil, PIN diode, gradient amplifier, cryocooler, shim coil. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-072",
+    "category": "service_sop",
+    "instrument": "CycloPCR-96",
+    "code": "SOP-SOFT-372",
+    "title": "Firmware Upgrade & Configuration Backup for CycloPCR-96 (Software)",
+    "body": "Field service procedure SOP-SOFT-372 guides certified technicians through firmware upgrade & configuration backup on the CycloPCR-96 software assembly covering HL7 interface, firmware update, audit trail, calibration table, RFID reader. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-073",
+    "category": "service_sop",
+    "instrument": "HemaCore-X4",
+    "code": "SOP-MECH-373",
+    "title": "Mechanical Home-Switch Re-Indexing Guide for HemaCore-X4 (Mechanics)",
+    "body": "Field service procedure SOP-MECH-373 guides certified technicians through mechanical home-switch re-indexing guide on the HemaCore-X4 mechanics assembly covering stepper motor, sample probe, barcode scanner, lid latch, carousel belt. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-074",
+    "category": "service_sop",
+    "instrument": "FlowCyt-S8",
+    "code": "SOP-OPTI-374",
+    "title": "Subsystem Alignment & Gain Verification for FlowCyt-S8 (Optics)",
+    "body": "Field service procedure SOP-OPTI-374 guides certified technicians through subsystem alignment & gain verification on the FlowCyt-S8 optics assembly covering photodiode, laser module, emission filter, quartz cuvette, beam splitter. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-075",
+    "category": "service_sop",
+    "instrument": "CoagPro-200",
+    "code": "SOP-MECH-375",
+    "title": "Fluidic Line Purge & Pressure Decay Test for CoagPro-200 (Mechanics)",
+    "body": "Field service procedure SOP-MECH-375 guides certified technicians through fluidic line purge & pressure decay test on the CoagPro-200 mechanics assembly covering stepper motor, sample probe, barcode scanner, lid latch, carousel belt. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-076",
+    "category": "service_sop",
+    "instrument": "CycloPCR-96",
+    "code": "SOP-RF_M-376",
+    "title": "Optical Path Cleaning & Dark-Current Check for CycloPCR-96 (Rf_Magnet)",
+    "body": "Field service procedure SOP-RF_M-376 guides certified technicians through optical path cleaning & dark-current check on the CycloPCR-96 rf_magnet assembly covering RF coil, PIN diode, gradient amplifier, cryocooler, shim coil. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-077",
+    "category": "service_sop",
+    "instrument": "CryoScan-3T",
+    "code": "SOP-SOFT-377",
+    "title": "Sensor Zero-Point Calibration Procedure for CryoScan-3T (Software)",
+    "body": "Field service procedure SOP-SOFT-377 guides certified technicians through sensor zero-point calibration procedure on the CryoScan-3T software assembly covering HL7 interface, firmware update, audit trail, calibration table, RFID reader. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-078",
+    "category": "service_sop",
+    "instrument": "CycloPCR-96",
+    "code": "SOP-RF_M-378",
+    "title": "Firmware Upgrade & Configuration Backup for CycloPCR-96 (Rf_Magnet)",
+    "body": "Field service procedure SOP-RF_M-378 guides certified technicians through firmware upgrade & configuration backup on the CycloPCR-96 rf_magnet assembly covering RF coil, PIN diode, gradient amplifier, cryocooler, shim coil. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-079",
+    "category": "service_sop",
+    "instrument": "CycloPCR-96",
+    "code": "SOP-SOFT-379",
+    "title": "Mechanical Home-Switch Re-Indexing Guide for CycloPCR-96 (Software)",
+    "body": "Field service procedure SOP-SOFT-379 guides certified technicians through mechanical home-switch re-indexing guide on the CycloPCR-96 software assembly covering HL7 interface, firmware update, audit trail, calibration table, RFID reader. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "SOP-080",
+    "category": "service_sop",
+    "instrument": "CoagPro-200",
+    "code": "SOP-RF_M-380",
+    "title": "Firmware Upgrade & Configuration Backup for CoagPro-200 (Rf_Magnet)",
+    "body": "Field service procedure SOP-RF_M-380 guides certified technicians through firmware upgrade & configuration backup on the CoagPro-200 rf_magnet assembly covering RF coil, PIN diode, gradient amplifier, cryocooler, shim coil. Lock out power before opening access panels, wear ESD wrist strap, record pre- and post-service measurements in the Kestrel Service Portal, and confirm green status on startup diagnostics."
+  },
+  {
+    "doc_id": "REG-009",
+    "category": "regulatory_faq",
+    "instrument": "HemaCore-X4",
+    "code": "FAQ-OPS-109",
+    "title": "FAQ-OPS-109 Laboratory Ambient Humidity & Power Conditioning Requirements (HemaCore-X4)",
+    "body": "Guidance note FAQ-OPS-109 outlines Kestrel MedTech Diagnostics policy for laboratory ambient humidity & power conditioning requirements on HemaCore-X4 installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-010",
+    "category": "regulatory_faq",
+    "instrument": "CoagPro-200",
+    "code": "FAQ-OPS-110",
+    "title": "FAQ-OPS-110 Reagent Lot Crossover Parallel Testing Protocol (CoagPro-200)",
+    "body": "Guidance note FAQ-OPS-110 outlines Kestrel MedTech Diagnostics policy for reagent lot crossover parallel testing protocol on CoagPro-200 installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-011",
+    "category": "regulatory_faq",
+    "instrument": "CoagPro-200",
+    "code": "FAQ-OPS-111",
+    "title": "FAQ-OPS-111 Reagent Lot Crossover Parallel Testing Protocol (CoagPro-200)",
+    "body": "Guidance note FAQ-OPS-111 outlines Kestrel MedTech Diagnostics policy for reagent lot crossover parallel testing protocol on CoagPro-200 installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-012",
+    "category": "regulatory_faq",
+    "instrument": "HemaCore-X4",
+    "code": "FAQ-OPS-112",
+    "title": "FAQ-OPS-112 Cybersecurity Patching & Network VLAN Segmentation (HemaCore-X4)",
+    "body": "Guidance note FAQ-OPS-112 outlines Kestrel MedTech Diagnostics policy for cybersecurity patching & network vlan segmentation on HemaCore-X4 installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-013",
+    "category": "regulatory_faq",
+    "instrument": "CryoScan-3T",
+    "code": "FAQ-OPS-113",
+    "title": "FAQ-OPS-113 Cybersecurity Patching & Network VLAN Segmentation (CryoScan-3T)",
+    "body": "Guidance note FAQ-OPS-113 outlines Kestrel MedTech Diagnostics policy for cybersecurity patching & network vlan segmentation on CryoScan-3T installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-014",
+    "category": "regulatory_faq",
+    "instrument": "CycloPCR-96",
+    "code": "FAQ-OPS-114",
+    "title": "FAQ-OPS-114 Scheduled Calibration Certificate Renewal (CycloPCR-96)",
+    "body": "Guidance note FAQ-OPS-114 outlines Kestrel MedTech Diagnostics policy for scheduled calibration certificate renewal on CycloPCR-96 installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-015",
+    "category": "regulatory_faq",
+    "instrument": "CycloPCR-96",
+    "code": "FAQ-OPS-115",
+    "title": "FAQ-OPS-115 Reagent Lot Crossover Parallel Testing Protocol (CycloPCR-96)",
+    "body": "Guidance note FAQ-OPS-115 outlines Kestrel MedTech Diagnostics policy for reagent lot crossover parallel testing protocol on CycloPCR-96 installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-016",
+    "category": "regulatory_faq",
+    "instrument": "CycloPCR-96",
+    "code": "FAQ-OPS-116",
+    "title": "FAQ-OPS-116 Cybersecurity Patching & Network VLAN Segmentation (CycloPCR-96)",
+    "body": "Guidance note FAQ-OPS-116 outlines Kestrel MedTech Diagnostics policy for cybersecurity patching & network vlan segmentation on CycloPCR-96 installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-017",
+    "category": "regulatory_faq",
+    "instrument": "OptiChem-600",
+    "code": "FAQ-OPS-117",
+    "title": "FAQ-OPS-117 Waste Disposal Guidelines for Spent Clinical Reagents (OptiChem-600)",
+    "body": "Guidance note FAQ-OPS-117 outlines Kestrel MedTech Diagnostics policy for waste disposal guidelines for spent clinical reagents on OptiChem-600 installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-018",
+    "category": "regulatory_faq",
+    "instrument": "FlowCyt-S8",
+    "code": "FAQ-OPS-118",
+    "title": "FAQ-OPS-118 Scheduled Calibration Certificate Renewal (FlowCyt-S8)",
+    "body": "Guidance note FAQ-OPS-118 outlines Kestrel MedTech Diagnostics policy for scheduled calibration certificate renewal on FlowCyt-S8 installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-019",
+    "category": "regulatory_faq",
+    "instrument": "CryoScan-3T",
+    "code": "FAQ-OPS-119",
+    "title": "FAQ-OPS-119 Cybersecurity Patching & Network VLAN Segmentation (CryoScan-3T)",
+    "body": "Guidance note FAQ-OPS-119 outlines Kestrel MedTech Diagnostics policy for cybersecurity patching & network vlan segmentation on CryoScan-3T installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-020",
+    "category": "regulatory_faq",
+    "instrument": "CoagPro-200",
+    "code": "FAQ-OPS-120",
+    "title": "FAQ-OPS-120 Preventive Maintenance Contract SLA Response Times (CoagPro-200)",
+    "body": "Guidance note FAQ-OPS-120 outlines Kestrel MedTech Diagnostics policy for preventive maintenance contract sla response times on CoagPro-200 installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-021",
+    "category": "regulatory_faq",
+    "instrument": "FlowCyt-S8",
+    "code": "FAQ-OPS-121",
+    "title": "FAQ-OPS-121 Shipping Crate Shock-Indicator Inspection on Delivery (FlowCyt-S8)",
+    "body": "Guidance note FAQ-OPS-121 outlines Kestrel MedTech Diagnostics policy for shipping crate shock-indicator inspection on delivery on FlowCyt-S8 installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-022",
+    "category": "regulatory_faq",
+    "instrument": "CycloPCR-96",
+    "code": "FAQ-OPS-122",
+    "title": "FAQ-OPS-122 Operator Role Permissions & Password Expiration Policy (CycloPCR-96)",
+    "body": "Guidance note FAQ-OPS-122 outlines Kestrel MedTech Diagnostics policy for operator role permissions & password expiration policy on CycloPCR-96 installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-023",
+    "category": "regulatory_faq",
+    "instrument": "CryoScan-3T",
+    "code": "FAQ-OPS-123",
+    "title": "FAQ-OPS-123 Preventive Maintenance Contract SLA Response Times (CryoScan-3T)",
+    "body": "Guidance note FAQ-OPS-123 outlines Kestrel MedTech Diagnostics policy for preventive maintenance contract sla response times on CryoScan-3T installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-024",
+    "category": "regulatory_faq",
+    "instrument": "OptiChem-600",
+    "code": "FAQ-OPS-124",
+    "title": "FAQ-OPS-124 Shipping Crate Shock-Indicator Inspection on Delivery (OptiChem-600)",
+    "body": "Guidance note FAQ-OPS-124 outlines Kestrel MedTech Diagnostics policy for shipping crate shock-indicator inspection on delivery on OptiChem-600 installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-025",
+    "category": "regulatory_faq",
+    "instrument": "CoagPro-200",
+    "code": "FAQ-OPS-125",
+    "title": "FAQ-OPS-125 Laboratory Ambient Humidity & Power Conditioning Requirements (CoagPro-200)",
+    "body": "Guidance note FAQ-OPS-125 outlines Kestrel MedTech Diagnostics policy for laboratory ambient humidity & power conditioning requirements on CoagPro-200 installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-026",
+    "category": "regulatory_faq",
+    "instrument": "FlowCyt-S8",
+    "code": "FAQ-OPS-126",
+    "title": "FAQ-OPS-126 Preventive Maintenance Contract SLA Response Times (FlowCyt-S8)",
+    "body": "Guidance note FAQ-OPS-126 outlines Kestrel MedTech Diagnostics policy for preventive maintenance contract sla response times on FlowCyt-S8 installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-027",
+    "category": "regulatory_faq",
+    "instrument": "FlowCyt-S8",
+    "code": "FAQ-OPS-127",
+    "title": "FAQ-OPS-127 Waste Disposal Guidelines for Spent Clinical Reagents (FlowCyt-S8)",
+    "body": "Guidance note FAQ-OPS-127 outlines Kestrel MedTech Diagnostics policy for waste disposal guidelines for spent clinical reagents on FlowCyt-S8 installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-028",
+    "category": "regulatory_faq",
+    "instrument": "CryoScan-3T",
+    "code": "FAQ-OPS-128",
+    "title": "FAQ-OPS-128 Waste Disposal Guidelines for Spent Clinical Reagents (CryoScan-3T)",
+    "body": "Guidance note FAQ-OPS-128 outlines Kestrel MedTech Diagnostics policy for waste disposal guidelines for spent clinical reagents on CryoScan-3T installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-029",
+    "category": "regulatory_faq",
+    "instrument": "CoagPro-200",
+    "code": "FAQ-OPS-129",
+    "title": "FAQ-OPS-129 Cybersecurity Patching & Network VLAN Segmentation (CoagPro-200)",
+    "body": "Guidance note FAQ-OPS-129 outlines Kestrel MedTech Diagnostics policy for cybersecurity patching & network vlan segmentation on CoagPro-200 installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-030",
+    "category": "regulatory_faq",
+    "instrument": "CycloPCR-96",
+    "code": "FAQ-OPS-130",
+    "title": "FAQ-OPS-130 Scheduled Calibration Certificate Renewal (CycloPCR-96)",
+    "body": "Guidance note FAQ-OPS-130 outlines Kestrel MedTech Diagnostics policy for scheduled calibration certificate renewal on CycloPCR-96 installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-031",
+    "category": "regulatory_faq",
+    "instrument": "OptiChem-600",
+    "code": "FAQ-OPS-131",
+    "title": "FAQ-OPS-131 Laboratory Ambient Humidity & Power Conditioning Requirements (OptiChem-600)",
+    "body": "Guidance note FAQ-OPS-131 outlines Kestrel MedTech Diagnostics policy for laboratory ambient humidity & power conditioning requirements on OptiChem-600 installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-032",
+    "category": "regulatory_faq",
+    "instrument": "HemaCore-X4",
+    "code": "FAQ-OPS-132",
+    "title": "FAQ-OPS-132 Operator Role Permissions & Password Expiration Policy (HemaCore-X4)",
+    "body": "Guidance note FAQ-OPS-132 outlines Kestrel MedTech Diagnostics policy for operator role permissions & password expiration policy on HemaCore-X4 installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-033",
+    "category": "regulatory_faq",
+    "instrument": "CryoScan-3T",
+    "code": "FAQ-OPS-133",
+    "title": "FAQ-OPS-133 Preventive Maintenance Contract SLA Response Times (CryoScan-3T)",
+    "body": "Guidance note FAQ-OPS-133 outlines Kestrel MedTech Diagnostics policy for preventive maintenance contract sla response times on CryoScan-3T installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-034",
+    "category": "regulatory_faq",
+    "instrument": "OptiChem-600",
+    "code": "FAQ-OPS-134",
+    "title": "FAQ-OPS-134 Shipping Crate Shock-Indicator Inspection on Delivery (OptiChem-600)",
+    "body": "Guidance note FAQ-OPS-134 outlines Kestrel MedTech Diagnostics policy for shipping crate shock-indicator inspection on delivery on OptiChem-600 installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-035",
+    "category": "regulatory_faq",
+    "instrument": "CoagPro-200",
+    "code": "FAQ-OPS-135",
+    "title": "FAQ-OPS-135 Shipping Crate Shock-Indicator Inspection on Delivery (CoagPro-200)",
+    "body": "Guidance note FAQ-OPS-135 outlines Kestrel MedTech Diagnostics policy for shipping crate shock-indicator inspection on delivery on CoagPro-200 installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-036",
+    "category": "regulatory_faq",
+    "instrument": "CryoScan-3T",
+    "code": "FAQ-OPS-136",
+    "title": "FAQ-OPS-136 Laboratory Ambient Humidity & Power Conditioning Requirements (CryoScan-3T)",
+    "body": "Guidance note FAQ-OPS-136 outlines Kestrel MedTech Diagnostics policy for laboratory ambient humidity & power conditioning requirements on CryoScan-3T installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-037",
+    "category": "regulatory_faq",
+    "instrument": "CryoScan-3T",
+    "code": "FAQ-OPS-137",
+    "title": "FAQ-OPS-137 Shipping Crate Shock-Indicator Inspection on Delivery (CryoScan-3T)",
+    "body": "Guidance note FAQ-OPS-137 outlines Kestrel MedTech Diagnostics policy for shipping crate shock-indicator inspection on delivery on CryoScan-3T installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-038",
+    "category": "regulatory_faq",
+    "instrument": "CycloPCR-96",
+    "code": "FAQ-OPS-138",
+    "title": "FAQ-OPS-138 Scheduled Calibration Certificate Renewal (CycloPCR-96)",
+    "body": "Guidance note FAQ-OPS-138 outlines Kestrel MedTech Diagnostics policy for scheduled calibration certificate renewal on CycloPCR-96 installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-039",
+    "category": "regulatory_faq",
+    "instrument": "OptiChem-600",
+    "code": "FAQ-OPS-139",
+    "title": "FAQ-OPS-139 Scheduled Calibration Certificate Renewal (OptiChem-600)",
+    "body": "Guidance note FAQ-OPS-139 outlines Kestrel MedTech Diagnostics policy for scheduled calibration certificate renewal on OptiChem-600 installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-040",
+    "category": "regulatory_faq",
+    "instrument": "OptiChem-600",
+    "code": "FAQ-OPS-140",
+    "title": "FAQ-OPS-140 Preventive Maintenance Contract SLA Response Times (OptiChem-600)",
+    "body": "Guidance note FAQ-OPS-140 outlines Kestrel MedTech Diagnostics policy for preventive maintenance contract sla response times on OptiChem-600 installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-041",
+    "category": "regulatory_faq",
+    "instrument": "CycloPCR-96",
+    "code": "FAQ-OPS-141",
+    "title": "FAQ-OPS-141 Laboratory Ambient Humidity & Power Conditioning Requirements (CycloPCR-96)",
+    "body": "Guidance note FAQ-OPS-141 outlines Kestrel MedTech Diagnostics policy for laboratory ambient humidity & power conditioning requirements on CycloPCR-96 installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-042",
+    "category": "regulatory_faq",
+    "instrument": "OptiChem-600",
+    "code": "FAQ-OPS-142",
+    "title": "FAQ-OPS-142 Laboratory Ambient Humidity & Power Conditioning Requirements (OptiChem-600)",
+    "body": "Guidance note FAQ-OPS-142 outlines Kestrel MedTech Diagnostics policy for laboratory ambient humidity & power conditioning requirements on OptiChem-600 installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-043",
+    "category": "regulatory_faq",
+    "instrument": "CycloPCR-96",
+    "code": "FAQ-OPS-143",
+    "title": "FAQ-OPS-143 Reagent Lot Crossover Parallel Testing Protocol (CycloPCR-96)",
+    "body": "Guidance note FAQ-OPS-143 outlines Kestrel MedTech Diagnostics policy for reagent lot crossover parallel testing protocol on CycloPCR-96 installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-044",
+    "category": "regulatory_faq",
+    "instrument": "FlowCyt-S8",
+    "code": "FAQ-OPS-144",
+    "title": "FAQ-OPS-144 Laboratory Ambient Humidity & Power Conditioning Requirements (FlowCyt-S8)",
+    "body": "Guidance note FAQ-OPS-144 outlines Kestrel MedTech Diagnostics policy for laboratory ambient humidity & power conditioning requirements on FlowCyt-S8 installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-045",
+    "category": "regulatory_faq",
+    "instrument": "CryoScan-3T",
+    "code": "FAQ-OPS-145",
+    "title": "FAQ-OPS-145 Scheduled Calibration Certificate Renewal (CryoScan-3T)",
+    "body": "Guidance note FAQ-OPS-145 outlines Kestrel MedTech Diagnostics policy for scheduled calibration certificate renewal on CryoScan-3T installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-046",
+    "category": "regulatory_faq",
+    "instrument": "CycloPCR-96",
+    "code": "FAQ-OPS-146",
+    "title": "FAQ-OPS-146 Cybersecurity Patching & Network VLAN Segmentation (CycloPCR-96)",
+    "body": "Guidance note FAQ-OPS-146 outlines Kestrel MedTech Diagnostics policy for cybersecurity patching & network vlan segmentation on CycloPCR-96 installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-047",
+    "category": "regulatory_faq",
+    "instrument": "FlowCyt-S8",
+    "code": "FAQ-OPS-147",
+    "title": "FAQ-OPS-147 Reagent Lot Crossover Parallel Testing Protocol (FlowCyt-S8)",
+    "body": "Guidance note FAQ-OPS-147 outlines Kestrel MedTech Diagnostics policy for reagent lot crossover parallel testing protocol on FlowCyt-S8 installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-048",
+    "category": "regulatory_faq",
+    "instrument": "CoagPro-200",
+    "code": "FAQ-OPS-148",
+    "title": "FAQ-OPS-148 Waste Disposal Guidelines for Spent Clinical Reagents (CoagPro-200)",
+    "body": "Guidance note FAQ-OPS-148 outlines Kestrel MedTech Diagnostics policy for waste disposal guidelines for spent clinical reagents on CoagPro-200 installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-049",
+    "category": "regulatory_faq",
+    "instrument": "CoagPro-200",
+    "code": "FAQ-OPS-149",
+    "title": "FAQ-OPS-149 Preventive Maintenance Contract SLA Response Times (CoagPro-200)",
+    "body": "Guidance note FAQ-OPS-149 outlines Kestrel MedTech Diagnostics policy for preventive maintenance contract sla response times on CoagPro-200 installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-050",
+    "category": "regulatory_faq",
+    "instrument": "OptiChem-600",
+    "code": "FAQ-OPS-150",
+    "title": "FAQ-OPS-150 Laboratory Ambient Humidity & Power Conditioning Requirements (OptiChem-600)",
+    "body": "Guidance note FAQ-OPS-150 outlines Kestrel MedTech Diagnostics policy for laboratory ambient humidity & power conditioning requirements on OptiChem-600 installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-051",
+    "category": "regulatory_faq",
+    "instrument": "CycloPCR-96",
+    "code": "FAQ-OPS-151",
+    "title": "FAQ-OPS-151 Shipping Crate Shock-Indicator Inspection on Delivery (CycloPCR-96)",
+    "body": "Guidance note FAQ-OPS-151 outlines Kestrel MedTech Diagnostics policy for shipping crate shock-indicator inspection on delivery on CycloPCR-96 installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-052",
+    "category": "regulatory_faq",
+    "instrument": "CryoScan-3T",
+    "code": "FAQ-OPS-152",
+    "title": "FAQ-OPS-152 Laboratory Ambient Humidity & Power Conditioning Requirements (CryoScan-3T)",
+    "body": "Guidance note FAQ-OPS-152 outlines Kestrel MedTech Diagnostics policy for laboratory ambient humidity & power conditioning requirements on CryoScan-3T installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-053",
+    "category": "regulatory_faq",
+    "instrument": "CycloPCR-96",
+    "code": "FAQ-OPS-153",
+    "title": "FAQ-OPS-153 Reagent Lot Crossover Parallel Testing Protocol (CycloPCR-96)",
+    "body": "Guidance note FAQ-OPS-153 outlines Kestrel MedTech Diagnostics policy for reagent lot crossover parallel testing protocol on CycloPCR-96 installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-054",
+    "category": "regulatory_faq",
+    "instrument": "HemaCore-X4",
+    "code": "FAQ-OPS-154",
+    "title": "FAQ-OPS-154 Cybersecurity Patching & Network VLAN Segmentation (HemaCore-X4)",
+    "body": "Guidance note FAQ-OPS-154 outlines Kestrel MedTech Diagnostics policy for cybersecurity patching & network vlan segmentation on HemaCore-X4 installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-055",
+    "category": "regulatory_faq",
+    "instrument": "OptiChem-600",
+    "code": "FAQ-OPS-155",
+    "title": "FAQ-OPS-155 Scheduled Calibration Certificate Renewal (OptiChem-600)",
+    "body": "Guidance note FAQ-OPS-155 outlines Kestrel MedTech Diagnostics policy for scheduled calibration certificate renewal on OptiChem-600 installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-056",
+    "category": "regulatory_faq",
+    "instrument": "HemaCore-X4",
+    "code": "FAQ-OPS-156",
+    "title": "FAQ-OPS-156 Shipping Crate Shock-Indicator Inspection on Delivery (HemaCore-X4)",
+    "body": "Guidance note FAQ-OPS-156 outlines Kestrel MedTech Diagnostics policy for shipping crate shock-indicator inspection on delivery on HemaCore-X4 installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-057",
+    "category": "regulatory_faq",
+    "instrument": "HemaCore-X4",
+    "code": "FAQ-OPS-157",
+    "title": "FAQ-OPS-157 Laboratory Ambient Humidity & Power Conditioning Requirements (HemaCore-X4)",
+    "body": "Guidance note FAQ-OPS-157 outlines Kestrel MedTech Diagnostics policy for laboratory ambient humidity & power conditioning requirements on HemaCore-X4 installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-058",
+    "category": "regulatory_faq",
+    "instrument": "CycloPCR-96",
+    "code": "FAQ-OPS-158",
+    "title": "FAQ-OPS-158 Preventive Maintenance Contract SLA Response Times (CycloPCR-96)",
+    "body": "Guidance note FAQ-OPS-158 outlines Kestrel MedTech Diagnostics policy for preventive maintenance contract sla response times on CycloPCR-96 installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-059",
+    "category": "regulatory_faq",
+    "instrument": "CycloPCR-96",
+    "code": "FAQ-OPS-159",
+    "title": "FAQ-OPS-159 Laboratory Ambient Humidity & Power Conditioning Requirements (CycloPCR-96)",
+    "body": "Guidance note FAQ-OPS-159 outlines Kestrel MedTech Diagnostics policy for laboratory ambient humidity & power conditioning requirements on CycloPCR-96 installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-060",
+    "category": "regulatory_faq",
+    "instrument": "CryoScan-3T",
+    "code": "FAQ-OPS-160",
+    "title": "FAQ-OPS-160 Scheduled Calibration Certificate Renewal (CryoScan-3T)",
+    "body": "Guidance note FAQ-OPS-160 outlines Kestrel MedTech Diagnostics policy for scheduled calibration certificate renewal on CryoScan-3T installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-061",
+    "category": "regulatory_faq",
+    "instrument": "HemaCore-X4",
+    "code": "FAQ-OPS-161",
+    "title": "FAQ-OPS-161 Preventive Maintenance Contract SLA Response Times (HemaCore-X4)",
+    "body": "Guidance note FAQ-OPS-161 outlines Kestrel MedTech Diagnostics policy for preventive maintenance contract sla response times on HemaCore-X4 installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-062",
+    "category": "regulatory_faq",
+    "instrument": "OptiChem-600",
+    "code": "FAQ-OPS-162",
+    "title": "FAQ-OPS-162 Preventive Maintenance Contract SLA Response Times (OptiChem-600)",
+    "body": "Guidance note FAQ-OPS-162 outlines Kestrel MedTech Diagnostics policy for preventive maintenance contract sla response times on OptiChem-600 installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-063",
+    "category": "regulatory_faq",
+    "instrument": "OptiChem-600",
+    "code": "FAQ-OPS-163",
+    "title": "FAQ-OPS-163 Preventive Maintenance Contract SLA Response Times (OptiChem-600)",
+    "body": "Guidance note FAQ-OPS-163 outlines Kestrel MedTech Diagnostics policy for preventive maintenance contract sla response times on OptiChem-600 installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-064",
+    "category": "regulatory_faq",
+    "instrument": "CryoScan-3T",
+    "code": "FAQ-OPS-164",
+    "title": "FAQ-OPS-164 Reagent Lot Crossover Parallel Testing Protocol (CryoScan-3T)",
+    "body": "Guidance note FAQ-OPS-164 outlines Kestrel MedTech Diagnostics policy for reagent lot crossover parallel testing protocol on CryoScan-3T installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-065",
+    "category": "regulatory_faq",
+    "instrument": "HemaCore-X4",
+    "code": "FAQ-OPS-165",
+    "title": "FAQ-OPS-165 Scheduled Calibration Certificate Renewal (HemaCore-X4)",
+    "body": "Guidance note FAQ-OPS-165 outlines Kestrel MedTech Diagnostics policy for scheduled calibration certificate renewal on HemaCore-X4 installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-066",
+    "category": "regulatory_faq",
+    "instrument": "CycloPCR-96",
+    "code": "FAQ-OPS-166",
+    "title": "FAQ-OPS-166 Operator Role Permissions & Password Expiration Policy (CycloPCR-96)",
+    "body": "Guidance note FAQ-OPS-166 outlines Kestrel MedTech Diagnostics policy for operator role permissions & password expiration policy on CycloPCR-96 installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-067",
+    "category": "regulatory_faq",
+    "instrument": "FlowCyt-S8",
+    "code": "FAQ-OPS-167",
+    "title": "FAQ-OPS-167 Shipping Crate Shock-Indicator Inspection on Delivery (FlowCyt-S8)",
+    "body": "Guidance note FAQ-OPS-167 outlines Kestrel MedTech Diagnostics policy for shipping crate shock-indicator inspection on delivery on FlowCyt-S8 installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-068",
+    "category": "regulatory_faq",
+    "instrument": "CryoScan-3T",
+    "code": "FAQ-OPS-168",
+    "title": "FAQ-OPS-168 Operator Role Permissions & Password Expiration Policy (CryoScan-3T)",
+    "body": "Guidance note FAQ-OPS-168 outlines Kestrel MedTech Diagnostics policy for operator role permissions & password expiration policy on CryoScan-3T installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-069",
+    "category": "regulatory_faq",
+    "instrument": "CycloPCR-96",
+    "code": "FAQ-OPS-169",
+    "title": "FAQ-OPS-169 Waste Disposal Guidelines for Spent Clinical Reagents (CycloPCR-96)",
+    "body": "Guidance note FAQ-OPS-169 outlines Kestrel MedTech Diagnostics policy for waste disposal guidelines for spent clinical reagents on CycloPCR-96 installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  },
+  {
+    "doc_id": "REG-070",
+    "category": "regulatory_faq",
+    "instrument": "HemaCore-X4",
+    "code": "FAQ-OPS-170",
+    "title": "FAQ-OPS-170 Laboratory Ambient Humidity & Power Conditioning Requirements (HemaCore-X4)",
+    "body": "Guidance note FAQ-OPS-170 outlines Kestrel MedTech Diagnostics policy for laboratory ambient humidity & power conditioning requirements on HemaCore-X4 installations. Clinical laboratory directors should archive verification logs per accreditation standards and contact regional field applications support for site-specific exception sign-off."
+  }
+]

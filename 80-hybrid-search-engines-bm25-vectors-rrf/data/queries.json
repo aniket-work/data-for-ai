@@ -1,0 +1,386 @@
+[
+  {
+    "qid": "Q01",
+    "bucket": "exact_code",
+    "query": "KMT-4820-B7",
+    "relevant": [
+      "SKU-001"
+    ]
+  },
+  {
+    "qid": "Q02",
+    "bucket": "exact_code",
+    "query": "KMT-4820-B8",
+    "relevant": [
+      "SKU-002"
+    ]
+  },
+  {
+    "qid": "Q03",
+    "bucket": "exact_code",
+    "query": "COIL-3T-RX8",
+    "relevant": [
+      "SKU-004"
+    ]
+  },
+  {
+    "qid": "Q04",
+    "bucket": "exact_code",
+    "query": "RC-991-HEMA",
+    "relevant": [
+      "SKU-006"
+    ]
+  },
+  {
+    "qid": "Q05",
+    "bucket": "exact_code",
+    "query": "PCR-LID-9604",
+    "relevant": [
+      "SKU-008"
+    ]
+  },
+  {
+    "qid": "Q06",
+    "bucket": "exact_code",
+    "query": "LAMP-HAL-12V50",
+    "relevant": [
+      "SKU-010"
+    ]
+  },
+  {
+    "qid": "Q07",
+    "bucket": "exact_code",
+    "query": "ERR-4092-CAL",
+    "relevant": [
+      "ERR-001"
+    ]
+  },
+  {
+    "qid": "Q08",
+    "bucket": "exact_code",
+    "query": "ERR-4093-CAL",
+    "relevant": [
+      "ERR-002"
+    ]
+  },
+  {
+    "qid": "Q09",
+    "bucket": "exact_code",
+    "query": "FAULT-77B-TEMP",
+    "relevant": [
+      "ERR-003"
+    ]
+  },
+  {
+    "qid": "Q10",
+    "bucket": "exact_code",
+    "query": "ERR-8821-RF",
+    "relevant": [
+      "ERR-006"
+    ]
+  },
+  {
+    "qid": "Q11",
+    "bucket": "exact_code",
+    "query": "ISO-13485-7.5.6",
+    "relevant": [
+      "REG-001"
+    ]
+  },
+  {
+    "qid": "Q12",
+    "bucket": "exact_code",
+    "query": "21-CFR-820.75",
+    "relevant": [
+      "REG-004"
+    ]
+  },
+  {
+    "qid": "Q13",
+    "bucket": "semantic_paraphrase",
+    "query": "blood cell counter giving wildly inconsistent white count readings",
+    "relevant": [
+      "SOP-001"
+    ]
+  },
+  {
+    "qid": "Q14",
+    "bucket": "semantic_paraphrase",
+    "query": "MRI body accessory getting too hot on patient skin during long scan",
+    "relevant": [
+      "SOP-002"
+    ]
+  },
+  {
+    "qid": "Q15",
+    "bucket": "semantic_paraphrase",
+    "query": "emergency helium gas exhaust pipe safety valve check for magnet",
+    "relevant": [
+      "SOP-003"
+    ]
+  },
+  {
+    "qid": "Q16",
+    "bucket": "semantic_paraphrase",
+    "query": "blood clot stuck inside the metal sampling needle blocking suction",
+    "relevant": [
+      "SOP-004"
+    ]
+  },
+  {
+    "qid": "Q17",
+    "bucket": "semantic_paraphrase",
+    "query": "fluorescent dye colors bleeding into neighboring detector channels",
+    "relevant": [
+      "SOP-005"
+    ]
+  },
+  {
+    "qid": "Q18",
+    "bucket": "semantic_paraphrase",
+    "query": "top cover motor jammed shut unable to take out 96-well tray",
+    "relevant": [
+      "SOP-007"
+    ]
+  },
+  {
+    "qid": "Q19",
+    "bucket": "semantic_paraphrase",
+    "query": "slime bacteria growing inside purified water supply tank raising conductivity",
+    "relevant": [
+      "SOP-008"
+    ]
+  },
+  {
+    "qid": "Q20",
+    "bucket": "semantic_paraphrase",
+    "query": "quality control blood vials warmed up during shipping truck delay",
+    "relevant": [
+      "REG-005"
+    ]
+  },
+  {
+    "qid": "Q21",
+    "bucket": "semantic_paraphrase",
+    "query": "paperwork needed to mail a broken bio-contaminated analyzer back for repair",
+    "relevant": [
+      "REG-006"
+    ]
+  },
+  {
+    "qid": "Q22",
+    "bucket": "semantic_paraphrase",
+    "query": "keeping amplified DNA droplets from ruining fresh PCR lab benches",
+    "relevant": [
+      "REG-008"
+    ]
+  },
+  {
+    "qid": "Q23",
+    "bucket": "semantic_paraphrase",
+    "query": "connecting chemistry instrument to hospital computer system for barcode orders",
+    "relevant": [
+      "REG-007"
+    ]
+  },
+  {
+    "qid": "Q24",
+    "bucket": "semantic_paraphrase",
+    "query": "MRI room copper wall radiofrequency shielding and safety doorway rules",
+    "relevant": [
+      "REG-003"
+    ]
+  },
+  {
+    "qid": "Q25",
+    "bucket": "typo_noisy",
+    "query": "KMT4820B7 viton oring seel",
+    "relevant": [
+      "SKU-001"
+    ]
+  },
+  {
+    "qid": "Q26",
+    "bucket": "typo_noisy",
+    "query": "ERR4092CAL basline drft",
+    "relevant": [
+      "ERR-001"
+    ]
+  },
+  {
+    "qid": "Q27",
+    "bucket": "typo_noisy",
+    "query": "FAULt 77B TMP peltir ramp undershot",
+    "relevant": [
+      "ERR-003"
+    ]
+  },
+  {
+    "qid": "Q28",
+    "bucket": "typo_noisy",
+    "query": "WARN118FLOW sheeth presure drop",
+    "relevant": [
+      "ERR-005"
+    ]
+  },
+  {
+    "qid": "Q29",
+    "bucket": "typo_noisy",
+    "query": "COIL3TRX8 kneee reciever coill",
+    "relevant": [
+      "SKU-004"
+    ]
+  },
+  {
+    "qid": "Q30",
+    "bucket": "typo_noisy",
+    "query": "hemtology analizer lyse regeant RC991HEMA",
+    "relevant": [
+      "SKU-006"
+    ]
+  },
+  {
+    "qid": "Q31",
+    "bucket": "typo_noisy",
+    "query": "ERR5510ISE soduim potasium elctrode slop",
+    "relevant": [
+      "ERR-007"
+    ]
+  },
+  {
+    "qid": "Q32",
+    "bucket": "typo_noisy",
+    "query": "flurophore spectrl crosstlk calibraton",
+    "relevant": [
+      "SOP-005"
+    ]
+  },
+  {
+    "qid": "Q33",
+    "bucket": "typo_noisy",
+    "query": "peristltic tubng fibrn oclusion soak",
+    "relevant": [
+      "SOP-004"
+    ]
+  },
+  {
+    "qid": "Q34",
+    "bucket": "typo_noisy",
+    "query": "tungstn halogn photomter lmp 12V50",
+    "relevant": [
+      "SKU-010"
+    ]
+  },
+  {
+    "qid": "Q35",
+    "bucket": "typo_noisy",
+    "query": "ISO13485 7.5.6 sterilzation validaton spore",
+    "relevant": [
+      "REG-001"
+    ]
+  },
+  {
+    "qid": "Q36",
+    "bucket": "typo_noisy",
+    "query": "cryocoler coldhed helium boilof WARN904HE",
+    "relevant": [
+      "ERR-008"
+    ]
+  },
+  {
+    "qid": "Q37",
+    "bucket": "mixed_multi",
+    "query": "HemaCore-X4 rotary valve Viton seal kit replacement for carryover",
+    "relevant": [
+      "SKU-001"
+    ]
+  },
+  {
+    "qid": "Q38",
+    "bucket": "mixed_multi",
+    "query": "HemaCore-X4 laser photodiode dark baseline drift bead calibration",
+    "relevant": [
+      "ERR-001"
+    ]
+  },
+  {
+    "qid": "Q39",
+    "bucket": "mixed_multi",
+    "query": "CycloPCR-96 heated lid thermistor infinite resistance flex cable",
+    "relevant": [
+      "ERR-004"
+    ]
+  },
+  {
+    "qid": "Q40",
+    "bucket": "mixed_multi",
+    "query": "CryoScan-3T reflected RF transmit power above 12 percent VSWR",
+    "relevant": [
+      "ERR-006"
+    ]
+  },
+  {
+    "qid": "Q41",
+    "bucket": "mixed_multi",
+    "query": "CryoScan-3T pulse tube cold head above 4.4 K helium boil off",
+    "relevant": [
+      "ERR-008"
+    ]
+  },
+  {
+    "qid": "Q42",
+    "bucket": "mixed_multi",
+    "query": "OptiChem-600 UV quartz cuvette wheel 340 nm transmission",
+    "relevant": [
+      "SKU-011"
+    ]
+  },
+  {
+    "qid": "Q43",
+    "bucket": "mixed_multi",
+    "query": "OptiChem-600 sodium potassium chloride electrode slope out of range",
+    "relevant": [
+      "ERR-007"
+    ]
+  },
+  {
+    "qid": "Q44",
+    "bucket": "mixed_multi",
+    "query": "OptiChem-600 absorbance linearity 3.0 Abs potassium dichromate carryover",
+    "relevant": [
+      "SOP-006"
+    ]
+  },
+  {
+    "qid": "Q45",
+    "bucket": "mixed_multi",
+    "query": "CycloPCR-96 silver alloy Peltier sample block 6.5 C ramp rate",
+    "relevant": [
+      "SKU-009"
+    ]
+  },
+  {
+    "qid": "Q46",
+    "bucket": "mixed_multi",
+    "query": "HemaCore-X4 20 liter isotonic sheath diluent osmolality 305",
+    "relevant": [
+      "SKU-007"
+    ]
+  },
+  {
+    "qid": "Q47",
+    "bucket": "mixed_multi",
+    "query": "CryoScan-3T 16-channel shoulder phased array coil 127.74 MHz",
+    "relevant": [
+      "SKU-005"
+    ]
+  },
+  {
+    "qid": "Q48",
+    "bucket": "mixed_multi",
+    "query": "ISO-13485-8.2.6 lot traceability certificate of analysis portal",
+    "relevant": [
+      "REG-002"
+    ]
+  }
+]

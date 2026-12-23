@@ -1,0 +1,417 @@
+{
+  "corpus_docs": 320,
+  "queries_total": 48,
+  "buckets": [
+    "exact_code",
+    "semantic_paraphrase",
+    "typo_noisy",
+    "mixed_multi"
+  ],
+  "build_stats": {
+    "model_load_s": 0.661,
+    "embed_docs_s": 7.842,
+    "bm25_index_s": 0.0194,
+    "sqlite_index_s": 0.0095,
+    "sqlite_db_kb": 1116.0,
+    "qdrant_index_s": 0.3683,
+    "qdrant_store_kb": 1484.7
+  },
+  "backends": {
+    "pure_bm25": {
+      "overall": {
+        "mrr10": 0.834,
+        "recall10": 0.875,
+        "ndcg10": 0.8441,
+        "top1_acc": 0.8125,
+        "p50_ms": 0.63,
+        "p95_ms": 1.06
+      },
+      "by_bucket": {
+        "exact_code": {
+          "mrr10": 1.0,
+          "recall10": 1.0,
+          "ndcg10": 1.0,
+          "top1_acc": 1.0,
+          "p50_ms": 0.44,
+          "p95_ms": 0.59
+        },
+        "semantic_paraphrase": {
+          "mrr10": 0.8361,
+          "recall10": 1.0,
+          "ndcg10": 0.8765,
+          "top1_acc": 0.75,
+          "p50_ms": 0.83,
+          "p95_ms": 1.27
+        },
+        "typo_noisy": {
+          "mrr10": 0.5,
+          "recall10": 0.5,
+          "ndcg10": 0.5,
+          "top1_acc": 0.5,
+          "p50_ms": 0.4,
+          "p95_ms": 0.59
+        },
+        "mixed_multi": {
+          "mrr10": 1.0,
+          "recall10": 1.0,
+          "ndcg10": 1.0,
+          "top1_acc": 1.0,
+          "p50_ms": 0.75,
+          "p95_ms": 0.99
+        }
+      },
+      "retrieval_only_p50_ms": 0.67,
+      "retrieval_only_p95_ms": 1.12
+    },
+    "pure_dense_qdrant": {
+      "overall": {
+        "mrr10": 0.8417,
+        "recall10": 0.9375,
+        "ndcg10": 0.8653,
+        "top1_acc": 0.7917,
+        "p50_ms": 19.31,
+        "p95_ms": 74.32
+      },
+      "by_bucket": {
+        "exact_code": {
+          "mrr10": 0.7528,
+          "recall10": 0.9167,
+          "ndcg10": 0.7931,
+          "top1_acc": 0.6667,
+          "p50_ms": 44.29,
+          "p95_ms": 69.86
+        },
+        "semantic_paraphrase": {
+          "mrr10": 0.9444,
+          "recall10": 1.0,
+          "ndcg10": 0.9583,
+          "top1_acc": 0.9167,
+          "p50_ms": 29.37,
+          "p95_ms": 77.19
+        },
+        "typo_noisy": {
+          "mrr10": 0.6694,
+          "recall10": 0.8333,
+          "ndcg10": 0.7098,
+          "top1_acc": 0.5833,
+          "p50_ms": 13.41,
+          "p95_ms": 70.51
+        },
+        "mixed_multi": {
+          "mrr10": 1.0,
+          "recall10": 1.0,
+          "ndcg10": 1.0,
+          "top1_acc": 1.0,
+          "p50_ms": 11.05,
+          "p95_ms": 39.78
+        }
+      },
+      "retrieval_only_p50_ms": 0.83,
+      "retrieval_only_p95_ms": 1.46
+    },
+    "sqlite_fts5_hybrid_rrf": {
+      "overall": {
+        "mrr10": 0.8852,
+        "recall10": 0.9583,
+        "ndcg10": 0.9028,
+        "top1_acc": 0.8542,
+        "p50_ms": 14.41,
+        "p95_ms": 45.91
+      },
+      "by_bucket": {
+        "exact_code": {
+          "mrr10": 1.0,
+          "recall10": 1.0,
+          "ndcg10": 1.0,
+          "top1_acc": 1.0,
+          "p50_ms": 25.07,
+          "p95_ms": 52.17
+        },
+        "semantic_paraphrase": {
+          "mrr10": 0.8889,
+          "recall10": 1.0,
+          "ndcg10": 0.9167,
+          "top1_acc": 0.8333,
+          "p50_ms": 19.75,
+          "p95_ms": 65.74
+        },
+        "typo_noisy": {
+          "mrr10": 0.6521,
+          "recall10": 0.8333,
+          "ndcg10": 0.6944,
+          "top1_acc": 0.5833,
+          "p50_ms": 12.34,
+          "p95_ms": 16.28
+        },
+        "mixed_multi": {
+          "mrr10": 1.0,
+          "recall10": 1.0,
+          "ndcg10": 1.0,
+          "top1_acc": 1.0,
+          "p50_ms": 13.77,
+          "p95_ms": 33.1
+        }
+      },
+      "retrieval_only_p50_ms": 0.43,
+      "retrieval_only_p95_ms": 0.85
+    },
+    "qdrant_native_hybrid_rrf": {
+      "overall": {
+        "mrr10": 0.8681,
+        "recall10": 0.9583,
+        "ndcg10": 0.8903,
+        "top1_acc": 0.8125,
+        "p50_ms": 20.34,
+        "p95_ms": 91.64
+      },
+      "by_bucket": {
+        "exact_code": {
+          "mrr10": 0.9583,
+          "recall10": 1.0,
+          "ndcg10": 0.9692,
+          "top1_acc": 0.9167,
+          "p50_ms": 39.8,
+          "p95_ms": 104.42
+        },
+        "semantic_paraphrase": {
+          "mrr10": 0.9167,
+          "recall10": 1.0,
+          "ndcg10": 0.9385,
+          "top1_acc": 0.8333,
+          "p50_ms": 30.69,
+          "p95_ms": 122.0
+        },
+        "typo_noisy": {
+          "mrr10": 0.5972,
+          "recall10": 0.8333,
+          "ndcg10": 0.6536,
+          "top1_acc": 0.5,
+          "p50_ms": 15.9,
+          "p95_ms": 25.55
+        },
+        "mixed_multi": {
+          "mrr10": 1.0,
+          "recall10": 1.0,
+          "ndcg10": 1.0,
+          "top1_acc": 1.0,
+          "p50_ms": 13.99,
+          "p95_ms": 48.58
+        }
+      },
+      "retrieval_only_p50_ms": 2.27,
+      "retrieval_only_p95_ms": 3.65
+    },
+    "typo_tolerant_hybrid_rrf": {
+      "overall": {
+        "mrr10": 0.9729,
+        "recall10": 1.0,
+        "ndcg10": 0.9795,
+        "top1_acc": 0.9583,
+        "p50_ms": 17.95,
+        "p95_ms": 97.94
+      },
+      "by_bucket": {
+        "exact_code": {
+          "mrr10": 0.9583,
+          "recall10": 1.0,
+          "ndcg10": 0.9692,
+          "top1_acc": 0.9167,
+          "p50_ms": 28.2,
+          "p95_ms": 106.65
+        },
+        "semantic_paraphrase": {
+          "mrr10": 0.9333,
+          "recall10": 1.0,
+          "ndcg10": 0.9489,
+          "top1_acc": 0.9167,
+          "p50_ms": 18.99,
+          "p95_ms": 148.29
+        },
+        "typo_noisy": {
+          "mrr10": 1.0,
+          "recall10": 1.0,
+          "ndcg10": 1.0,
+          "top1_acc": 1.0,
+          "p50_ms": 14.71,
+          "p95_ms": 21.25
+        },
+        "mixed_multi": {
+          "mrr10": 1.0,
+          "recall10": 1.0,
+          "ndcg10": 1.0,
+          "top1_acc": 1.0,
+          "p50_ms": 15.11,
+          "p95_ms": 44.04
+        }
+      }
+    }
+  },
+  "rrf_k_ablation": {
+    "10": {
+      "mrr10": 0.8852,
+      "recall10": 0.9583,
+      "ndcg10": 0.9028
+    },
+    "30": {
+      "mrr10": 0.8852,
+      "recall10": 0.9583,
+      "ndcg10": 0.9028
+    },
+    "60": {
+      "mrr10": 0.8852,
+      "recall10": 0.9583,
+      "ndcg10": 0.9028
+    },
+    "100": {
+      "mrr10": 0.8852,
+      "recall10": 0.9583,
+      "ndcg10": 0.9028
+    }
+  },
+  "case_studies": [
+    {
+      "qid": "Q01",
+      "bucket": "exact_code",
+      "query": "KMT-4820-B7",
+      "relevant": [
+        "SKU-001"
+      ],
+      "top1": {
+        "pure_bm25": {
+          "doc_id": "SKU-001",
+          "hit": true,
+          "mrr10": 1.0
+        },
+        "pure_dense_qdrant": {
+          "doc_id": "SKU-077",
+          "hit": false,
+          "mrr10": 0.2
+        },
+        "sqlite_fts5_hybrid_rrf": {
+          "doc_id": "SKU-001",
+          "hit": true,
+          "mrr10": 1.0
+        },
+        "qdrant_native_hybrid_rrf": {
+          "doc_id": "SKU-001",
+          "hit": true,
+          "mrr10": 1.0
+        },
+        "typo_tolerant_hybrid_rrf": {
+          "doc_id": "SKU-001",
+          "hit": true,
+          "mrr10": 1.0
+        }
+      },
+      "repaired_query": "kmt-4820-b7"
+    },
+    {
+      "qid": "Q13",
+      "bucket": "semantic_paraphrase",
+      "query": "blood cell counter giving wildly inconsistent white count readings",
+      "relevant": [
+        "SOP-001"
+      ],
+      "top1": {
+        "pure_bm25": {
+          "doc_id": "SOP-001",
+          "hit": true,
+          "mrr10": 1.0
+        },
+        "pure_dense_qdrant": {
+          "doc_id": "SOP-001",
+          "hit": true,
+          "mrr10": 1.0
+        },
+        "sqlite_fts5_hybrid_rrf": {
+          "doc_id": "SOP-001",
+          "hit": true,
+          "mrr10": 1.0
+        },
+        "qdrant_native_hybrid_rrf": {
+          "doc_id": "SOP-001",
+          "hit": true,
+          "mrr10": 1.0
+        },
+        "typo_tolerant_hybrid_rrf": {
+          "doc_id": "SOP-001",
+          "hit": true,
+          "mrr10": 1.0
+        }
+      },
+      "repaired_query": "blood cell counter giving wildly inconsistent white counter remains"
+    },
+    {
+      "qid": "Q25",
+      "bucket": "typo_noisy",
+      "query": "KMT4820B7 viton oring seel",
+      "relevant": [
+        "SKU-001"
+      ],
+      "top1": {
+        "pure_bm25": {
+          "doc_id": "SKU-044",
+          "hit": false,
+          "mrr10": 0.0
+        },
+        "pure_dense_qdrant": {
+          "doc_id": "SKU-034",
+          "hit": false,
+          "mrr10": 0.333
+        },
+        "sqlite_fts5_hybrid_rrf": {
+          "doc_id": "SKU-044",
+          "hit": false,
+          "mrr10": 0.125
+        },
+        "qdrant_native_hybrid_rrf": {
+          "doc_id": "SKU-044",
+          "hit": false,
+          "mrr10": 0.167
+        },
+        "typo_tolerant_hybrid_rrf": {
+          "doc_id": "SKU-001",
+          "hit": true,
+          "mrr10": 1.0
+        }
+      },
+      "repaired_query": "kmt-4820-b7 viton o-ring steel"
+    },
+    {
+      "qid": "Q38",
+      "bucket": "mixed_multi",
+      "query": "HemaCore-X4 laser photodiode dark baseline drift bead calibration",
+      "relevant": [
+        "ERR-001"
+      ],
+      "top1": {
+        "pure_bm25": {
+          "doc_id": "ERR-001",
+          "hit": true,
+          "mrr10": 1.0
+        },
+        "pure_dense_qdrant": {
+          "doc_id": "ERR-001",
+          "hit": true,
+          "mrr10": 1.0
+        },
+        "sqlite_fts5_hybrid_rrf": {
+          "doc_id": "ERR-001",
+          "hit": true,
+          "mrr10": 1.0
+        },
+        "qdrant_native_hybrid_rrf": {
+          "doc_id": "ERR-001",
+          "hit": true,
+          "mrr10": 1.0
+        },
+        "typo_tolerant_hybrid_rrf": {
+          "doc_id": "ERR-001",
+          "hit": true,
+          "mrr10": 1.0
+        }
+      },
+      "repaired_query": "hemacore-x4 laser photodiode dark baseline drift bead calibration"
+    }
+  ]
+}
