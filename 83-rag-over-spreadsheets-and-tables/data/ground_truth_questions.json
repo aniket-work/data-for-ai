@@ -1,0 +1,417 @@
+[
+  {
+    "id": "Q01",
+    "bucket": "exact_agg",
+    "expected_route": "SQL",
+    "question": "What was total North America Q1 2026 Frozen Gross Sales in USD?",
+    "gold_num": 8400000.0,
+    "unit": "USD",
+    "keywords": []
+  },
+  {
+    "id": "Q02",
+    "bucket": "exact_agg",
+    "expected_route": "SQL",
+    "question": "What was total North America Q1 2026 Dry Pantry Gross Sales in USD?",
+    "gold_num": 4580000.0,
+    "unit": "USD",
+    "keywords": []
+  },
+  {
+    "id": "Q03",
+    "bucket": "exact_agg",
+    "expected_route": "SQL",
+    "question": "What were total Canada Q1 2026 Frozen Gross Sales in USD?",
+    "gold_num": 3260000.0,
+    "unit": "USD",
+    "keywords": []
+  },
+  {
+    "id": "Q04",
+    "bucket": "exact_agg",
+    "expected_route": "SQL",
+    "question": "What were total US Q1 2026 Frozen Gross Sales in USD?",
+    "gold_num": 5140000.0,
+    "unit": "USD",
+    "keywords": []
+  },
+  {
+    "id": "Q05",
+    "bucket": "exact_agg",
+    "expected_route": "SQL",
+    "question": "What were total North America Q1 2026 combined Frozen and Dry Returns in USD?",
+    "gold_num": 368000.0,
+    "unit": "USD",
+    "keywords": []
+  },
+  {
+    "id": "Q06",
+    "bucket": "exact_agg",
+    "expected_route": "SQL",
+    "question": "Which North America territory had the highest Net Margin percentage in Q1 2026?",
+    "gold_num": 24.6,
+    "gold_entity": "US Pacific",
+    "unit": "%",
+    "keywords": [
+      "US Pacific"
+    ]
+  },
+  {
+    "id": "Q07",
+    "bucket": "exact_agg",
+    "expected_route": "SQL",
+    "question": "What was total North America Q1 2026 shipped cold-chain volume in metric tons?",
+    "gold_num": 868.0,
+    "unit": "MT",
+    "keywords": []
+  },
+  {
+    "id": "Q08",
+    "bucket": "exact_agg",
+    "expected_route": "SQL",
+    "question": "How many metric tons of Berries were shipped in North America in Q1 2026?",
+    "gold_num": 475.5,
+    "unit": "MT",
+    "keywords": []
+  },
+  {
+    "id": "Q09",
+    "bucket": "unit_sensitive",
+    "expected_route": "SQL",
+    "question": "What was combined global (North America + Europe) Q1 2026 Frozen Gross Sales in USD?",
+    "gold_num": 15760000.0,
+    "unit": "USD",
+    "keywords": []
+  },
+  {
+    "id": "Q10",
+    "bucket": "unit_sensitive",
+    "expected_route": "SQL",
+    "question": "What was combined global Q1 2026 Dry Pantry Gross Sales in USD?",
+    "gold_num": 8710000.0,
+    "unit": "USD",
+    "keywords": []
+  },
+  {
+    "id": "Q11",
+    "bucket": "unit_sensitive",
+    "expected_route": "SQL",
+    "question": "What was combined global Q2 2026 Frozen Gross Sales in USD?",
+    "gold_num": 17030000.0,
+    "unit": "USD",
+    "keywords": []
+  },
+  {
+    "id": "Q12",
+    "bucket": "unit_sensitive",
+    "expected_route": "SQL",
+    "question": "Which single territory globally had the highest Q1 2026 Frozen Gross Sales in USD?",
+    "gold_num": 2480000.0,
+    "gold_entity": "DACH",
+    "unit": "USD",
+    "keywords": [
+      "DACH"
+    ]
+  },
+  {
+    "id": "Q13",
+    "bucket": "unit_sensitive",
+    "expected_route": "SQL",
+    "question": "What was total global Q1 2026 cold-chain shipped volume in kilograms?",
+    "gold_num": 1460500.0,
+    "unit": "kg",
+    "keywords": []
+  },
+  {
+    "id": "Q14",
+    "bucket": "unit_sensitive",
+    "expected_route": "SQL",
+    "question": "What was total global Q2 2026 cold-chain shipped volume in kilograms?",
+    "gold_num": 1577000.0,
+    "unit": "kg",
+    "keywords": []
+  },
+  {
+    "id": "Q15",
+    "bucket": "unit_sensitive",
+    "expected_route": "SQL",
+    "question": "How much larger was DACH Q1 Frozen Gross Sales than US Pacific Q1 Frozen Gross Sales in USD?",
+    "gold_num": 170000.0,
+    "unit": "USD",
+    "keywords": []
+  },
+  {
+    "id": "Q16",
+    "bucket": "unit_sensitive",
+    "expected_route": "SQL",
+    "question": "What was combined global Q1 2026 Berries shipped volume in metric tons?",
+    "gold_num": 719.0,
+    "unit": "MT",
+    "keywords": []
+  },
+  {
+    "id": "Q17",
+    "bucket": "cross_schema",
+    "expected_route": "SQL",
+    "question": "What was total Europe Q1 2026 Frozen Gross Sales in USD?",
+    "gold_num": 7360000.0,
+    "unit": "USD",
+    "keywords": []
+  },
+  {
+    "id": "Q18",
+    "bucket": "cross_schema",
+    "expected_route": "SQL",
+    "question": "What was total Europe Q2 2026 Frozen Gross Sales in USD?",
+    "gold_num": 7810000.0,
+    "unit": "USD",
+    "keywords": []
+  },
+  {
+    "id": "Q19",
+    "bucket": "cross_schema",
+    "expected_route": "SQL",
+    "question": "What was total North America Q2 2026 Frozen Gross Sales in USD?",
+    "gold_num": 9220000.0,
+    "unit": "USD",
+    "keywords": []
+  },
+  {
+    "id": "Q20",
+    "bucket": "cross_schema",
+    "expected_route": "SQL",
+    "question": "How much were total North America Q2 2026 Promo Discounts in USD?",
+    "gold_num": 200000.0,
+    "unit": "USD",
+    "keywords": []
+  },
+  {
+    "id": "Q21",
+    "bucket": "cross_schema",
+    "expected_route": "SQL",
+    "question": "What was the QoQ dollar change in US Pacific Frozen Gross Sales from Q1 to Q2 2026?",
+    "gold_num": 280000.0,
+    "unit": "USD",
+    "keywords": []
+  },
+  {
+    "id": "Q22",
+    "bucket": "cross_schema",
+    "expected_route": "SQL",
+    "question": "What was the QoQ dollar change in Benelux Frozen Gross Sales from Q1 to Q2 2026?",
+    "gold_num": 270000.0,
+    "unit": "USD",
+    "keywords": []
+  },
+  {
+    "id": "Q23",
+    "bucket": "cross_schema",
+    "expected_route": "SQL",
+    "question": "What was the QoQ dollar change in Iberia Frozen Gross Sales from Q1 to Q2 2026?",
+    "gold_num": -120000.0,
+    "unit": "USD",
+    "keywords": []
+  },
+  {
+    "id": "Q24",
+    "bucket": "cross_schema",
+    "expected_route": "SQL",
+    "question": "Which territories exceeded the 2.5% cold-chain spoilage threshold across Q1 and Q2 2026?",
+    "gold_num": 3.0,
+    "gold_entity": "Canada West, Benelux, Iberia",
+    "unit": "count",
+    "keywords": [
+      "Canada West",
+      "Benelux",
+      "Iberia"
+    ]
+  },
+  {
+    "id": "Q25",
+    "bucket": "footnote_policy",
+    "expected_route": "SEMANTIC",
+    "question": "What caused the March cold-chain spoilage spike in Canada West?",
+    "gold_num": null,
+    "keywords": [
+      "Compressor Bay 4",
+      "Winnipeg"
+    ]
+  },
+  {
+    "id": "Q26",
+    "bucket": "footnote_policy",
+    "expected_route": "SEMANTIC",
+    "question": "Why did Benelux experience elevated berry spoilage in Q1 2026?",
+    "gold_num": null,
+    "keywords": [
+      "Rotterdam",
+      "customs",
+      "14"
+    ]
+  },
+  {
+    "id": "Q27",
+    "bucket": "footnote_policy",
+    "expected_route": "SEMANTIC",
+    "question": "What is Boreal Harvest Foods' maximum acceptable cold-chain spoilage SLA policy threshold?",
+    "gold_num": 2.5,
+    "keywords": [
+      "2.5%",
+      "POL-COLD-04"
+    ]
+  },
+  {
+    "id": "Q28",
+    "bucket": "footnote_policy",
+    "expected_route": "SEMANTIC",
+    "question": "How should one-time storm emergency restocking credits be treated in recurring run-rate calculations?",
+    "gold_num": null,
+    "keywords": [
+      "excluded",
+      "POL-REV-07",
+      "180K"
+    ]
+  },
+  {
+    "id": "Q29",
+    "bucket": "footnote_policy",
+    "expected_route": "SEMANTIC",
+    "question": "What facility expansion boosted US Pacific performance in Q2 2026?",
+    "gold_num": null,
+    "keywords": [
+      "Tacoma",
+      "blast-chill"
+    ]
+  },
+  {
+    "id": "Q30",
+    "bucket": "footnote_policy",
+    "expected_route": "SEMANTIC",
+    "question": "What caused Iberia's margin compression and dairy spoilage in Q2 2026?",
+    "gold_num": null,
+    "keywords": [
+      "heatwave",
+      "Andalusia"
+    ]
+  },
+  {
+    "id": "Q31",
+    "bucket": "footnote_policy",
+    "expected_route": "SEMANTIC",
+    "question": "How did Benelux resolve its Rotterdam customs delay in Q2 2026?",
+    "gold_num": null,
+    "keywords": [
+      "fast-lane",
+      "April 15"
+    ]
+  },
+  {
+    "id": "Q32",
+    "bucket": "footnote_policy",
+    "expected_route": "SEMANTIC",
+    "question": "What is the official policy for handling Subtotal and Grand Total rows in automated pipelines?",
+    "gold_num": null,
+    "keywords": [
+      "exclude",
+      "checksum",
+      "POL-SUB-09"
+    ]
+  },
+  {
+    "id": "Q33",
+    "bucket": "hybrid_why",
+    "expected_route": "HYBRID",
+    "question": "How much did Canada West Frozen Returns drop from Q1 to Q2 in USD, and what operational fix drove it?",
+    "gold_num": -61000.0,
+    "unit": "USD",
+    "keywords": [
+      "Compressor Bay 4",
+      "Winnipeg"
+    ]
+  },
+  {
+    "id": "Q34",
+    "bucket": "hybrid_why",
+    "expected_route": "HYBRID",
+    "question": "What were Canada East Q1 Frozen Gross Sales in USD, and what one-time credit must be flagged for run-rate analysis?",
+    "gold_num": 1840000.0,
+    "unit": "USD",
+    "keywords": [
+      "180K",
+      "Manitoba"
+    ]
+  },
+  {
+    "id": "Q35",
+    "bucket": "hybrid_why",
+    "expected_route": "HYBRID",
+    "question": "How much did US Pacific Frozen Gross Sales grow from Q1 to Q2 in USD, and what operational change explains the gain?",
+    "gold_num": 280000.0,
+    "unit": "USD",
+    "keywords": [
+      "Tacoma",
+      "blast-chill"
+    ]
+  },
+  {
+    "id": "Q36",
+    "bucket": "hybrid_why",
+    "expected_route": "HYBRID",
+    "question": "How much did Iberia Frozen Gross Sales fall from Q1 to Q2 in USD, and why did its spoilage breach SLA?",
+    "gold_num": -120000.0,
+    "unit": "USD",
+    "keywords": [
+      "heatwave",
+      "3.4%"
+    ]
+  },
+  {
+    "id": "Q37",
+    "bucket": "hybrid_why",
+    "expected_route": "HYBRID",
+    "question": "How much did Benelux Frozen Gross Sales increase from Q1 to Q2 in USD, and what customs change drove the recovery?",
+    "gold_num": 270000.0,
+    "unit": "USD",
+    "keywords": [
+      "Rotterdam",
+      "fast-lane"
+    ]
+  },
+  {
+    "id": "Q38",
+    "bucket": "hybrid_why",
+    "expected_route": "HYBRID",
+    "question": "What was Canada West Q1 Net Margin percentage, and why did it lag other North America territories?",
+    "gold_num": 17.8,
+    "unit": "%",
+    "keywords": [
+      "Compressor Bay 4",
+      "4.2%"
+    ]
+  },
+  {
+    "id": "Q39",
+    "bucket": "hybrid_why",
+    "expected_route": "HYBRID",
+    "question": "What was total global Q1 Frozen Gross Sales in USD, and what unit normalization policy applies when combining North America and Europe?",
+    "gold_num": 15760000.0,
+    "unit": "USD",
+    "keywords": [
+      "POL-UNIT-01",
+      "$K",
+      "$M"
+    ]
+  },
+  {
+    "id": "Q40",
+    "bucket": "hybrid_why",
+    "expected_route": "HYBRID",
+    "question": "What was total global Q1 cold-chain volume in kilograms, and what unit conversion policy governs North America versus Europe weights?",
+    "gold_num": 1460500.0,
+    "unit": "kg",
+    "keywords": [
+      "POL-UNIT-02",
+      "1,000"
+    ]
+  }
+]

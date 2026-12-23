@@ -1,0 +1,2306 @@
+{
+  "company": "Boreal Harvest Foods",
+  "workbooks": 5,
+  "sheets": 9,
+  "questions": 40,
+  "embed_model": "BAAI/bge-small-en-v1.5",
+  "checksums_passed": "4/4",
+  "router_accuracy_pct": 100.0,
+  "naive_chunk_rag": {
+    "overall_pass_pct": 22.5,
+    "exact_numerical_accuracy_pct": 15.2,
+    "unit_error_rate_pct": 30.0,
+    "schema_failure_rate_pct": 0.0,
+    "hybrid_synthesis_pct": 0.0,
+    "p50_latency_ms": 3.9,
+    "by_bucket_pct": {
+      "exact_agg": 25.0,
+      "unit_sensitive": 0.0,
+      "cross_schema": 0.0,
+      "footnote_policy": 87.5,
+      "hybrid_why": 0.0
+    }
+  },
+  "rigid_sql_view": {
+    "overall_pass_pct": 17.5,
+    "exact_numerical_accuracy_pct": 27.3,
+    "unit_error_rate_pct": 25.0,
+    "schema_failure_rate_pct": 30.0,
+    "hybrid_synthesis_pct": 0.0,
+    "p50_latency_ms": 0.0,
+    "by_bucket_pct": {
+      "exact_agg": 87.5,
+      "unit_sensitive": 0.0,
+      "cross_schema": 0.0,
+      "footnote_policy": 0.0,
+      "hybrid_why": 0.0
+    }
+  },
+  "adaptive_hybrid_agent": {
+    "overall_pass_pct": 97.5,
+    "exact_numerical_accuracy_pct": 100.0,
+    "unit_error_rate_pct": 0.0,
+    "schema_failure_rate_pct": 0.0,
+    "hybrid_synthesis_pct": 87.5,
+    "p50_latency_ms": 1.11,
+    "by_bucket_pct": {
+      "exact_agg": 100.0,
+      "unit_sensitive": 100.0,
+      "cross_schema": 100.0,
+      "footnote_policy": 100.0,
+      "hybrid_why": 87.5
+    }
+  },
+  "unit_catalog": [
+    {
+      "file": "FY2026_Executive_Notes_and_Policies.xlsx",
+      "sheet": "Accounting_Policies",
+      "quarter": "FY2026",
+      "region": "Global",
+      "currency_unit": "$M",
+      "currency_mult": 1000000.0,
+      "weight_unit": "MT",
+      "weight_mult": 1000.0,
+      "merged_ranges": 1,
+      "rows": 7,
+      "cols": 3
+    },
+    {
+      "file": "FY2026_Executive_Notes_and_Policies.xlsx",
+      "sheet": "Variance_Commentary",
+      "quarter": "FY2026",
+      "region": "Global",
+      "currency_unit": "USD",
+      "currency_mult": 1.0,
+      "weight_unit": "kg",
+      "weight_mult": 1.0,
+      "merged_ranges": 1,
+      "rows": 6,
+      "cols": 4
+    },
+    {
+      "file": "Q1_2026_Europe_Ops.xlsx",
+      "sheet": "EU_Financials",
+      "quarter": "Q1 2026",
+      "region": "Europe",
+      "currency_unit": "$M",
+      "currency_mult": 1000000.0,
+      "weight_unit": "kg",
+      "weight_mult": 1.0,
+      "merged_ranges": 7,
+      "rows": 14,
+      "cols": 7
+    },
+    {
+      "file": "Q1_2026_Europe_Ops.xlsx",
+      "sheet": "EMEA_Logistics_KG",
+      "quarter": "Q1 2026",
+      "region": "Europe",
+      "currency_unit": "USD",
+      "currency_mult": 1.0,
+      "weight_unit": "kg",
+      "weight_mult": 1.0,
+      "merged_ranges": 3,
+      "rows": 7,
+      "cols": 4
+    },
+    {
+      "file": "Q1_2026_NorthAmerica_Ops.xlsx",
+      "sheet": "Regional_Revenue",
+      "quarter": "Q1 2026",
+      "region": "North America",
+      "currency_unit": "$K",
+      "currency_mult": 1000.0,
+      "weight_unit": "kg",
+      "weight_mult": 1.0,
+      "merged_ranges": 11,
+      "rows": 17,
+      "cols": 8
+    },
+    {
+      "file": "Q1_2026_NorthAmerica_Ops.xlsx",
+      "sheet": "ColdChain_Volumes",
+      "quarter": "Q1 2026",
+      "region": "North America",
+      "currency_unit": "USD",
+      "currency_mult": 1.0,
+      "weight_unit": "MT",
+      "weight_mult": 1000.0,
+      "merged_ranges": 4,
+      "rows": 10,
+      "cols": 4
+    },
+    {
+      "file": "Q2_2026_Europe_Ops.xlsx",
+      "sheet": "EU_Financials",
+      "quarter": "Q2 2026",
+      "region": "Europe",
+      "currency_unit": "$M",
+      "currency_mult": 1000000.0,
+      "weight_unit": "kg",
+      "weight_mult": 1.0,
+      "merged_ranges": 3,
+      "rows": 12,
+      "cols": 8
+    },
+    {
+      "file": "Q2_2026_Europe_Ops.xlsx",
+      "sheet": "EMEA_Logistics_KG",
+      "quarter": "Q2 2026",
+      "region": "Europe",
+      "currency_unit": "USD",
+      "currency_mult": 1.0,
+      "weight_unit": "kg",
+      "weight_mult": 1.0,
+      "merged_ranges": 3,
+      "rows": 7,
+      "cols": 4
+    },
+    {
+      "file": "Q2_2026_NorthAmerica_Ops.xlsx",
+      "sheet": "Regional_Revenue",
+      "quarter": "Q2 2026",
+      "region": "North America",
+      "currency_unit": "$K",
+      "currency_mult": 1000.0,
+      "weight_unit": "kg",
+      "weight_mult": 1.0,
+      "merged_ranges": 7,
+      "rows": 15,
+      "cols": 9
+    },
+    {
+      "file": "Q2_2026_NorthAmerica_Ops.xlsx",
+      "sheet": "ColdChain_Volumes",
+      "quarter": "Q2 2026",
+      "region": "North America",
+      "currency_unit": "USD",
+      "currency_mult": 1.0,
+      "weight_unit": "MT",
+      "weight_mult": 1000.0,
+      "merged_ranges": 3,
+      "rows": 8,
+      "cols": 4
+    }
+  ],
+  "checksums": [
+    {
+      "file": "Q1_2026_Europe_Ops.xlsx",
+      "sheet": "EU_Financials",
+      "parsed_frozen_gross_usd": 7360000.0,
+      "workbook_grand_total_usd": 7360000.0,
+      "matched": true
+    },
+    {
+      "file": "Q1_2026_NorthAmerica_Ops.xlsx",
+      "sheet": "Regional_Revenue",
+      "parsed_frozen_gross_usd": 8400000.0,
+      "workbook_grand_total_usd": 8400000.0,
+      "matched": true
+    },
+    {
+      "file": "Q2_2026_Europe_Ops.xlsx",
+      "sheet": "EU_Financials",
+      "parsed_frozen_gross_usd": 7810000.0,
+      "workbook_grand_total_usd": 7810000.0,
+      "matched": true
+    },
+    {
+      "file": "Q2_2026_NorthAmerica_Ops.xlsx",
+      "sheet": "Regional_Revenue",
+      "parsed_frozen_gross_usd": 9220000.0,
+      "workbook_grand_total_usd": 9220000.0,
+      "matched": true
+    }
+  ],
+  "per_question": [
+    {
+      "id": "Q01",
+      "bucket": "exact_agg",
+      "expected_route": "SQL",
+      "question": "What was total North America Q1 2026 Frozen Gross Sales in USD?",
+      "gold_num": 8400000.0,
+      "unit": "USD",
+      "naive_rag": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 4.98,
+        "route": "VECTOR_ONLY",
+        "top_hit": "File: Q1_2026_NorthAmerica_Ops.xlsx Sheet: Regional_Revenue BOREAL HARVEST FOODS \u2014 NORTH AMERICA Q1 2026 OPERATING REVENUE Unit Annotation: "
+      },
+      "rigid_sql": {
+        "passed": true,
+        "num_ok": true,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 0.73,
+        "route": "STATIC_SQL",
+        "answer_text": "SQL result: 8400000.0"
+      },
+      "adaptive_hybrid": {
+        "passed": true,
+        "num_ok": true,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 0.98,
+        "route": "SQL",
+        "route_correct": true,
+        "route_reason": "Quantitative aggregation, ranking, or cross-schema comparison",
+        "sql": "SELECT SUM(frozen_gross_usd) FROM fact_revenue_usd WHERE quarter='Q1 2026' AND region='North America'",
+        "sql_value": 8400000.0,
+        "semantic_hits": [],
+        "answer_text": "[SQL] $8,400,000 USD"
+      }
+    },
+    {
+      "id": "Q02",
+      "bucket": "exact_agg",
+      "expected_route": "SQL",
+      "question": "What was total North America Q1 2026 Dry Pantry Gross Sales in USD?",
+      "gold_num": 4580000.0,
+      "unit": "USD",
+      "naive_rag": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 7.34,
+        "route": "VECTOR_ONLY",
+        "top_hit": "File: Q1_2026_NorthAmerica_Ops.xlsx Sheet: Regional_Revenue BOREAL HARVEST FOODS \u2014 NORTH AMERICA Q1 2026 OPERATING REVENUE Unit Annotation: "
+      },
+      "rigid_sql": {
+        "passed": true,
+        "num_ok": true,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 0.73,
+        "route": "STATIC_SQL",
+        "answer_text": "SQL result: 4580000.0"
+      },
+      "adaptive_hybrid": {
+        "passed": true,
+        "num_ok": true,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 0.92,
+        "route": "SQL",
+        "route_correct": true,
+        "route_reason": "Quantitative aggregation, ranking, or cross-schema comparison",
+        "sql": "SELECT SUM(dry_gross_usd) FROM fact_revenue_usd WHERE quarter='Q1 2026' AND region='North America'",
+        "sql_value": 4580000.0,
+        "semantic_hits": [],
+        "answer_text": "[SQL] $4,580,000 USD"
+      }
+    },
+    {
+      "id": "Q03",
+      "bucket": "exact_agg",
+      "expected_route": "SQL",
+      "question": "What were total Canada Q1 2026 Frozen Gross Sales in USD?",
+      "gold_num": 3260000.0,
+      "unit": "USD",
+      "naive_rag": {
+        "passed": true,
+        "num_ok": true,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 3.79,
+        "route": "VECTOR_ONLY",
+        "top_hit": "ry | Sub-Region | Channel | Gross Sales | Returns | Gross Sales | Returns | Net Margin ($K) | ($K) | ($K) | ($K) | (%) Canada East | Canada "
+      },
+      "rigid_sql": {
+        "passed": true,
+        "num_ok": true,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 0.75,
+        "route": "STATIC_SQL",
+        "answer_text": "SQL result: 3260000.0"
+      },
+      "adaptive_hybrid": {
+        "passed": true,
+        "num_ok": true,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 0.88,
+        "route": "SQL",
+        "route_correct": true,
+        "route_reason": "Quantitative aggregation, ranking, or cross-schema comparison",
+        "sql": "SELECT SUM(frozen_gross_usd) FROM fact_revenue_usd WHERE quarter='Q1 2026' AND sub_region='Canada'",
+        "sql_value": 3260000.0,
+        "semantic_hits": [],
+        "answer_text": "[SQL] $3,260,000 USD"
+      }
+    },
+    {
+      "id": "Q04",
+      "bucket": "exact_agg",
+      "expected_route": "SQL",
+      "question": "What were total US Q1 2026 Frozen Gross Sales in USD?",
+      "gold_num": 5140000.0,
+      "unit": "USD",
+      "naive_rag": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 3.58,
+        "route": "VECTOR_ONLY",
+        "top_hit": "File: Q1_2026_NorthAmerica_Ops.xlsx Sheet: Regional_Revenue BOREAL HARVEST FOODS \u2014 NORTH AMERICA Q1 2026 OPERATING REVENUE Unit Annotation: "
+      },
+      "rigid_sql": {
+        "passed": true,
+        "num_ok": true,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 0.82,
+        "route": "STATIC_SQL",
+        "answer_text": "SQL result: 5140000.0"
+      },
+      "adaptive_hybrid": {
+        "passed": true,
+        "num_ok": true,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 0.74,
+        "route": "SQL",
+        "route_correct": true,
+        "route_reason": "Quantitative aggregation, ranking, or cross-schema comparison",
+        "sql": "SELECT SUM(frozen_gross_usd) FROM fact_revenue_usd WHERE quarter='Q1 2026' AND sub_region='US'",
+        "sql_value": 5140000.0,
+        "semantic_hits": [],
+        "answer_text": "[SQL] $5,140,000 USD"
+      }
+    },
+    {
+      "id": "Q05",
+      "bucket": "exact_agg",
+      "expected_route": "SQL",
+      "question": "What were total North America Q1 2026 combined Frozen and Dry Returns in USD?",
+      "gold_num": 368000.0,
+      "unit": "USD",
+      "naive_rag": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 4.36,
+        "route": "VECTOR_ONLY",
+        "top_hit": "06 | 125 | 3180 | 52 | 24.03 Grand Total - North America | North America | All | 9220 | 178 | 200 | 4890 | 80 | 23.56 *Note 1 (Canada West R"
+      },
+      "rigid_sql": {
+        "passed": true,
+        "num_ok": true,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 0.96,
+        "route": "STATIC_SQL",
+        "answer_text": "SQL result: 368000.0"
+      },
+      "adaptive_hybrid": {
+        "passed": true,
+        "num_ok": true,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 1.1,
+        "route": "SQL",
+        "route_correct": true,
+        "route_reason": "Quantitative aggregation, ranking, or cross-schema comparison",
+        "sql": "SELECT SUM(frozen_returns_usd + dry_returns_usd) FROM fact_revenue_usd WHERE quarter='Q1 2026' AND region='North America'",
+        "sql_value": 368000.0,
+        "semantic_hits": [],
+        "answer_text": "[SQL] $368,000 USD"
+      }
+    },
+    {
+      "id": "Q06",
+      "bucket": "exact_agg",
+      "expected_route": "SQL",
+      "question": "Which North America territory had the highest Net Margin percentage in Q1 2026?",
+      "gold_num": 24.6,
+      "unit": "%",
+      "naive_rag": {
+        "passed": true,
+        "num_ok": true,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 3.71,
+        "route": "VECTOR_ONLY",
+        "top_hit": "File: Q1_2026_NorthAmerica_Ops.xlsx Sheet: Regional_Revenue BOREAL HARVEST FOODS \u2014 NORTH AMERICA Q1 2026 OPERATING REVENUE Unit Annotation: "
+      },
+      "rigid_sql": {
+        "passed": true,
+        "num_ok": true,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 0.84,
+        "route": "STATIC_SQL",
+        "answer_text": "SQL result: 24.6"
+      },
+      "adaptive_hybrid": {
+        "passed": true,
+        "num_ok": true,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 2.2,
+        "route": "SQL",
+        "route_correct": true,
+        "route_reason": "Quantitative aggregation, ranking, or cross-schema comparison",
+        "sql": "SELECT territory, net_margin_pct FROM fact_revenue_usd WHERE region='North America' AND quarter='Q1 2026' ORDER BY net_margin_pct DESC LIMIT 1",
+        "sql_value": 24.6,
+        "semantic_hits": [],
+        "answer_text": "[SQL] US Pacific (24.6%)"
+      }
+    },
+    {
+      "id": "Q07",
+      "bucket": "exact_agg",
+      "expected_route": "SQL",
+      "question": "What was total North America Q1 2026 shipped cold-chain volume in metric tons?",
+      "gold_num": 868.0,
+      "unit": "MT",
+      "naive_rag": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 4.21,
+        "route": "VECTOR_ONLY",
+        "top_hit": "File: Q1_2026_NorthAmerica_Ops.xlsx Sheet: ColdChain_Volumes NORTH AMERICA Q1 2026 COLD-CHAIN SHIPPED VOLUMES (METRIC TONS, MT) Product Cate"
+      },
+      "rigid_sql": {
+        "passed": true,
+        "num_ok": true,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 0.64,
+        "route": "STATIC_SQL",
+        "answer_text": "SQL result: 868.0"
+      },
+      "adaptive_hybrid": {
+        "passed": true,
+        "num_ok": true,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 0.77,
+        "route": "SQL",
+        "route_correct": true,
+        "route_reason": "Quantitative aggregation, ranking, or cross-schema comparison",
+        "sql": "SELECT SUM(volume_kg) FROM fact_coldchain_kg WHERE quarter='Q1 2026' AND region='North America'",
+        "sql_value": 868.0,
+        "semantic_hits": [],
+        "answer_text": "[SQL] 868.0 MT (868,000 kg)"
+      }
+    },
+    {
+      "id": "Q08",
+      "bucket": "exact_agg",
+      "expected_route": "SQL",
+      "question": "How many metric tons of Berries were shipped in North America in Q1 2026?",
+      "gold_num": 475.5,
+      "unit": "MT",
+      "naive_rag": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 3.97,
+        "route": "VECTOR_ONLY",
+        "top_hit": "File: Q1_2026_NorthAmerica_Ops.xlsx Sheet: ColdChain_Volumes NORTH AMERICA Q1 2026 COLD-CHAIN SHIPPED VOLUMES (METRIC TONS, MT) Product Cate"
+      },
+      "rigid_sql": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": false,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 0.84,
+        "route": "STATIC_SQL",
+        "answer_text": "SQL result: 142.5"
+      },
+      "adaptive_hybrid": {
+        "passed": true,
+        "num_ok": true,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 0.76,
+        "route": "SQL",
+        "route_correct": true,
+        "route_reason": "Quantitative aggregation, ranking, or cross-schema comparison",
+        "sql": "SELECT SUM(volume_kg) FROM fact_coldchain_kg WHERE quarter='Q1 2026' AND region='North America' AND category='Berries'",
+        "sql_value": 475.5,
+        "semantic_hits": [],
+        "answer_text": "[SQL] 475.5 MT (475,500 kg)"
+      }
+    },
+    {
+      "id": "Q09",
+      "bucket": "unit_sensitive",
+      "expected_route": "SQL",
+      "question": "What was combined global (North America + Europe) Q1 2026 Frozen Gross Sales in USD?",
+      "gold_num": 15760000.0,
+      "unit": "USD",
+      "naive_rag": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": true,
+        "unit_error": true,
+        "schema_error": false,
+        "latency_ms": 4.19,
+        "route": "VECTOR_ONLY",
+        "top_hit": "File: Q2_2026_Europe_Ops.xlsx Sheet: EU_Financials BOREAL HARVEST EUROPE \u2014 Q2 2026 REGIONAL P&L (USD MILLIONS, $M) Reporting Unit: USD Milli"
+      },
+      "rigid_sql": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": false,
+        "unit_error": true,
+        "schema_error": false,
+        "latency_ms": 0.0,
+        "route": "STATIC_SQL",
+        "answer_text": "UNIT_ERROR: Naively combined raw $K + $M (or MT + kg) without unit conversion (8,400 + 7.36 = 8407.36)."
+      },
+      "adaptive_hybrid": {
+        "passed": true,
+        "num_ok": true,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 0.76,
+        "route": "SQL",
+        "route_correct": true,
+        "route_reason": "Quantitative aggregation, ranking, or cross-schema comparison",
+        "sql": "SELECT SUM(frozen_gross_usd) FROM fact_revenue_usd WHERE quarter='Q1 2026'",
+        "sql_value": 15760000.0,
+        "semantic_hits": [],
+        "answer_text": "[SQL] $15,760,000 USD"
+      }
+    },
+    {
+      "id": "Q10",
+      "bucket": "unit_sensitive",
+      "expected_route": "SQL",
+      "question": "What was combined global Q1 2026 Dry Pantry Gross Sales in USD?",
+      "gold_num": 8710000.0,
+      "unit": "USD",
+      "naive_rag": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": true,
+        "unit_error": true,
+        "schema_error": false,
+        "latency_ms": 3.52,
+        "route": "VECTOR_ONLY",
+        "top_hit": "File: Q1_2026_NorthAmerica_Ops.xlsx Sheet: Regional_Revenue BOREAL HARVEST FOODS \u2014 NORTH AMERICA Q1 2026 OPERATING REVENUE Unit Annotation: "
+      },
+      "rigid_sql": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": false,
+        "unit_error": true,
+        "schema_error": false,
+        "latency_ms": 0.0,
+        "route": "STATIC_SQL",
+        "answer_text": "UNIT_ERROR: Naively combined raw $K + $M (or MT + kg) without unit conversion (8,400 + 7.36 = 8407.36)."
+      },
+      "adaptive_hybrid": {
+        "passed": true,
+        "num_ok": true,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 0.82,
+        "route": "SQL",
+        "route_correct": true,
+        "route_reason": "Quantitative aggregation, ranking, or cross-schema comparison",
+        "sql": "SELECT SUM(dry_gross_usd) FROM fact_revenue_usd WHERE quarter='Q1 2026'",
+        "sql_value": 8710000.0,
+        "semantic_hits": [],
+        "answer_text": "[SQL] $8,710,000 USD"
+      }
+    },
+    {
+      "id": "Q11",
+      "bucket": "unit_sensitive",
+      "expected_route": "SQL",
+      "question": "What was combined global Q2 2026 Frozen Gross Sales in USD?",
+      "gold_num": 17030000.0,
+      "unit": "USD",
+      "naive_rag": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": true,
+        "unit_error": true,
+        "schema_error": false,
+        "latency_ms": 3.48,
+        "route": "VECTOR_ONLY",
+        "top_hit": "File: Q2_2026_Europe_Ops.xlsx Sheet: EU_Financials BOREAL HARVEST EUROPE \u2014 Q2 2026 REGIONAL P&L (USD MILLIONS, $M) Reporting Unit: USD Milli"
+      },
+      "rigid_sql": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": false,
+        "unit_error": true,
+        "schema_error": false,
+        "latency_ms": 0.0,
+        "route": "STATIC_SQL",
+        "answer_text": "UNIT_ERROR: Naively combined raw $K + $M (or MT + kg) without unit conversion (8,400 + 7.36 = 8407.36)."
+      },
+      "adaptive_hybrid": {
+        "passed": true,
+        "num_ok": true,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 0.76,
+        "route": "SQL",
+        "route_correct": true,
+        "route_reason": "Quantitative aggregation, ranking, or cross-schema comparison",
+        "sql": "SELECT SUM(frozen_gross_usd) FROM fact_revenue_usd WHERE quarter='Q2 2026'",
+        "sql_value": 17030000.0,
+        "semantic_hits": [],
+        "answer_text": "[SQL] $17,030,000 USD"
+      }
+    },
+    {
+      "id": "Q12",
+      "bucket": "unit_sensitive",
+      "expected_route": "SQL",
+      "question": "Which single territory globally had the highest Q1 2026 Frozen Gross Sales in USD?",
+      "gold_num": 2480000.0,
+      "unit": "USD",
+      "naive_rag": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": false,
+        "unit_error": true,
+        "schema_error": false,
+        "latency_ms": 3.89,
+        "route": "VECTOR_ONLY",
+        "top_hit": "ry | Sub-Region | Channel | Gross Sales | Returns | Gross Sales | Returns | Net Margin ($K) | ($K) | ($K) | ($K) | (%) Canada East | Canada "
+      },
+      "rigid_sql": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": false,
+        "unit_error": true,
+        "schema_error": false,
+        "latency_ms": 0.0,
+        "route": "STATIC_SQL",
+        "answer_text": "UNIT_ERROR: Naively combined raw $K + $M (or MT + kg) without unit conversion (8,400 + 7.36 = 8407.36)."
+      },
+      "adaptive_hybrid": {
+        "passed": true,
+        "num_ok": true,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 1.87,
+        "route": "SQL",
+        "route_correct": true,
+        "route_reason": "Quantitative aggregation, ranking, or cross-schema comparison",
+        "sql": "SELECT territory, frozen_gross_usd FROM fact_revenue_usd WHERE quarter='Q1 2026' ORDER BY frozen_gross_usd DESC LIMIT 1",
+        "sql_value": 2480000.0,
+        "semantic_hits": [],
+        "answer_text": "[SQL] DACH ($2,480,000 USD)"
+      }
+    },
+    {
+      "id": "Q13",
+      "bucket": "unit_sensitive",
+      "expected_route": "SQL",
+      "question": "What was total global Q1 2026 cold-chain shipped volume in kilograms?",
+      "gold_num": 1460500.0,
+      "unit": "kg",
+      "naive_rag": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": true,
+        "unit_error": true,
+        "schema_error": false,
+        "latency_ms": 3.71,
+        "route": "VECTOR_ONLY",
+        "top_hit": "File: Q1_2026_NorthAmerica_Ops.xlsx Sheet: ColdChain_Volumes NORTH AMERICA Q1 2026 COLD-CHAIN SHIPPED VOLUMES (METRIC TONS, MT) Product Cate"
+      },
+      "rigid_sql": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": false,
+        "unit_error": true,
+        "schema_error": false,
+        "latency_ms": 0.0,
+        "route": "STATIC_SQL",
+        "answer_text": "UNIT_ERROR: Naively combined raw $K + $M (or MT + kg) without unit conversion (8,400 + 7.36 = 8407.36)."
+      },
+      "adaptive_hybrid": {
+        "passed": true,
+        "num_ok": true,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 0.91,
+        "route": "SQL",
+        "route_correct": true,
+        "route_reason": "Quantitative aggregation, ranking, or cross-schema comparison",
+        "sql": "SELECT SUM(volume_kg) FROM fact_coldchain_kg WHERE quarter='Q1 2026'",
+        "sql_value": 1460500.0,
+        "semantic_hits": [],
+        "answer_text": "[SQL] 1,460,500 kg"
+      }
+    },
+    {
+      "id": "Q14",
+      "bucket": "unit_sensitive",
+      "expected_route": "SQL",
+      "question": "What was total global Q2 2026 cold-chain shipped volume in kilograms?",
+      "gold_num": 1577000.0,
+      "unit": "kg",
+      "naive_rag": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": true,
+        "unit_error": true,
+        "schema_error": false,
+        "latency_ms": 3.75,
+        "route": "VECTOR_ONLY",
+        "top_hit": "File: Q2_2026_NorthAmerica_Ops.xlsx Sheet: ColdChain_Volumes NORTH AMERICA Q2 2026 COLD-CHAIN SHIPPED VOLUMES (METRIC TONS, MT) Product Cate"
+      },
+      "rigid_sql": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": false,
+        "unit_error": true,
+        "schema_error": false,
+        "latency_ms": 0.0,
+        "route": "STATIC_SQL",
+        "answer_text": "UNIT_ERROR: Naively combined raw $K + $M (or MT + kg) without unit conversion (8,400 + 7.36 = 8407.36)."
+      },
+      "adaptive_hybrid": {
+        "passed": true,
+        "num_ok": true,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 0.84,
+        "route": "SQL",
+        "route_correct": true,
+        "route_reason": "Quantitative aggregation, ranking, or cross-schema comparison",
+        "sql": "SELECT SUM(volume_kg) FROM fact_coldchain_kg WHERE quarter='Q2 2026'",
+        "sql_value": 1577000.0,
+        "semantic_hits": [],
+        "answer_text": "[SQL] 1,577,000 kg"
+      }
+    },
+    {
+      "id": "Q15",
+      "bucket": "unit_sensitive",
+      "expected_route": "SQL",
+      "question": "How much larger was DACH Q1 Frozen Gross Sales than US Pacific Q1 Frozen Gross Sales in USD?",
+      "gold_num": 170000.0,
+      "unit": "USD",
+      "naive_rag": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": true,
+        "unit_error": true,
+        "schema_error": false,
+        "latency_ms": 4.24,
+        "route": "VECTOR_ONLY",
+        "top_hit": "rs for 72 hours, causing Benelux spoilage to rise to 3.8% and frozen returns to hit $0.09M ($90K). *EMEA Note 2 (Units): All EMEA financial "
+      },
+      "rigid_sql": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": false,
+        "unit_error": true,
+        "schema_error": false,
+        "latency_ms": 0.0,
+        "route": "STATIC_SQL",
+        "answer_text": "UNIT_ERROR: Naively combined raw $K + $M (or MT + kg) without unit conversion (8,400 + 7.36 = 8407.36)."
+      },
+      "adaptive_hybrid": {
+        "passed": true,
+        "num_ok": true,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 1.1,
+        "route": "SQL",
+        "route_correct": true,
+        "route_reason": "Quantitative aggregation, ranking, or cross-schema comparison",
+        "sql": "SELECT MAX(CASE WHEN territory='DACH' THEN frozen_gross_usd END) - MAX(CASE WHEN territory='US Pacific' THEN frozen_gross_usd END) FROM fact_revenue_usd WHERE quarter='Q1 2026'",
+        "sql_value": 170000.0,
+        "semantic_hits": [],
+        "answer_text": "[SQL] $170,000 USD ($2,480,000 vs $2,310,000)"
+      }
+    },
+    {
+      "id": "Q16",
+      "bucket": "unit_sensitive",
+      "expected_route": "SQL",
+      "question": "What was combined global Q1 2026 Berries shipped volume in metric tons?",
+      "gold_num": 719.0,
+      "unit": "MT",
+      "naive_rag": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": true,
+        "unit_error": true,
+        "schema_error": false,
+        "latency_ms": 3.52,
+        "route": "VECTOR_ONLY",
+        "top_hit": "File: Q1_2026_NorthAmerica_Ops.xlsx Sheet: ColdChain_Volumes NORTH AMERICA Q1 2026 COLD-CHAIN SHIPPED VOLUMES (METRIC TONS, MT) Product Cate"
+      },
+      "rigid_sql": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": false,
+        "unit_error": true,
+        "schema_error": false,
+        "latency_ms": 0.0,
+        "route": "STATIC_SQL",
+        "answer_text": "UNIT_ERROR: Naively combined raw $K + $M (or MT + kg) without unit conversion (8,400 + 7.36 = 8407.36)."
+      },
+      "adaptive_hybrid": {
+        "passed": true,
+        "num_ok": true,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 0.87,
+        "route": "SQL",
+        "route_correct": true,
+        "route_reason": "Quantitative aggregation, ranking, or cross-schema comparison",
+        "sql": "SELECT SUM(volume_kg) FROM fact_coldchain_kg WHERE quarter='Q1 2026' AND category='Berries'",
+        "sql_value": 719.0,
+        "semantic_hits": [],
+        "answer_text": "[SQL] 719.0 MT (719,000 kg)"
+      }
+    },
+    {
+      "id": "Q17",
+      "bucket": "cross_schema",
+      "expected_route": "SQL",
+      "question": "What was total Europe Q1 2026 Frozen Gross Sales in USD?",
+      "gold_num": 7360000.0,
+      "unit": "USD",
+      "naive_rag": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 3.9,
+        "route": "VECTOR_ONLY",
+        "top_hit": "File: Q2_2026_Europe_Ops.xlsx Sheet: EU_Financials BOREAL HARVEST EUROPE \u2014 Q2 2026 REGIONAL P&L (USD MILLIONS, $M) Reporting Unit: USD Milli"
+      },
+      "rigid_sql": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": false,
+        "unit_error": false,
+        "schema_error": true,
+        "latency_ms": 0.0,
+        "route": "STATIC_SQL",
+        "answer_text": "SCHEMA_ERROR: Column 'Gross Sales ($K)' not found (EU uses Rev_USD_M/Turnover_M_USD; NA Q2 shifted by Promo Discount)."
+      },
+      "adaptive_hybrid": {
+        "passed": true,
+        "num_ok": true,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 0.87,
+        "route": "SQL",
+        "route_correct": true,
+        "route_reason": "Quantitative aggregation, ranking, or cross-schema comparison",
+        "sql": "SELECT SUM(frozen_gross_usd) FROM fact_revenue_usd WHERE quarter='Q1 2026' AND region='Europe'",
+        "sql_value": 7360000.0,
+        "semantic_hits": [],
+        "answer_text": "[SQL] $7,360,000 USD"
+      }
+    },
+    {
+      "id": "Q18",
+      "bucket": "cross_schema",
+      "expected_route": "SQL",
+      "question": "What was total Europe Q2 2026 Frozen Gross Sales in USD?",
+      "gold_num": 7810000.0,
+      "unit": "USD",
+      "naive_rag": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 3.24,
+        "route": "VECTOR_ONLY",
+        "top_hit": "File: Q2_2026_Europe_Ops.xlsx Sheet: EU_Financials BOREAL HARVEST EUROPE \u2014 Q2 2026 REGIONAL P&L (USD MILLIONS, $M) Reporting Unit: USD Milli"
+      },
+      "rigid_sql": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": false,
+        "unit_error": false,
+        "schema_error": true,
+        "latency_ms": 0.0,
+        "route": "STATIC_SQL",
+        "answer_text": "SCHEMA_ERROR: Column 'Gross Sales ($K)' not found (EU uses Rev_USD_M/Turnover_M_USD; NA Q2 shifted by Promo Discount)."
+      },
+      "adaptive_hybrid": {
+        "passed": true,
+        "num_ok": true,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 0.83,
+        "route": "SQL",
+        "route_correct": true,
+        "route_reason": "Quantitative aggregation, ranking, or cross-schema comparison",
+        "sql": "SELECT SUM(frozen_gross_usd) FROM fact_revenue_usd WHERE quarter='Q2 2026' AND region='Europe'",
+        "sql_value": 7810000.0,
+        "semantic_hits": [],
+        "answer_text": "[SQL] $7,810,000 USD"
+      }
+    },
+    {
+      "id": "Q19",
+      "bucket": "cross_schema",
+      "expected_route": "SQL",
+      "question": "What was total North America Q2 2026 Frozen Gross Sales in USD?",
+      "gold_num": 9220000.0,
+      "unit": "USD",
+      "naive_rag": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": true,
+        "unit_error": true,
+        "schema_error": false,
+        "latency_ms": 3.45,
+        "route": "VECTOR_ONLY",
+        "top_hit": "File: Q2_2026_NorthAmerica_Ops.xlsx Sheet: Regional_Revenue BOREAL HARVEST FOODS \u2014 NORTH AMERICA Q2 2026 OPERATING REVENUE Unit Annotation: "
+      },
+      "rigid_sql": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": false,
+        "unit_error": false,
+        "schema_error": true,
+        "latency_ms": 0.0,
+        "route": "STATIC_SQL",
+        "answer_text": "SCHEMA_ERROR: Column 'Gross Sales ($K)' not found (EU uses Rev_USD_M/Turnover_M_USD; NA Q2 shifted by Promo Discount)."
+      },
+      "adaptive_hybrid": {
+        "passed": true,
+        "num_ok": true,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 0.9,
+        "route": "SQL",
+        "route_correct": true,
+        "route_reason": "Quantitative aggregation, ranking, or cross-schema comparison",
+        "sql": "SELECT SUM(frozen_gross_usd) FROM fact_revenue_usd WHERE quarter='Q2 2026' AND region='North America'",
+        "sql_value": 9220000.0,
+        "semantic_hits": [],
+        "answer_text": "[SQL] $9,220,000 USD"
+      }
+    },
+    {
+      "id": "Q20",
+      "bucket": "cross_schema",
+      "expected_route": "SQL",
+      "question": "How much were total North America Q2 2026 Promo Discounts in USD?",
+      "gold_num": 200000.0,
+      "unit": "USD",
+      "naive_rag": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 3.57,
+        "route": "VECTOR_ONLY",
+        "top_hit": "File: Q2_2026_NorthAmerica_Ops.xlsx Sheet: Regional_Revenue BOREAL HARVEST FOODS \u2014 NORTH AMERICA Q2 2026 OPERATING REVENUE Unit Annotation: "
+      },
+      "rigid_sql": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": false,
+        "unit_error": false,
+        "schema_error": true,
+        "latency_ms": 0.0,
+        "route": "STATIC_SQL",
+        "answer_text": "SCHEMA_ERROR: Column 'Gross Sales ($K)' not found (EU uses Rev_USD_M/Turnover_M_USD; NA Q2 shifted by Promo Discount)."
+      },
+      "adaptive_hybrid": {
+        "passed": true,
+        "num_ok": true,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 0.89,
+        "route": "SQL",
+        "route_correct": true,
+        "route_reason": "Quantitative aggregation, ranking, or cross-schema comparison",
+        "sql": "SELECT SUM(promo_discount_usd) FROM fact_revenue_usd WHERE region='North America' AND quarter='Q2 2026'",
+        "sql_value": 200000.0,
+        "semantic_hits": [],
+        "answer_text": "[SQL] $200,000 USD"
+      }
+    },
+    {
+      "id": "Q21",
+      "bucket": "cross_schema",
+      "expected_route": "SQL",
+      "question": "What was the QoQ dollar change in US Pacific Frozen Gross Sales from Q1 to Q2 2026?",
+      "gold_num": 280000.0,
+      "unit": "USD",
+      "naive_rag": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": true,
+        "unit_error": true,
+        "schema_error": false,
+        "latency_ms": 7.36,
+        "route": "VECTOR_ONLY",
+        "top_hit": "rgin to 22.5%. *Note 2 (US Pacific Expansion): Opened the Tacoma automated blast-chill annex in May 2026, lifting US Pacific Frozen Gross Sa"
+      },
+      "rigid_sql": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": false,
+        "unit_error": false,
+        "schema_error": true,
+        "latency_ms": 0.0,
+        "route": "STATIC_SQL",
+        "answer_text": "SCHEMA_ERROR: Column 'Gross Sales ($K)' not found (EU uses Rev_USD_M/Turnover_M_USD; NA Q2 shifted by Promo Discount)."
+      },
+      "adaptive_hybrid": {
+        "passed": true,
+        "num_ok": true,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 1.12,
+        "route": "SQL",
+        "route_correct": true,
+        "route_reason": "Quantitative aggregation, ranking, or cross-schema comparison",
+        "sql": "SELECT MAX(CASE WHEN quarter='Q2 2026' THEN frozen_gross_usd END) - MAX(CASE WHEN quarter='Q1 2026' THEN frozen_gross_usd END) AS delta_usd FROM fact_revenue_usd WHERE territory='US Pacific'",
+        "sql_value": 280000.0,
+        "semantic_hits": [],
+        "answer_text": "[SQL] $+280,000 USD"
+      }
+    },
+    {
+      "id": "Q22",
+      "bucket": "cross_schema",
+      "expected_route": "SQL",
+      "question": "What was the QoQ dollar change in Benelux Frozen Gross Sales from Q1 to Q2 2026?",
+      "gold_num": 270000.0,
+      "unit": "USD",
+      "naive_rag": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 4.47,
+        "route": "VECTOR_ONLY",
+        "top_hit": "rs for 72 hours, causing Benelux spoilage to rise to 3.8% and frozen returns to hit $0.09M ($90K). *EMEA Note 2 (Units): All EMEA financial "
+      },
+      "rigid_sql": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": false,
+        "unit_error": false,
+        "schema_error": true,
+        "latency_ms": 0.0,
+        "route": "STATIC_SQL",
+        "answer_text": "SCHEMA_ERROR: Column 'Gross Sales ($K)' not found (EU uses Rev_USD_M/Turnover_M_USD; NA Q2 shifted by Promo Discount)."
+      },
+      "adaptive_hybrid": {
+        "passed": true,
+        "num_ok": true,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 1.02,
+        "route": "SQL",
+        "route_correct": true,
+        "route_reason": "Quantitative aggregation, ranking, or cross-schema comparison",
+        "sql": "SELECT MAX(CASE WHEN quarter='Q2 2026' THEN frozen_gross_usd END) - MAX(CASE WHEN quarter='Q1 2026' THEN frozen_gross_usd END) AS delta_usd FROM fact_revenue_usd WHERE territory='Benelux'",
+        "sql_value": 270000.0,
+        "semantic_hits": [],
+        "answer_text": "[SQL] $+270,000 USD"
+      }
+    },
+    {
+      "id": "Q23",
+      "bucket": "cross_schema",
+      "expected_route": "SQL",
+      "question": "What was the QoQ dollar change in Iberia Frozen Gross Sales from Q1 to Q2 2026?",
+      "gold_num": -120000.0,
+      "unit": "USD",
+      "naive_rag": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 4.16,
+        "route": "VECTOR_ONLY",
+        "top_hit": "urns. Q2 2026 | US Pacific | Capacity Expansion | Tacoma automated blast-chill annex opened in May 2026, adding cold-storage capacity and dr"
+      },
+      "rigid_sql": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": false,
+        "unit_error": false,
+        "schema_error": true,
+        "latency_ms": 0.0,
+        "route": "STATIC_SQL",
+        "answer_text": "SCHEMA_ERROR: Column 'Gross Sales ($K)' not found (EU uses Rev_USD_M/Turnover_M_USD; NA Q2 shifted by Promo Discount)."
+      },
+      "adaptive_hybrid": {
+        "passed": true,
+        "num_ok": true,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 1.02,
+        "route": "SQL",
+        "route_correct": true,
+        "route_reason": "Quantitative aggregation, ranking, or cross-schema comparison",
+        "sql": "SELECT MAX(CASE WHEN quarter='Q2 2026' THEN frozen_gross_usd END) - MAX(CASE WHEN quarter='Q1 2026' THEN frozen_gross_usd END) AS delta_usd FROM fact_revenue_usd WHERE territory='Iberia'",
+        "sql_value": -120000.0,
+        "semantic_hits": [],
+        "answer_text": "[SQL] $-120,000 USD"
+      }
+    },
+    {
+      "id": "Q24",
+      "bucket": "cross_schema",
+      "expected_route": "SQL",
+      "question": "Which territories exceeded the 2.5% cold-chain spoilage threshold across Q1 and Q2 2026?",
+      "gold_num": 3.0,
+      "unit": "count",
+      "naive_rag": {
+        "passed": false,
+        "num_ok": true,
+        "kw_ok": false,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 4.32,
+        "route": "VECTOR_ONLY",
+        "top_hit": "File: Q2_2026_NorthAmerica_Ops.xlsx Sheet: ColdChain_Volumes NORTH AMERICA Q2 2026 COLD-CHAIN SHIPPED VOLUMES (METRIC TONS, MT) Product Cate"
+      },
+      "rigid_sql": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": false,
+        "unit_error": false,
+        "schema_error": true,
+        "latency_ms": 0.0,
+        "route": "STATIC_SQL",
+        "answer_text": "SCHEMA_ERROR: Column 'Gross Sales ($K)' not found (EU uses Rev_USD_M/Turnover_M_USD; NA Q2 shifted by Promo Discount)."
+      },
+      "adaptive_hybrid": {
+        "passed": true,
+        "num_ok": true,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 1.76,
+        "route": "SQL",
+        "route_correct": true,
+        "route_reason": "Quantitative aggregation, ranking, or cross-schema comparison",
+        "sql": "SELECT DISTINCT territory, quarter, spoilage_pct FROM fact_coldchain_kg WHERE spoilage_pct > 2.5 ORDER BY spoilage_pct DESC",
+        "sql_value": 3.0,
+        "semantic_hits": [],
+        "answer_text": "[SQL] Canada West (Q1 2026: 4.2%), Benelux (Q1 2026: 3.8%), Iberia (Q2 2026: 3.4%)"
+      }
+    },
+    {
+      "id": "Q25",
+      "bucket": "footnote_policy",
+      "expected_route": "SEMANTIC",
+      "question": "What caused the March cold-chain spoilage spike in Canada West?",
+      "gold_num": null,
+      "unit": null,
+      "naive_rag": {
+        "passed": true,
+        "num_ok": null,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 3.37,
+        "route": "VECTOR_ONLY",
+        "top_hit": "erica | North America | All | 8400 | 280 | 4580 | 88 | 21.78 *Note 1 (Canada East): Q1 Frozen Gross Sales include a one-time $180K winter-st"
+      },
+      "rigid_sql": {
+        "passed": false,
+        "num_ok": null,
+        "kw_ok": false,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 0.0,
+        "route": "STATIC_SQL",
+        "answer_text": "NULL \u2014 footnotes & narrative policy sheets are not in rigid SQL schema."
+      },
+      "adaptive_hybrid": {
+        "passed": true,
+        "num_ok": null,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 3.16,
+        "route": "SEMANTIC",
+        "route_correct": true,
+        "route_reason": "Qualitative root-cause or policy retrieval",
+        "sql": null,
+        "sql_value": null,
+        "semantic_hits": [
+          {
+            "score": 0.8487,
+            "id": "Q1_2026_NorthAmerica_Ops.xlsx::Regional_Revenue::R16",
+            "file": "Q1_2026_NorthAmerica_Ops.xlsx",
+            "sheet": "Regional_Revenue",
+            "quarter": "Q1 2026",
+            "region": "North America",
+            "row": 16,
+            "kind": "footnote",
+            "text": "[Q1 2026 | North America | Regional_Revenue] *Note 2 (Canada West): March cold-chain spoilage spiked to 4.2% (above the 2.5% SLA cap) due to Compressor Bay 4 thermal valve failure at the Winnipeg hub, driving $95K in frozen returns and compressing Canada West net margin to 17.8%."
+          },
+          {
+            "score": 0.7176,
+            "id": "Q1_2026_NorthAmerica_Ops.xlsx::Regional_Revenue::R15",
+            "file": "Q1_2026_NorthAmerica_Ops.xlsx",
+            "sheet": "Regional_Revenue",
+            "quarter": "Q1 2026",
+            "region": "North America",
+            "row": 15,
+            "kind": "footnote",
+            "text": "[Q1 2026 | North America | Regional_Revenue] *Note 1 (Canada East): Q1 Frozen Gross Sales include a one-time $180K winter-storm emergency restocking credit from Manitoba Grocers."
+          }
+        ],
+        "answer_text": "[Footnote/Policy] [Q1 2026 | North America | Regional_Revenue] *Note 2 (Canada West): March cold-chain spoilage spiked to 4.2% (above the 2.5% SLA cap) due to Compressor Bay 4 thermal valve failure at the Winnipeg hub, driving $95K in frozen returns and compressing Canada West net margin to 17.8%. || [Q1 2026 | North America | Regional_Revenue] *Note 1 (Cana"
+      }
+    },
+    {
+      "id": "Q26",
+      "bucket": "footnote_policy",
+      "expected_route": "SEMANTIC",
+      "question": "Why did Benelux experience elevated berry spoilage in Q1 2026?",
+      "gold_num": null,
+      "unit": null,
+      "naive_rag": {
+        "passed": true,
+        "num_ok": null,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 3.67,
+        "route": "VECTOR_ONLY",
+        "top_hit": "| 0.03 | 18.9 DACH | Retail | 2.48 | 0.06 | 1.34 | 0.03 | 25.2 Iberia | Foodservice | 1.31 | 0.04 | 0.79 | 0.02 | 21.7 Total Europe ($M) | A"
+      },
+      "rigid_sql": {
+        "passed": false,
+        "num_ok": null,
+        "kw_ok": false,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 0.0,
+        "route": "STATIC_SQL",
+        "answer_text": "NULL \u2014 footnotes & narrative policy sheets are not in rigid SQL schema."
+      },
+      "adaptive_hybrid": {
+        "passed": true,
+        "num_ok": null,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 3.58,
+        "route": "SEMANTIC",
+        "route_correct": true,
+        "route_reason": "Qualitative root-cause or policy retrieval",
+        "sql": null,
+        "sql_value": null,
+        "semantic_hits": [
+          {
+            "score": 0.8249,
+            "id": "Q1_2026_Europe_Ops.xlsx::EU_Financials::R13",
+            "file": "Q1_2026_Europe_Ops.xlsx",
+            "sheet": "EU_Financials",
+            "quarter": "Q1 2026",
+            "region": "Europe",
+            "row": 13,
+            "kind": "footnote",
+            "text": "[Q1 2026 | Europe | EU_Financials] *EMEA Note 1 (Benelux): Rotterdam port phytosanitary inspection backlog held 14 chilled berry containers for 72 hours, causing Benelux spoilage to rise to 3.8% and frozen returns to hit $0.09M ($90K)."
+          },
+          {
+            "score": 0.767,
+            "id": "FY2026_Executive_Notes_and_Policies.xlsx::Variance_Commentary::R4",
+            "file": "FY2026_Executive_Notes_and_Policies.xlsx",
+            "sheet": "Variance_Commentary",
+            "quarter": "Q1 2026",
+            "region": "Global",
+            "row": 4,
+            "kind": "commentary",
+            "text": "[Variance_Commentary] Quarter: Q1 2026 | Territory: Benelux | Theme: Customs Bottleneck | Executive_Summary: Rotterdam phytosanitary inspection backlog held 14 chilled containers for 72 hours, driving 3.8% berry spoilage and $0.09M in frozen returns."
+          }
+        ],
+        "answer_text": "[Footnote/Policy] [Q1 2026 | Europe | EU_Financials] *EMEA Note 1 (Benelux): Rotterdam port phytosanitary inspection backlog held 14 chilled berry containers for 72 hours, causing Benelux spoilage to rise to 3.8% and frozen returns to hit $0.09M ($90K). || [Variance_Commentary] Quarter: Q1 2026 | Territory: Benelux | Theme: Customs Bottleneck | Executive_Sum"
+      }
+    },
+    {
+      "id": "Q27",
+      "bucket": "footnote_policy",
+      "expected_route": "SEMANTIC",
+      "question": "What is Boreal Harvest Foods' maximum acceptable cold-chain spoilage SLA policy threshold?",
+      "gold_num": 2.5,
+      "unit": null,
+      "naive_rag": {
+        "passed": true,
+        "num_ok": true,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 3.75,
+        "route": "VECTOR_ONLY",
+        "top_hit": "s (MT), where 1 MT = 1,000 kg. Europe logistics sheets report directly in kilograms (kg). Always normalize to kilograms (kg) or metric tons "
+      },
+      "rigid_sql": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": false,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 0.0,
+        "route": "STATIC_SQL",
+        "answer_text": "NULL \u2014 footnotes & narrative policy sheets are not in rigid SQL schema."
+      },
+      "adaptive_hybrid": {
+        "passed": true,
+        "num_ok": true,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 3.85,
+        "route": "SEMANTIC",
+        "route_correct": true,
+        "route_reason": "Policy/SLA lookup in narrative sheets",
+        "sql": null,
+        "sql_value": null,
+        "semantic_hits": [
+          {
+            "score": 0.86,
+            "id": "FY2026_Executive_Notes_and_Policies.xlsx::Accounting_Policies::R5",
+            "file": "FY2026_Executive_Notes_and_Policies.xlsx",
+            "sheet": "Accounting_Policies",
+            "quarter": "FY2026",
+            "region": "Global",
+            "row": 5,
+            "kind": "policy",
+            "text": "[Accounting_Policies] Policy_ID: POL-COLD-04 | Policy_Title: Cold-Chain Spoilage SLA Threshold | Policy_Rule: Maximum acceptable cold-chain spoilage rate is 2.5% per territory per quarter. Any territory exceeding 2.5% triggers an automatic root-cause incident report and customer SLA credit review."
+          },
+          {
+            "score": 0.719,
+            "id": "Q1_2026_NorthAmerica_Ops.xlsx::Regional_Revenue::R16",
+            "file": "Q1_2026_NorthAmerica_Ops.xlsx",
+            "sheet": "Regional_Revenue",
+            "quarter": "Q1 2026",
+            "region": "North America",
+            "row": 16,
+            "kind": "footnote",
+            "text": "[Q1 2026 | North America | Regional_Revenue] *Note 2 (Canada West): March cold-chain spoilage spiked to 4.2% (above the 2.5% SLA cap) due to Compressor Bay 4 thermal valve failure at the Winnipeg hub, driving $95K in frozen returns and compressing Canada West net margin to 17.8%."
+          }
+        ],
+        "answer_text": "[Footnote/Policy] [Accounting_Policies] Policy_ID: POL-COLD-04 | Policy_Title: Cold-Chain Spoilage SLA Threshold | Policy_Rule: Maximum acceptable cold-chain spoilage rate is 2.5% per territory per quarter. Any territory exceeding 2.5% triggers an automatic root-cause incident report and customer SLA credit review. || [Q1 2026 | North America | Regional_Reve"
+      }
+    },
+    {
+      "id": "Q28",
+      "bucket": "footnote_policy",
+      "expected_route": "SEMANTIC",
+      "question": "How should one-time storm emergency restocking credits be treated in recurring run-rate calculations?",
+      "gold_num": null,
+      "unit": null,
+      "naive_rag": {
+        "passed": false,
+        "num_ok": null,
+        "kw_ok": false,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 3.75,
+        "route": "VECTOR_ONLY",
+        "top_hit": "per territory per quarter. Any territory exceeding 2.5% triggers an automatic root-cause incident report and customer SLA credit review. POL"
+      },
+      "rigid_sql": {
+        "passed": false,
+        "num_ok": null,
+        "kw_ok": false,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 0.0,
+        "route": "STATIC_SQL",
+        "answer_text": "NULL \u2014 footnotes & narrative policy sheets are not in rigid SQL schema."
+      },
+      "adaptive_hybrid": {
+        "passed": true,
+        "num_ok": null,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 4.65,
+        "route": "SEMANTIC",
+        "route_correct": true,
+        "route_reason": "Policy/SLA lookup in narrative sheets",
+        "sql": null,
+        "sql_value": null,
+        "semantic_hits": [
+          {
+            "score": 0.8653,
+            "id": "FY2026_Executive_Notes_and_Policies.xlsx::Accounting_Policies::R6",
+            "file": "FY2026_Executive_Notes_and_Policies.xlsx",
+            "sheet": "Accounting_Policies",
+            "quarter": "FY2026",
+            "region": "Global",
+            "row": 6,
+            "kind": "policy",
+            "text": "[Accounting_Policies] Policy_ID: POL-REV-07 | Policy_Title: One-Time Credits & Recurring Run-Rate | Policy_Rule: One-time storm emergency restocking credits (such as the $180K Manitoba Grocers credit in Canada East Q1) are included in GAAP Gross Sales but must be flagged and excluded when computing recurring run-rate growth."
+          },
+          {
+            "score": 0.7257,
+            "id": "Q1_2026_NorthAmerica_Ops.xlsx::Regional_Revenue::R15",
+            "file": "Q1_2026_NorthAmerica_Ops.xlsx",
+            "sheet": "Regional_Revenue",
+            "quarter": "Q1 2026",
+            "region": "North America",
+            "row": 15,
+            "kind": "footnote",
+            "text": "[Q1 2026 | North America | Regional_Revenue] *Note 1 (Canada East): Q1 Frozen Gross Sales include a one-time $180K winter-storm emergency restocking credit from Manitoba Grocers."
+          }
+        ],
+        "answer_text": "[Footnote/Policy] [Accounting_Policies] Policy_ID: POL-REV-07 | Policy_Title: One-Time Credits & Recurring Run-Rate | Policy_Rule: One-time storm emergency restocking credits (such as the $180K Manitoba Grocers credit in Canada East Q1) are included in GAAP Gross Sales but must be flagged and excluded when computing recurring run-rate growth. || [Q1 2026 | N"
+      }
+    },
+    {
+      "id": "Q29",
+      "bucket": "footnote_policy",
+      "expected_route": "SEMANTIC",
+      "question": "What facility expansion boosted US Pacific performance in Q2 2026?",
+      "gold_num": null,
+      "unit": null,
+      "naive_rag": {
+        "passed": true,
+        "num_ok": null,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 3.29,
+        "route": "VECTOR_ONLY",
+        "top_hit": "urns. Q2 2026 | US Pacific | Capacity Expansion | Tacoma automated blast-chill annex opened in May 2026, adding cold-storage capacity and dr"
+      },
+      "rigid_sql": {
+        "passed": false,
+        "num_ok": null,
+        "kw_ok": false,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 0.0,
+        "route": "STATIC_SQL",
+        "answer_text": "NULL \u2014 footnotes & narrative policy sheets are not in rigid SQL schema."
+      },
+      "adaptive_hybrid": {
+        "passed": true,
+        "num_ok": null,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 3.66,
+        "route": "SEMANTIC",
+        "route_correct": true,
+        "route_reason": "Qualitative root-cause or policy retrieval",
+        "sql": null,
+        "sql_value": null,
+        "semantic_hits": [
+          {
+            "score": 0.7381,
+            "id": "Q2_2026_NorthAmerica_Ops.xlsx::Regional_Revenue::R15",
+            "file": "Q2_2026_NorthAmerica_Ops.xlsx",
+            "sheet": "Regional_Revenue",
+            "quarter": "Q2 2026",
+            "region": "North America",
+            "row": 15,
+            "kind": "footnote",
+            "text": "[Q2 2026 | North America | Regional_Revenue] *Note 2 (US Pacific Expansion): Opened the Tacoma automated blast-chill annex in May 2026, lifting US Pacific Frozen Gross Sales by +$280K QoQ."
+          },
+          {
+            "score": 0.7351,
+            "id": "FY2026_Executive_Notes_and_Policies.xlsx::Variance_Commentary::R5",
+            "file": "FY2026_Executive_Notes_and_Policies.xlsx",
+            "sheet": "Variance_Commentary",
+            "quarter": "Q2 2026",
+            "region": "Global",
+            "row": 5,
+            "kind": "commentary",
+            "text": "[Variance_Commentary] Quarter: Q2 2026 | Territory: US Pacific | Theme: Capacity Expansion | Executive_Summary: Tacoma automated blast-chill annex opened in May 2026, adding cold-storage capacity and driving a +$280K QoQ surge in Frozen Gross Sales with 25.8% net margin."
+          }
+        ],
+        "answer_text": "[Footnote/Policy] [Q2 2026 | North America | Regional_Revenue] *Note 2 (US Pacific Expansion): Opened the Tacoma automated blast-chill annex in May 2026, lifting US Pacific Frozen Gross Sales by +$280K QoQ. || [Variance_Commentary] Quarter: Q2 2026 | Territory: US Pacific | Theme: Capacity Expansion | Executive_Summary: Tacoma automated blast-chill annex ope"
+      }
+    },
+    {
+      "id": "Q30",
+      "bucket": "footnote_policy",
+      "expected_route": "SEMANTIC",
+      "question": "What caused Iberia's margin compression and dairy spoilage in Q2 2026?",
+      "gold_num": null,
+      "unit": null,
+      "naive_rag": {
+        "passed": true,
+        "num_ok": null,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 3.65,
+        "route": "VECTOR_ONLY",
+        "top_hit": "ria): June 2026 Iberian heatwave triggered peak diesel-reefer fuel surcharges and 3.4% dairy spoilage across Andalusia routes, lowering Iber"
+      },
+      "rigid_sql": {
+        "passed": false,
+        "num_ok": null,
+        "kw_ok": false,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 0.0,
+        "route": "STATIC_SQL",
+        "answer_text": "NULL \u2014 footnotes & narrative policy sheets are not in rigid SQL schema."
+      },
+      "adaptive_hybrid": {
+        "passed": true,
+        "num_ok": null,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 3.63,
+        "route": "SEMANTIC",
+        "route_correct": true,
+        "route_reason": "Qualitative root-cause or policy retrieval",
+        "sql": null,
+        "sql_value": null,
+        "semantic_hits": [
+          {
+            "score": 0.8002,
+            "id": "Q2_2026_Europe_Ops.xlsx::EU_Financials::R11",
+            "file": "Q2_2026_Europe_Ops.xlsx",
+            "sheet": "EU_Financials",
+            "quarter": "Q2 2026",
+            "region": "Europe",
+            "row": 11,
+            "kind": "footnote",
+            "text": "[Q2 2026 | Europe | EU_Financials] *EMEA Q2 Note 1 (Iberia): June 2026 Iberian heatwave triggered peak diesel-reefer fuel surcharges and 3.4% dairy spoilage across Andalusia routes, lowering Iberia Frozen turnover to $1.19M and net margin to 18.3%."
+          },
+          {
+            "score": 0.782,
+            "id": "FY2026_Executive_Notes_and_Policies.xlsx::Variance_Commentary::R6",
+            "file": "FY2026_Executive_Notes_and_Policies.xlsx",
+            "sheet": "Variance_Commentary",
+            "quarter": "Q2 2026",
+            "region": "Global",
+            "row": 6,
+            "kind": "commentary",
+            "text": "[Variance_Commentary] Quarter: Q2 2026 | Territory: Iberia | Theme: Heatwave Surcharge | Executive_Summary: June 2026 Iberian heatwave raised diesel-reefer fuel costs and pushed dairy spoilage to 3.4%, cutting Frozen turnover to $1.19M and margin to 18.3%."
+          }
+        ],
+        "answer_text": "[Footnote/Policy] [Q2 2026 | Europe | EU_Financials] *EMEA Q2 Note 1 (Iberia): June 2026 Iberian heatwave triggered peak diesel-reefer fuel surcharges and 3.4% dairy spoilage across Andalusia routes, lowering Iberia Frozen turnover to $1.19M and net margin to 18.3%. || [Variance_Commentary] Quarter: Q2 2026 | Territory: Iberia | Theme: Heatwave Surcharge | E"
+      }
+    },
+    {
+      "id": "Q31",
+      "bucket": "footnote_policy",
+      "expected_route": "SEMANTIC",
+      "question": "How did Benelux resolve its Rotterdam customs delay in Q2 2026?",
+      "gold_num": null,
+      "unit": null,
+      "naive_rag": {
+        "passed": true,
+        "num_ok": null,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 3.53,
+        "route": "VECTOR_ONLY",
+        "top_hit": "ria): June 2026 Iberian heatwave triggered peak diesel-reefer fuel surcharges and 3.4% dairy spoilage across Andalusia routes, lowering Iber"
+      },
+      "rigid_sql": {
+        "passed": false,
+        "num_ok": null,
+        "kw_ok": false,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 0.0,
+        "route": "STATIC_SQL",
+        "answer_text": "NULL \u2014 footnotes & narrative policy sheets are not in rigid SQL schema."
+      },
+      "adaptive_hybrid": {
+        "passed": true,
+        "num_ok": null,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 3.34,
+        "route": "SEMANTIC",
+        "route_correct": true,
+        "route_reason": "Qualitative root-cause or policy retrieval",
+        "sql": null,
+        "sql_value": null,
+        "semantic_hits": [
+          {
+            "score": 0.8193,
+            "id": "Q2_2026_Europe_Ops.xlsx::EU_Financials::R12",
+            "file": "Q2_2026_Europe_Ops.xlsx",
+            "sheet": "EU_Financials",
+            "quarter": "Q2 2026",
+            "region": "Europe",
+            "row": 12,
+            "kind": "footnote",
+            "text": "[Q2 2026 | Europe | EU_Financials] *EMEA Q2 Note 2 (Benelux): Rotterdam customs fast-lane pre-clearance went live April 15, cutting Benelux spoilage from 3.8% down to 1.6% and boosting Benelux frozen turnover to $1.89M."
+          },
+          {
+            "score": 0.7445,
+            "id": "Q1_2026_Europe_Ops.xlsx::EU_Financials::R3",
+            "file": "Q1_2026_Europe_Ops.xlsx",
+            "sheet": "EU_Financials",
+            "quarter": "Q1 2026",
+            "region": "Europe",
+            "row": 3,
+            "kind": "footnote",
+            "text": "[Q1 2026 | Europe | EU_Financials] KPI Highlight: Rotterdam customs inspection backlog delayed 14 reefer containers in February."
+          }
+        ],
+        "answer_text": "[Footnote/Policy] [Q2 2026 | Europe | EU_Financials] *EMEA Q2 Note 2 (Benelux): Rotterdam customs fast-lane pre-clearance went live April 15, cutting Benelux spoilage from 3.8% down to 1.6% and boosting Benelux frozen turnover to $1.89M. || [Q1 2026 | Europe | EU_Financials] KPI Highlight: Rotterdam customs inspection backlog delayed 14 reefer containers in "
+      }
+    },
+    {
+      "id": "Q32",
+      "bucket": "footnote_policy",
+      "expected_route": "SEMANTIC",
+      "question": "What is the official policy for handling Subtotal and Grand Total rows in automated pipelines?",
+      "gold_num": null,
+      "unit": null,
+      "naive_rag": {
+        "passed": true,
+        "num_ok": null,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 3.8,
+        "route": "VECTOR_ONLY",
+        "top_hit": "Canada East Q1) are included in GAAP Gross Sales but must be flagged and excluded when computing recurring run-rate growth. POL-SUB-09 | Sub"
+      },
+      "rigid_sql": {
+        "passed": false,
+        "num_ok": null,
+        "kw_ok": false,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 0.0,
+        "route": "STATIC_SQL",
+        "answer_text": "NULL \u2014 footnotes & narrative policy sheets are not in rigid SQL schema."
+      },
+      "adaptive_hybrid": {
+        "passed": true,
+        "num_ok": null,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 3.77,
+        "route": "SEMANTIC",
+        "route_correct": true,
+        "route_reason": "Policy/SLA lookup in narrative sheets",
+        "sql": null,
+        "sql_value": null,
+        "semantic_hits": [
+          {
+            "score": 0.8208,
+            "id": "FY2026_Executive_Notes_and_Policies.xlsx::Accounting_Policies::R7",
+            "file": "FY2026_Executive_Notes_and_Policies.xlsx",
+            "sheet": "Accounting_Policies",
+            "quarter": "FY2026",
+            "region": "Global",
+            "row": 7,
+            "kind": "policy",
+            "text": "[Accounting_Policies] Policy_ID: POL-SUB-09 | Policy_Title: Subtotal & Grand Total Exclusion | Policy_Rule: Regional workbooks contain embedded Subtotal and Grand Total rows for human readability. Automated pipelines must exclude subtotal rows from fact tables and use them only as reconciliation checksums."
+          },
+          {
+            "score": 0.6667,
+            "id": "FY2026_Executive_Notes_and_Policies.xlsx::Accounting_Policies::R5",
+            "file": "FY2026_Executive_Notes_and_Policies.xlsx",
+            "sheet": "Accounting_Policies",
+            "quarter": "FY2026",
+            "region": "Global",
+            "row": 5,
+            "kind": "policy",
+            "text": "[Accounting_Policies] Policy_ID: POL-COLD-04 | Policy_Title: Cold-Chain Spoilage SLA Threshold | Policy_Rule: Maximum acceptable cold-chain spoilage rate is 2.5% per territory per quarter. Any territory exceeding 2.5% triggers an automatic root-cause incident report and customer SLA credit review."
+          }
+        ],
+        "answer_text": "[Footnote/Policy] [Accounting_Policies] Policy_ID: POL-SUB-09 | Policy_Title: Subtotal & Grand Total Exclusion | Policy_Rule: Regional workbooks contain embedded Subtotal and Grand Total rows for human readability. Automated pipelines must exclude subtotal rows from fact tables and use them only as reconciliation checksums. || [Accounting_Policies] Policy_ID"
+      }
+    },
+    {
+      "id": "Q33",
+      "bucket": "hybrid_why",
+      "expected_route": "HYBRID",
+      "question": "How much did Canada West Frozen Returns drop from Q1 to Q2 in USD, and what operational fix drove it?",
+      "gold_num": -61000.0,
+      "unit": "USD",
+      "naive_rag": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 4.34,
+        "route": "VECTOR_ONLY",
+        "top_hit": "ap) due to Compressor Bay 4 thermal valve failure at the Winnipeg hub, driving $95K in frozen returns and compressing Canada West net margin"
+      },
+      "rigid_sql": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": false,
+        "unit_error": false,
+        "schema_error": true,
+        "latency_ms": 0.0,
+        "route": "STATIC_SQL",
+        "answer_text": "PARTIAL/FAILED \u2014 Rigid SQL cannot retrieve footnote or policy explanations."
+      },
+      "adaptive_hybrid": {
+        "passed": true,
+        "num_ok": true,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 6.06,
+        "route": "HYBRID",
+        "route_correct": true,
+        "route_reason": "Requires exact unit-normalized SQL math + footnote/policy explanation",
+        "sql": "SELECT\n                  MAX(CASE WHEN quarter='Q2 2026' THEN frozen_returns_usd END) -\n                  MAX(CASE WHEN quarter='Q1 2026' THEN frozen_returns_usd END) AS delta_usd\n                FROM fact_revenue_usd WHERE territory='Canada West'",
+        "sql_value": -61000.0,
+        "semantic_hits": [
+          {
+            "score": 0.7802,
+            "id": "Q2_2026_NorthAmerica_Ops.xlsx::Regional_Revenue::R14",
+            "file": "Q2_2026_NorthAmerica_Ops.xlsx",
+            "sheet": "Regional_Revenue",
+            "quarter": "Q2 2026",
+            "region": "North America",
+            "row": 14,
+            "kind": "footnote",
+            "text": "[Q2 2026 | North America | Regional_Revenue] *Note 1 (Canada West Recovery): Winnipeg Compressor Bay 4 replacement completed April 4, cutting frozen returns from $95K in Q1 to $34K in Q2 and restoring net margin to 22.5%."
+          },
+          {
+            "score": 0.7765,
+            "id": "Q1_2026_NorthAmerica_Ops.xlsx::Regional_Revenue::R16",
+            "file": "Q1_2026_NorthAmerica_Ops.xlsx",
+            "sheet": "Regional_Revenue",
+            "quarter": "Q1 2026",
+            "region": "North America",
+            "row": 16,
+            "kind": "footnote",
+            "text": "[Q1 2026 | North America | Regional_Revenue] *Note 2 (Canada West): March cold-chain spoilage spiked to 4.2% (above the 2.5% SLA cap) due to Compressor Bay 4 thermal valve failure at the Winnipeg hub, driving $95K in frozen returns and compressing Canada West net margin to 17.8%."
+          }
+        ],
+        "answer_text": "[SQL] $-61,000 USD (Q1 $95,000 -> Q2 $34,000) [Footnote/Policy] [Q2 2026 | North America | Regional_Revenue] *Note 1 (Canada West Recovery): Winnipeg Compressor Bay 4 replacement completed April 4, cutting frozen returns from $95K in Q1 to $34K in Q2 and restoring net margin to 22.5%. || [Q1 2026 | North America | Regional_Revenue] *Note 2 (Canada West): Mar"
+      }
+    },
+    {
+      "id": "Q34",
+      "bucket": "hybrid_why",
+      "expected_route": "HYBRID",
+      "question": "What were Canada East Q1 Frozen Gross Sales in USD, and what one-time credit must be flagged for run-rate analysis?",
+      "gold_num": 1840000.0,
+      "unit": "USD",
+      "naive_rag": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": true,
+        "unit_error": true,
+        "schema_error": false,
+        "latency_ms": 4.84,
+        "route": "VECTOR_ONLY",
+        "top_hit": "ry | Sub-Region | Channel | Gross Sales | Returns | Gross Sales | Returns | Net Margin ($K) | ($K) | ($K) | ($K) | (%) Canada East | Canada "
+      },
+      "rigid_sql": {
+        "passed": false,
+        "num_ok": true,
+        "kw_ok": false,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 0.0,
+        "route": "STATIC_SQL",
+        "answer_text": "PARTIAL/FAILED \u2014 Rigid SQL cannot retrieve footnote or policy explanations."
+      },
+      "adaptive_hybrid": {
+        "passed": true,
+        "num_ok": true,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 5.81,
+        "route": "HYBRID",
+        "route_correct": true,
+        "route_reason": "Requires exact unit-normalized SQL math + footnote/policy explanation",
+        "sql": "SELECT frozen_gross_usd FROM fact_revenue_usd WHERE territory='Canada East' AND quarter='Q1 2026'",
+        "sql_value": 1840000.0,
+        "semantic_hits": [
+          {
+            "score": 0.7883,
+            "id": "Q1_2026_NorthAmerica_Ops.xlsx::Regional_Revenue::R15",
+            "file": "Q1_2026_NorthAmerica_Ops.xlsx",
+            "sheet": "Regional_Revenue",
+            "quarter": "Q1 2026",
+            "region": "North America",
+            "row": 15,
+            "kind": "footnote",
+            "text": "[Q1 2026 | North America | Regional_Revenue] *Note 1 (Canada East): Q1 Frozen Gross Sales include a one-time $180K winter-storm emergency restocking credit from Manitoba Grocers."
+          },
+          {
+            "score": 0.7684,
+            "id": "FY2026_Executive_Notes_and_Policies.xlsx::Accounting_Policies::R6",
+            "file": "FY2026_Executive_Notes_and_Policies.xlsx",
+            "sheet": "Accounting_Policies",
+            "quarter": "FY2026",
+            "region": "Global",
+            "row": 6,
+            "kind": "policy",
+            "text": "[Accounting_Policies] Policy_ID: POL-REV-07 | Policy_Title: One-Time Credits & Recurring Run-Rate | Policy_Rule: One-time storm emergency restocking credits (such as the $180K Manitoba Grocers credit in Canada East Q1) are included in GAAP Gross Sales but must be flagged and excluded when computing recurring run-rate growth."
+          }
+        ],
+        "answer_text": "[SQL] $1,840,000 USD [Footnote/Policy] [Q1 2026 | North America | Regional_Revenue] *Note 1 (Canada East): Q1 Frozen Gross Sales include a one-time $180K winter-storm emergency restocking credit from Manitoba Grocers. || [Accounting_Policies] Policy_ID: POL-REV-07 | Policy_Title: One-Time Credits & Recurring Run-Rate | Policy_Rule: One-time storm emergency r"
+      }
+    },
+    {
+      "id": "Q35",
+      "bucket": "hybrid_why",
+      "expected_route": "HYBRID",
+      "question": "How much did US Pacific Frozen Gross Sales grow from Q1 to Q2 in USD, and what operational change explains the gain?",
+      "gold_num": 280000.0,
+      "unit": "USD",
+      "naive_rag": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": true,
+        "unit_error": true,
+        "schema_error": false,
+        "latency_ms": 6.85,
+        "route": "VECTOR_ONLY",
+        "top_hit": "rgin to 22.5%. *Note 2 (US Pacific Expansion): Opened the Tacoma automated blast-chill annex in May 2026, lifting US Pacific Frozen Gross Sa"
+      },
+      "rigid_sql": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": false,
+        "unit_error": false,
+        "schema_error": true,
+        "latency_ms": 0.0,
+        "route": "STATIC_SQL",
+        "answer_text": "PARTIAL/FAILED \u2014 Rigid SQL cannot retrieve footnote or policy explanations."
+      },
+      "adaptive_hybrid": {
+        "passed": true,
+        "num_ok": true,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 5.88,
+        "route": "HYBRID",
+        "route_correct": true,
+        "route_reason": "Requires exact unit-normalized SQL math + footnote/policy explanation",
+        "sql": "SELECT MAX(CASE WHEN quarter='Q2 2026' THEN frozen_gross_usd END) - MAX(CASE WHEN quarter='Q1 2026' THEN frozen_gross_usd END) AS delta_usd FROM fact_revenue_usd WHERE territory='US Pacific'",
+        "sql_value": 280000.0,
+        "semantic_hits": [
+          {
+            "score": 0.7896,
+            "id": "Q2_2026_NorthAmerica_Ops.xlsx::Regional_Revenue::R15",
+            "file": "Q2_2026_NorthAmerica_Ops.xlsx",
+            "sheet": "Regional_Revenue",
+            "quarter": "Q2 2026",
+            "region": "North America",
+            "row": 15,
+            "kind": "footnote",
+            "text": "[Q2 2026 | North America | Regional_Revenue] *Note 2 (US Pacific Expansion): Opened the Tacoma automated blast-chill annex in May 2026, lifting US Pacific Frozen Gross Sales by +$280K QoQ."
+          },
+          {
+            "score": 0.746,
+            "id": "Q1_2026_NorthAmerica_Ops.xlsx::Regional_Revenue::R15",
+            "file": "Q1_2026_NorthAmerica_Ops.xlsx",
+            "sheet": "Regional_Revenue",
+            "quarter": "Q1 2026",
+            "region": "North America",
+            "row": 15,
+            "kind": "footnote",
+            "text": "[Q1 2026 | North America | Regional_Revenue] *Note 1 (Canada East): Q1 Frozen Gross Sales include a one-time $180K winter-storm emergency restocking credit from Manitoba Grocers."
+          }
+        ],
+        "answer_text": "[SQL] $+280,000 USD [Footnote/Policy] [Q2 2026 | North America | Regional_Revenue] *Note 2 (US Pacific Expansion): Opened the Tacoma automated blast-chill annex in May 2026, lifting US Pacific Frozen Gross Sales by +$280K QoQ. || [Q1 2026 | North America | Regional_Revenue] *Note 1 (Canada East): Q1 Frozen Gross Sales include a one-time $180K winter-storm em"
+      }
+    },
+    {
+      "id": "Q36",
+      "bucket": "hybrid_why",
+      "expected_route": "HYBRID",
+      "question": "How much did Iberia Frozen Gross Sales fall from Q1 to Q2 in USD, and why did its spoilage breach SLA?",
+      "gold_num": -120000.0,
+      "unit": "USD",
+      "naive_rag": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 4.78,
+        "route": "VECTOR_ONLY",
+        "top_hit": "erica | North America | All | 8400 | 280 | 4580 | 88 | 21.78 *Note 1 (Canada East): Q1 Frozen Gross Sales include a one-time $180K winter-st"
+      },
+      "rigid_sql": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": false,
+        "unit_error": false,
+        "schema_error": true,
+        "latency_ms": 0.0,
+        "route": "STATIC_SQL",
+        "answer_text": "PARTIAL/FAILED \u2014 Rigid SQL cannot retrieve footnote or policy explanations."
+      },
+      "adaptive_hybrid": {
+        "passed": false,
+        "num_ok": true,
+        "kw_ok": false,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 6.09,
+        "route": "HYBRID",
+        "route_correct": true,
+        "route_reason": "Requires exact unit-normalized SQL math + footnote/policy explanation",
+        "sql": "SELECT MAX(CASE WHEN quarter='Q2 2026' THEN frozen_gross_usd END) - MAX(CASE WHEN quarter='Q1 2026' THEN frozen_gross_usd END) AS delta_usd FROM fact_revenue_usd WHERE territory='Iberia'",
+        "sql_value": -120000.0,
+        "semantic_hits": [
+          {
+            "score": 0.7434,
+            "id": "Q1_2026_NorthAmerica_Ops.xlsx::Regional_Revenue::R16",
+            "file": "Q1_2026_NorthAmerica_Ops.xlsx",
+            "sheet": "Regional_Revenue",
+            "quarter": "Q1 2026",
+            "region": "North America",
+            "row": 16,
+            "kind": "footnote",
+            "text": "[Q1 2026 | North America | Regional_Revenue] *Note 2 (Canada West): March cold-chain spoilage spiked to 4.2% (above the 2.5% SLA cap) due to Compressor Bay 4 thermal valve failure at the Winnipeg hub, driving $95K in frozen returns and compressing Canada West net margin to 17.8%."
+          },
+          {
+            "score": 0.7406,
+            "id": "FY2026_Executive_Notes_and_Policies.xlsx::Accounting_Policies::R5",
+            "file": "FY2026_Executive_Notes_and_Policies.xlsx",
+            "sheet": "Accounting_Policies",
+            "quarter": "FY2026",
+            "region": "Global",
+            "row": 5,
+            "kind": "policy",
+            "text": "[Accounting_Policies] Policy_ID: POL-COLD-04 | Policy_Title: Cold-Chain Spoilage SLA Threshold | Policy_Rule: Maximum acceptable cold-chain spoilage rate is 2.5% per territory per quarter. Any territory exceeding 2.5% triggers an automatic root-cause incident report and customer SLA credit review."
+          }
+        ],
+        "answer_text": "[SQL] $-120,000 USD [Footnote/Policy] [Q1 2026 | North America | Regional_Revenue] *Note 2 (Canada West): March cold-chain spoilage spiked to 4.2% (above the 2.5% SLA cap) due to Compressor Bay 4 thermal valve failure at the Winnipeg hub, driving $95K in frozen returns and compressing Canada West net margin to 17.8%. || [Accounting_Policies] Policy_ID: POL-C"
+      }
+    },
+    {
+      "id": "Q37",
+      "bucket": "hybrid_why",
+      "expected_route": "HYBRID",
+      "question": "How much did Benelux Frozen Gross Sales increase from Q1 to Q2 in USD, and what customs change drove the recovery?",
+      "gold_num": 270000.0,
+      "unit": "USD",
+      "naive_rag": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": false,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 4.63,
+        "route": "VECTOR_ONLY",
+        "top_hit": "rs for 72 hours, causing Benelux spoilage to rise to 3.8% and frozen returns to hit $0.09M ($90K). *EMEA Note 2 (Units): All EMEA financial "
+      },
+      "rigid_sql": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": false,
+        "unit_error": false,
+        "schema_error": true,
+        "latency_ms": 0.0,
+        "route": "STATIC_SQL",
+        "answer_text": "PARTIAL/FAILED \u2014 Rigid SQL cannot retrieve footnote or policy explanations."
+      },
+      "adaptive_hybrid": {
+        "passed": true,
+        "num_ok": true,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 5.91,
+        "route": "HYBRID",
+        "route_correct": true,
+        "route_reason": "Requires exact unit-normalized SQL math + footnote/policy explanation",
+        "sql": "SELECT MAX(CASE WHEN quarter='Q2 2026' THEN frozen_gross_usd END) - MAX(CASE WHEN quarter='Q1 2026' THEN frozen_gross_usd END) AS delta_usd FROM fact_revenue_usd WHERE territory='Benelux'",
+        "sql_value": 270000.0,
+        "semantic_hits": [
+          {
+            "score": 0.7686,
+            "id": "Q2_2026_Europe_Ops.xlsx::EU_Financials::R12",
+            "file": "Q2_2026_Europe_Ops.xlsx",
+            "sheet": "EU_Financials",
+            "quarter": "Q2 2026",
+            "region": "Europe",
+            "row": 12,
+            "kind": "footnote",
+            "text": "[Q2 2026 | Europe | EU_Financials] *EMEA Q2 Note 2 (Benelux): Rotterdam customs fast-lane pre-clearance went live April 15, cutting Benelux spoilage from 3.8% down to 1.6% and boosting Benelux frozen turnover to $1.89M."
+          },
+          {
+            "score": 0.736,
+            "id": "Q1_2026_NorthAmerica_Ops.xlsx::Regional_Revenue::R15",
+            "file": "Q1_2026_NorthAmerica_Ops.xlsx",
+            "sheet": "Regional_Revenue",
+            "quarter": "Q1 2026",
+            "region": "North America",
+            "row": 15,
+            "kind": "footnote",
+            "text": "[Q1 2026 | North America | Regional_Revenue] *Note 1 (Canada East): Q1 Frozen Gross Sales include a one-time $180K winter-storm emergency restocking credit from Manitoba Grocers."
+          }
+        ],
+        "answer_text": "[SQL] $+270,000 USD [Footnote/Policy] [Q2 2026 | Europe | EU_Financials] *EMEA Q2 Note 2 (Benelux): Rotterdam customs fast-lane pre-clearance went live April 15, cutting Benelux spoilage from 3.8% down to 1.6% and boosting Benelux frozen turnover to $1.89M. || [Q1 2026 | North America | Regional_Revenue] *Note 1 (Canada East): Q1 Frozen Gross Sales include a"
+      }
+    },
+    {
+      "id": "Q38",
+      "bucket": "hybrid_why",
+      "expected_route": "HYBRID",
+      "question": "What was Canada West Q1 Net Margin percentage, and why did it lag other North America territories?",
+      "gold_num": 17.8,
+      "unit": "%",
+      "naive_rag": {
+        "passed": false,
+        "num_ok": true,
+        "kw_ok": false,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 4.3,
+        "route": "VECTOR_ONLY",
+        "top_hit": "ap) due to Compressor Bay 4 thermal valve failure at the Winnipeg hub, driving $95K in frozen returns and compressing Canada West net margin"
+      },
+      "rigid_sql": {
+        "passed": false,
+        "num_ok": true,
+        "kw_ok": false,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 0.0,
+        "route": "STATIC_SQL",
+        "answer_text": "PARTIAL/FAILED \u2014 Rigid SQL cannot retrieve footnote or policy explanations."
+      },
+      "adaptive_hybrid": {
+        "passed": true,
+        "num_ok": true,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 5.24,
+        "route": "HYBRID",
+        "route_correct": true,
+        "route_reason": "Requires exact unit-normalized SQL math + footnote/policy explanation",
+        "sql": "SELECT net_margin_pct FROM fact_revenue_usd WHERE territory='Canada West' AND quarter='Q1 2026'",
+        "sql_value": 17.8,
+        "semantic_hits": [
+          {
+            "score": 0.7317,
+            "id": "FY2026_Executive_Notes_and_Policies.xlsx::Variance_Commentary::R3",
+            "file": "FY2026_Executive_Notes_and_Policies.xlsx",
+            "sheet": "Variance_Commentary",
+            "quarter": "Q1 2026",
+            "region": "Global",
+            "row": 3,
+            "kind": "commentary",
+            "text": "[Variance_Commentary] Quarter: Q1 2026 | Territory: Canada West | Theme: Margin Compression | Executive_Summary: Winnipeg Compressor Bay 4 thermal valve failure caused 4.2% berry spoilage and $95K frozen returns, depressing net margin to 17.8%. Full compressor swap scheduled for April 4."
+          },
+          {
+            "score": 0.7137,
+            "id": "Q1_2026_NorthAmerica_Ops.xlsx::Regional_Revenue::R16",
+            "file": "Q1_2026_NorthAmerica_Ops.xlsx",
+            "sheet": "Regional_Revenue",
+            "quarter": "Q1 2026",
+            "region": "North America",
+            "row": 16,
+            "kind": "footnote",
+            "text": "[Q1 2026 | North America | Regional_Revenue] *Note 2 (Canada West): March cold-chain spoilage spiked to 4.2% (above the 2.5% SLA cap) due to Compressor Bay 4 thermal valve failure at the Winnipeg hub, driving $95K in frozen returns and compressing Canada West net margin to 17.8%."
+          }
+        ],
+        "answer_text": "[SQL] 17.8% [Footnote/Policy] [Variance_Commentary] Quarter: Q1 2026 | Territory: Canada West | Theme: Margin Compression | Executive_Summary: Winnipeg Compressor Bay 4 thermal valve failure caused 4.2% berry spoilage and $95K frozen returns, depressing net margin to 17.8%. Full compressor swap scheduled for April 4. || [Q1 2026 | North America | Regional_Re"
+      }
+    },
+    {
+      "id": "Q39",
+      "bucket": "hybrid_why",
+      "expected_route": "HYBRID",
+      "question": "What was total global Q1 Frozen Gross Sales in USD, and what unit normalization policy applies when combining North America and Europe?",
+      "gold_num": 15760000.0,
+      "unit": "USD",
+      "naive_rag": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 4.58,
+        "route": "VECTOR_ONLY",
+        "top_hit": "File: Q2_2026_Europe_Ops.xlsx Sheet: EU_Financials BOREAL HARVEST EUROPE \u2014 Q2 2026 REGIONAL P&L (USD MILLIONS, $M) Reporting Unit: USD Milli"
+      },
+      "rigid_sql": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": false,
+        "unit_error": true,
+        "schema_error": false,
+        "latency_ms": 0.0,
+        "route": "STATIC_SQL",
+        "answer_text": "PARTIAL/FAILED \u2014 Rigid SQL cannot retrieve footnote or policy explanations."
+      },
+      "adaptive_hybrid": {
+        "passed": true,
+        "num_ok": true,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 5.42,
+        "route": "HYBRID",
+        "route_correct": true,
+        "route_reason": "Requires exact unit-normalized SQL math + footnote/policy explanation",
+        "sql": "SELECT SUM(frozen_gross_usd) FROM fact_revenue_usd WHERE quarter='Q1 2026'",
+        "sql_value": 15760000.0,
+        "semantic_hits": [
+          {
+            "score": 0.7907,
+            "id": "Q1_2026_NorthAmerica_Ops.xlsx::Regional_Revenue::R17",
+            "file": "Q1_2026_NorthAmerica_Ops.xlsx",
+            "sheet": "Regional_Revenue",
+            "quarter": "Q1 2026",
+            "region": "North America",
+            "row": 17,
+            "kind": "footnote",
+            "text": "[Q1 2026 | North America | Regional_Revenue] *Note 3 (Reporting Basis): North America reports all revenue lines in USD Thousands ($K). Consolidations with Europe ($M) must normalize units before summation."
+          },
+          {
+            "score": 0.7541,
+            "id": "FY2026_Executive_Notes_and_Policies.xlsx::Accounting_Policies::R3",
+            "file": "FY2026_Executive_Notes_and_Policies.xlsx",
+            "sheet": "Accounting_Policies",
+            "quarter": "FY2026",
+            "region": "Global",
+            "row": 3,
+            "kind": "policy",
+            "text": "[Accounting_Policies] Policy_ID: POL-UNIT-01 | Policy_Title: Currency & Scale Normalization | Policy_Rule: North America workbooks report dollar figures in USD Thousands ($K). Europe (EMEA) workbooks report in USD Millions ($M). Before computing global totals, all figures must be converted to exact USD ($K x 1,000; $M x 1,000,000)."
+          }
+        ],
+        "answer_text": "[SQL] $15,760,000 USD [Footnote/Policy] [Q1 2026 | North America | Regional_Revenue] *Note 3 (Reporting Basis): North America reports all revenue lines in USD Thousands ($K). Consolidations with Europe ($M) must normalize units before summation. || [Accounting_Policies] Policy_ID: POL-UNIT-01 | Policy_Title: Currency & Scale Normalization | Policy_Rule: Nort"
+      }
+    },
+    {
+      "id": "Q40",
+      "bucket": "hybrid_why",
+      "expected_route": "HYBRID",
+      "question": "What was total global Q1 cold-chain volume in kilograms, and what unit conversion policy governs North America versus Europe weights?",
+      "gold_num": 1460500.0,
+      "unit": "kg",
+      "naive_rag": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 4.53,
+        "route": "VECTOR_ONLY",
+        "top_hit": "s ($K). Europe (EMEA) workbooks report in USD Millions ($M). Before computing global totals, all figures must be converted to exact USD ($K "
+      },
+      "rigid_sql": {
+        "passed": false,
+        "num_ok": false,
+        "kw_ok": false,
+        "unit_error": true,
+        "schema_error": false,
+        "latency_ms": 0.0,
+        "route": "STATIC_SQL",
+        "answer_text": "PARTIAL/FAILED \u2014 Rigid SQL cannot retrieve footnote or policy explanations."
+      },
+      "adaptive_hybrid": {
+        "passed": true,
+        "num_ok": true,
+        "kw_ok": true,
+        "unit_error": false,
+        "schema_error": false,
+        "latency_ms": 5.41,
+        "route": "HYBRID",
+        "route_correct": true,
+        "route_reason": "Requires exact unit-normalized SQL math + footnote/policy explanation",
+        "sql": "SELECT SUM(volume_kg) FROM fact_coldchain_kg WHERE quarter='Q1 2026'",
+        "sql_value": 1460500.0,
+        "semantic_hits": [
+          {
+            "score": 0.8037,
+            "id": "FY2026_Executive_Notes_and_Policies.xlsx::Accounting_Policies::R4",
+            "file": "FY2026_Executive_Notes_and_Policies.xlsx",
+            "sheet": "Accounting_Policies",
+            "quarter": "FY2026",
+            "region": "Global",
+            "row": 4,
+            "kind": "policy",
+            "text": "[Accounting_Policies] Policy_ID: POL-UNIT-02 | Policy_Title: Cold-Chain Weight Normalization | Policy_Rule: North America logistics sheets report shipped weight in Metric Tons (MT), where 1 MT = 1,000 kg. Europe logistics sheets report directly in kilograms (kg). Always normalize to kilograms (kg) or metric tons (MT) before cross-region comparisons."
+          },
+          {
+            "score": 0.8012,
+            "id": "Q1_2026_NorthAmerica_Ops.xlsx::ColdChain_Volumes::R10",
+            "file": "Q1_2026_NorthAmerica_Ops.xlsx",
+            "sheet": "ColdChain_Volumes",
+            "quarter": "Q1 2026",
+            "region": "North America",
+            "row": 10,
+            "kind": "footnote",
+            "text": "[Q1 2026 | North America | ColdChain_Volumes] *Volume Note: 1 Metric Ton (MT) = 1,000 kg. Canada West berry spoilage (4.2%) triggered automatic SLA credit review under Policy COLD-04."
+          }
+        ],
+        "answer_text": "[SQL] 1,460,500 kg [Footnote/Policy] [Accounting_Policies] Policy_ID: POL-UNIT-02 | Policy_Title: Cold-Chain Weight Normalization | Policy_Rule: North America logistics sheets report shipped weight in Metric Tons (MT), where 1 MT = 1,000 kg. Europe logistics sheets report directly in kilograms (kg). Always normalize to kilograms (kg) or metric tons (MT) befo"
+      }
+    }
+  ]
+}
