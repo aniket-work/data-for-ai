@@ -86,6 +86,7 @@ flowchart LR
     A1 -. "same IoT data" .-> B1
 ```
 
+| 112 | **Agentic Analytics: Autonomous Multi-Dataset Revenue Investigations (DuckDB)** — 100% local CPU 4-Stage Hypothesis-Driven Investigation DAG (Variance Attribution, Cross-Dataset Hypothesis Generation, Welch t-test Statistical Falsification, Exact Dollar-Bridge Reconciliation) + FastAPI Workbench (port 8614) for Strathmore Cloud Systems (128,256 rows across 5 linked DuckDB datasets: Billing, CRM, Telemetry, Support, Marketing; 12 multi-factor revenue decline scenarios with 31 true drivers + 24 plausible red herrings): Exp 1 Single-Shot Text-to-SQL (**29.0%** recall, **0.0%** bridge recon) & Naive Multi-Turn SQL (**100.0%** recall, **16.7%** red-herring rejection, **0.0%** recon) → **Hypothesis-Driven Agentic DAG** (**100.0%** [31/31] recall, **100.0%** [24/24] red-herring rejection, **100.0%** [12/12] exact dollar-bridge reconciliation); Exp 2 Billing-Only (**19.4%** [6/31]) → **5-Dataset Autonomous Investigation** (**100.0%** [31/31]); Exp 3 **28.1 ms p50** local CPU latency, **100.0%** SQL provenance (72/72 queries), **0.058%** mean bridge error | [`112-agentic-analytics-from-questions-to-autonomous-investigations/`](112-agentic-analytics-from-questions-to-autonomous-investigations/) | *Video link TBD* |
 </details>
 
 ## 🎬 Video Catalog

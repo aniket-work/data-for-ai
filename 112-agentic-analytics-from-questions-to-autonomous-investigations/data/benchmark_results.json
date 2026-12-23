@@ -1,0 +1,126 @@
+{
+  "company": "Strathmore Cloud Systems",
+  "table_counts": {
+    "billing_invoices": 32256,
+    "crm_pipeline": 20736,
+    "product_usage_telemetry": 43008,
+    "support_incidents": 16128,
+    "marketing_campaigns": 16128,
+    "total_rows": 128256
+  },
+  "num_scenarios": 12,
+  "exp1": {
+    "single_shot": {
+      "root_cause_recall_pct": 29.0,
+      "tp": 9,
+      "total_true": 31,
+      "red_herring_rejection_pct": 95.8,
+      "rh_rejected": 23,
+      "total_rh": 24,
+      "dollar_bridge_reconciliation_pct": 0.0,
+      "reconciled_scenarios": 0,
+      "total_scenarios": 12,
+      "avg_steps": 1,
+      "mean_latency_ms": 2.9
+    },
+    "naive_multi_turn": {
+      "root_cause_recall_pct": 100.0,
+      "tp": 31,
+      "total_true": 31,
+      "red_herring_rejection_pct": 16.7,
+      "rh_rejected": 4,
+      "total_rh": 24,
+      "dollar_bridge_reconciliation_pct": 0.0,
+      "reconciled_scenarios": 0,
+      "total_scenarios": 12,
+      "avg_steps": 5,
+      "mean_latency_ms": 15.0
+    },
+    "agentic_dag": {
+      "root_cause_recall_pct": 100.0,
+      "tp": 31,
+      "total_true": 31,
+      "red_herring_rejection_pct": 100.0,
+      "rh_rejected": 24,
+      "total_rh": 24,
+      "dollar_bridge_reconciliation_pct": 100.0,
+      "reconciled_scenarios": 12,
+      "total_scenarios": 12,
+      "avg_steps": 7,
+      "mean_latency_ms": 48.1
+    }
+  },
+  "exp2": {
+    "by_driver": {
+      "billing_contraction": {
+        "domain": "Billing",
+        "total": 6,
+        "billing_only_found": 6,
+        "five_dataset_found": 6,
+        "billing_only_pct": 100.0,
+        "five_dataset_pct": 100.0
+      },
+      "crm_slippage": {
+        "domain": "CRM",
+        "total": 7,
+        "billing_only_found": 0,
+        "five_dataset_found": 7,
+        "billing_only_pct": 0.0,
+        "five_dataset_pct": 100.0
+      },
+      "telemetry_outage": {
+        "domain": "Telemetry",
+        "total": 7,
+        "billing_only_found": 0,
+        "five_dataset_found": 7,
+        "billing_only_pct": 0.0,
+        "five_dataset_pct": 100.0
+      },
+      "support_sla_churn": {
+        "domain": "Support",
+        "total": 6,
+        "billing_only_found": 0,
+        "five_dataset_found": 6,
+        "billing_only_pct": 0.0,
+        "five_dataset_pct": 100.0
+      },
+      "promo_cannibalization": {
+        "domain": "Marketing",
+        "total": 5,
+        "billing_only_found": 0,
+        "five_dataset_found": 5,
+        "billing_only_pct": 0.0,
+        "five_dataset_pct": 100.0
+      }
+    },
+    "overall_billing_only_pct": 19.4,
+    "overall_billing_only_found": 6,
+    "overall_five_dataset_pct": 100.0,
+    "overall_five_dataset_found": 31,
+    "total_true_drivers": 31
+  },
+  "exp3": {
+    "p50_latency_ms": 28.1,
+    "p95_latency_ms": 250.4,
+    "mean_latency_ms": 48.1,
+    "min_latency_ms": 26.5,
+    "max_latency_ms": 250.4,
+    "sql_provenance_pct": 100.0,
+    "total_sql_queries_verified": 72,
+    "mean_reconciliation_error_pct": 0.058,
+    "per_scenario_latency_ms": {
+      "SC-01": 250.38,
+      "SC-02": 34.87,
+      "SC-03": 35.4,
+      "SC-04": 31.84,
+      "SC-05": 31.32,
+      "SC-06": 27.9,
+      "SC-07": 27.44,
+      "SC-08": 28.08,
+      "SC-09": 26.51,
+      "SC-10": 27.43,
+      "SC-11": 28.13,
+      "SC-12": 27.81
+    }
+  }
+}

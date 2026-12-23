@@ -1,0 +1,2200 @@
+{
+  "SC-01": {
+    "agent": "hypothesis_driven_agentic_dag",
+    "scenario_id": "SC-01",
+    "steps": 7,
+    "latency_ms": 250.38,
+    "baseline_revenue_usd": 10599554.59,
+    "current_revenue_usd": 10390390.44,
+    "total_delta_usd": -209164.15,
+    "pct_delta": -1.97,
+    "claimed_drivers": [
+      "crm_slippage",
+      "telemetry_outage",
+      "promo_cannibalization"
+    ],
+    "falsified_drivers": [
+      "billing_contraction",
+      "support_sla_churn"
+    ],
+    "hypotheses": [
+      {
+        "hypothesis_id": "H-BILLING",
+        "driver": "billing_contraction",
+        "domain": "Billing",
+        "dataset": "billing_invoices",
+        "label": "Billing Seat Contraction & Payment Failures",
+        "segment": "NA / SMB / CoreCompute",
+        "status": "FALSIFIED_RED_HERRING",
+        "t_stat": -0.008,
+        "p_value": 0.994,
+        "linked_impact_usd": 0.0,
+        "evidence_summary": "No statistically significant billing contraction linked to revenue loss (p=9.94e-01, delta=USD 0)",
+        "sql": "WITH seg AS ( SELECT region, tier, product_line, AVG(CASE WHEN period='baseline' THEN plan_mrr_usd END) AS m1, STDDEV_SAMP(CASE WHEN period='baseline' THEN plan_mrr_usd END) AS s1, COUNT(CASE WHEN period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN period='current' THEN plan_mrr_usd END) AS m2, STDDEV_SAMP(CASE WHEN period='current' THEN plan_mrr_usd END) AS s2, COUNT(CASE WHEN period='current' THEN 1 END) AS n2, SUM(CASE WHEN period='current' AND contraction_flag=1 THEN plan_mrr_usd ELSE 0 END) - SUM(CASE WHEN period='baseline' AND account_id IN ( SELECT account_id FROM billing_invoices WHERE scenario_id=? AND period='current' AND contraction_flag=1 ) THEN plan_mrr_usd ELSE 0 END) AS linked_delta, SUM(CASE WHEN period='current' THEN contraction_flag ELSE 0 END) AS affected_cnt FROM billing_invoices WHERE scenario_id = ? GROUP BY 1,2,3 ) SELECT * FROM seg ORDER BY linked_delta ASC LIMIT 2",
+        "latency_ms": 40.78
+      },
+      {
+        "hypothesis_id": "H-CRM",
+        "driver": "crm_slippage",
+        "domain": "CRM",
+        "dataset": "crm_pipeline",
+        "label": "Enterprise CRM Deal Slippage",
+        "segment": "NA / Enterprise / CoreCompute",
+        "status": "CONFIRMED_DRIVER",
+        "t_stat": -3.789,
+        "p_value": 0.000151,
+        "linked_impact_usd": -160080.25,
+        "evidence_summary": "10 late-stage deals slipped (+23.9d); closed ARR fell USD 160,080 (p=1.51e-04)",
+        "sql": "WITH seg AS ( SELECT region, tier, product_line, AVG(CASE WHEN period='baseline' THEN closed_arr_usd END) AS m1, STDDEV_SAMP(CASE WHEN period='baseline' THEN closed_arr_usd END) AS s1, COUNT(CASE WHEN period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN period='current' THEN closed_arr_usd END) AS m2, STDDEV_SAMP(CASE WHEN period='current' THEN closed_arr_usd END) AS s2, COUNT(CASE WHEN period='current' THEN 1 END) AS n2, SUM(CASE WHEN period='current' THEN closed_arr_usd ELSE -closed_arr_usd END) AS linked_delta, SUM(CASE WHEN period='current' AND stage='Slipped-NextQ' THEN 1 ELSE 0 END) AS slipped_cnt, AVG(CASE WHEN period='current' THEN slipped_days END) - AVG(CASE WHEN period='baseline' THEN slipped_days END) AS slip_diff FROM crm_pipeline WHERE scenario_id = ? GROUP BY 1,2,3 ) SELECT * FROM seg ORDER BY linked_delta ASC, slip_diff DESC LIMIT 2",
+        "latency_ms": 4.38
+      },
+      {
+        "hypothesis_id": "H-TELEMETRY",
+        "driver": "telemetry_outage",
+        "domain": "Telemetry",
+        "dataset": "product_usage_telemetry",
+        "label": "Regional API Outage & Usage MRR Drop",
+        "segment": "EMEA / Enterprise / DataStream",
+        "status": "CONFIRMED_DRIVER",
+        "t_stat": -9.211,
+        "p_value": 3.23e-20,
+        "linked_impact_usd": -32448.61,
+        "evidence_summary": "API error rate spiked to 8.29% (262 outage min); usage MRR fell USD 32,449 (p=3.23e-20)",
+        "sql": "WITH t_agg AS ( SELECT account_id, period, region, tier, product_line, AVG(error_rate_pct) AS err_pct, AVG(outage_minutes) AS out_min, AVG(p99_latency_ms) AS p99 FROM product_usage_telemetry WHERE scenario_id = ? GROUP BY 1,2,3,4,5 ), joined AS ( SELECT t.region, t.tier, t.product_line, t.period, t.account_id, t.err_pct, t.out_min, b.usage_mrr_usd, b.churn_flag FROM t_agg t JOIN billing_invoices b ON b.scenario_id = ? AND b.account_id = t.account_id AND b.period = t.period ), seg AS ( SELECT region, tier, product_line, AVG(CASE WHEN period='baseline' THEN usage_mrr_usd END) AS m1, STDDEV_SAMP(CASE WHEN period='baseline' THEN usage_mrr_usd END) AS s1, COUNT(CASE WHEN period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN period='current' THEN usage_mrr_usd END) AS m2, STDDEV_SAMP(CASE WHEN period='current' THEN usage_mrr_usd END) AS s2, COUNT(CASE WHEN period='current' THEN 1 END) AS n2, SUM(CASE WHEN period='current' AND err_pct > 3.0 AND churn_flag=0 THEN usage_mrr_usd ELSE 0 END) - SUM(CASE WHEN period='baseline' AND account_id IN ( SELECT account_id FROM joined WHERE period='current' AND err_pct > 3.0 AND churn_flag=0 ) THEN usage_mrr_usd ELSE 0 END) AS linked_delta, AVG(CASE WHEN period='current' THEN err_pct END) AS cur_err, AVG(CASE WHEN period='current' THEN out_min END) AS cur_out FROM joined GROUP BY 1,2,3 ) SELECT * FROM seg ORDER BY linked_delta ASC, cur_err DESC LIMIT 2",
+        "latency_ms": 87.88
+      },
+      {
+        "hypothesis_id": "H-SUPPORT",
+        "driver": "support_sla_churn",
+        "domain": "Support",
+        "dataset": "support_incidents",
+        "label": "Support Sev-1 SLA Breach Churn Wave",
+        "segment": "NA / Enterprise / CoreCompute",
+        "status": "FALSIFIED_RED_HERRING",
+        "t_stat": -0.011,
+        "p_value": 0.991,
+        "linked_impact_usd": 0.0,
+        "evidence_summary": "Ticket uptick had healthy CSAT (4.58) and zero churn linkage (p=9.91e-01, delta=USD 0)",
+        "sql": "WITH joined AS ( SELECT s.region, s.tier, s.product_line, s.period, s.account_id, s.sla_breach, s.csat_score, b.net_revenue_usd, b.churn_flag FROM support_incidents s JOIN billing_invoices b ON b.scenario_id = ? AND b.account_id = s.account_id AND b.period = s.period WHERE s.scenario_id = ? ), seg AS ( SELECT region, tier, product_line, AVG(CASE WHEN period='baseline' THEN net_revenue_usd END) AS m1, STDDEV_SAMP(CASE WHEN period='baseline' THEN net_revenue_usd END) AS s1, COUNT(CASE WHEN period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN period='current' THEN net_revenue_usd END) AS m2, STDDEV_SAMP(CASE WHEN period='current' THEN net_revenue_usd END) AS s2, COUNT(CASE WHEN period='current' THEN 1 END) AS n2, SUM(CASE WHEN period='current' AND sla_breach=1 AND churn_flag=1 THEN net_revenue_usd ELSE 0 END) - SUM(CASE WHEN period='baseline' AND account_id IN ( SELECT account_id FROM joined WHERE period='current' AND sla_breach=1 AND churn_flag=1 ) THEN net_revenue_usd ELSE 0 END) AS linked_delta, SUM(CASE WHEN period='current' THEN sla_breach ELSE 0 END) AS breach_cnt, AVG(CASE WHEN period='current' THEN csat_score END) AS cur_csat FROM joined GROUP BY 1,2,3 ) SELECT * FROM seg ORDER BY linked_delta ASC, breach_cnt DESC LIMIT 2",
+        "latency_ms": 8.09
+      },
+      {
+        "hypothesis_id": "H-MARKETING",
+        "driver": "promo_cannibalization",
+        "domain": "Marketing",
+        "dataset": "marketing_campaigns",
+        "label": "Renewal Promo Discount Cannibalization",
+        "segment": "NA / Mid-Market / InsightAI",
+        "status": "CONFIRMED_DRIVER",
+        "t_stat": 10.903,
+        "p_value": 1.12e-27,
+        "linked_impact_usd": -16604.89,
+        "evidence_summary": "RENEW-SAVE30 redeemed by existing renewals; excess discounts eroded USD 16,605 (p=1.12e-27)",
+        "sql": "WITH cann_segs AS ( SELECT DISTINCT region, tier, product_line FROM marketing_campaigns WHERE scenario_id = ? AND period = 'current' AND cannibalized_existing_flag = 1 ), seg AS ( SELECT b.region, b.tier, b.product_line, AVG(CASE WHEN b.period='baseline' THEN b.discount_usd END) AS m1, STDDEV_SAMP(CASE WHEN b.period='baseline' THEN b.discount_usd END) AS s1, COUNT(CASE WHEN b.period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN b.period='current' THEN b.discount_usd END) AS m2, STDDEV_SAMP(CASE WHEN b.period='current' THEN b.discount_usd END) AS s2, COUNT(CASE WHEN b.period='current' THEN 1 END) AS n2, -(SUM(CASE WHEN b.period='current' THEN b.discount_usd ELSE -b.discount_usd END)) AS linked_delta, CASE WHEN c.region IS NOT NULL THEN 1 ELSE 0 END AS has_cann FROM billing_invoices b LEFT JOIN cann_segs c ON b.region = c.region AND b.tier = c.tier AND b.product_line = c.product_line WHERE b.scenario_id = ? GROUP BY 1,2,3, has_cann ) SELECT * FROM seg ORDER BY has_cann DESC, linked_delta ASC LIMIT 2",
+        "latency_ms": 38.81
+      }
+    ],
+    "dollar_bridge_sum_usd": -209133.75,
+    "residual_usd": -30.4,
+    "reconciliation_error_pct": 0.015,
+    "reconciled_within_1pct": true,
+    "bridge_waterfall": [
+      {
+        "label": "Baseline Revenue",
+        "value_usd": 10599554.59,
+        "type": "total"
+      },
+      {
+        "label": "CRM: NA / Enterprise / CoreCompute",
+        "driver": "crm_slippage",
+        "value_usd": -160080.25,
+        "type": "driver"
+      },
+      {
+        "label": "Telemetry: EMEA / Enterprise / DataStream",
+        "driver": "telemetry_outage",
+        "value_usd": -32448.61,
+        "type": "driver"
+      },
+      {
+        "label": "Marketing: NA / Mid-Market / InsightAI",
+        "driver": "promo_cannibalization",
+        "value_usd": -16604.89,
+        "type": "driver"
+      },
+      {
+        "label": "Organic Noise Residual",
+        "value_usd": -30.4,
+        "type": "residual"
+      },
+      {
+        "label": "Current Revenue",
+        "value_usd": 10390390.44,
+        "type": "total"
+      }
+    ],
+    "sql_traces": [
+      {
+        "stage": "1_variance_attribution",
+        "node_id": "VAR-00",
+        "sql": "WITH b AS (SELECT period, SUM(net_revenue_usd) AS rev FROM billing_invoices WHERE scenario_id = ? GROUP BY period), c AS (SELECT period, SUM(closed_arr_usd) AS rev FROM crm_pipeline WHERE scenario_id = ? GROUP BY period) SELECT b.period, ROUND(b.rev + c.rev, 2), ROUND(b.rev, 2), ROUND(c.rev, 2) FROM b JOIN c USING (period)",
+        "rows_returned": 2,
+        "latency_ms": 70.35
+      }
+    ],
+    "sql_provenance_pct": 100.0,
+    "title": "Q4 EMEA API Outage, Enterprise Deal Slippage & Promo Cannibalization",
+    "quarter": "2026-Q4",
+    "ground_truth_drivers": [
+      {
+        "driver": "telemetry_outage",
+        "region": "EMEA",
+        "tier": "Enterprise",
+        "product": "DataStream",
+        "severity": 0.42,
+        "ground_truth_impact_usd": -32448.35
+      },
+      {
+        "driver": "crm_slippage",
+        "region": "NA",
+        "tier": "Enterprise",
+        "product": "CoreCompute",
+        "severity": 0.38,
+        "ground_truth_impact_usd": -160080.25
+      },
+      {
+        "driver": "promo_cannibalization",
+        "region": "NA",
+        "tier": "Mid-Market",
+        "product": "InsightAI",
+        "severity": 0.34,
+        "ground_truth_impact_usd": -16603.82
+      }
+    ],
+    "ground_truth_red_herrings": [
+      {
+        "driver": "support_sla_churn",
+        "region": "APAC",
+        "tier": "SMB",
+        "product": "SecureVault",
+        "noise_note": "Minor SMB password-reset ticket surge with flat CSAT and zero churn delta"
+      },
+      {
+        "driver": "billing_contraction",
+        "region": "LATAM",
+        "tier": "SMB",
+        "product": "CoreCompute",
+        "noise_note": "Routine billing cycle date shift with unchanged net MRR"
+      }
+    ]
+  },
+  "SC-02": {
+    "agent": "hypothesis_driven_agentic_dag",
+    "scenario_id": "SC-02",
+    "steps": 7,
+    "latency_ms": 34.87,
+    "baseline_revenue_usd": 10626963.45,
+    "current_revenue_usd": 10574148.83,
+    "total_delta_usd": -52814.62,
+    "pct_delta": -0.5,
+    "claimed_drivers": [
+      "billing_contraction",
+      "support_sla_churn"
+    ],
+    "falsified_drivers": [
+      "crm_slippage",
+      "telemetry_outage",
+      "promo_cannibalization"
+    ],
+    "hypotheses": [
+      {
+        "hypothesis_id": "H-BILLING",
+        "driver": "billing_contraction",
+        "domain": "Billing",
+        "dataset": "billing_invoices",
+        "label": "Billing Seat Contraction & Payment Failures",
+        "segment": "EMEA / Mid-Market / CoreCompute",
+        "status": "CONFIRMED_DRIVER",
+        "t_stat": -8.655,
+        "p_value": 4.94e-18,
+        "linked_impact_usd": -15846.95,
+        "evidence_summary": "22 contracted accounts; plan MRR fell USD 2,084 -> USD 1,518 (p=4.94e-18)",
+        "sql": "WITH seg AS ( SELECT region, tier, product_line, AVG(CASE WHEN period='baseline' THEN plan_mrr_usd END) AS m1, STDDEV_SAMP(CASE WHEN period='baseline' THEN plan_mrr_usd END) AS s1, COUNT(CASE WHEN period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN period='current' THEN plan_mrr_usd END) AS m2, STDDEV_SAMP(CASE WHEN period='current' THEN plan_mrr_usd END) AS s2, COUNT(CASE WHEN period='current' THEN 1 END) AS n2, SUM(CASE WHEN period='current' AND contraction_flag=1 THEN plan_mrr_usd ELSE 0 END) - SUM(CASE WHEN period='baseline' AND account_id IN ( SELECT account_id FROM billing_invoices WHERE scenario_id=? AND period='current' AND contraction_flag=1 ) THEN plan_mrr_usd ELSE 0 END) AS linked_delta, SUM(CASE WHEN period='current' THEN contraction_flag ELSE 0 END) AS affected_cnt FROM billing_invoices WHERE scenario_id = ? GROUP BY 1,2,3 ) SELECT * FROM seg ORDER BY linked_delta ASC LIMIT 2",
+        "latency_ms": 5.93
+      },
+      {
+        "hypothesis_id": "H-CRM",
+        "driver": "crm_slippage",
+        "domain": "CRM",
+        "dataset": "crm_pipeline",
+        "label": "Enterprise CRM Deal Slippage",
+        "segment": "EMEA / SMB / InsightAI",
+        "status": "FALSIFIED_RED_HERRING",
+        "t_stat": 0.0,
+        "p_value": 1.0,
+        "linked_impact_usd": 0.0,
+        "evidence_summary": "Stage timestamp shift (+1.2d) had zero closed-ARR impact (p=1.00e+00, delta=USD 0)",
+        "sql": "WITH seg AS ( SELECT region, tier, product_line, AVG(CASE WHEN period='baseline' THEN closed_arr_usd END) AS m1, STDDEV_SAMP(CASE WHEN period='baseline' THEN closed_arr_usd END) AS s1, COUNT(CASE WHEN period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN period='current' THEN closed_arr_usd END) AS m2, STDDEV_SAMP(CASE WHEN period='current' THEN closed_arr_usd END) AS s2, COUNT(CASE WHEN period='current' THEN 1 END) AS n2, SUM(CASE WHEN period='current' THEN closed_arr_usd ELSE -closed_arr_usd END) AS linked_delta, SUM(CASE WHEN period='current' AND stage='Slipped-NextQ' THEN 1 ELSE 0 END) AS slipped_cnt, AVG(CASE WHEN period='current' THEN slipped_days END) - AVG(CASE WHEN period='baseline' THEN slipped_days END) AS slip_diff FROM crm_pipeline WHERE scenario_id = ? GROUP BY 1,2,3 ) SELECT * FROM seg ORDER BY linked_delta ASC, slip_diff DESC LIMIT 2",
+        "latency_ms": 3.65
+      },
+      {
+        "hypothesis_id": "H-TELEMETRY",
+        "driver": "telemetry_outage",
+        "domain": "Telemetry",
+        "dataset": "product_usage_telemetry",
+        "label": "Regional API Outage & Usage MRR Drop",
+        "segment": "LATAM / Enterprise / DataStream",
+        "status": "FALSIFIED_RED_HERRING",
+        "t_stat": 0.013,
+        "p_value": 0.99,
+        "linked_impact_usd": 0.0,
+        "evidence_summary": "Latency blip (0.75% err) caused zero usage-MRR loss (p=9.90e-01, delta=USD 0)",
+        "sql": "WITH t_agg AS ( SELECT account_id, period, region, tier, product_line, AVG(error_rate_pct) AS err_pct, AVG(outage_minutes) AS out_min, AVG(p99_latency_ms) AS p99 FROM product_usage_telemetry WHERE scenario_id = ? GROUP BY 1,2,3,4,5 ), joined AS ( SELECT t.region, t.tier, t.product_line, t.period, t.account_id, t.err_pct, t.out_min, b.usage_mrr_usd, b.churn_flag FROM t_agg t JOIN billing_invoices b ON b.scenario_id = ? AND b.account_id = t.account_id AND b.period = t.period ), seg AS ( SELECT region, tier, product_line, AVG(CASE WHEN period='baseline' THEN usage_mrr_usd END) AS m1, STDDEV_SAMP(CASE WHEN period='baseline' THEN usage_mrr_usd END) AS s1, COUNT(CASE WHEN period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN period='current' THEN usage_mrr_usd END) AS m2, STDDEV_SAMP(CASE WHEN period='current' THEN usage_mrr_usd END) AS s2, COUNT(CASE WHEN period='current' THEN 1 END) AS n2, SUM(CASE WHEN period='current' AND err_pct > 3.0 AND churn_flag=0 THEN usage_mrr_usd ELSE 0 END) - SUM(CASE WHEN period='baseline' AND account_id IN ( SELECT account_id FROM joined WHERE period='current' AND err_pct > 3.0 AND churn_flag=0 ) THEN usage_mrr_usd ELSE 0 END) AS linked_delta, AVG(CASE WHEN period='current' THEN err_pct END) AS cur_err, AVG(CASE WHEN period='current' THEN out_min END) AS cur_out FROM joined GROUP BY 1,2,3 ) SELECT * FROM seg ORDER BY linked_delta ASC, cur_err DESC LIMIT 2",
+        "latency_ms": 10.14
+      },
+      {
+        "hypothesis_id": "H-SUPPORT",
+        "driver": "support_sla_churn",
+        "domain": "Support",
+        "dataset": "support_incidents",
+        "label": "Support Sev-1 SLA Breach Churn Wave",
+        "segment": "NA / Mid-Market / SecureVault",
+        "status": "CONFIRMED_DRIVER",
+        "t_stat": -8.501,
+        "p_value": 1.88e-17,
+        "linked_impact_usd": -37107.61,
+        "evidence_summary": "12 Sev-1 SLA breaches (CSAT 2.30) drove USD 37,108 churn loss (p=1.88e-17)",
+        "sql": "WITH joined AS ( SELECT s.region, s.tier, s.product_line, s.period, s.account_id, s.sla_breach, s.csat_score, b.net_revenue_usd, b.churn_flag FROM support_incidents s JOIN billing_invoices b ON b.scenario_id = ? AND b.account_id = s.account_id AND b.period = s.period WHERE s.scenario_id = ? ), seg AS ( SELECT region, tier, product_line, AVG(CASE WHEN period='baseline' THEN net_revenue_usd END) AS m1, STDDEV_SAMP(CASE WHEN period='baseline' THEN net_revenue_usd END) AS s1, COUNT(CASE WHEN period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN period='current' THEN net_revenue_usd END) AS m2, STDDEV_SAMP(CASE WHEN period='current' THEN net_revenue_usd END) AS s2, COUNT(CASE WHEN period='current' THEN 1 END) AS n2, SUM(CASE WHEN period='current' AND sla_breach=1 AND churn_flag=1 THEN net_revenue_usd ELSE 0 END) - SUM(CASE WHEN period='baseline' AND account_id IN ( SELECT account_id FROM joined WHERE period='current' AND sla_breach=1 AND churn_flag=1 ) THEN net_revenue_usd ELSE 0 END) AS linked_delta, SUM(CASE WHEN period='current' THEN sla_breach ELSE 0 END) AS breach_cnt, AVG(CASE WHEN period='current' THEN csat_score END) AS cur_csat FROM joined GROUP BY 1,2,3 ) SELECT * FROM seg ORDER BY linked_delta ASC, breach_cnt DESC LIMIT 2",
+        "latency_ms": 7.96
+      },
+      {
+        "hypothesis_id": "H-MARKETING",
+        "driver": "promo_cannibalization",
+        "domain": "Marketing",
+        "dataset": "marketing_campaigns",
+        "label": "Renewal Promo Discount Cannibalization",
+        "segment": "EMEA / Enterprise / InsightAI",
+        "status": "FALSIFIED_RED_HERRING",
+        "t_stat": 0.013,
+        "p_value": 0.99,
+        "linked_impact_usd": 0.0,
+        "evidence_summary": "Marketing spend shift showed zero renewal discount erosion (p=9.90e-01, delta=USD -5)",
+        "sql": "WITH cann_segs AS ( SELECT DISTINCT region, tier, product_line FROM marketing_campaigns WHERE scenario_id = ? AND period = 'current' AND cannibalized_existing_flag = 1 ), seg AS ( SELECT b.region, b.tier, b.product_line, AVG(CASE WHEN b.period='baseline' THEN b.discount_usd END) AS m1, STDDEV_SAMP(CASE WHEN b.period='baseline' THEN b.discount_usd END) AS s1, COUNT(CASE WHEN b.period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN b.period='current' THEN b.discount_usd END) AS m2, STDDEV_SAMP(CASE WHEN b.period='current' THEN b.discount_usd END) AS s2, COUNT(CASE WHEN b.period='current' THEN 1 END) AS n2, -(SUM(CASE WHEN b.period='current' THEN b.discount_usd ELSE -b.discount_usd END)) AS linked_delta, CASE WHEN c.region IS NOT NULL THEN 1 ELSE 0 END AS has_cann FROM billing_invoices b LEFT JOIN cann_segs c ON b.region = c.region AND b.tier = c.tier AND b.product_line = c.product_line WHERE b.scenario_id = ? GROUP BY 1,2,3, has_cann ) SELECT * FROM seg ORDER BY has_cann DESC, linked_delta ASC LIMIT 2",
+        "latency_ms": 4.34
+      }
+    ],
+    "dollar_bridge_sum_usd": -52954.56,
+    "residual_usd": 139.94,
+    "reconciliation_error_pct": 0.265,
+    "reconciled_within_1pct": true,
+    "bridge_waterfall": [
+      {
+        "label": "Baseline Revenue",
+        "value_usd": 10626963.45,
+        "type": "total"
+      },
+      {
+        "label": "Support: NA / Mid-Market / SecureVault",
+        "driver": "support_sla_churn",
+        "value_usd": -37107.61,
+        "type": "driver"
+      },
+      {
+        "label": "Billing: EMEA / Mid-Market / CoreCompute",
+        "driver": "billing_contraction",
+        "value_usd": -15846.95,
+        "type": "driver"
+      },
+      {
+        "label": "Organic Noise Residual",
+        "value_usd": 139.94,
+        "type": "residual"
+      },
+      {
+        "label": "Current Revenue",
+        "value_usd": 10574148.83,
+        "type": "total"
+      }
+    ],
+    "sql_traces": [
+      {
+        "stage": "1_variance_attribution",
+        "node_id": "VAR-00",
+        "sql": "WITH b AS (SELECT period, SUM(net_revenue_usd) AS rev FROM billing_invoices WHERE scenario_id = ? GROUP BY period), c AS (SELECT period, SUM(closed_arr_usd) AS rev FROM crm_pipeline WHERE scenario_id = ? GROUP BY period) SELECT b.period, ROUND(b.rev + c.rev, 2), ROUND(b.rev, 2), ROUND(c.rev, 2) FROM b JOIN c USING (period)",
+        "rows_returned": 2,
+        "latency_ms": 2.81
+      }
+    ],
+    "sql_provenance_pct": 100.0,
+    "title": "NA Support SLA Crisis & Mid-Market Seat Contraction",
+    "quarter": "2026-Q3",
+    "ground_truth_drivers": [
+      {
+        "driver": "support_sla_churn",
+        "region": "NA",
+        "tier": "Mid-Market",
+        "product": "SecureVault",
+        "severity": 0.44,
+        "ground_truth_impact_usd": -37108.52
+      },
+      {
+        "driver": "billing_contraction",
+        "region": "EMEA",
+        "tier": "Mid-Market",
+        "product": "CoreCompute",
+        "severity": 0.35,
+        "ground_truth_impact_usd": -15848.01
+      }
+    ],
+    "ground_truth_red_herrings": [
+      {
+        "driver": "promo_cannibalization",
+        "region": "APAC",
+        "tier": "SMB",
+        "product": "InsightAI",
+        "noise_note": "Marketing spend reallocated from display to search; net revenue flat"
+      },
+      {
+        "driver": "telemetry_outage",
+        "region": "LATAM",
+        "tier": "Enterprise",
+        "product": "DataStream",
+        "noise_note": "Brief non-billable sandbox latency blip with zero usage MRR drop"
+      }
+    ]
+  },
+  "SC-03": {
+    "agent": "hypothesis_driven_agentic_dag",
+    "scenario_id": "SC-03",
+    "steps": 7,
+    "latency_ms": 35.4,
+    "baseline_revenue_usd": 10572866.86,
+    "current_revenue_usd": 10349701.09,
+    "total_delta_usd": -223165.77,
+    "pct_delta": -2.11,
+    "claimed_drivers": [
+      "crm_slippage",
+      "telemetry_outage",
+      "support_sla_churn"
+    ],
+    "falsified_drivers": [
+      "billing_contraction",
+      "promo_cannibalization"
+    ],
+    "hypotheses": [
+      {
+        "hypothesis_id": "H-BILLING",
+        "driver": "billing_contraction",
+        "domain": "Billing",
+        "dataset": "billing_invoices",
+        "label": "Billing Seat Contraction & Payment Failures",
+        "segment": "NA / Enterprise / CoreCompute",
+        "status": "FALSIFIED_RED_HERRING",
+        "t_stat": -0.001,
+        "p_value": 0.999,
+        "linked_impact_usd": 0.0,
+        "evidence_summary": "No statistically significant billing contraction linked to revenue loss (p=9.99e-01, delta=USD 0)",
+        "sql": "WITH seg AS ( SELECT region, tier, product_line, AVG(CASE WHEN period='baseline' THEN plan_mrr_usd END) AS m1, STDDEV_SAMP(CASE WHEN period='baseline' THEN plan_mrr_usd END) AS s1, COUNT(CASE WHEN period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN period='current' THEN plan_mrr_usd END) AS m2, STDDEV_SAMP(CASE WHEN period='current' THEN plan_mrr_usd END) AS s2, COUNT(CASE WHEN period='current' THEN 1 END) AS n2, SUM(CASE WHEN period='current' AND contraction_flag=1 THEN plan_mrr_usd ELSE 0 END) - SUM(CASE WHEN period='baseline' AND account_id IN ( SELECT account_id FROM billing_invoices WHERE scenario_id=? AND period='current' AND contraction_flag=1 ) THEN plan_mrr_usd ELSE 0 END) AS linked_delta, SUM(CASE WHEN period='current' THEN contraction_flag ELSE 0 END) AS affected_cnt FROM billing_invoices WHERE scenario_id = ? GROUP BY 1,2,3 ) SELECT * FROM seg ORDER BY linked_delta ASC LIMIT 2",
+        "latency_ms": 5.36
+      },
+      {
+        "hypothesis_id": "H-CRM",
+        "driver": "crm_slippage",
+        "domain": "CRM",
+        "dataset": "crm_pipeline",
+        "label": "Enterprise CRM Deal Slippage",
+        "segment": "EMEA / Enterprise / SecureVault",
+        "status": "CONFIRMED_DRIVER",
+        "t_stat": -3.868,
+        "p_value": 0.00011,
+        "linked_impact_usd": -149668.81,
+        "evidence_summary": "10 late-stage deals slipped (+24.3d); closed ARR fell USD 149,669 (p=1.10e-04)",
+        "sql": "WITH seg AS ( SELECT region, tier, product_line, AVG(CASE WHEN period='baseline' THEN closed_arr_usd END) AS m1, STDDEV_SAMP(CASE WHEN period='baseline' THEN closed_arr_usd END) AS s1, COUNT(CASE WHEN period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN period='current' THEN closed_arr_usd END) AS m2, STDDEV_SAMP(CASE WHEN period='current' THEN closed_arr_usd END) AS s2, COUNT(CASE WHEN period='current' THEN 1 END) AS n2, SUM(CASE WHEN period='current' THEN closed_arr_usd ELSE -closed_arr_usd END) AS linked_delta, SUM(CASE WHEN period='current' AND stage='Slipped-NextQ' THEN 1 ELSE 0 END) AS slipped_cnt, AVG(CASE WHEN period='current' THEN slipped_days END) - AVG(CASE WHEN period='baseline' THEN slipped_days END) AS slip_diff FROM crm_pipeline WHERE scenario_id = ? GROUP BY 1,2,3 ) SELECT * FROM seg ORDER BY linked_delta ASC, slip_diff DESC LIMIT 2",
+        "latency_ms": 4.06
+      },
+      {
+        "hypothesis_id": "H-TELEMETRY",
+        "driver": "telemetry_outage",
+        "domain": "Telemetry",
+        "dataset": "product_usage_telemetry",
+        "label": "Regional API Outage & Usage MRR Drop",
+        "segment": "APAC / Enterprise / DataStream",
+        "status": "CONFIRMED_DRIVER",
+        "t_stat": -10.877,
+        "p_value": 1.48e-27,
+        "linked_impact_usd": -35464.65,
+        "evidence_summary": "API error rate spiked to 8.35% (229 outage min); usage MRR fell USD 35,465 (p=1.48e-27)",
+        "sql": "WITH t_agg AS ( SELECT account_id, period, region, tier, product_line, AVG(error_rate_pct) AS err_pct, AVG(outage_minutes) AS out_min, AVG(p99_latency_ms) AS p99 FROM product_usage_telemetry WHERE scenario_id = ? GROUP BY 1,2,3,4,5 ), joined AS ( SELECT t.region, t.tier, t.product_line, t.period, t.account_id, t.err_pct, t.out_min, b.usage_mrr_usd, b.churn_flag FROM t_agg t JOIN billing_invoices b ON b.scenario_id = ? AND b.account_id = t.account_id AND b.period = t.period ), seg AS ( SELECT region, tier, product_line, AVG(CASE WHEN period='baseline' THEN usage_mrr_usd END) AS m1, STDDEV_SAMP(CASE WHEN period='baseline' THEN usage_mrr_usd END) AS s1, COUNT(CASE WHEN period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN period='current' THEN usage_mrr_usd END) AS m2, STDDEV_SAMP(CASE WHEN period='current' THEN usage_mrr_usd END) AS s2, COUNT(CASE WHEN period='current' THEN 1 END) AS n2, SUM(CASE WHEN period='current' AND err_pct > 3.0 AND churn_flag=0 THEN usage_mrr_usd ELSE 0 END) - SUM(CASE WHEN period='baseline' AND account_id IN ( SELECT account_id FROM joined WHERE period='current' AND err_pct > 3.0 AND churn_flag=0 ) THEN usage_mrr_usd ELSE 0 END) AS linked_delta, AVG(CASE WHEN period='current' THEN err_pct END) AS cur_err, AVG(CASE WHEN period='current' THEN out_min END) AS cur_out FROM joined GROUP BY 1,2,3 ) SELECT * FROM seg ORDER BY linked_delta ASC, cur_err DESC LIMIT 2",
+        "latency_ms": 11.17
+      },
+      {
+        "hypothesis_id": "H-SUPPORT",
+        "driver": "support_sla_churn",
+        "domain": "Support",
+        "dataset": "support_incidents",
+        "label": "Support Sev-1 SLA Breach Churn Wave",
+        "segment": "APAC / Mid-Market / DataStream",
+        "status": "CONFIRMED_DRIVER",
+        "t_stat": -8.804,
+        "p_value": 1.32e-18,
+        "linked_impact_usd": -37987.74,
+        "evidence_summary": "12 Sev-1 SLA breaches (CSAT 2.10) drove USD 37,988 churn loss (p=1.32e-18)",
+        "sql": "WITH joined AS ( SELECT s.region, s.tier, s.product_line, s.period, s.account_id, s.sla_breach, s.csat_score, b.net_revenue_usd, b.churn_flag FROM support_incidents s JOIN billing_invoices b ON b.scenario_id = ? AND b.account_id = s.account_id AND b.period = s.period WHERE s.scenario_id = ? ), seg AS ( SELECT region, tier, product_line, AVG(CASE WHEN period='baseline' THEN net_revenue_usd END) AS m1, STDDEV_SAMP(CASE WHEN period='baseline' THEN net_revenue_usd END) AS s1, COUNT(CASE WHEN period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN period='current' THEN net_revenue_usd END) AS m2, STDDEV_SAMP(CASE WHEN period='current' THEN net_revenue_usd END) AS s2, COUNT(CASE WHEN period='current' THEN 1 END) AS n2, SUM(CASE WHEN period='current' AND sla_breach=1 AND churn_flag=1 THEN net_revenue_usd ELSE 0 END) - SUM(CASE WHEN period='baseline' AND account_id IN ( SELECT account_id FROM joined WHERE period='current' AND sla_breach=1 AND churn_flag=1 ) THEN net_revenue_usd ELSE 0 END) AS linked_delta, SUM(CASE WHEN period='current' THEN sla_breach ELSE 0 END) AS breach_cnt, AVG(CASE WHEN period='current' THEN csat_score END) AS cur_csat FROM joined GROUP BY 1,2,3 ) SELECT * FROM seg ORDER BY linked_delta ASC, breach_cnt DESC LIMIT 2",
+        "latency_ms": 8.19
+      },
+      {
+        "hypothesis_id": "H-MARKETING",
+        "driver": "promo_cannibalization",
+        "domain": "Marketing",
+        "dataset": "marketing_campaigns",
+        "label": "Renewal Promo Discount Cannibalization",
+        "segment": "APAC / Enterprise / InsightAI",
+        "status": "FALSIFIED_RED_HERRING",
+        "t_stat": 0.013,
+        "p_value": 0.99,
+        "linked_impact_usd": 0.0,
+        "evidence_summary": "Marketing spend shift showed zero renewal discount erosion (p=9.90e-01, delta=USD -5)",
+        "sql": "WITH cann_segs AS ( SELECT DISTINCT region, tier, product_line FROM marketing_campaigns WHERE scenario_id = ? AND period = 'current' AND cannibalized_existing_flag = 1 ), seg AS ( SELECT b.region, b.tier, b.product_line, AVG(CASE WHEN b.period='baseline' THEN b.discount_usd END) AS m1, STDDEV_SAMP(CASE WHEN b.period='baseline' THEN b.discount_usd END) AS s1, COUNT(CASE WHEN b.period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN b.period='current' THEN b.discount_usd END) AS m2, STDDEV_SAMP(CASE WHEN b.period='current' THEN b.discount_usd END) AS s2, COUNT(CASE WHEN b.period='current' THEN 1 END) AS n2, -(SUM(CASE WHEN b.period='current' THEN b.discount_usd ELSE -b.discount_usd END)) AS linked_delta, CASE WHEN c.region IS NOT NULL THEN 1 ELSE 0 END AS has_cann FROM billing_invoices b LEFT JOIN cann_segs c ON b.region = c.region AND b.tier = c.tier AND b.product_line = c.product_line WHERE b.scenario_id = ? GROUP BY 1,2,3, has_cann ) SELECT * FROM seg ORDER BY has_cann DESC, linked_delta ASC LIMIT 2",
+        "latency_ms": 4.02
+      }
+    ],
+    "dollar_bridge_sum_usd": -223121.2,
+    "residual_usd": -44.57,
+    "reconciliation_error_pct": 0.02,
+    "reconciled_within_1pct": true,
+    "bridge_waterfall": [
+      {
+        "label": "Baseline Revenue",
+        "value_usd": 10572866.86,
+        "type": "total"
+      },
+      {
+        "label": "CRM: EMEA / Enterprise / SecureVault",
+        "driver": "crm_slippage",
+        "value_usd": -149668.81,
+        "type": "driver"
+      },
+      {
+        "label": "Support: APAC / Mid-Market / DataStream",
+        "driver": "support_sla_churn",
+        "value_usd": -37987.74,
+        "type": "driver"
+      },
+      {
+        "label": "Telemetry: APAC / Enterprise / DataStream",
+        "driver": "telemetry_outage",
+        "value_usd": -35464.65,
+        "type": "driver"
+      },
+      {
+        "label": "Organic Noise Residual",
+        "value_usd": -44.57,
+        "type": "residual"
+      },
+      {
+        "label": "Current Revenue",
+        "value_usd": 10349701.09,
+        "type": "total"
+      }
+    ],
+    "sql_traces": [
+      {
+        "stage": "1_variance_attribution",
+        "node_id": "VAR-00",
+        "sql": "WITH b AS (SELECT period, SUM(net_revenue_usd) AS rev FROM billing_invoices WHERE scenario_id = ? GROUP BY period), c AS (SELECT period, SUM(closed_arr_usd) AS rev FROM crm_pipeline WHERE scenario_id = ? GROUP BY period) SELECT b.period, ROUND(b.rev + c.rev, 2), ROUND(b.rev, 2), ROUND(c.rev, 2) FROM b JOIN c USING (period)",
+        "rows_returned": 2,
+        "latency_ms": 2.55
+      }
+    ],
+    "sql_provenance_pct": 100.0,
+    "title": "APAC DataStream Outage, Support Escalations & CRM Slippage",
+    "quarter": "2026-Q2",
+    "ground_truth_drivers": [
+      {
+        "driver": "telemetry_outage",
+        "region": "APAC",
+        "tier": "Enterprise",
+        "product": "DataStream",
+        "severity": 0.46,
+        "ground_truth_impact_usd": -35462.7
+      },
+      {
+        "driver": "support_sla_churn",
+        "region": "APAC",
+        "tier": "Mid-Market",
+        "product": "DataStream",
+        "severity": 0.36,
+        "ground_truth_impact_usd": -37986.33
+      },
+      {
+        "driver": "crm_slippage",
+        "region": "EMEA",
+        "tier": "Enterprise",
+        "product": "SecureVault",
+        "severity": 0.32,
+        "ground_truth_impact_usd": -149668.81
+      }
+    ],
+    "ground_truth_red_herrings": [
+      {
+        "driver": "promo_cannibalization",
+        "region": "NA",
+        "tier": "SMB",
+        "product": "CoreCompute",
+        "noise_note": "Brand awareness campaign spend dip with zero discount erosion"
+      },
+      {
+        "driver": "billing_contraction",
+        "region": "LATAM",
+        "tier": "Mid-Market",
+        "product": "InsightAI",
+        "noise_note": "Small FX rounding variance within normal noise band"
+      }
+    ]
+  },
+  "SC-04": {
+    "agent": "hypothesis_driven_agentic_dag",
+    "scenario_id": "SC-04",
+    "steps": 7,
+    "latency_ms": 31.84,
+    "baseline_revenue_usd": 10593340.96,
+    "current_revenue_usd": 10383060.7,
+    "total_delta_usd": -210280.26,
+    "pct_delta": -1.99,
+    "claimed_drivers": [
+      "crm_slippage",
+      "promo_cannibalization"
+    ],
+    "falsified_drivers": [
+      "billing_contraction",
+      "telemetry_outage",
+      "support_sla_churn"
+    ],
+    "hypotheses": [
+      {
+        "hypothesis_id": "H-BILLING",
+        "driver": "billing_contraction",
+        "domain": "Billing",
+        "dataset": "billing_invoices",
+        "label": "Billing Seat Contraction & Payment Failures",
+        "segment": "NA / Enterprise / CoreCompute",
+        "status": "FALSIFIED_RED_HERRING",
+        "t_stat": 0.002,
+        "p_value": 0.998,
+        "linked_impact_usd": 0.0,
+        "evidence_summary": "No statistically significant billing contraction linked to revenue loss (p=9.98e-01, delta=USD 0)",
+        "sql": "WITH seg AS ( SELECT region, tier, product_line, AVG(CASE WHEN period='baseline' THEN plan_mrr_usd END) AS m1, STDDEV_SAMP(CASE WHEN period='baseline' THEN plan_mrr_usd END) AS s1, COUNT(CASE WHEN period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN period='current' THEN plan_mrr_usd END) AS m2, STDDEV_SAMP(CASE WHEN period='current' THEN plan_mrr_usd END) AS s2, COUNT(CASE WHEN period='current' THEN 1 END) AS n2, SUM(CASE WHEN period='current' AND contraction_flag=1 THEN plan_mrr_usd ELSE 0 END) - SUM(CASE WHEN period='baseline' AND account_id IN ( SELECT account_id FROM billing_invoices WHERE scenario_id=? AND period='current' AND contraction_flag=1 ) THEN plan_mrr_usd ELSE 0 END) AS linked_delta, SUM(CASE WHEN period='current' THEN contraction_flag ELSE 0 END) AS affected_cnt FROM billing_invoices WHERE scenario_id = ? GROUP BY 1,2,3 ) SELECT * FROM seg ORDER BY linked_delta ASC LIMIT 2",
+        "latency_ms": 4.94
+      },
+      {
+        "hypothesis_id": "H-CRM",
+        "driver": "crm_slippage",
+        "domain": "CRM",
+        "dataset": "crm_pipeline",
+        "label": "Enterprise CRM Deal Slippage",
+        "segment": "NA / Enterprise / InsightAI",
+        "status": "CONFIRMED_DRIVER",
+        "t_stat": -3.77,
+        "p_value": 0.000163,
+        "linked_impact_usd": -157440.29,
+        "evidence_summary": "10 late-stage deals slipped (+26.4d); closed ARR fell USD 157,440 (p=1.63e-04)",
+        "sql": "WITH seg AS ( SELECT region, tier, product_line, AVG(CASE WHEN period='baseline' THEN closed_arr_usd END) AS m1, STDDEV_SAMP(CASE WHEN period='baseline' THEN closed_arr_usd END) AS s1, COUNT(CASE WHEN period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN period='current' THEN closed_arr_usd END) AS m2, STDDEV_SAMP(CASE WHEN period='current' THEN closed_arr_usd END) AS s2, COUNT(CASE WHEN period='current' THEN 1 END) AS n2, SUM(CASE WHEN period='current' THEN closed_arr_usd ELSE -closed_arr_usd END) AS linked_delta, SUM(CASE WHEN period='current' AND stage='Slipped-NextQ' THEN 1 ELSE 0 END) AS slipped_cnt, AVG(CASE WHEN period='current' THEN slipped_days END) - AVG(CASE WHEN period='baseline' THEN slipped_days END) AS slip_diff FROM crm_pipeline WHERE scenario_id = ? GROUP BY 1,2,3 ) SELECT * FROM seg ORDER BY linked_delta ASC, slip_diff DESC LIMIT 2",
+        "latency_ms": 3.69
+      },
+      {
+        "hypothesis_id": "H-TELEMETRY",
+        "driver": "telemetry_outage",
+        "domain": "Telemetry",
+        "dataset": "product_usage_telemetry",
+        "label": "Regional API Outage & Usage MRR Drop",
+        "segment": "APAC / SMB / CoreCompute",
+        "status": "FALSIFIED_RED_HERRING",
+        "t_stat": 0.008,
+        "p_value": 0.994,
+        "linked_impact_usd": 0.0,
+        "evidence_summary": "Latency blip (0.74% err) caused zero usage-MRR loss (p=9.94e-01, delta=USD 0)",
+        "sql": "WITH t_agg AS ( SELECT account_id, period, region, tier, product_line, AVG(error_rate_pct) AS err_pct, AVG(outage_minutes) AS out_min, AVG(p99_latency_ms) AS p99 FROM product_usage_telemetry WHERE scenario_id = ? GROUP BY 1,2,3,4,5 ), joined AS ( SELECT t.region, t.tier, t.product_line, t.period, t.account_id, t.err_pct, t.out_min, b.usage_mrr_usd, b.churn_flag FROM t_agg t JOIN billing_invoices b ON b.scenario_id = ? AND b.account_id = t.account_id AND b.period = t.period ), seg AS ( SELECT region, tier, product_line, AVG(CASE WHEN period='baseline' THEN usage_mrr_usd END) AS m1, STDDEV_SAMP(CASE WHEN period='baseline' THEN usage_mrr_usd END) AS s1, COUNT(CASE WHEN period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN period='current' THEN usage_mrr_usd END) AS m2, STDDEV_SAMP(CASE WHEN period='current' THEN usage_mrr_usd END) AS s2, COUNT(CASE WHEN period='current' THEN 1 END) AS n2, SUM(CASE WHEN period='current' AND err_pct > 3.0 AND churn_flag=0 THEN usage_mrr_usd ELSE 0 END) - SUM(CASE WHEN period='baseline' AND account_id IN ( SELECT account_id FROM joined WHERE period='current' AND err_pct > 3.0 AND churn_flag=0 ) THEN usage_mrr_usd ELSE 0 END) AS linked_delta, AVG(CASE WHEN period='current' THEN err_pct END) AS cur_err, AVG(CASE WHEN period='current' THEN out_min END) AS cur_out FROM joined GROUP BY 1,2,3 ) SELECT * FROM seg ORDER BY linked_delta ASC, cur_err DESC LIMIT 2",
+        "latency_ms": 9.52
+      },
+      {
+        "hypothesis_id": "H-SUPPORT",
+        "driver": "support_sla_churn",
+        "domain": "Support",
+        "dataset": "support_incidents",
+        "label": "Support Sev-1 SLA Breach Churn Wave",
+        "segment": "NA / SMB / CoreCompute",
+        "status": "FALSIFIED_RED_HERRING",
+        "t_stat": -0.025,
+        "p_value": 0.98,
+        "linked_impact_usd": 0.0,
+        "evidence_summary": "Ticket uptick had healthy CSAT (4.46) and zero churn linkage (p=9.80e-01, delta=USD 0)",
+        "sql": "WITH joined AS ( SELECT s.region, s.tier, s.product_line, s.period, s.account_id, s.sla_breach, s.csat_score, b.net_revenue_usd, b.churn_flag FROM support_incidents s JOIN billing_invoices b ON b.scenario_id = ? AND b.account_id = s.account_id AND b.period = s.period WHERE s.scenario_id = ? ), seg AS ( SELECT region, tier, product_line, AVG(CASE WHEN period='baseline' THEN net_revenue_usd END) AS m1, STDDEV_SAMP(CASE WHEN period='baseline' THEN net_revenue_usd END) AS s1, COUNT(CASE WHEN period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN period='current' THEN net_revenue_usd END) AS m2, STDDEV_SAMP(CASE WHEN period='current' THEN net_revenue_usd END) AS s2, COUNT(CASE WHEN period='current' THEN 1 END) AS n2, SUM(CASE WHEN period='current' AND sla_breach=1 AND churn_flag=1 THEN net_revenue_usd ELSE 0 END) - SUM(CASE WHEN period='baseline' AND account_id IN ( SELECT account_id FROM joined WHERE period='current' AND sla_breach=1 AND churn_flag=1 ) THEN net_revenue_usd ELSE 0 END) AS linked_delta, SUM(CASE WHEN period='current' THEN sla_breach ELSE 0 END) AS breach_cnt, AVG(CASE WHEN period='current' THEN csat_score END) AS cur_csat FROM joined GROUP BY 1,2,3 ) SELECT * FROM seg ORDER BY linked_delta ASC, breach_cnt DESC LIMIT 2",
+        "latency_ms": 6.57
+      },
+      {
+        "hypothesis_id": "H-MARKETING",
+        "driver": "promo_cannibalization",
+        "domain": "Marketing",
+        "dataset": "marketing_campaigns",
+        "label": "Renewal Promo Discount Cannibalization",
+        "segment": "EMEA / Enterprise / InsightAI",
+        "status": "CONFIRMED_DRIVER",
+        "t_stat": 11.161,
+        "p_value": 6.35e-29,
+        "linked_impact_usd": -52838.36,
+        "evidence_summary": "RENEW-SAVE30 redeemed by existing renewals; excess discounts eroded USD 52,838 (p=6.35e-29)",
+        "sql": "WITH cann_segs AS ( SELECT DISTINCT region, tier, product_line FROM marketing_campaigns WHERE scenario_id = ? AND period = 'current' AND cannibalized_existing_flag = 1 ), seg AS ( SELECT b.region, b.tier, b.product_line, AVG(CASE WHEN b.period='baseline' THEN b.discount_usd END) AS m1, STDDEV_SAMP(CASE WHEN b.period='baseline' THEN b.discount_usd END) AS s1, COUNT(CASE WHEN b.period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN b.period='current' THEN b.discount_usd END) AS m2, STDDEV_SAMP(CASE WHEN b.period='current' THEN b.discount_usd END) AS s2, COUNT(CASE WHEN b.period='current' THEN 1 END) AS n2, -(SUM(CASE WHEN b.period='current' THEN b.discount_usd ELSE -b.discount_usd END)) AS linked_delta, CASE WHEN c.region IS NOT NULL THEN 1 ELSE 0 END AS has_cann FROM billing_invoices b LEFT JOIN cann_segs c ON b.region = c.region AND b.tier = c.tier AND b.product_line = c.product_line WHERE b.scenario_id = ? GROUP BY 1,2,3, has_cann ) SELECT * FROM seg ORDER BY has_cann DESC, linked_delta ASC LIMIT 2",
+        "latency_ms": 4.59
+      }
+    ],
+    "dollar_bridge_sum_usd": -210278.65,
+    "residual_usd": -1.61,
+    "reconciliation_error_pct": 0.001,
+    "reconciled_within_1pct": true,
+    "bridge_waterfall": [
+      {
+        "label": "Baseline Revenue",
+        "value_usd": 10593340.96,
+        "type": "total"
+      },
+      {
+        "label": "CRM: NA / Enterprise / InsightAI",
+        "driver": "crm_slippage",
+        "value_usd": -157440.29,
+        "type": "driver"
+      },
+      {
+        "label": "Marketing: EMEA / Enterprise / InsightAI",
+        "driver": "promo_cannibalization",
+        "value_usd": -52838.36,
+        "type": "driver"
+      },
+      {
+        "label": "Organic Noise Residual",
+        "value_usd": -1.61,
+        "type": "residual"
+      },
+      {
+        "label": "Current Revenue",
+        "value_usd": 10383060.7,
+        "type": "total"
+      }
+    ],
+    "sql_traces": [
+      {
+        "stage": "1_variance_attribution",
+        "node_id": "VAR-00",
+        "sql": "WITH b AS (SELECT period, SUM(net_revenue_usd) AS rev FROM billing_invoices WHERE scenario_id = ? GROUP BY period), c AS (SELECT period, SUM(closed_arr_usd) AS rev FROM crm_pipeline WHERE scenario_id = ? GROUP BY period) SELECT b.period, ROUND(b.rev + c.rev, 2), ROUND(b.rev, 2), ROUND(c.rev, 2) FROM b JOIN c USING (period)",
+        "rows_returned": 2,
+        "latency_ms": 2.47
+      }
+    ],
+    "sql_provenance_pct": 100.0,
+    "title": "Global InsightAI Promo Cannibalization & Enterprise CRM Slippage",
+    "quarter": "2026-Q1",
+    "ground_truth_drivers": [
+      {
+        "driver": "promo_cannibalization",
+        "region": "EMEA",
+        "tier": "Enterprise",
+        "product": "InsightAI",
+        "severity": 0.41,
+        "ground_truth_impact_usd": -52841.56
+      },
+      {
+        "driver": "crm_slippage",
+        "region": "NA",
+        "tier": "Enterprise",
+        "product": "InsightAI",
+        "severity": 0.39,
+        "ground_truth_impact_usd": -157440.29
+      }
+    ],
+    "ground_truth_red_herrings": [
+      {
+        "driver": "telemetry_outage",
+        "region": "APAC",
+        "tier": "SMB",
+        "product": "CoreCompute",
+        "noise_note": "Scheduled maintenance window on flat-rate SMB plans"
+      },
+      {
+        "driver": "support_sla_churn",
+        "region": "LATAM",
+        "tier": "SMB",
+        "product": "SecureVault",
+        "noise_note": "Onboarding ticket volume grew with new signups; CSAT stayed 4.6"
+      }
+    ]
+  },
+  "SC-05": {
+    "agent": "hypothesis_driven_agentic_dag",
+    "scenario_id": "SC-05",
+    "steps": 7,
+    "latency_ms": 31.32,
+    "baseline_revenue_usd": 10604533.6,
+    "current_revenue_usd": 10452866.54,
+    "total_delta_usd": -151667.06,
+    "pct_delta": -1.43,
+    "claimed_drivers": [
+      "billing_contraction",
+      "telemetry_outage",
+      "support_sla_churn"
+    ],
+    "falsified_drivers": [
+      "crm_slippage",
+      "promo_cannibalization"
+    ],
+    "hypotheses": [
+      {
+        "hypothesis_id": "H-BILLING",
+        "driver": "billing_contraction",
+        "domain": "Billing",
+        "dataset": "billing_invoices",
+        "label": "Billing Seat Contraction & Payment Failures",
+        "segment": "NA / Enterprise / CoreCompute",
+        "status": "CONFIRMED_DRIVER",
+        "t_stat": -8.465,
+        "p_value": 2.56e-17,
+        "linked_impact_usd": -42675.7,
+        "evidence_summary": "22 contracted accounts; plan MRR fell USD 5,201 -> USD 3,677 (p=2.56e-17)",
+        "sql": "WITH seg AS ( SELECT region, tier, product_line, AVG(CASE WHEN period='baseline' THEN plan_mrr_usd END) AS m1, STDDEV_SAMP(CASE WHEN period='baseline' THEN plan_mrr_usd END) AS s1, COUNT(CASE WHEN period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN period='current' THEN plan_mrr_usd END) AS m2, STDDEV_SAMP(CASE WHEN period='current' THEN plan_mrr_usd END) AS s2, COUNT(CASE WHEN period='current' THEN 1 END) AS n2, SUM(CASE WHEN period='current' AND contraction_flag=1 THEN plan_mrr_usd ELSE 0 END) - SUM(CASE WHEN period='baseline' AND account_id IN ( SELECT account_id FROM billing_invoices WHERE scenario_id=? AND period='current' AND contraction_flag=1 ) THEN plan_mrr_usd ELSE 0 END) AS linked_delta, SUM(CASE WHEN period='current' THEN contraction_flag ELSE 0 END) AS affected_cnt FROM billing_invoices WHERE scenario_id = ? GROUP BY 1,2,3 ) SELECT * FROM seg ORDER BY linked_delta ASC LIMIT 2",
+        "latency_ms": 5.07
+      },
+      {
+        "hypothesis_id": "H-CRM",
+        "driver": "crm_slippage",
+        "domain": "CRM",
+        "dataset": "crm_pipeline",
+        "label": "Enterprise CRM Deal Slippage",
+        "segment": "APAC / SMB / InsightAI",
+        "status": "FALSIFIED_RED_HERRING",
+        "t_stat": 0.0,
+        "p_value": 1.0,
+        "linked_impact_usd": 0.0,
+        "evidence_summary": "Stage timestamp shift (+4.3d) had zero closed-ARR impact (p=1.00e+00, delta=USD 0)",
+        "sql": "WITH seg AS ( SELECT region, tier, product_line, AVG(CASE WHEN period='baseline' THEN closed_arr_usd END) AS m1, STDDEV_SAMP(CASE WHEN period='baseline' THEN closed_arr_usd END) AS s1, COUNT(CASE WHEN period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN period='current' THEN closed_arr_usd END) AS m2, STDDEV_SAMP(CASE WHEN period='current' THEN closed_arr_usd END) AS s2, COUNT(CASE WHEN period='current' THEN 1 END) AS n2, SUM(CASE WHEN period='current' THEN closed_arr_usd ELSE -closed_arr_usd END) AS linked_delta, SUM(CASE WHEN period='current' AND stage='Slipped-NextQ' THEN 1 ELSE 0 END) AS slipped_cnt, AVG(CASE WHEN period='current' THEN slipped_days END) - AVG(CASE WHEN period='baseline' THEN slipped_days END) AS slip_diff FROM crm_pipeline WHERE scenario_id = ? GROUP BY 1,2,3 ) SELECT * FROM seg ORDER BY linked_delta ASC, slip_diff DESC LIMIT 2",
+        "latency_ms": 3.13
+      },
+      {
+        "hypothesis_id": "H-TELEMETRY",
+        "driver": "telemetry_outage",
+        "domain": "Telemetry",
+        "dataset": "product_usage_telemetry",
+        "label": "Regional API Outage & Usage MRR Drop",
+        "segment": "NA / Mid-Market / CoreCompute",
+        "status": "CONFIRMED_DRIVER",
+        "t_stat": -10.263,
+        "p_value": 1.03e-24,
+        "linked_impact_usd": -10732.71,
+        "evidence_summary": "API error rate spiked to 8.38% (257 outage min); usage MRR fell USD 10,733 (p=1.03e-24)",
+        "sql": "WITH t_agg AS ( SELECT account_id, period, region, tier, product_line, AVG(error_rate_pct) AS err_pct, AVG(outage_minutes) AS out_min, AVG(p99_latency_ms) AS p99 FROM product_usage_telemetry WHERE scenario_id = ? GROUP BY 1,2,3,4,5 ), joined AS ( SELECT t.region, t.tier, t.product_line, t.period, t.account_id, t.err_pct, t.out_min, b.usage_mrr_usd, b.churn_flag FROM t_agg t JOIN billing_invoices b ON b.scenario_id = ? AND b.account_id = t.account_id AND b.period = t.period ), seg AS ( SELECT region, tier, product_line, AVG(CASE WHEN period='baseline' THEN usage_mrr_usd END) AS m1, STDDEV_SAMP(CASE WHEN period='baseline' THEN usage_mrr_usd END) AS s1, COUNT(CASE WHEN period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN period='current' THEN usage_mrr_usd END) AS m2, STDDEV_SAMP(CASE WHEN period='current' THEN usage_mrr_usd END) AS s2, COUNT(CASE WHEN period='current' THEN 1 END) AS n2, SUM(CASE WHEN period='current' AND err_pct > 3.0 AND churn_flag=0 THEN usage_mrr_usd ELSE 0 END) - SUM(CASE WHEN period='baseline' AND account_id IN ( SELECT account_id FROM joined WHERE period='current' AND err_pct > 3.0 AND churn_flag=0 ) THEN usage_mrr_usd ELSE 0 END) AS linked_delta, AVG(CASE WHEN period='current' THEN err_pct END) AS cur_err, AVG(CASE WHEN period='current' THEN out_min END) AS cur_out FROM joined GROUP BY 1,2,3 ) SELECT * FROM seg ORDER BY linked_delta ASC, cur_err DESC LIMIT 2",
+        "latency_ms": 10.24
+      },
+      {
+        "hypothesis_id": "H-SUPPORT",
+        "driver": "support_sla_churn",
+        "domain": "Support",
+        "dataset": "support_incidents",
+        "label": "Support Sev-1 SLA Breach Churn Wave",
+        "segment": "EMEA / Enterprise / SecureVault",
+        "status": "CONFIRMED_DRIVER",
+        "t_stat": -8.782,
+        "p_value": 1.61e-18,
+        "linked_impact_usd": -98389.4,
+        "evidence_summary": "12 Sev-1 SLA breaches (CSAT 2.28) drove USD 98,389 churn loss (p=1.61e-18)",
+        "sql": "WITH joined AS ( SELECT s.region, s.tier, s.product_line, s.period, s.account_id, s.sla_breach, s.csat_score, b.net_revenue_usd, b.churn_flag FROM support_incidents s JOIN billing_invoices b ON b.scenario_id = ? AND b.account_id = s.account_id AND b.period = s.period WHERE s.scenario_id = ? ), seg AS ( SELECT region, tier, product_line, AVG(CASE WHEN period='baseline' THEN net_revenue_usd END) AS m1, STDDEV_SAMP(CASE WHEN period='baseline' THEN net_revenue_usd END) AS s1, COUNT(CASE WHEN period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN period='current' THEN net_revenue_usd END) AS m2, STDDEV_SAMP(CASE WHEN period='current' THEN net_revenue_usd END) AS s2, COUNT(CASE WHEN period='current' THEN 1 END) AS n2, SUM(CASE WHEN period='current' AND sla_breach=1 AND churn_flag=1 THEN net_revenue_usd ELSE 0 END) - SUM(CASE WHEN period='baseline' AND account_id IN ( SELECT account_id FROM joined WHERE period='current' AND sla_breach=1 AND churn_flag=1 ) THEN net_revenue_usd ELSE 0 END) AS linked_delta, SUM(CASE WHEN period='current' THEN sla_breach ELSE 0 END) AS breach_cnt, AVG(CASE WHEN period='current' THEN csat_score END) AS cur_csat FROM joined GROUP BY 1,2,3 ) SELECT * FROM seg ORDER BY linked_delta ASC, breach_cnt DESC LIMIT 2",
+        "latency_ms": 6.97
+      },
+      {
+        "hypothesis_id": "H-MARKETING",
+        "driver": "promo_cannibalization",
+        "domain": "Marketing",
+        "dataset": "marketing_campaigns",
+        "label": "Renewal Promo Discount Cannibalization",
+        "segment": "LATAM / Enterprise / DataStream",
+        "status": "FALSIFIED_RED_HERRING",
+        "t_stat": 0.005,
+        "p_value": 0.996,
+        "linked_impact_usd": 0.0,
+        "evidence_summary": "Marketing spend shift showed zero renewal discount erosion (p=9.96e-01, delta=USD -2)",
+        "sql": "WITH cann_segs AS ( SELECT DISTINCT region, tier, product_line FROM marketing_campaigns WHERE scenario_id = ? AND period = 'current' AND cannibalized_existing_flag = 1 ), seg AS ( SELECT b.region, b.tier, b.product_line, AVG(CASE WHEN b.period='baseline' THEN b.discount_usd END) AS m1, STDDEV_SAMP(CASE WHEN b.period='baseline' THEN b.discount_usd END) AS s1, COUNT(CASE WHEN b.period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN b.period='current' THEN b.discount_usd END) AS m2, STDDEV_SAMP(CASE WHEN b.period='current' THEN b.discount_usd END) AS s2, COUNT(CASE WHEN b.period='current' THEN 1 END) AS n2, -(SUM(CASE WHEN b.period='current' THEN b.discount_usd ELSE -b.discount_usd END)) AS linked_delta, CASE WHEN c.region IS NOT NULL THEN 1 ELSE 0 END AS has_cann FROM billing_invoices b LEFT JOIN cann_segs c ON b.region = c.region AND b.tier = c.tier AND b.product_line = c.product_line WHERE b.scenario_id = ? GROUP BY 1,2,3, has_cann ) SELECT * FROM seg ORDER BY has_cann DESC, linked_delta ASC LIMIT 2",
+        "latency_ms": 3.71
+      }
+    ],
+    "dollar_bridge_sum_usd": -151797.81,
+    "residual_usd": 130.75,
+    "reconciliation_error_pct": 0.086,
+    "reconciled_within_1pct": true,
+    "bridge_waterfall": [
+      {
+        "label": "Baseline Revenue",
+        "value_usd": 10604533.6,
+        "type": "total"
+      },
+      {
+        "label": "Support: EMEA / Enterprise / SecureVault",
+        "driver": "support_sla_churn",
+        "value_usd": -98389.4,
+        "type": "driver"
+      },
+      {
+        "label": "Billing: NA / Enterprise / CoreCompute",
+        "driver": "billing_contraction",
+        "value_usd": -42675.7,
+        "type": "driver"
+      },
+      {
+        "label": "Telemetry: NA / Mid-Market / CoreCompute",
+        "driver": "telemetry_outage",
+        "value_usd": -10732.71,
+        "type": "driver"
+      },
+      {
+        "label": "Organic Noise Residual",
+        "value_usd": 130.75,
+        "type": "residual"
+      },
+      {
+        "label": "Current Revenue",
+        "value_usd": 10452866.54,
+        "type": "total"
+      }
+    ],
+    "sql_traces": [
+      {
+        "stage": "1_variance_attribution",
+        "node_id": "VAR-00",
+        "sql": "WITH b AS (SELECT period, SUM(net_revenue_usd) AS rev FROM billing_invoices WHERE scenario_id = ? GROUP BY period), c AS (SELECT period, SUM(closed_arr_usd) AS rev FROM crm_pipeline WHERE scenario_id = ? GROUP BY period) SELECT b.period, ROUND(b.rev + c.rev, 2), ROUND(b.rev, 2), ROUND(c.rev, 2) FROM b JOIN c USING (period)",
+        "rows_returned": 2,
+        "latency_ms": 2.16
+      }
+    ],
+    "sql_provenance_pct": 100.0,
+    "title": "NA CoreCompute Billing Failures, Outage & Support Churn",
+    "quarter": "2025-Q4",
+    "ground_truth_drivers": [
+      {
+        "driver": "billing_contraction",
+        "region": "NA",
+        "tier": "Enterprise",
+        "product": "CoreCompute",
+        "severity": 0.37,
+        "ground_truth_impact_usd": -42657.06
+      },
+      {
+        "driver": "telemetry_outage",
+        "region": "NA",
+        "tier": "Mid-Market",
+        "product": "CoreCompute",
+        "severity": 0.4,
+        "ground_truth_impact_usd": -10730.16
+      },
+      {
+        "driver": "support_sla_churn",
+        "region": "EMEA",
+        "tier": "Enterprise",
+        "product": "SecureVault",
+        "severity": 0.35,
+        "ground_truth_impact_usd": -98371.42
+      }
+    ],
+    "ground_truth_red_herrings": [
+      {
+        "driver": "crm_slippage",
+        "region": "APAC",
+        "tier": "SMB",
+        "product": "InsightAI",
+        "noise_note": "More early-stage leads added; closed ARR unchanged"
+      },
+      {
+        "driver": "promo_cannibalization",
+        "region": "LATAM",
+        "tier": "Mid-Market",
+        "product": "DataStream",
+        "noise_note": "Partner referral code used strictly by net-new logos"
+      }
+    ]
+  },
+  "SC-06": {
+    "agent": "hypothesis_driven_agentic_dag",
+    "scenario_id": "SC-06",
+    "steps": 7,
+    "latency_ms": 27.9,
+    "baseline_revenue_usd": 10619448.66,
+    "current_revenue_usd": 10427854.69,
+    "total_delta_usd": -191593.97,
+    "pct_delta": -1.8,
+    "claimed_drivers": [
+      "billing_contraction",
+      "crm_slippage",
+      "promo_cannibalization"
+    ],
+    "falsified_drivers": [
+      "telemetry_outage",
+      "support_sla_churn"
+    ],
+    "hypotheses": [
+      {
+        "hypothesis_id": "H-BILLING",
+        "driver": "billing_contraction",
+        "domain": "Billing",
+        "dataset": "billing_invoices",
+        "label": "Billing Seat Contraction & Payment Failures",
+        "segment": "APAC / Mid-Market / SecureVault",
+        "status": "CONFIRMED_DRIVER",
+        "t_stat": -8.876,
+        "p_value": 6.93e-19,
+        "linked_impact_usd": -14928.13,
+        "evidence_summary": "22 contracted accounts; plan MRR fell USD 2,065 -> USD 1,532 (p=6.93e-19)",
+        "sql": "WITH seg AS ( SELECT region, tier, product_line, AVG(CASE WHEN period='baseline' THEN plan_mrr_usd END) AS m1, STDDEV_SAMP(CASE WHEN period='baseline' THEN plan_mrr_usd END) AS s1, COUNT(CASE WHEN period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN period='current' THEN plan_mrr_usd END) AS m2, STDDEV_SAMP(CASE WHEN period='current' THEN plan_mrr_usd END) AS s2, COUNT(CASE WHEN period='current' THEN 1 END) AS n2, SUM(CASE WHEN period='current' AND contraction_flag=1 THEN plan_mrr_usd ELSE 0 END) - SUM(CASE WHEN period='baseline' AND account_id IN ( SELECT account_id FROM billing_invoices WHERE scenario_id=? AND period='current' AND contraction_flag=1 ) THEN plan_mrr_usd ELSE 0 END) AS linked_delta, SUM(CASE WHEN period='current' THEN contraction_flag ELSE 0 END) AS affected_cnt FROM billing_invoices WHERE scenario_id = ? GROUP BY 1,2,3 ) SELECT * FROM seg ORDER BY linked_delta ASC LIMIT 2",
+        "latency_ms": 4.76
+      },
+      {
+        "hypothesis_id": "H-CRM",
+        "driver": "crm_slippage",
+        "domain": "CRM",
+        "dataset": "crm_pipeline",
+        "label": "Enterprise CRM Deal Slippage",
+        "segment": "EMEA / Enterprise / DataStream",
+        "status": "CONFIRMED_DRIVER",
+        "t_stat": -3.759,
+        "p_value": 0.00017,
+        "linked_impact_usd": -155282.3,
+        "evidence_summary": "10 late-stage deals slipped (+28.2d); closed ARR fell USD 155,282 (p=1.70e-04)",
+        "sql": "WITH seg AS ( SELECT region, tier, product_line, AVG(CASE WHEN period='baseline' THEN closed_arr_usd END) AS m1, STDDEV_SAMP(CASE WHEN period='baseline' THEN closed_arr_usd END) AS s1, COUNT(CASE WHEN period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN period='current' THEN closed_arr_usd END) AS m2, STDDEV_SAMP(CASE WHEN period='current' THEN closed_arr_usd END) AS s2, COUNT(CASE WHEN period='current' THEN 1 END) AS n2, SUM(CASE WHEN period='current' THEN closed_arr_usd ELSE -closed_arr_usd END) AS linked_delta, SUM(CASE WHEN period='current' AND stage='Slipped-NextQ' THEN 1 ELSE 0 END) AS slipped_cnt, AVG(CASE WHEN period='current' THEN slipped_days END) - AVG(CASE WHEN period='baseline' THEN slipped_days END) AS slip_diff FROM crm_pipeline WHERE scenario_id = ? GROUP BY 1,2,3 ) SELECT * FROM seg ORDER BY linked_delta ASC, slip_diff DESC LIMIT 2",
+        "latency_ms": 2.91
+      },
+      {
+        "hypothesis_id": "H-TELEMETRY",
+        "driver": "telemetry_outage",
+        "domain": "Telemetry",
+        "dataset": "product_usage_telemetry",
+        "label": "Regional API Outage & Usage MRR Drop",
+        "segment": "LATAM / Mid-Market / CoreCompute",
+        "status": "FALSIFIED_RED_HERRING",
+        "t_stat": -0.004,
+        "p_value": 0.997,
+        "linked_impact_usd": 0.0,
+        "evidence_summary": "Latency blip (0.75% err) caused zero usage-MRR loss (p=9.97e-01, delta=USD 0)",
+        "sql": "WITH t_agg AS ( SELECT account_id, period, region, tier, product_line, AVG(error_rate_pct) AS err_pct, AVG(outage_minutes) AS out_min, AVG(p99_latency_ms) AS p99 FROM product_usage_telemetry WHERE scenario_id = ? GROUP BY 1,2,3,4,5 ), joined AS ( SELECT t.region, t.tier, t.product_line, t.period, t.account_id, t.err_pct, t.out_min, b.usage_mrr_usd, b.churn_flag FROM t_agg t JOIN billing_invoices b ON b.scenario_id = ? AND b.account_id = t.account_id AND b.period = t.period ), seg AS ( SELECT region, tier, product_line, AVG(CASE WHEN period='baseline' THEN usage_mrr_usd END) AS m1, STDDEV_SAMP(CASE WHEN period='baseline' THEN usage_mrr_usd END) AS s1, COUNT(CASE WHEN period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN period='current' THEN usage_mrr_usd END) AS m2, STDDEV_SAMP(CASE WHEN period='current' THEN usage_mrr_usd END) AS s2, COUNT(CASE WHEN period='current' THEN 1 END) AS n2, SUM(CASE WHEN period='current' AND err_pct > 3.0 AND churn_flag=0 THEN usage_mrr_usd ELSE 0 END) - SUM(CASE WHEN period='baseline' AND account_id IN ( SELECT account_id FROM joined WHERE period='current' AND err_pct > 3.0 AND churn_flag=0 ) THEN usage_mrr_usd ELSE 0 END) AS linked_delta, AVG(CASE WHEN period='current' THEN err_pct END) AS cur_err, AVG(CASE WHEN period='current' THEN out_min END) AS cur_out FROM joined GROUP BY 1,2,3 ) SELECT * FROM seg ORDER BY linked_delta ASC, cur_err DESC LIMIT 2",
+        "latency_ms": 7.89
+      },
+      {
+        "hypothesis_id": "H-SUPPORT",
+        "driver": "support_sla_churn",
+        "domain": "Support",
+        "dataset": "support_incidents",
+        "label": "Support Sev-1 SLA Breach Churn Wave",
+        "segment": "EMEA / Mid-Market / CoreCompute",
+        "status": "FALSIFIED_RED_HERRING",
+        "t_stat": -27.439,
+        "p_value": 9.47e-166,
+        "linked_impact_usd": 0.0,
+        "evidence_summary": "Ticket uptick had healthy CSAT (4.56) and zero churn linkage (p=9.47e-166, delta=USD 0)",
+        "sql": "WITH joined AS ( SELECT s.region, s.tier, s.product_line, s.period, s.account_id, s.sla_breach, s.csat_score, b.net_revenue_usd, b.churn_flag FROM support_incidents s JOIN billing_invoices b ON b.scenario_id = ? AND b.account_id = s.account_id AND b.period = s.period WHERE s.scenario_id = ? ), seg AS ( SELECT region, tier, product_line, AVG(CASE WHEN period='baseline' THEN net_revenue_usd END) AS m1, STDDEV_SAMP(CASE WHEN period='baseline' THEN net_revenue_usd END) AS s1, COUNT(CASE WHEN period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN period='current' THEN net_revenue_usd END) AS m2, STDDEV_SAMP(CASE WHEN period='current' THEN net_revenue_usd END) AS s2, COUNT(CASE WHEN period='current' THEN 1 END) AS n2, SUM(CASE WHEN period='current' AND sla_breach=1 AND churn_flag=1 THEN net_revenue_usd ELSE 0 END) - SUM(CASE WHEN period='baseline' AND account_id IN ( SELECT account_id FROM joined WHERE period='current' AND sla_breach=1 AND churn_flag=1 ) THEN net_revenue_usd ELSE 0 END) AS linked_delta, SUM(CASE WHEN period='current' THEN sla_breach ELSE 0 END) AS breach_cnt, AVG(CASE WHEN period='current' THEN csat_score END) AS cur_csat FROM joined GROUP BY 1,2,3 ) SELECT * FROM seg ORDER BY linked_delta ASC, breach_cnt DESC LIMIT 2",
+        "latency_ms": 6.1
+      },
+      {
+        "hypothesis_id": "H-MARKETING",
+        "driver": "promo_cannibalization",
+        "domain": "Marketing",
+        "dataset": "marketing_campaigns",
+        "label": "Renewal Promo Discount Cannibalization",
+        "segment": "EMEA / Mid-Market / CoreCompute",
+        "status": "CONFIRMED_DRIVER",
+        "t_stat": 10.973,
+        "p_value": 5.13e-28,
+        "linked_impact_usd": -21365.35,
+        "evidence_summary": "RENEW-SAVE30 redeemed by existing renewals; excess discounts eroded USD 21,365 (p=5.13e-28)",
+        "sql": "WITH cann_segs AS ( SELECT DISTINCT region, tier, product_line FROM marketing_campaigns WHERE scenario_id = ? AND period = 'current' AND cannibalized_existing_flag = 1 ), seg AS ( SELECT b.region, b.tier, b.product_line, AVG(CASE WHEN b.period='baseline' THEN b.discount_usd END) AS m1, STDDEV_SAMP(CASE WHEN b.period='baseline' THEN b.discount_usd END) AS s1, COUNT(CASE WHEN b.period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN b.period='current' THEN b.discount_usd END) AS m2, STDDEV_SAMP(CASE WHEN b.period='current' THEN b.discount_usd END) AS s2, COUNT(CASE WHEN b.period='current' THEN 1 END) AS n2, -(SUM(CASE WHEN b.period='current' THEN b.discount_usd ELSE -b.discount_usd END)) AS linked_delta, CASE WHEN c.region IS NOT NULL THEN 1 ELSE 0 END AS has_cann FROM billing_invoices b LEFT JOIN cann_segs c ON b.region = c.region AND b.tier = c.tier AND b.product_line = c.product_line WHERE b.scenario_id = ? GROUP BY 1,2,3, has_cann ) SELECT * FROM seg ORDER BY has_cann DESC, linked_delta ASC LIMIT 2",
+        "latency_ms": 4.0
+      }
+    ],
+    "dollar_bridge_sum_usd": -191575.78,
+    "residual_usd": -18.19,
+    "reconciliation_error_pct": 0.009,
+    "reconciled_within_1pct": true,
+    "bridge_waterfall": [
+      {
+        "label": "Baseline Revenue",
+        "value_usd": 10619448.66,
+        "type": "total"
+      },
+      {
+        "label": "CRM: EMEA / Enterprise / DataStream",
+        "driver": "crm_slippage",
+        "value_usd": -155282.3,
+        "type": "driver"
+      },
+      {
+        "label": "Marketing: EMEA / Mid-Market / CoreCompute",
+        "driver": "promo_cannibalization",
+        "value_usd": -21365.35,
+        "type": "driver"
+      },
+      {
+        "label": "Billing: APAC / Mid-Market / SecureVault",
+        "driver": "billing_contraction",
+        "value_usd": -14928.13,
+        "type": "driver"
+      },
+      {
+        "label": "Organic Noise Residual",
+        "value_usd": -18.19,
+        "type": "residual"
+      },
+      {
+        "label": "Current Revenue",
+        "value_usd": 10427854.69,
+        "type": "total"
+      }
+    ],
+    "sql_traces": [
+      {
+        "stage": "1_variance_attribution",
+        "node_id": "VAR-00",
+        "sql": "WITH b AS (SELECT period, SUM(net_revenue_usd) AS rev FROM billing_invoices WHERE scenario_id = ? GROUP BY period), c AS (SELECT period, SUM(closed_arr_usd) AS rev FROM crm_pipeline WHERE scenario_id = ? GROUP BY period) SELECT b.period, ROUND(b.rev + c.rev, 2), ROUND(b.rev, 2), ROUND(c.rev, 2) FROM b JOIN c USING (period)",
+        "rows_returned": 2,
+        "latency_ms": 2.18
+      }
+    ],
+    "sql_provenance_pct": 100.0,
+    "title": "EMEA Enterprise Renewal Discount Leakage & Deal Slippage",
+    "quarter": "2025-Q3",
+    "ground_truth_drivers": [
+      {
+        "driver": "promo_cannibalization",
+        "region": "EMEA",
+        "tier": "Mid-Market",
+        "product": "CoreCompute",
+        "severity": 0.43,
+        "ground_truth_impact_usd": -21364.81
+      },
+      {
+        "driver": "crm_slippage",
+        "region": "EMEA",
+        "tier": "Enterprise",
+        "product": "DataStream",
+        "severity": 0.4,
+        "ground_truth_impact_usd": -155282.3
+      },
+      {
+        "driver": "billing_contraction",
+        "region": "APAC",
+        "tier": "Mid-Market",
+        "product": "SecureVault",
+        "severity": 0.33,
+        "ground_truth_impact_usd": -14930.85
+      }
+    ],
+    "ground_truth_red_herrings": [
+      {
+        "driver": "support_sla_churn",
+        "region": "NA",
+        "tier": "SMB",
+        "product": "InsightAI",
+        "noise_note": "Self-serve docs migration briefly raised low-priority tickets"
+      },
+      {
+        "driver": "telemetry_outage",
+        "region": "LATAM",
+        "tier": "Mid-Market",
+        "product": "CoreCompute",
+        "noise_note": "Retry noise on non-metered health-check endpoint"
+      }
+    ]
+  },
+  "SC-07": {
+    "agent": "hypothesis_driven_agentic_dag",
+    "scenario_id": "SC-07",
+    "steps": 7,
+    "latency_ms": 27.44,
+    "baseline_revenue_usd": 10621714.16,
+    "current_revenue_usd": 10487422.49,
+    "total_delta_usd": -134291.67,
+    "pct_delta": -1.26,
+    "claimed_drivers": [
+      "telemetry_outage",
+      "support_sla_churn"
+    ],
+    "falsified_drivers": [
+      "billing_contraction",
+      "crm_slippage",
+      "promo_cannibalization"
+    ],
+    "hypotheses": [
+      {
+        "hypothesis_id": "H-BILLING",
+        "driver": "billing_contraction",
+        "domain": "Billing",
+        "dataset": "billing_invoices",
+        "label": "Billing Seat Contraction & Payment Failures",
+        "segment": "NA / Enterprise / CoreCompute",
+        "status": "FALSIFIED_RED_HERRING",
+        "t_stat": 0.004,
+        "p_value": 0.997,
+        "linked_impact_usd": 0.0,
+        "evidence_summary": "No statistically significant billing contraction linked to revenue loss (p=9.97e-01, delta=USD 0)",
+        "sql": "WITH seg AS ( SELECT region, tier, product_line, AVG(CASE WHEN period='baseline' THEN plan_mrr_usd END) AS m1, STDDEV_SAMP(CASE WHEN period='baseline' THEN plan_mrr_usd END) AS s1, COUNT(CASE WHEN period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN period='current' THEN plan_mrr_usd END) AS m2, STDDEV_SAMP(CASE WHEN period='current' THEN plan_mrr_usd END) AS s2, COUNT(CASE WHEN period='current' THEN 1 END) AS n2, SUM(CASE WHEN period='current' AND contraction_flag=1 THEN plan_mrr_usd ELSE 0 END) - SUM(CASE WHEN period='baseline' AND account_id IN ( SELECT account_id FROM billing_invoices WHERE scenario_id=? AND period='current' AND contraction_flag=1 ) THEN plan_mrr_usd ELSE 0 END) AS linked_delta, SUM(CASE WHEN period='current' THEN contraction_flag ELSE 0 END) AS affected_cnt FROM billing_invoices WHERE scenario_id = ? GROUP BY 1,2,3 ) SELECT * FROM seg ORDER BY linked_delta ASC LIMIT 2",
+        "latency_ms": 3.86
+      },
+      {
+        "hypothesis_id": "H-CRM",
+        "driver": "crm_slippage",
+        "domain": "CRM",
+        "dataset": "crm_pipeline",
+        "label": "Enterprise CRM Deal Slippage",
+        "segment": "EMEA / SMB / CoreCompute",
+        "status": "FALSIFIED_RED_HERRING",
+        "t_stat": 0.0,
+        "p_value": 1.0,
+        "linked_impact_usd": 0.0,
+        "evidence_summary": "Stage timestamp shift (+3.7d) had zero closed-ARR impact (p=1.00e+00, delta=USD 0)",
+        "sql": "WITH seg AS ( SELECT region, tier, product_line, AVG(CASE WHEN period='baseline' THEN closed_arr_usd END) AS m1, STDDEV_SAMP(CASE WHEN period='baseline' THEN closed_arr_usd END) AS s1, COUNT(CASE WHEN period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN period='current' THEN closed_arr_usd END) AS m2, STDDEV_SAMP(CASE WHEN period='current' THEN closed_arr_usd END) AS s2, COUNT(CASE WHEN period='current' THEN 1 END) AS n2, SUM(CASE WHEN period='current' THEN closed_arr_usd ELSE -closed_arr_usd END) AS linked_delta, SUM(CASE WHEN period='current' AND stage='Slipped-NextQ' THEN 1 ELSE 0 END) AS slipped_cnt, AVG(CASE WHEN period='current' THEN slipped_days END) - AVG(CASE WHEN period='baseline' THEN slipped_days END) AS slip_diff FROM crm_pipeline WHERE scenario_id = ? GROUP BY 1,2,3 ) SELECT * FROM seg ORDER BY linked_delta ASC, slip_diff DESC LIMIT 2",
+        "latency_ms": 2.82
+      },
+      {
+        "hypothesis_id": "H-TELEMETRY",
+        "driver": "telemetry_outage",
+        "domain": "Telemetry",
+        "dataset": "product_usage_telemetry",
+        "label": "Regional API Outage & Usage MRR Drop",
+        "segment": "LATAM / Enterprise / SecureVault",
+        "status": "CONFIRMED_DRIVER",
+        "t_stat": -10.204,
+        "p_value": 1.91e-24,
+        "linked_impact_usd": -34973.76,
+        "evidence_summary": "API error rate spiked to 8.52% (239 outage min); usage MRR fell USD 34,974 (p=1.91e-24)",
+        "sql": "WITH t_agg AS ( SELECT account_id, period, region, tier, product_line, AVG(error_rate_pct) AS err_pct, AVG(outage_minutes) AS out_min, AVG(p99_latency_ms) AS p99 FROM product_usage_telemetry WHERE scenario_id = ? GROUP BY 1,2,3,4,5 ), joined AS ( SELECT t.region, t.tier, t.product_line, t.period, t.account_id, t.err_pct, t.out_min, b.usage_mrr_usd, b.churn_flag FROM t_agg t JOIN billing_invoices b ON b.scenario_id = ? AND b.account_id = t.account_id AND b.period = t.period ), seg AS ( SELECT region, tier, product_line, AVG(CASE WHEN period='baseline' THEN usage_mrr_usd END) AS m1, STDDEV_SAMP(CASE WHEN period='baseline' THEN usage_mrr_usd END) AS s1, COUNT(CASE WHEN period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN period='current' THEN usage_mrr_usd END) AS m2, STDDEV_SAMP(CASE WHEN period='current' THEN usage_mrr_usd END) AS s2, COUNT(CASE WHEN period='current' THEN 1 END) AS n2, SUM(CASE WHEN period='current' AND err_pct > 3.0 AND churn_flag=0 THEN usage_mrr_usd ELSE 0 END) - SUM(CASE WHEN period='baseline' AND account_id IN ( SELECT account_id FROM joined WHERE period='current' AND err_pct > 3.0 AND churn_flag=0 ) THEN usage_mrr_usd ELSE 0 END) AS linked_delta, AVG(CASE WHEN period='current' THEN err_pct END) AS cur_err, AVG(CASE WHEN period='current' THEN out_min END) AS cur_out FROM joined GROUP BY 1,2,3 ) SELECT * FROM seg ORDER BY linked_delta ASC, cur_err DESC LIMIT 2",
+        "latency_ms": 8.58
+      },
+      {
+        "hypothesis_id": "H-SUPPORT",
+        "driver": "support_sla_churn",
+        "domain": "Support",
+        "dataset": "support_incidents",
+        "label": "Support Sev-1 SLA Breach Churn Wave",
+        "segment": "NA / Enterprise / SecureVault",
+        "status": "CONFIRMED_DRIVER",
+        "t_stat": -8.703,
+        "p_value": 3.23e-18,
+        "linked_impact_usd": -99408.76,
+        "evidence_summary": "12 Sev-1 SLA breaches (CSAT 2.20) drove USD 99,409 churn loss (p=3.23e-18)",
+        "sql": "WITH joined AS ( SELECT s.region, s.tier, s.product_line, s.period, s.account_id, s.sla_breach, s.csat_score, b.net_revenue_usd, b.churn_flag FROM support_incidents s JOIN billing_invoices b ON b.scenario_id = ? AND b.account_id = s.account_id AND b.period = s.period WHERE s.scenario_id = ? ), seg AS ( SELECT region, tier, product_line, AVG(CASE WHEN period='baseline' THEN net_revenue_usd END) AS m1, STDDEV_SAMP(CASE WHEN period='baseline' THEN net_revenue_usd END) AS s1, COUNT(CASE WHEN period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN period='current' THEN net_revenue_usd END) AS m2, STDDEV_SAMP(CASE WHEN period='current' THEN net_revenue_usd END) AS s2, COUNT(CASE WHEN period='current' THEN 1 END) AS n2, SUM(CASE WHEN period='current' AND sla_breach=1 AND churn_flag=1 THEN net_revenue_usd ELSE 0 END) - SUM(CASE WHEN period='baseline' AND account_id IN ( SELECT account_id FROM joined WHERE period='current' AND sla_breach=1 AND churn_flag=1 ) THEN net_revenue_usd ELSE 0 END) AS linked_delta, SUM(CASE WHEN period='current' THEN sla_breach ELSE 0 END) AS breach_cnt, AVG(CASE WHEN period='current' THEN csat_score END) AS cur_csat FROM joined GROUP BY 1,2,3 ) SELECT * FROM seg ORDER BY linked_delta ASC, breach_cnt DESC LIMIT 2",
+        "latency_ms": 6.6
+      },
+      {
+        "hypothesis_id": "H-MARKETING",
+        "driver": "promo_cannibalization",
+        "domain": "Marketing",
+        "dataset": "marketing_campaigns",
+        "label": "Renewal Promo Discount Cannibalization",
+        "segment": "EMEA / Enterprise / DataStream",
+        "status": "FALSIFIED_RED_HERRING",
+        "t_stat": 0.01,
+        "p_value": 0.992,
+        "linked_impact_usd": 0.0,
+        "evidence_summary": "Marketing spend shift showed zero renewal discount erosion (p=9.92e-01, delta=USD -4)",
+        "sql": "WITH cann_segs AS ( SELECT DISTINCT region, tier, product_line FROM marketing_campaigns WHERE scenario_id = ? AND period = 'current' AND cannibalized_existing_flag = 1 ), seg AS ( SELECT b.region, b.tier, b.product_line, AVG(CASE WHEN b.period='baseline' THEN b.discount_usd END) AS m1, STDDEV_SAMP(CASE WHEN b.period='baseline' THEN b.discount_usd END) AS s1, COUNT(CASE WHEN b.period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN b.period='current' THEN b.discount_usd END) AS m2, STDDEV_SAMP(CASE WHEN b.period='current' THEN b.discount_usd END) AS s2, COUNT(CASE WHEN b.period='current' THEN 1 END) AS n2, -(SUM(CASE WHEN b.period='current' THEN b.discount_usd ELSE -b.discount_usd END)) AS linked_delta, CASE WHEN c.region IS NOT NULL THEN 1 ELSE 0 END AS has_cann FROM billing_invoices b LEFT JOIN cann_segs c ON b.region = c.region AND b.tier = c.tier AND b.product_line = c.product_line WHERE b.scenario_id = ? GROUP BY 1,2,3, has_cann ) SELECT * FROM seg ORDER BY has_cann DESC, linked_delta ASC LIMIT 2",
+        "latency_ms": 3.56
+      }
+    ],
+    "dollar_bridge_sum_usd": -134382.52,
+    "residual_usd": 90.85,
+    "reconciliation_error_pct": 0.068,
+    "reconciled_within_1pct": true,
+    "bridge_waterfall": [
+      {
+        "label": "Baseline Revenue",
+        "value_usd": 10621714.16,
+        "type": "total"
+      },
+      {
+        "label": "Support: NA / Enterprise / SecureVault",
+        "driver": "support_sla_churn",
+        "value_usd": -99408.76,
+        "type": "driver"
+      },
+      {
+        "label": "Telemetry: LATAM / Enterprise / SecureVault",
+        "driver": "telemetry_outage",
+        "value_usd": -34973.76,
+        "type": "driver"
+      },
+      {
+        "label": "Organic Noise Residual",
+        "value_usd": 90.85,
+        "type": "residual"
+      },
+      {
+        "label": "Current Revenue",
+        "value_usd": 10487422.49,
+        "type": "total"
+      }
+    ],
+    "sql_traces": [
+      {
+        "stage": "1_variance_attribution",
+        "node_id": "VAR-00",
+        "sql": "WITH b AS (SELECT period, SUM(net_revenue_usd) AS rev FROM billing_invoices WHERE scenario_id = ? GROUP BY period), c AS (SELECT period, SUM(closed_arr_usd) AS rev FROM crm_pipeline WHERE scenario_id = ? GROUP BY period) SELECT b.period, ROUND(b.rev + c.rev, 2), ROUND(b.rev, 2), ROUND(c.rev, 2) FROM b JOIN c USING (period)",
+        "rows_returned": 2,
+        "latency_ms": 1.98
+      }
+    ],
+    "sql_provenance_pct": 100.0,
+    "title": "LATAM & NA SecureVault Outage Plus Support SLA Breaches",
+    "quarter": "2025-Q2",
+    "ground_truth_drivers": [
+      {
+        "driver": "telemetry_outage",
+        "region": "LATAM",
+        "tier": "Enterprise",
+        "product": "SecureVault",
+        "severity": 0.45,
+        "ground_truth_impact_usd": -34953.48
+      },
+      {
+        "driver": "support_sla_churn",
+        "region": "NA",
+        "tier": "Enterprise",
+        "product": "SecureVault",
+        "severity": 0.39,
+        "ground_truth_impact_usd": -99416.7
+      }
+    ],
+    "ground_truth_red_herrings": [
+      {
+        "driver": "crm_slippage",
+        "region": "EMEA",
+        "tier": "SMB",
+        "product": "CoreCompute",
+        "noise_note": "Pipeline hygiene cleanup removed stale disqualified opps"
+      },
+      {
+        "driver": "billing_contraction",
+        "region": "APAC",
+        "tier": "SMB",
+        "product": "DataStream",
+        "noise_note": "Normal seasonal SMB monthly-to-annual billing mix shift"
+      }
+    ]
+  },
+  "SC-08": {
+    "agent": "hypothesis_driven_agentic_dag",
+    "scenario_id": "SC-08",
+    "steps": 7,
+    "latency_ms": 28.08,
+    "baseline_revenue_usd": 10604276.84,
+    "current_revenue_usd": 10559183.35,
+    "total_delta_usd": -45093.49,
+    "pct_delta": -0.43,
+    "claimed_drivers": [
+      "billing_contraction",
+      "telemetry_outage",
+      "promo_cannibalization"
+    ],
+    "falsified_drivers": [
+      "crm_slippage",
+      "support_sla_churn"
+    ],
+    "hypotheses": [
+      {
+        "hypothesis_id": "H-BILLING",
+        "driver": "billing_contraction",
+        "domain": "Billing",
+        "dataset": "billing_invoices",
+        "label": "Billing Seat Contraction & Payment Failures",
+        "segment": "NA / Mid-Market / InsightAI",
+        "status": "CONFIRMED_DRIVER",
+        "t_stat": -8.942,
+        "p_value": 3.83e-19,
+        "linked_impact_usd": -17541.52,
+        "evidence_summary": "22 contracted accounts; plan MRR fell USD 2,079 -> USD 1,453 (p=3.83e-19)",
+        "sql": "WITH seg AS ( SELECT region, tier, product_line, AVG(CASE WHEN period='baseline' THEN plan_mrr_usd END) AS m1, STDDEV_SAMP(CASE WHEN period='baseline' THEN plan_mrr_usd END) AS s1, COUNT(CASE WHEN period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN period='current' THEN plan_mrr_usd END) AS m2, STDDEV_SAMP(CASE WHEN period='current' THEN plan_mrr_usd END) AS s2, COUNT(CASE WHEN period='current' THEN 1 END) AS n2, SUM(CASE WHEN period='current' AND contraction_flag=1 THEN plan_mrr_usd ELSE 0 END) - SUM(CASE WHEN period='baseline' AND account_id IN ( SELECT account_id FROM billing_invoices WHERE scenario_id=? AND period='current' AND contraction_flag=1 ) THEN plan_mrr_usd ELSE 0 END) AS linked_delta, SUM(CASE WHEN period='current' THEN contraction_flag ELSE 0 END) AS affected_cnt FROM billing_invoices WHERE scenario_id = ? GROUP BY 1,2,3 ) SELECT * FROM seg ORDER BY linked_delta ASC LIMIT 2",
+        "latency_ms": 4.38
+      },
+      {
+        "hypothesis_id": "H-CRM",
+        "driver": "crm_slippage",
+        "domain": "CRM",
+        "dataset": "crm_pipeline",
+        "label": "Enterprise CRM Deal Slippage",
+        "segment": "NA / SMB / SecureVault",
+        "status": "FALSIFIED_RED_HERRING",
+        "t_stat": 0.0,
+        "p_value": 1.0,
+        "linked_impact_usd": 0.0,
+        "evidence_summary": "Stage timestamp shift (+3.1d) had zero closed-ARR impact (p=1.00e+00, delta=USD 0)",
+        "sql": "WITH seg AS ( SELECT region, tier, product_line, AVG(CASE WHEN period='baseline' THEN closed_arr_usd END) AS m1, STDDEV_SAMP(CASE WHEN period='baseline' THEN closed_arr_usd END) AS s1, COUNT(CASE WHEN period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN period='current' THEN closed_arr_usd END) AS m2, STDDEV_SAMP(CASE WHEN period='current' THEN closed_arr_usd END) AS s2, COUNT(CASE WHEN period='current' THEN 1 END) AS n2, SUM(CASE WHEN period='current' THEN closed_arr_usd ELSE -closed_arr_usd END) AS linked_delta, SUM(CASE WHEN period='current' AND stage='Slipped-NextQ' THEN 1 ELSE 0 END) AS slipped_cnt, AVG(CASE WHEN period='current' THEN slipped_days END) - AVG(CASE WHEN period='baseline' THEN slipped_days END) AS slip_diff FROM crm_pipeline WHERE scenario_id = ? GROUP BY 1,2,3 ) SELECT * FROM seg ORDER BY linked_delta ASC, slip_diff DESC LIMIT 2",
+        "latency_ms": 3.08
+      },
+      {
+        "hypothesis_id": "H-TELEMETRY",
+        "driver": "telemetry_outage",
+        "domain": "Telemetry",
+        "dataset": "product_usage_telemetry",
+        "label": "Regional API Outage & Usage MRR Drop",
+        "segment": "EMEA / Mid-Market / CoreCompute",
+        "status": "CONFIRMED_DRIVER",
+        "t_stat": -10.062,
+        "p_value": 8.15e-24,
+        "linked_impact_usd": -10375.37,
+        "evidence_summary": "API error rate spiked to 8.74% (246 outage min); usage MRR fell USD 10,375 (p=8.15e-24)",
+        "sql": "WITH t_agg AS ( SELECT account_id, period, region, tier, product_line, AVG(error_rate_pct) AS err_pct, AVG(outage_minutes) AS out_min, AVG(p99_latency_ms) AS p99 FROM product_usage_telemetry WHERE scenario_id = ? GROUP BY 1,2,3,4,5 ), joined AS ( SELECT t.region, t.tier, t.product_line, t.period, t.account_id, t.err_pct, t.out_min, b.usage_mrr_usd, b.churn_flag FROM t_agg t JOIN billing_invoices b ON b.scenario_id = ? AND b.account_id = t.account_id AND b.period = t.period ), seg AS ( SELECT region, tier, product_line, AVG(CASE WHEN period='baseline' THEN usage_mrr_usd END) AS m1, STDDEV_SAMP(CASE WHEN period='baseline' THEN usage_mrr_usd END) AS s1, COUNT(CASE WHEN period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN period='current' THEN usage_mrr_usd END) AS m2, STDDEV_SAMP(CASE WHEN period='current' THEN usage_mrr_usd END) AS s2, COUNT(CASE WHEN period='current' THEN 1 END) AS n2, SUM(CASE WHEN period='current' AND err_pct > 3.0 AND churn_flag=0 THEN usage_mrr_usd ELSE 0 END) - SUM(CASE WHEN period='baseline' AND account_id IN ( SELECT account_id FROM joined WHERE period='current' AND err_pct > 3.0 AND churn_flag=0 ) THEN usage_mrr_usd ELSE 0 END) AS linked_delta, AVG(CASE WHEN period='current' THEN err_pct END) AS cur_err, AVG(CASE WHEN period='current' THEN out_min END) AS cur_out FROM joined GROUP BY 1,2,3 ) SELECT * FROM seg ORDER BY linked_delta ASC, cur_err DESC LIMIT 2",
+        "latency_ms": 8.53
+      },
+      {
+        "hypothesis_id": "H-SUPPORT",
+        "driver": "support_sla_churn",
+        "domain": "Support",
+        "dataset": "support_incidents",
+        "label": "Support Sev-1 SLA Breach Churn Wave",
+        "segment": "NA / Enterprise / CoreCompute",
+        "status": "FALSIFIED_RED_HERRING",
+        "t_stat": 0.001,
+        "p_value": 0.999,
+        "linked_impact_usd": 0.0,
+        "evidence_summary": "Ticket uptick had healthy CSAT (4.51) and zero churn linkage (p=9.99e-01, delta=USD 0)",
+        "sql": "WITH joined AS ( SELECT s.region, s.tier, s.product_line, s.period, s.account_id, s.sla_breach, s.csat_score, b.net_revenue_usd, b.churn_flag FROM support_incidents s JOIN billing_invoices b ON b.scenario_id = ? AND b.account_id = s.account_id AND b.period = s.period WHERE s.scenario_id = ? ), seg AS ( SELECT region, tier, product_line, AVG(CASE WHEN period='baseline' THEN net_revenue_usd END) AS m1, STDDEV_SAMP(CASE WHEN period='baseline' THEN net_revenue_usd END) AS s1, COUNT(CASE WHEN period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN period='current' THEN net_revenue_usd END) AS m2, STDDEV_SAMP(CASE WHEN period='current' THEN net_revenue_usd END) AS s2, COUNT(CASE WHEN period='current' THEN 1 END) AS n2, SUM(CASE WHEN period='current' AND sla_breach=1 AND churn_flag=1 THEN net_revenue_usd ELSE 0 END) - SUM(CASE WHEN period='baseline' AND account_id IN ( SELECT account_id FROM joined WHERE period='current' AND sla_breach=1 AND churn_flag=1 ) THEN net_revenue_usd ELSE 0 END) AS linked_delta, SUM(CASE WHEN period='current' THEN sla_breach ELSE 0 END) AS breach_cnt, AVG(CASE WHEN period='current' THEN csat_score END) AS cur_csat FROM joined GROUP BY 1,2,3 ) SELECT * FROM seg ORDER BY linked_delta ASC, breach_cnt DESC LIMIT 2",
+        "latency_ms": 5.76
+      },
+      {
+        "hypothesis_id": "H-MARKETING",
+        "driver": "promo_cannibalization",
+        "domain": "Marketing",
+        "dataset": "marketing_campaigns",
+        "label": "Renewal Promo Discount Cannibalization",
+        "segment": "APAC / Mid-Market / DataStream",
+        "status": "CONFIRMED_DRIVER",
+        "t_stat": 10.968,
+        "p_value": 5.46e-28,
+        "linked_impact_usd": -17201.35,
+        "evidence_summary": "RENEW-SAVE30 redeemed by existing renewals; excess discounts eroded USD 17,201 (p=5.46e-28)",
+        "sql": "WITH cann_segs AS ( SELECT DISTINCT region, tier, product_line FROM marketing_campaigns WHERE scenario_id = ? AND period = 'current' AND cannibalized_existing_flag = 1 ), seg AS ( SELECT b.region, b.tier, b.product_line, AVG(CASE WHEN b.period='baseline' THEN b.discount_usd END) AS m1, STDDEV_SAMP(CASE WHEN b.period='baseline' THEN b.discount_usd END) AS s1, COUNT(CASE WHEN b.period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN b.period='current' THEN b.discount_usd END) AS m2, STDDEV_SAMP(CASE WHEN b.period='current' THEN b.discount_usd END) AS s2, COUNT(CASE WHEN b.period='current' THEN 1 END) AS n2, -(SUM(CASE WHEN b.period='current' THEN b.discount_usd ELSE -b.discount_usd END)) AS linked_delta, CASE WHEN c.region IS NOT NULL THEN 1 ELSE 0 END AS has_cann FROM billing_invoices b LEFT JOIN cann_segs c ON b.region = c.region AND b.tier = c.tier AND b.product_line = c.product_line WHERE b.scenario_id = ? GROUP BY 1,2,3, has_cann ) SELECT * FROM seg ORDER BY has_cann DESC, linked_delta ASC LIMIT 2",
+        "latency_ms": 4.35
+      }
+    ],
+    "dollar_bridge_sum_usd": -45118.24,
+    "residual_usd": 24.75,
+    "reconciliation_error_pct": 0.055,
+    "reconciled_within_1pct": true,
+    "bridge_waterfall": [
+      {
+        "label": "Baseline Revenue",
+        "value_usd": 10604276.84,
+        "type": "total"
+      },
+      {
+        "label": "Billing: NA / Mid-Market / InsightAI",
+        "driver": "billing_contraction",
+        "value_usd": -17541.52,
+        "type": "driver"
+      },
+      {
+        "label": "Marketing: APAC / Mid-Market / DataStream",
+        "driver": "promo_cannibalization",
+        "value_usd": -17201.35,
+        "type": "driver"
+      },
+      {
+        "label": "Telemetry: EMEA / Mid-Market / CoreCompute",
+        "driver": "telemetry_outage",
+        "value_usd": -10375.37,
+        "type": "driver"
+      },
+      {
+        "label": "Organic Noise Residual",
+        "value_usd": 24.75,
+        "type": "residual"
+      },
+      {
+        "label": "Current Revenue",
+        "value_usd": 10559183.35,
+        "type": "total"
+      }
+    ],
+    "sql_traces": [
+      {
+        "stage": "1_variance_attribution",
+        "node_id": "VAR-00",
+        "sql": "WITH b AS (SELECT period, SUM(net_revenue_usd) AS rev FROM billing_invoices WHERE scenario_id = ? GROUP BY period), c AS (SELECT period, SUM(closed_arr_usd) AS rev FROM crm_pipeline WHERE scenario_id = ? GROUP BY period) SELECT b.period, ROUND(b.rev + c.rev, 2), ROUND(b.rev, 2), ROUND(c.rev, 2) FROM b JOIN c USING (period)",
+        "rows_returned": 2,
+        "latency_ms": 1.95
+      }
+    ],
+    "sql_provenance_pct": 100.0,
+    "title": "Mid-Market Seat Contraction, Promo Abuse & Telemetry Degradation",
+    "quarter": "2025-Q1",
+    "ground_truth_drivers": [
+      {
+        "driver": "billing_contraction",
+        "region": "NA",
+        "tier": "Mid-Market",
+        "product": "InsightAI",
+        "severity": 0.38,
+        "ground_truth_impact_usd": -17542.45
+      },
+      {
+        "driver": "promo_cannibalization",
+        "region": "APAC",
+        "tier": "Mid-Market",
+        "product": "DataStream",
+        "severity": 0.36,
+        "ground_truth_impact_usd": -17201.77
+      },
+      {
+        "driver": "telemetry_outage",
+        "region": "EMEA",
+        "tier": "Mid-Market",
+        "product": "CoreCompute",
+        "severity": 0.39,
+        "ground_truth_impact_usd": -10378.63
+      }
+    ],
+    "ground_truth_red_herrings": [
+      {
+        "driver": "support_sla_churn",
+        "region": "LATAM",
+        "tier": "Enterprise",
+        "product": "SecureVault",
+        "noise_note": "New enterprise TAM check-in tickets logged as Sev-3"
+      },
+      {
+        "driver": "crm_slippage",
+        "region": "NA",
+        "tier": "SMB",
+        "product": "SecureVault",
+        "noise_note": "Short 2-day holiday close shift within same quarter"
+      }
+    ]
+  },
+  "SC-09": {
+    "agent": "hypothesis_driven_agentic_dag",
+    "scenario_id": "SC-09",
+    "steps": 7,
+    "latency_ms": 26.51,
+    "baseline_revenue_usd": 10645983.31,
+    "current_revenue_usd": 10453636.54,
+    "total_delta_usd": -192346.77,
+    "pct_delta": -1.81,
+    "claimed_drivers": [
+      "crm_slippage",
+      "support_sla_churn"
+    ],
+    "falsified_drivers": [
+      "billing_contraction",
+      "telemetry_outage",
+      "promo_cannibalization"
+    ],
+    "hypotheses": [
+      {
+        "hypothesis_id": "H-BILLING",
+        "driver": "billing_contraction",
+        "domain": "Billing",
+        "dataset": "billing_invoices",
+        "label": "Billing Seat Contraction & Payment Failures",
+        "segment": "NA / SMB / InsightAI",
+        "status": "FALSIFIED_RED_HERRING",
+        "t_stat": -0.003,
+        "p_value": 0.998,
+        "linked_impact_usd": 0.0,
+        "evidence_summary": "No statistically significant billing contraction linked to revenue loss (p=9.98e-01, delta=USD 0)",
+        "sql": "WITH seg AS ( SELECT region, tier, product_line, AVG(CASE WHEN period='baseline' THEN plan_mrr_usd END) AS m1, STDDEV_SAMP(CASE WHEN period='baseline' THEN plan_mrr_usd END) AS s1, COUNT(CASE WHEN period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN period='current' THEN plan_mrr_usd END) AS m2, STDDEV_SAMP(CASE WHEN period='current' THEN plan_mrr_usd END) AS s2, COUNT(CASE WHEN period='current' THEN 1 END) AS n2, SUM(CASE WHEN period='current' AND contraction_flag=1 THEN plan_mrr_usd ELSE 0 END) - SUM(CASE WHEN period='baseline' AND account_id IN ( SELECT account_id FROM billing_invoices WHERE scenario_id=? AND period='current' AND contraction_flag=1 ) THEN plan_mrr_usd ELSE 0 END) AS linked_delta, SUM(CASE WHEN period='current' THEN contraction_flag ELSE 0 END) AS affected_cnt FROM billing_invoices WHERE scenario_id = ? GROUP BY 1,2,3 ) SELECT * FROM seg ORDER BY linked_delta ASC LIMIT 2",
+        "latency_ms": 3.78
+      },
+      {
+        "hypothesis_id": "H-CRM",
+        "driver": "crm_slippage",
+        "domain": "CRM",
+        "dataset": "crm_pipeline",
+        "label": "Enterprise CRM Deal Slippage",
+        "segment": "APAC / Enterprise / CoreCompute",
+        "status": "CONFIRMED_DRIVER",
+        "t_stat": -3.698,
+        "p_value": 0.000217,
+        "linked_impact_usd": -154845.75,
+        "evidence_summary": "10 late-stage deals slipped (+27.9d); closed ARR fell USD 154,846 (p=2.17e-04)",
+        "sql": "WITH seg AS ( SELECT region, tier, product_line, AVG(CASE WHEN period='baseline' THEN closed_arr_usd END) AS m1, STDDEV_SAMP(CASE WHEN period='baseline' THEN closed_arr_usd END) AS s1, COUNT(CASE WHEN period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN period='current' THEN closed_arr_usd END) AS m2, STDDEV_SAMP(CASE WHEN period='current' THEN closed_arr_usd END) AS s2, COUNT(CASE WHEN period='current' THEN 1 END) AS n2, SUM(CASE WHEN period='current' THEN closed_arr_usd ELSE -closed_arr_usd END) AS linked_delta, SUM(CASE WHEN period='current' AND stage='Slipped-NextQ' THEN 1 ELSE 0 END) AS slipped_cnt, AVG(CASE WHEN period='current' THEN slipped_days END) - AVG(CASE WHEN period='baseline' THEN slipped_days END) AS slip_diff FROM crm_pipeline WHERE scenario_id = ? GROUP BY 1,2,3 ) SELECT * FROM seg ORDER BY linked_delta ASC, slip_diff DESC LIMIT 2",
+        "latency_ms": 2.94
+      },
+      {
+        "hypothesis_id": "H-TELEMETRY",
+        "driver": "telemetry_outage",
+        "domain": "Telemetry",
+        "dataset": "product_usage_telemetry",
+        "label": "Regional API Outage & Usage MRR Drop",
+        "segment": "NA / SMB / SecureVault",
+        "status": "FALSIFIED_RED_HERRING",
+        "t_stat": 0.012,
+        "p_value": 0.99,
+        "linked_impact_usd": 0.0,
+        "evidence_summary": "Latency blip (0.75% err) caused zero usage-MRR loss (p=9.90e-01, delta=USD 0)",
+        "sql": "WITH t_agg AS ( SELECT account_id, period, region, tier, product_line, AVG(error_rate_pct) AS err_pct, AVG(outage_minutes) AS out_min, AVG(p99_latency_ms) AS p99 FROM product_usage_telemetry WHERE scenario_id = ? GROUP BY 1,2,3,4,5 ), joined AS ( SELECT t.region, t.tier, t.product_line, t.period, t.account_id, t.err_pct, t.out_min, b.usage_mrr_usd, b.churn_flag FROM t_agg t JOIN billing_invoices b ON b.scenario_id = ? AND b.account_id = t.account_id AND b.period = t.period ), seg AS ( SELECT region, tier, product_line, AVG(CASE WHEN period='baseline' THEN usage_mrr_usd END) AS m1, STDDEV_SAMP(CASE WHEN period='baseline' THEN usage_mrr_usd END) AS s1, COUNT(CASE WHEN period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN period='current' THEN usage_mrr_usd END) AS m2, STDDEV_SAMP(CASE WHEN period='current' THEN usage_mrr_usd END) AS s2, COUNT(CASE WHEN period='current' THEN 1 END) AS n2, SUM(CASE WHEN period='current' AND err_pct > 3.0 AND churn_flag=0 THEN usage_mrr_usd ELSE 0 END) - SUM(CASE WHEN period='baseline' AND account_id IN ( SELECT account_id FROM joined WHERE period='current' AND err_pct > 3.0 AND churn_flag=0 ) THEN usage_mrr_usd ELSE 0 END) AS linked_delta, AVG(CASE WHEN period='current' THEN err_pct END) AS cur_err, AVG(CASE WHEN period='current' THEN out_min END) AS cur_out FROM joined GROUP BY 1,2,3 ) SELECT * FROM seg ORDER BY linked_delta ASC, cur_err DESC LIMIT 2",
+        "latency_ms": 7.37
+      },
+      {
+        "hypothesis_id": "H-SUPPORT",
+        "driver": "support_sla_churn",
+        "domain": "Support",
+        "dataset": "support_incidents",
+        "label": "Support Sev-1 SLA Breach Churn Wave",
+        "segment": "EMEA / Mid-Market / InsightAI",
+        "status": "CONFIRMED_DRIVER",
+        "t_stat": -8.84,
+        "p_value": 9.59e-19,
+        "linked_impact_usd": -37470.39,
+        "evidence_summary": "12 Sev-1 SLA breaches (CSAT 2.19) drove USD 37,470 churn loss (p=9.59e-19)",
+        "sql": "WITH joined AS ( SELECT s.region, s.tier, s.product_line, s.period, s.account_id, s.sla_breach, s.csat_score, b.net_revenue_usd, b.churn_flag FROM support_incidents s JOIN billing_invoices b ON b.scenario_id = ? AND b.account_id = s.account_id AND b.period = s.period WHERE s.scenario_id = ? ), seg AS ( SELECT region, tier, product_line, AVG(CASE WHEN period='baseline' THEN net_revenue_usd END) AS m1, STDDEV_SAMP(CASE WHEN period='baseline' THEN net_revenue_usd END) AS s1, COUNT(CASE WHEN period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN period='current' THEN net_revenue_usd END) AS m2, STDDEV_SAMP(CASE WHEN period='current' THEN net_revenue_usd END) AS s2, COUNT(CASE WHEN period='current' THEN 1 END) AS n2, SUM(CASE WHEN period='current' AND sla_breach=1 AND churn_flag=1 THEN net_revenue_usd ELSE 0 END) - SUM(CASE WHEN period='baseline' AND account_id IN ( SELECT account_id FROM joined WHERE period='current' AND sla_breach=1 AND churn_flag=1 ) THEN net_revenue_usd ELSE 0 END) AS linked_delta, SUM(CASE WHEN period='current' THEN sla_breach ELSE 0 END) AS breach_cnt, AVG(CASE WHEN period='current' THEN csat_score END) AS cur_csat FROM joined GROUP BY 1,2,3 ) SELECT * FROM seg ORDER BY linked_delta ASC, breach_cnt DESC LIMIT 2",
+        "latency_ms": 6.7
+      },
+      {
+        "hypothesis_id": "H-MARKETING",
+        "driver": "promo_cannibalization",
+        "domain": "Marketing",
+        "dataset": "marketing_campaigns",
+        "label": "Renewal Promo Discount Cannibalization",
+        "segment": "APAC / Enterprise / InsightAI",
+        "status": "FALSIFIED_RED_HERRING",
+        "t_stat": 0.006,
+        "p_value": 0.995,
+        "linked_impact_usd": 0.0,
+        "evidence_summary": "Marketing spend shift showed zero renewal discount erosion (p=9.95e-01, delta=USD -2)",
+        "sql": "WITH cann_segs AS ( SELECT DISTINCT region, tier, product_line FROM marketing_campaigns WHERE scenario_id = ? AND period = 'current' AND cannibalized_existing_flag = 1 ), seg AS ( SELECT b.region, b.tier, b.product_line, AVG(CASE WHEN b.period='baseline' THEN b.discount_usd END) AS m1, STDDEV_SAMP(CASE WHEN b.period='baseline' THEN b.discount_usd END) AS s1, COUNT(CASE WHEN b.period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN b.period='current' THEN b.discount_usd END) AS m2, STDDEV_SAMP(CASE WHEN b.period='current' THEN b.discount_usd END) AS s2, COUNT(CASE WHEN b.period='current' THEN 1 END) AS n2, -(SUM(CASE WHEN b.period='current' THEN b.discount_usd ELSE -b.discount_usd END)) AS linked_delta, CASE WHEN c.region IS NOT NULL THEN 1 ELSE 0 END AS has_cann FROM billing_invoices b LEFT JOIN cann_segs c ON b.region = c.region AND b.tier = c.tier AND b.product_line = c.product_line WHERE b.scenario_id = ? GROUP BY 1,2,3, has_cann ) SELECT * FROM seg ORDER BY has_cann DESC, linked_delta ASC LIMIT 2",
+        "latency_ms": 3.76
+      }
+    ],
+    "dollar_bridge_sum_usd": -192316.14,
+    "residual_usd": -30.63,
+    "reconciliation_error_pct": 0.016,
+    "reconciled_within_1pct": true,
+    "bridge_waterfall": [
+      {
+        "label": "Baseline Revenue",
+        "value_usd": 10645983.31,
+        "type": "total"
+      },
+      {
+        "label": "CRM: APAC / Enterprise / CoreCompute",
+        "driver": "crm_slippage",
+        "value_usd": -154845.75,
+        "type": "driver"
+      },
+      {
+        "label": "Support: EMEA / Mid-Market / InsightAI",
+        "driver": "support_sla_churn",
+        "value_usd": -37470.39,
+        "type": "driver"
+      },
+      {
+        "label": "Organic Noise Residual",
+        "value_usd": -30.63,
+        "type": "residual"
+      },
+      {
+        "label": "Current Revenue",
+        "value_usd": 10453636.54,
+        "type": "total"
+      }
+    ],
+    "sql_traces": [
+      {
+        "stage": "1_variance_attribution",
+        "node_id": "VAR-00",
+        "sql": "WITH b AS (SELECT period, SUM(net_revenue_usd) AS rev FROM billing_invoices WHERE scenario_id = ? GROUP BY period), c AS (SELECT period, SUM(closed_arr_usd) AS rev FROM crm_pipeline WHERE scenario_id = ? GROUP BY period) SELECT b.period, ROUND(b.rev + c.rev, 2), ROUND(b.rev, 2), ROUND(c.rev, 2) FROM b JOIN c USING (period)",
+        "rows_returned": 2,
+        "latency_ms": 1.92
+      }
+    ],
+    "sql_provenance_pct": 100.0,
+    "title": "Enterprise CRM Procurement Freeze & Support-Induced Churn",
+    "quarter": "2024-Q4",
+    "ground_truth_drivers": [
+      {
+        "driver": "crm_slippage",
+        "region": "APAC",
+        "tier": "Enterprise",
+        "product": "CoreCompute",
+        "severity": 0.44,
+        "ground_truth_impact_usd": -154845.75
+      },
+      {
+        "driver": "support_sla_churn",
+        "region": "EMEA",
+        "tier": "Mid-Market",
+        "product": "InsightAI",
+        "severity": 0.41,
+        "ground_truth_impact_usd": -37464.1
+      }
+    ],
+    "ground_truth_red_herrings": [
+      {
+        "driver": "telemetry_outage",
+        "region": "NA",
+        "tier": "SMB",
+        "product": "SecureVault",
+        "noise_note": "Synthetic probe alert misfired; customer API error rate normal"
+      },
+      {
+        "driver": "promo_cannibalization",
+        "region": "LATAM",
+        "tier": "Enterprise",
+        "product": "DataStream",
+        "noise_note": "Webinar budget cut had zero effect on renewal pricing"
+      }
+    ]
+  },
+  "SC-10": {
+    "agent": "hypothesis_driven_agentic_dag",
+    "scenario_id": "SC-10",
+    "steps": 7,
+    "latency_ms": 27.43,
+    "baseline_revenue_usd": 10599020.03,
+    "current_revenue_usd": 10509447.3,
+    "total_delta_usd": -89572.73,
+    "pct_delta": -0.85,
+    "claimed_drivers": [
+      "billing_contraction",
+      "telemetry_outage",
+      "promo_cannibalization"
+    ],
+    "falsified_drivers": [
+      "crm_slippage",
+      "support_sla_churn"
+    ],
+    "hypotheses": [
+      {
+        "hypothesis_id": "H-BILLING",
+        "driver": "billing_contraction",
+        "domain": "Billing",
+        "dataset": "billing_invoices",
+        "label": "Billing Seat Contraction & Payment Failures",
+        "segment": "EMEA / Enterprise / DataStream",
+        "status": "CONFIRMED_DRIVER",
+        "t_stat": -9.14,
+        "p_value": 6.26e-20,
+        "linked_impact_usd": -39246.72,
+        "evidence_summary": "22 contracted accounts; plan MRR fell USD 5,228 -> USD 3,827 (p=6.26e-20)",
+        "sql": "WITH seg AS ( SELECT region, tier, product_line, AVG(CASE WHEN period='baseline' THEN plan_mrr_usd END) AS m1, STDDEV_SAMP(CASE WHEN period='baseline' THEN plan_mrr_usd END) AS s1, COUNT(CASE WHEN period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN period='current' THEN plan_mrr_usd END) AS m2, STDDEV_SAMP(CASE WHEN period='current' THEN plan_mrr_usd END) AS s2, COUNT(CASE WHEN period='current' THEN 1 END) AS n2, SUM(CASE WHEN period='current' AND contraction_flag=1 THEN plan_mrr_usd ELSE 0 END) - SUM(CASE WHEN period='baseline' AND account_id IN ( SELECT account_id FROM billing_invoices WHERE scenario_id=? AND period='current' AND contraction_flag=1 ) THEN plan_mrr_usd ELSE 0 END) AS linked_delta, SUM(CASE WHEN period='current' THEN contraction_flag ELSE 0 END) AS affected_cnt FROM billing_invoices WHERE scenario_id = ? GROUP BY 1,2,3 ) SELECT * FROM seg ORDER BY linked_delta ASC LIMIT 2",
+        "latency_ms": 4.4
+      },
+      {
+        "hypothesis_id": "H-CRM",
+        "driver": "crm_slippage",
+        "domain": "CRM",
+        "dataset": "crm_pipeline",
+        "label": "Enterprise CRM Deal Slippage",
+        "segment": "LATAM / Mid-Market / SecureVault",
+        "status": "FALSIFIED_RED_HERRING",
+        "t_stat": 0.0,
+        "p_value": 1.0,
+        "linked_impact_usd": 0.0,
+        "evidence_summary": "Stage timestamp shift (+3.7d) had zero closed-ARR impact (p=1.00e+00, delta=USD 0)",
+        "sql": "WITH seg AS ( SELECT region, tier, product_line, AVG(CASE WHEN period='baseline' THEN closed_arr_usd END) AS m1, STDDEV_SAMP(CASE WHEN period='baseline' THEN closed_arr_usd END) AS s1, COUNT(CASE WHEN period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN period='current' THEN closed_arr_usd END) AS m2, STDDEV_SAMP(CASE WHEN period='current' THEN closed_arr_usd END) AS s2, COUNT(CASE WHEN period='current' THEN 1 END) AS n2, SUM(CASE WHEN period='current' THEN closed_arr_usd ELSE -closed_arr_usd END) AS linked_delta, SUM(CASE WHEN period='current' AND stage='Slipped-NextQ' THEN 1 ELSE 0 END) AS slipped_cnt, AVG(CASE WHEN period='current' THEN slipped_days END) - AVG(CASE WHEN period='baseline' THEN slipped_days END) AS slip_diff FROM crm_pipeline WHERE scenario_id = ? GROUP BY 1,2,3 ) SELECT * FROM seg ORDER BY linked_delta ASC, slip_diff DESC LIMIT 2",
+        "latency_ms": 3.06
+      },
+      {
+        "hypothesis_id": "H-TELEMETRY",
+        "driver": "telemetry_outage",
+        "domain": "Telemetry",
+        "dataset": "product_usage_telemetry",
+        "label": "Regional API Outage & Usage MRR Drop",
+        "segment": "NA / Enterprise / DataStream",
+        "status": "CONFIRMED_DRIVER",
+        "t_stat": -10.47,
+        "p_value": 1.19e-25,
+        "linked_impact_usd": -33685.02,
+        "evidence_summary": "API error rate spiked to 8.49% (246 outage min); usage MRR fell USD 33,685 (p=1.19e-25)",
+        "sql": "WITH t_agg AS ( SELECT account_id, period, region, tier, product_line, AVG(error_rate_pct) AS err_pct, AVG(outage_minutes) AS out_min, AVG(p99_latency_ms) AS p99 FROM product_usage_telemetry WHERE scenario_id = ? GROUP BY 1,2,3,4,5 ), joined AS ( SELECT t.region, t.tier, t.product_line, t.period, t.account_id, t.err_pct, t.out_min, b.usage_mrr_usd, b.churn_flag FROM t_agg t JOIN billing_invoices b ON b.scenario_id = ? AND b.account_id = t.account_id AND b.period = t.period ), seg AS ( SELECT region, tier, product_line, AVG(CASE WHEN period='baseline' THEN usage_mrr_usd END) AS m1, STDDEV_SAMP(CASE WHEN period='baseline' THEN usage_mrr_usd END) AS s1, COUNT(CASE WHEN period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN period='current' THEN usage_mrr_usd END) AS m2, STDDEV_SAMP(CASE WHEN period='current' THEN usage_mrr_usd END) AS s2, COUNT(CASE WHEN period='current' THEN 1 END) AS n2, SUM(CASE WHEN period='current' AND err_pct > 3.0 AND churn_flag=0 THEN usage_mrr_usd ELSE 0 END) - SUM(CASE WHEN period='baseline' AND account_id IN ( SELECT account_id FROM joined WHERE period='current' AND err_pct > 3.0 AND churn_flag=0 ) THEN usage_mrr_usd ELSE 0 END) AS linked_delta, AVG(CASE WHEN period='current' THEN err_pct END) AS cur_err, AVG(CASE WHEN period='current' THEN out_min END) AS cur_out FROM joined GROUP BY 1,2,3 ) SELECT * FROM seg ORDER BY linked_delta ASC, cur_err DESC LIMIT 2",
+        "latency_ms": 8.27
+      },
+      {
+        "hypothesis_id": "H-SUPPORT",
+        "driver": "support_sla_churn",
+        "domain": "Support",
+        "dataset": "support_incidents",
+        "label": "Support Sev-1 SLA Breach Churn Wave",
+        "segment": "NA / Enterprise / CoreCompute",
+        "status": "FALSIFIED_RED_HERRING",
+        "t_stat": -0.014,
+        "p_value": 0.989,
+        "linked_impact_usd": 0.0,
+        "evidence_summary": "Ticket uptick had healthy CSAT (4.55) and zero churn linkage (p=9.89e-01, delta=USD 0)",
+        "sql": "WITH joined AS ( SELECT s.region, s.tier, s.product_line, s.period, s.account_id, s.sla_breach, s.csat_score, b.net_revenue_usd, b.churn_flag FROM support_incidents s JOIN billing_invoices b ON b.scenario_id = ? AND b.account_id = s.account_id AND b.period = s.period WHERE s.scenario_id = ? ), seg AS ( SELECT region, tier, product_line, AVG(CASE WHEN period='baseline' THEN net_revenue_usd END) AS m1, STDDEV_SAMP(CASE WHEN period='baseline' THEN net_revenue_usd END) AS s1, COUNT(CASE WHEN period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN period='current' THEN net_revenue_usd END) AS m2, STDDEV_SAMP(CASE WHEN period='current' THEN net_revenue_usd END) AS s2, COUNT(CASE WHEN period='current' THEN 1 END) AS n2, SUM(CASE WHEN period='current' AND sla_breach=1 AND churn_flag=1 THEN net_revenue_usd ELSE 0 END) - SUM(CASE WHEN period='baseline' AND account_id IN ( SELECT account_id FROM joined WHERE period='current' AND sla_breach=1 AND churn_flag=1 ) THEN net_revenue_usd ELSE 0 END) AS linked_delta, SUM(CASE WHEN period='current' THEN sla_breach ELSE 0 END) AS breach_cnt, AVG(CASE WHEN period='current' THEN csat_score END) AS cur_csat FROM joined GROUP BY 1,2,3 ) SELECT * FROM seg ORDER BY linked_delta ASC, breach_cnt DESC LIMIT 2",
+        "latency_ms": 5.75
+      },
+      {
+        "hypothesis_id": "H-MARKETING",
+        "driver": "promo_cannibalization",
+        "domain": "Marketing",
+        "dataset": "marketing_campaigns",
+        "label": "Renewal Promo Discount Cannibalization",
+        "segment": "NA / Mid-Market / CoreCompute",
+        "status": "CONFIRMED_DRIVER",
+        "t_stat": 11.08,
+        "p_value": 1.57e-28,
+        "linked_impact_usd": -16523.78,
+        "evidence_summary": "RENEW-SAVE30 redeemed by existing renewals; excess discounts eroded USD 16,524 (p=1.57e-28)",
+        "sql": "WITH cann_segs AS ( SELECT DISTINCT region, tier, product_line FROM marketing_campaigns WHERE scenario_id = ? AND period = 'current' AND cannibalized_existing_flag = 1 ), seg AS ( SELECT b.region, b.tier, b.product_line, AVG(CASE WHEN b.period='baseline' THEN b.discount_usd END) AS m1, STDDEV_SAMP(CASE WHEN b.period='baseline' THEN b.discount_usd END) AS s1, COUNT(CASE WHEN b.period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN b.period='current' THEN b.discount_usd END) AS m2, STDDEV_SAMP(CASE WHEN b.period='current' THEN b.discount_usd END) AS s2, COUNT(CASE WHEN b.period='current' THEN 1 END) AS n2, -(SUM(CASE WHEN b.period='current' THEN b.discount_usd ELSE -b.discount_usd END)) AS linked_delta, CASE WHEN c.region IS NOT NULL THEN 1 ELSE 0 END AS has_cann FROM billing_invoices b LEFT JOIN cann_segs c ON b.region = c.region AND b.tier = c.tier AND b.product_line = c.product_line WHERE b.scenario_id = ? GROUP BY 1,2,3, has_cann ) SELECT * FROM seg ORDER BY has_cann DESC, linked_delta ASC LIMIT 2",
+        "latency_ms": 4.01
+      }
+    ],
+    "dollar_bridge_sum_usd": -89455.52,
+    "residual_usd": -117.21,
+    "reconciliation_error_pct": 0.131,
+    "reconciled_within_1pct": true,
+    "bridge_waterfall": [
+      {
+        "label": "Baseline Revenue",
+        "value_usd": 10599020.03,
+        "type": "total"
+      },
+      {
+        "label": "Billing: EMEA / Enterprise / DataStream",
+        "driver": "billing_contraction",
+        "value_usd": -39246.72,
+        "type": "driver"
+      },
+      {
+        "label": "Telemetry: NA / Enterprise / DataStream",
+        "driver": "telemetry_outage",
+        "value_usd": -33685.02,
+        "type": "driver"
+      },
+      {
+        "label": "Marketing: NA / Mid-Market / CoreCompute",
+        "driver": "promo_cannibalization",
+        "value_usd": -16523.78,
+        "type": "driver"
+      },
+      {
+        "label": "Organic Noise Residual",
+        "value_usd": -117.21,
+        "type": "residual"
+      },
+      {
+        "label": "Current Revenue",
+        "value_usd": 10509447.3,
+        "type": "total"
+      }
+    ],
+    "sql_traces": [
+      {
+        "stage": "1_variance_attribution",
+        "node_id": "VAR-00",
+        "sql": "WITH b AS (SELECT period, SUM(net_revenue_usd) AS rev FROM billing_invoices WHERE scenario_id = ? GROUP BY period), c AS (SELECT period, SUM(closed_arr_usd) AS rev FROM crm_pipeline WHERE scenario_id = ? GROUP BY period) SELECT b.period, ROUND(b.rev + c.rev, 2), ROUND(b.rev, 2), ROUND(c.rev, 2) FROM b JOIN c USING (period)",
+        "rows_returned": 2,
+        "latency_ms": 1.9
+      }
+    ],
+    "sql_provenance_pct": 100.0,
+    "title": "DataStream Outage, Billing Contraction & Promo Erosion",
+    "quarter": "2024-Q3",
+    "ground_truth_drivers": [
+      {
+        "driver": "telemetry_outage",
+        "region": "NA",
+        "tier": "Enterprise",
+        "product": "DataStream",
+        "severity": 0.43,
+        "ground_truth_impact_usd": -33684.29
+      },
+      {
+        "driver": "billing_contraction",
+        "region": "EMEA",
+        "tier": "Enterprise",
+        "product": "DataStream",
+        "severity": 0.34,
+        "ground_truth_impact_usd": -39238.83
+      },
+      {
+        "driver": "promo_cannibalization",
+        "region": "NA",
+        "tier": "Mid-Market",
+        "product": "CoreCompute",
+        "severity": 0.35,
+        "ground_truth_impact_usd": -16524.92
+      }
+    ],
+    "ground_truth_red_herrings": [
+      {
+        "driver": "support_sla_churn",
+        "region": "APAC",
+        "tier": "SMB",
+        "product": "InsightAI",
+        "noise_note": "Feature request volume up 28% with 4.7 CSAT"
+      },
+      {
+        "driver": "crm_slippage",
+        "region": "LATAM",
+        "tier": "Mid-Market",
+        "product": "SecureVault",
+        "noise_note": "Rep territory reassignment shifted stage timestamps without delaying close"
+      }
+    ]
+  },
+  "SC-11": {
+    "agent": "hypothesis_driven_agentic_dag",
+    "scenario_id": "SC-11",
+    "steps": 7,
+    "latency_ms": 28.13,
+    "baseline_revenue_usd": 10607594.18,
+    "current_revenue_usd": 10354508.79,
+    "total_delta_usd": -253085.39,
+    "pct_delta": -2.39,
+    "claimed_drivers": [
+      "crm_slippage",
+      "support_sla_churn"
+    ],
+    "falsified_drivers": [
+      "billing_contraction",
+      "telemetry_outage",
+      "promo_cannibalization"
+    ],
+    "hypotheses": [
+      {
+        "hypothesis_id": "H-BILLING",
+        "driver": "billing_contraction",
+        "domain": "Billing",
+        "dataset": "billing_invoices",
+        "label": "Billing Seat Contraction & Payment Failures",
+        "segment": "NA / Enterprise / InsightAI",
+        "status": "FALSIFIED_RED_HERRING",
+        "t_stat": 0.003,
+        "p_value": 0.998,
+        "linked_impact_usd": 0.0,
+        "evidence_summary": "No statistically significant billing contraction linked to revenue loss (p=9.98e-01, delta=USD 0)",
+        "sql": "WITH seg AS ( SELECT region, tier, product_line, AVG(CASE WHEN period='baseline' THEN plan_mrr_usd END) AS m1, STDDEV_SAMP(CASE WHEN period='baseline' THEN plan_mrr_usd END) AS s1, COUNT(CASE WHEN period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN period='current' THEN plan_mrr_usd END) AS m2, STDDEV_SAMP(CASE WHEN period='current' THEN plan_mrr_usd END) AS s2, COUNT(CASE WHEN period='current' THEN 1 END) AS n2, SUM(CASE WHEN period='current' AND contraction_flag=1 THEN plan_mrr_usd ELSE 0 END) - SUM(CASE WHEN period='baseline' AND account_id IN ( SELECT account_id FROM billing_invoices WHERE scenario_id=? AND period='current' AND contraction_flag=1 ) THEN plan_mrr_usd ELSE 0 END) AS linked_delta, SUM(CASE WHEN period='current' THEN contraction_flag ELSE 0 END) AS affected_cnt FROM billing_invoices WHERE scenario_id = ? GROUP BY 1,2,3 ) SELECT * FROM seg ORDER BY linked_delta ASC LIMIT 2",
+        "latency_ms": 3.93
+      },
+      {
+        "hypothesis_id": "H-CRM",
+        "driver": "crm_slippage",
+        "domain": "CRM",
+        "dataset": "crm_pipeline",
+        "label": "Enterprise CRM Deal Slippage",
+        "segment": "LATAM / Enterprise / DataStream",
+        "status": "CONFIRMED_DRIVER",
+        "t_stat": -3.882,
+        "p_value": 0.000104,
+        "linked_impact_usd": -154012.68,
+        "evidence_summary": "10 late-stage deals slipped (+26.1d); closed ARR fell USD 154,013 (p=1.04e-04)",
+        "sql": "WITH seg AS ( SELECT region, tier, product_line, AVG(CASE WHEN period='baseline' THEN closed_arr_usd END) AS m1, STDDEV_SAMP(CASE WHEN period='baseline' THEN closed_arr_usd END) AS s1, COUNT(CASE WHEN period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN period='current' THEN closed_arr_usd END) AS m2, STDDEV_SAMP(CASE WHEN period='current' THEN closed_arr_usd END) AS s2, COUNT(CASE WHEN period='current' THEN 1 END) AS n2, SUM(CASE WHEN period='current' THEN closed_arr_usd ELSE -closed_arr_usd END) AS linked_delta, SUM(CASE WHEN period='current' AND stage='Slipped-NextQ' THEN 1 ELSE 0 END) AS slipped_cnt, AVG(CASE WHEN period='current' THEN slipped_days END) - AVG(CASE WHEN period='baseline' THEN slipped_days END) AS slip_diff FROM crm_pipeline WHERE scenario_id = ? GROUP BY 1,2,3 ) SELECT * FROM seg ORDER BY linked_delta ASC, slip_diff DESC LIMIT 2",
+        "latency_ms": 2.87
+      },
+      {
+        "hypothesis_id": "H-TELEMETRY",
+        "driver": "telemetry_outage",
+        "domain": "Telemetry",
+        "dataset": "product_usage_telemetry",
+        "label": "Regional API Outage & Usage MRR Drop",
+        "segment": "APAC / Mid-Market / SecureVault",
+        "status": "FALSIFIED_RED_HERRING",
+        "t_stat": 0.007,
+        "p_value": 0.995,
+        "linked_impact_usd": 0.0,
+        "evidence_summary": "Latency blip (0.73% err) caused zero usage-MRR loss (p=9.95e-01, delta=USD 0)",
+        "sql": "WITH t_agg AS ( SELECT account_id, period, region, tier, product_line, AVG(error_rate_pct) AS err_pct, AVG(outage_minutes) AS out_min, AVG(p99_latency_ms) AS p99 FROM product_usage_telemetry WHERE scenario_id = ? GROUP BY 1,2,3,4,5 ), joined AS ( SELECT t.region, t.tier, t.product_line, t.period, t.account_id, t.err_pct, t.out_min, b.usage_mrr_usd, b.churn_flag FROM t_agg t JOIN billing_invoices b ON b.scenario_id = ? AND b.account_id = t.account_id AND b.period = t.period ), seg AS ( SELECT region, tier, product_line, AVG(CASE WHEN period='baseline' THEN usage_mrr_usd END) AS m1, STDDEV_SAMP(CASE WHEN period='baseline' THEN usage_mrr_usd END) AS s1, COUNT(CASE WHEN period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN period='current' THEN usage_mrr_usd END) AS m2, STDDEV_SAMP(CASE WHEN period='current' THEN usage_mrr_usd END) AS s2, COUNT(CASE WHEN period='current' THEN 1 END) AS n2, SUM(CASE WHEN period='current' AND err_pct > 3.0 AND churn_flag=0 THEN usage_mrr_usd ELSE 0 END) - SUM(CASE WHEN period='baseline' AND account_id IN ( SELECT account_id FROM joined WHERE period='current' AND err_pct > 3.0 AND churn_flag=0 ) THEN usage_mrr_usd ELSE 0 END) AS linked_delta, AVG(CASE WHEN period='current' THEN err_pct END) AS cur_err, AVG(CASE WHEN period='current' THEN out_min END) AS cur_out FROM joined GROUP BY 1,2,3 ) SELECT * FROM seg ORDER BY linked_delta ASC, cur_err DESC LIMIT 2",
+        "latency_ms": 7.64
+      },
+      {
+        "hypothesis_id": "H-SUPPORT",
+        "driver": "support_sla_churn",
+        "domain": "Support",
+        "dataset": "support_incidents",
+        "label": "Support Sev-1 SLA Breach Churn Wave",
+        "segment": "EMEA / Enterprise / CoreCompute",
+        "status": "CONFIRMED_DRIVER",
+        "t_stat": -8.791,
+        "p_value": 1.48e-18,
+        "linked_impact_usd": -99086.62,
+        "evidence_summary": "12 Sev-1 SLA breaches (CSAT 2.21) drove USD 99,087 churn loss (p=1.48e-18)",
+        "sql": "WITH joined AS ( SELECT s.region, s.tier, s.product_line, s.period, s.account_id, s.sla_breach, s.csat_score, b.net_revenue_usd, b.churn_flag FROM support_incidents s JOIN billing_invoices b ON b.scenario_id = ? AND b.account_id = s.account_id AND b.period = s.period WHERE s.scenario_id = ? ), seg AS ( SELECT region, tier, product_line, AVG(CASE WHEN period='baseline' THEN net_revenue_usd END) AS m1, STDDEV_SAMP(CASE WHEN period='baseline' THEN net_revenue_usd END) AS s1, COUNT(CASE WHEN period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN period='current' THEN net_revenue_usd END) AS m2, STDDEV_SAMP(CASE WHEN period='current' THEN net_revenue_usd END) AS s2, COUNT(CASE WHEN period='current' THEN 1 END) AS n2, SUM(CASE WHEN period='current' AND sla_breach=1 AND churn_flag=1 THEN net_revenue_usd ELSE 0 END) - SUM(CASE WHEN period='baseline' AND account_id IN ( SELECT account_id FROM joined WHERE period='current' AND sla_breach=1 AND churn_flag=1 ) THEN net_revenue_usd ELSE 0 END) AS linked_delta, SUM(CASE WHEN period='current' THEN sla_breach ELSE 0 END) AS breach_cnt, AVG(CASE WHEN period='current' THEN csat_score END) AS cur_csat FROM joined GROUP BY 1,2,3 ) SELECT * FROM seg ORDER BY linked_delta ASC, breach_cnt DESC LIMIT 2",
+        "latency_ms": 7.81
+      },
+      {
+        "hypothesis_id": "H-MARKETING",
+        "driver": "promo_cannibalization",
+        "domain": "Marketing",
+        "dataset": "marketing_campaigns",
+        "label": "Renewal Promo Discount Cannibalization",
+        "segment": "APAC / Enterprise / InsightAI",
+        "status": "FALSIFIED_RED_HERRING",
+        "t_stat": 0.009,
+        "p_value": 0.993,
+        "linked_impact_usd": 0.0,
+        "evidence_summary": "Marketing spend shift showed zero renewal discount erosion (p=9.93e-01, delta=USD -4)",
+        "sql": "WITH cann_segs AS ( SELECT DISTINCT region, tier, product_line FROM marketing_campaigns WHERE scenario_id = ? AND period = 'current' AND cannibalized_existing_flag = 1 ), seg AS ( SELECT b.region, b.tier, b.product_line, AVG(CASE WHEN b.period='baseline' THEN b.discount_usd END) AS m1, STDDEV_SAMP(CASE WHEN b.period='baseline' THEN b.discount_usd END) AS s1, COUNT(CASE WHEN b.period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN b.period='current' THEN b.discount_usd END) AS m2, STDDEV_SAMP(CASE WHEN b.period='current' THEN b.discount_usd END) AS s2, COUNT(CASE WHEN b.period='current' THEN 1 END) AS n2, -(SUM(CASE WHEN b.period='current' THEN b.discount_usd ELSE -b.discount_usd END)) AS linked_delta, CASE WHEN c.region IS NOT NULL THEN 1 ELSE 0 END AS has_cann FROM billing_invoices b LEFT JOIN cann_segs c ON b.region = c.region AND b.tier = c.tier AND b.product_line = c.product_line WHERE b.scenario_id = ? GROUP BY 1,2,3, has_cann ) SELECT * FROM seg ORDER BY has_cann DESC, linked_delta ASC LIMIT 2",
+        "latency_ms": 3.98
+      }
+    ],
+    "dollar_bridge_sum_usd": -253099.3,
+    "residual_usd": 13.91,
+    "reconciliation_error_pct": 0.005,
+    "reconciled_within_1pct": true,
+    "bridge_waterfall": [
+      {
+        "label": "Baseline Revenue",
+        "value_usd": 10607594.18,
+        "type": "total"
+      },
+      {
+        "label": "CRM: LATAM / Enterprise / DataStream",
+        "driver": "crm_slippage",
+        "value_usd": -154012.68,
+        "type": "driver"
+      },
+      {
+        "label": "Support: EMEA / Enterprise / CoreCompute",
+        "driver": "support_sla_churn",
+        "value_usd": -99086.62,
+        "type": "driver"
+      },
+      {
+        "label": "Organic Noise Residual",
+        "value_usd": 13.91,
+        "type": "residual"
+      },
+      {
+        "label": "Current Revenue",
+        "value_usd": 10354508.79,
+        "type": "total"
+      }
+    ],
+    "sql_traces": [
+      {
+        "stage": "1_variance_attribution",
+        "node_id": "VAR-00",
+        "sql": "WITH b AS (SELECT period, SUM(net_revenue_usd) AS rev FROM billing_invoices WHERE scenario_id = ? GROUP BY period), c AS (SELECT period, SUM(closed_arr_usd) AS rev FROM crm_pipeline WHERE scenario_id = ? GROUP BY period) SELECT b.period, ROUND(b.rev + c.rev, 2), ROUND(b.rev, 2), ROUND(c.rev, 2) FROM b JOIN c USING (period)",
+        "rows_returned": 2,
+        "latency_ms": 1.85
+      }
+    ],
+    "sql_provenance_pct": 100.0,
+    "title": "EMEA Support Escalation Wave & LATAM Enterprise CRM Slippage",
+    "quarter": "2024-Q2",
+    "ground_truth_drivers": [
+      {
+        "driver": "support_sla_churn",
+        "region": "EMEA",
+        "tier": "Enterprise",
+        "product": "CoreCompute",
+        "severity": 0.42,
+        "ground_truth_impact_usd": -99090.42
+      },
+      {
+        "driver": "crm_slippage",
+        "region": "LATAM",
+        "tier": "Enterprise",
+        "product": "DataStream",
+        "severity": 0.39,
+        "ground_truth_impact_usd": -154012.68
+      }
+    ],
+    "ground_truth_red_herrings": [
+      {
+        "driver": "billing_contraction",
+        "region": "NA",
+        "tier": "SMB",
+        "product": "InsightAI",
+        "noise_note": "Auto-retry cleared transient card declines within 48 hours"
+      },
+      {
+        "driver": "telemetry_outage",
+        "region": "APAC",
+        "tier": "Mid-Market",
+        "product": "SecureVault",
+        "noise_note": "Single-zone failover kept p99 within SLA and usage steady"
+      }
+    ]
+  },
+  "SC-12": {
+    "agent": "hypothesis_driven_agentic_dag",
+    "scenario_id": "SC-12",
+    "steps": 7,
+    "latency_ms": 27.81,
+    "baseline_revenue_usd": 10616038.98,
+    "current_revenue_usd": 10393795.75,
+    "total_delta_usd": -222243.23,
+    "pct_delta": -2.09,
+    "claimed_drivers": [
+      "billing_contraction",
+      "crm_slippage",
+      "telemetry_outage"
+    ],
+    "falsified_drivers": [
+      "support_sla_churn",
+      "promo_cannibalization"
+    ],
+    "hypotheses": [
+      {
+        "hypothesis_id": "H-BILLING",
+        "driver": "billing_contraction",
+        "domain": "Billing",
+        "dataset": "billing_invoices",
+        "label": "Billing Seat Contraction & Payment Failures",
+        "segment": "NA / Enterprise / SecureVault",
+        "status": "CONFIRMED_DRIVER",
+        "t_stat": -10.081,
+        "p_value": 6.68e-24,
+        "linked_impact_usd": -40972.38,
+        "evidence_summary": "22 contracted accounts; plan MRR fell USD 5,203 -> USD 3,740 (p=6.68e-24)",
+        "sql": "WITH seg AS ( SELECT region, tier, product_line, AVG(CASE WHEN period='baseline' THEN plan_mrr_usd END) AS m1, STDDEV_SAMP(CASE WHEN period='baseline' THEN plan_mrr_usd END) AS s1, COUNT(CASE WHEN period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN period='current' THEN plan_mrr_usd END) AS m2, STDDEV_SAMP(CASE WHEN period='current' THEN plan_mrr_usd END) AS s2, COUNT(CASE WHEN period='current' THEN 1 END) AS n2, SUM(CASE WHEN period='current' AND contraction_flag=1 THEN plan_mrr_usd ELSE 0 END) - SUM(CASE WHEN period='baseline' AND account_id IN ( SELECT account_id FROM billing_invoices WHERE scenario_id=? AND period='current' AND contraction_flag=1 ) THEN plan_mrr_usd ELSE 0 END) AS linked_delta, SUM(CASE WHEN period='current' THEN contraction_flag ELSE 0 END) AS affected_cnt FROM billing_invoices WHERE scenario_id = ? GROUP BY 1,2,3 ) SELECT * FROM seg ORDER BY linked_delta ASC LIMIT 2",
+        "latency_ms": 4.55
+      },
+      {
+        "hypothesis_id": "H-CRM",
+        "driver": "crm_slippage",
+        "domain": "CRM",
+        "dataset": "crm_pipeline",
+        "label": "Enterprise CRM Deal Slippage",
+        "segment": "APAC / Enterprise / InsightAI",
+        "status": "CONFIRMED_DRIVER",
+        "t_stat": -3.885,
+        "p_value": 0.000102,
+        "linked_impact_usd": -149523.25,
+        "evidence_summary": "10 late-stage deals slipped (+28.5d); closed ARR fell USD 149,523 (p=1.02e-04)",
+        "sql": "WITH seg AS ( SELECT region, tier, product_line, AVG(CASE WHEN period='baseline' THEN closed_arr_usd END) AS m1, STDDEV_SAMP(CASE WHEN period='baseline' THEN closed_arr_usd END) AS s1, COUNT(CASE WHEN period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN period='current' THEN closed_arr_usd END) AS m2, STDDEV_SAMP(CASE WHEN period='current' THEN closed_arr_usd END) AS s2, COUNT(CASE WHEN period='current' THEN 1 END) AS n2, SUM(CASE WHEN period='current' THEN closed_arr_usd ELSE -closed_arr_usd END) AS linked_delta, SUM(CASE WHEN period='current' AND stage='Slipped-NextQ' THEN 1 ELSE 0 END) AS slipped_cnt, AVG(CASE WHEN period='current' THEN slipped_days END) - AVG(CASE WHEN period='baseline' THEN slipped_days END) AS slip_diff FROM crm_pipeline WHERE scenario_id = ? GROUP BY 1,2,3 ) SELECT * FROM seg ORDER BY linked_delta ASC, slip_diff DESC LIMIT 2",
+        "latency_ms": 2.97
+      },
+      {
+        "hypothesis_id": "H-TELEMETRY",
+        "driver": "telemetry_outage",
+        "domain": "Telemetry",
+        "dataset": "product_usage_telemetry",
+        "label": "Regional API Outage & Usage MRR Drop",
+        "segment": "EMEA / Enterprise / InsightAI",
+        "status": "CONFIRMED_DRIVER",
+        "t_stat": -10.354,
+        "p_value": 4e-25,
+        "linked_impact_usd": -31812.16,
+        "evidence_summary": "API error rate spiked to 8.41% (241 outage min); usage MRR fell USD 31,812 (p=4.00e-25)",
+        "sql": "WITH t_agg AS ( SELECT account_id, period, region, tier, product_line, AVG(error_rate_pct) AS err_pct, AVG(outage_minutes) AS out_min, AVG(p99_latency_ms) AS p99 FROM product_usage_telemetry WHERE scenario_id = ? GROUP BY 1,2,3,4,5 ), joined AS ( SELECT t.region, t.tier, t.product_line, t.period, t.account_id, t.err_pct, t.out_min, b.usage_mrr_usd, b.churn_flag FROM t_agg t JOIN billing_invoices b ON b.scenario_id = ? AND b.account_id = t.account_id AND b.period = t.period ), seg AS ( SELECT region, tier, product_line, AVG(CASE WHEN period='baseline' THEN usage_mrr_usd END) AS m1, STDDEV_SAMP(CASE WHEN period='baseline' THEN usage_mrr_usd END) AS s1, COUNT(CASE WHEN period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN period='current' THEN usage_mrr_usd END) AS m2, STDDEV_SAMP(CASE WHEN period='current' THEN usage_mrr_usd END) AS s2, COUNT(CASE WHEN period='current' THEN 1 END) AS n2, SUM(CASE WHEN period='current' AND err_pct > 3.0 AND churn_flag=0 THEN usage_mrr_usd ELSE 0 END) - SUM(CASE WHEN period='baseline' AND account_id IN ( SELECT account_id FROM joined WHERE period='current' AND err_pct > 3.0 AND churn_flag=0 ) THEN usage_mrr_usd ELSE 0 END) AS linked_delta, AVG(CASE WHEN period='current' THEN err_pct END) AS cur_err, AVG(CASE WHEN period='current' THEN out_min END) AS cur_out FROM joined GROUP BY 1,2,3 ) SELECT * FROM seg ORDER BY linked_delta ASC, cur_err DESC LIMIT 2",
+        "latency_ms": 8.39
+      },
+      {
+        "hypothesis_id": "H-SUPPORT",
+        "driver": "support_sla_churn",
+        "domain": "Support",
+        "dataset": "support_incidents",
+        "label": "Support Sev-1 SLA Breach Churn Wave",
+        "segment": "NA / Enterprise / CoreCompute",
+        "status": "FALSIFIED_RED_HERRING",
+        "t_stat": 0.007,
+        "p_value": 0.995,
+        "linked_impact_usd": 0.0,
+        "evidence_summary": "Ticket uptick had healthy CSAT (4.50) and zero churn linkage (p=9.95e-01, delta=USD 0)",
+        "sql": "WITH joined AS ( SELECT s.region, s.tier, s.product_line, s.period, s.account_id, s.sla_breach, s.csat_score, b.net_revenue_usd, b.churn_flag FROM support_incidents s JOIN billing_invoices b ON b.scenario_id = ? AND b.account_id = s.account_id AND b.period = s.period WHERE s.scenario_id = ? ), seg AS ( SELECT region, tier, product_line, AVG(CASE WHEN period='baseline' THEN net_revenue_usd END) AS m1, STDDEV_SAMP(CASE WHEN period='baseline' THEN net_revenue_usd END) AS s1, COUNT(CASE WHEN period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN period='current' THEN net_revenue_usd END) AS m2, STDDEV_SAMP(CASE WHEN period='current' THEN net_revenue_usd END) AS s2, COUNT(CASE WHEN period='current' THEN 1 END) AS n2, SUM(CASE WHEN period='current' AND sla_breach=1 AND churn_flag=1 THEN net_revenue_usd ELSE 0 END) - SUM(CASE WHEN period='baseline' AND account_id IN ( SELECT account_id FROM joined WHERE period='current' AND sla_breach=1 AND churn_flag=1 ) THEN net_revenue_usd ELSE 0 END) AS linked_delta, SUM(CASE WHEN period='current' THEN sla_breach ELSE 0 END) AS breach_cnt, AVG(CASE WHEN period='current' THEN csat_score END) AS cur_csat FROM joined GROUP BY 1,2,3 ) SELECT * FROM seg ORDER BY linked_delta ASC, breach_cnt DESC LIMIT 2",
+        "latency_ms": 5.81
+      },
+      {
+        "hypothesis_id": "H-MARKETING",
+        "driver": "promo_cannibalization",
+        "domain": "Marketing",
+        "dataset": "marketing_campaigns",
+        "label": "Renewal Promo Discount Cannibalization",
+        "segment": "NA / Enterprise / SecureVault",
+        "status": "FALSIFIED_RED_HERRING",
+        "t_stat": 0.007,
+        "p_value": 0.995,
+        "linked_impact_usd": 0.0,
+        "evidence_summary": "Marketing spend shift showed zero renewal discount erosion (p=9.95e-01, delta=USD -3)",
+        "sql": "WITH cann_segs AS ( SELECT DISTINCT region, tier, product_line FROM marketing_campaigns WHERE scenario_id = ? AND period = 'current' AND cannibalized_existing_flag = 1 ), seg AS ( SELECT b.region, b.tier, b.product_line, AVG(CASE WHEN b.period='baseline' THEN b.discount_usd END) AS m1, STDDEV_SAMP(CASE WHEN b.period='baseline' THEN b.discount_usd END) AS s1, COUNT(CASE WHEN b.period='baseline' THEN 1 END) AS n1, AVG(CASE WHEN b.period='current' THEN b.discount_usd END) AS m2, STDDEV_SAMP(CASE WHEN b.period='current' THEN b.discount_usd END) AS s2, COUNT(CASE WHEN b.period='current' THEN 1 END) AS n2, -(SUM(CASE WHEN b.period='current' THEN b.discount_usd ELSE -b.discount_usd END)) AS linked_delta, CASE WHEN c.region IS NOT NULL THEN 1 ELSE 0 END AS has_cann FROM billing_invoices b LEFT JOIN cann_segs c ON b.region = c.region AND b.tier = c.tier AND b.product_line = c.product_line WHERE b.scenario_id = ? GROUP BY 1,2,3, has_cann ) SELECT * FROM seg ORDER BY has_cann DESC, linked_delta ASC LIMIT 2",
+        "latency_ms": 3.88
+      }
+    ],
+    "dollar_bridge_sum_usd": -222307.79,
+    "residual_usd": 64.56,
+    "reconciliation_error_pct": 0.029,
+    "reconciled_within_1pct": true,
+    "bridge_waterfall": [
+      {
+        "label": "Baseline Revenue",
+        "value_usd": 10616038.98,
+        "type": "total"
+      },
+      {
+        "label": "CRM: APAC / Enterprise / InsightAI",
+        "driver": "crm_slippage",
+        "value_usd": -149523.25,
+        "type": "driver"
+      },
+      {
+        "label": "Billing: NA / Enterprise / SecureVault",
+        "driver": "billing_contraction",
+        "value_usd": -40972.38,
+        "type": "driver"
+      },
+      {
+        "label": "Telemetry: EMEA / Enterprise / InsightAI",
+        "driver": "telemetry_outage",
+        "value_usd": -31812.16,
+        "type": "driver"
+      },
+      {
+        "label": "Organic Noise Residual",
+        "value_usd": 64.56,
+        "type": "residual"
+      },
+      {
+        "label": "Current Revenue",
+        "value_usd": 10393795.75,
+        "type": "total"
+      }
+    ],
+    "sql_traces": [
+      {
+        "stage": "1_variance_attribution",
+        "node_id": "VAR-00",
+        "sql": "WITH b AS (SELECT period, SUM(net_revenue_usd) AS rev FROM billing_invoices WHERE scenario_id = ? GROUP BY period), c AS (SELECT period, SUM(closed_arr_usd) AS rev FROM crm_pipeline WHERE scenario_id = ? GROUP BY period) SELECT b.period, ROUND(b.rev + c.rev, 2), ROUND(b.rev, 2), ROUND(c.rev, 2) FROM b JOIN c USING (period)",
+        "rows_returned": 2,
+        "latency_ms": 2.15
+      }
+    ],
+    "sql_provenance_pct": 100.0,
+    "title": "Multi-Region Compounding Decline: Outage, Contraction & CRM Slippage",
+    "quarter": "2024-Q1",
+    "ground_truth_drivers": [
+      {
+        "driver": "telemetry_outage",
+        "region": "EMEA",
+        "tier": "Enterprise",
+        "product": "InsightAI",
+        "severity": 0.41,
+        "ground_truth_impact_usd": -31807.83
+      },
+      {
+        "driver": "billing_contraction",
+        "region": "NA",
+        "tier": "Enterprise",
+        "product": "SecureVault",
+        "severity": 0.36,
+        "ground_truth_impact_usd": -40978.07
+      },
+      {
+        "driver": "crm_slippage",
+        "region": "APAC",
+        "tier": "Enterprise",
+        "product": "InsightAI",
+        "severity": 0.38,
+        "ground_truth_impact_usd": -149523.25
+      }
+    ],
+    "ground_truth_red_herrings": [
+      {
+        "driver": "promo_cannibalization",
+        "region": "LATAM",
+        "tier": "SMB",
+        "product": "CoreCompute",
+        "noise_note": "Seasonal newsletter CTR dipped with zero discount or revenue impact"
+      },
+      {
+        "driver": "support_sla_churn",
+        "region": "NA",
+        "tier": "SMB",
+        "product": "DataStream",
+        "noise_note": "Minor billing FAQ spike with 0% churn change"
+      }
+    ]
+  }
+}
