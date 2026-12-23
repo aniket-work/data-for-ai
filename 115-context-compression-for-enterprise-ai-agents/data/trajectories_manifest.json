@@ -1,0 +1,542 @@
+[
+  {
+    "trajectory_id": "TRJ-001",
+    "workflow": "invoice_dispute",
+    "account_name": "Northbridge Valve Corp",
+    "account_id": "ACCT-4102",
+    "query": "Investigate invoice dispute INV-2026-81000 for Northbridge Valve Corp (ACCT-4102): confirm original billed amount, GL ledger variance and settlement cutoff date, controller exception code and approved credit amount, plus applicable finance policy ceiling.",
+    "critical_facts": [
+      "INV-2026-81000",
+      "ACCT-4102",
+      "$28,500.00",
+      "$1,420.00",
+      "2026-12-07",
+      "EXC-4100",
+      "$4,200.00",
+      "POL-FIN-04",
+      "12.5%"
+    ]
+  },
+  {
+    "trajectory_id": "TRJ-002",
+    "workflow": "sla_breach_audit",
+    "account_name": "Redwood Turbine Systems",
+    "account_id": "ACCT-4189",
+    "query": "Audit SLA breach on shipment SHP-2026-52041 for Redwood Turbine Systems (ACCT-4189): verify shipment value, SQL freight accrual variance and filing cutoff date, controller exception code and authorized penalty claim, plus carrier SLA threshold policy.",
+    "critical_facts": [
+      "SHP-2026-52041",
+      "ACCT-4189",
+      "$65,820.00",
+      "$1,245.00",
+      "2026-12-08",
+      "EXC-4119",
+      "$3,330.00",
+      "POL-FRT-07",
+      "98.0%"
+    ]
+  },
+  {
+    "trajectory_id": "TRJ-003",
+    "workflow": "renewal_discount",
+    "account_name": "Calder Heavy Hydraulics",
+    "account_id": "ACCT-4255",
+    "query": "Review renewal contract CNTR-2026-33058 for Calder Heavy Hydraulics (ACCT-4255): confirm annual contract value, SQL deferred-revenue variance and signature cutoff date, controller exception code and approved discount amount, plus Deal Desk policy cap.",
+    "critical_facts": [
+      "CNTR-2026-33058",
+      "ACCT-4255",
+      "$153,500.00",
+      "$3,900.00",
+      "2026-12-09",
+      "EXC-4138",
+      "$19,480.00",
+      "POL-SLS-09",
+      "16.0%"
+    ]
+  },
+  {
+    "trajectory_id": "TRJ-004",
+    "workflow": "warranty_rma_triage",
+    "account_name": "Harrow Precision Tooling",
+    "account_id": "ACCT-4310",
+    "query": "Triage warranty claim RMA-2026-71159 for Harrow Precision Tooling (ACCT-4310): verify covered hardware value, SQL RMA reserve variance and resolution cutoff date, controller exception code and waived fee credit, plus warranty restocking policy.",
+    "critical_facts": [
+      "RMA-2026-71159",
+      "ACCT-4310",
+      "$22,530.00",
+      "$1,025.00",
+      "2026-12-10",
+      "EXC-4157",
+      "$3,070.00",
+      "POL-WAR-11",
+      "16.0%"
+    ]
+  },
+  {
+    "trajectory_id": "TRJ-005",
+    "workflow": "supplier_backorder",
+    "account_name": "Bayside Rail Components",
+    "account_id": "ACCT-4418",
+    "query": "Evaluate backorder expedite request on PO-2026-91188 for Bayside Rail Components (ACCT-4418): confirm PO value, SQL freight-accrual variance and delivery cutoff date, controller exception code and approved expedite fee, plus procurement threshold policy.",
+    "critical_facts": [
+      "PO-2026-91188",
+      "ACCT-4418",
+      "$91,400.00",
+      "$2,530.00",
+      "2026-12-11",
+      "EXC-4176",
+      "$8,040.00",
+      "POL-PRC-05",
+      "8.5%"
+    ]
+  },
+  {
+    "trajectory_id": "TRJ-006",
+    "workflow": "invoice_dispute",
+    "account_name": "Glenview Power Controls",
+    "account_id": "ACCT-4492",
+    "query": "Investigate invoice dispute INV-2026-81185 for Glenview Power Controls (ACCT-4492): confirm original billed amount, GL ledger variance and settlement cutoff date, controller exception code and approved credit amount, plus applicable finance policy ceiling.",
+    "critical_facts": [
+      "INV-2026-81185",
+      "ACCT-4492",
+      "$35,750.00",
+      "$1,845.00",
+      "2026-12-12",
+      "EXC-4195",
+      "$5,275.00",
+      "POL-FIN-04",
+      "12.5%"
+    ]
+  },
+  {
+    "trajectory_id": "TRJ-007",
+    "workflow": "sla_breach_audit",
+    "account_name": "Northbridge Valve Corp",
+    "account_id": "ACCT-4102",
+    "query": "Audit SLA breach on shipment SHP-2026-52246 for Northbridge Valve Corp (ACCT-4102): verify shipment value, SQL freight accrual variance and filing cutoff date, controller exception code and authorized penalty claim, plus carrier SLA threshold policy.",
+    "critical_facts": [
+      "SHP-2026-52246",
+      "ACCT-4102",
+      "$74,920.00",
+      "$1,570.00",
+      "2026-12-13",
+      "EXC-4214",
+      "$4,230.00",
+      "POL-FRT-07",
+      "97.5%"
+    ]
+  },
+  {
+    "trajectory_id": "TRJ-008",
+    "workflow": "renewal_discount",
+    "account_name": "Redwood Turbine Systems",
+    "account_id": "ACCT-4189",
+    "query": "Review renewal contract CNTR-2026-33203 for Redwood Turbine Systems (ACCT-4189): confirm annual contract value, SQL deferred-revenue variance and signature cutoff date, controller exception code and approved discount amount, plus Deal Desk policy cap.",
+    "critical_facts": [
+      "CNTR-2026-33203",
+      "ACCT-4189",
+      "$174,750.00",
+      "$4,525.00",
+      "2026-12-14",
+      "EXC-4233",
+      "$22,680.00",
+      "POL-SLS-09",
+      "17.0%"
+    ]
+  },
+  {
+    "trajectory_id": "TRJ-009",
+    "workflow": "warranty_rma_triage",
+    "account_name": "Calder Heavy Hydraulics",
+    "account_id": "ACCT-4255",
+    "query": "Triage warranty claim RMA-2026-71424 for Calder Heavy Hydraulics (ACCT-4255): verify covered hardware value, SQL RMA reserve variance and resolution cutoff date, controller exception code and waived fee credit, plus warranty restocking policy.",
+    "critical_facts": [
+      "RMA-2026-71424",
+      "ACCT-4255",
+      "$27,080.00",
+      "$1,250.00",
+      "2026-12-15",
+      "EXC-4252",
+      "$3,770.00",
+      "POL-WAR-11",
+      "16.0%"
+    ]
+  },
+  {
+    "trajectory_id": "TRJ-010",
+    "workflow": "supplier_backorder",
+    "account_name": "Harrow Precision Tooling",
+    "account_id": "ACCT-4310",
+    "query": "Evaluate backorder expedite request on PO-2026-91423 for Harrow Precision Tooling (ACCT-4310): confirm PO value, SQL freight-accrual variance and delivery cutoff date, controller exception code and approved expedite fee, plus procurement threshold policy.",
+    "critical_facts": [
+      "PO-2026-91423",
+      "ACCT-4310",
+      "$103,150.00",
+      "$3,005.00",
+      "2026-12-16",
+      "EXC-4271",
+      "$9,590.00",
+      "POL-PRC-05",
+      "9.5%"
+    ]
+  },
+  {
+    "trajectory_id": "TRJ-011",
+    "workflow": "invoice_dispute",
+    "account_name": "Bayside Rail Components",
+    "account_id": "ACCT-4418",
+    "query": "Investigate invoice dispute INV-2026-81370 for Bayside Rail Components (ACCT-4418): confirm original billed amount, GL ledger variance and settlement cutoff date, controller exception code and approved credit amount, plus applicable finance policy ceiling.",
+    "critical_facts": [
+      "INV-2026-81370",
+      "ACCT-4418",
+      "$43,000.00",
+      "$2,270.00",
+      "2026-12-17",
+      "EXC-4290",
+      "$6,350.00",
+      "POL-FIN-04",
+      "12.5%"
+    ]
+  },
+  {
+    "trajectory_id": "TRJ-012",
+    "workflow": "sla_breach_audit",
+    "account_name": "Glenview Power Controls",
+    "account_id": "ACCT-4492",
+    "query": "Audit SLA breach on shipment SHP-2026-52451 for Glenview Power Controls (ACCT-4492): verify shipment value, SQL freight accrual variance and filing cutoff date, controller exception code and authorized penalty claim, plus carrier SLA threshold policy.",
+    "critical_facts": [
+      "SHP-2026-52451",
+      "ACCT-4492",
+      "$84,020.00",
+      "$1,895.00",
+      "2026-12-18",
+      "EXC-4309",
+      "$5,130.00",
+      "POL-FRT-07",
+      "97.0%"
+    ]
+  },
+  {
+    "trajectory_id": "TRJ-013",
+    "workflow": "renewal_discount",
+    "account_name": "Northbridge Valve Corp",
+    "account_id": "ACCT-4102",
+    "query": "Review renewal contract CNTR-2026-33348 for Northbridge Valve Corp (ACCT-4102): confirm annual contract value, SQL deferred-revenue variance and signature cutoff date, controller exception code and approved discount amount, plus Deal Desk policy cap.",
+    "critical_facts": [
+      "CNTR-2026-33348",
+      "ACCT-4102",
+      "$196,000.00",
+      "$5,150.00",
+      "2026-12-19",
+      "EXC-4328",
+      "$25,880.00",
+      "POL-SLS-09",
+      "14.0%"
+    ]
+  },
+  {
+    "trajectory_id": "TRJ-014",
+    "workflow": "warranty_rma_triage",
+    "account_name": "Redwood Turbine Systems",
+    "account_id": "ACCT-4189",
+    "query": "Triage warranty claim RMA-2026-71689 for Redwood Turbine Systems (ACCT-4189): verify covered hardware value, SQL RMA reserve variance and resolution cutoff date, controller exception code and waived fee credit, plus warranty restocking policy.",
+    "critical_facts": [
+      "RMA-2026-71689",
+      "ACCT-4189",
+      "$31,630.00",
+      "$1,475.00",
+      "2026-12-20",
+      "EXC-4347",
+      "$4,470.00",
+      "POL-WAR-11",
+      "16.0%"
+    ]
+  },
+  {
+    "trajectory_id": "TRJ-015",
+    "workflow": "supplier_backorder",
+    "account_name": "Calder Heavy Hydraulics",
+    "account_id": "ACCT-4255",
+    "query": "Evaluate backorder expedite request on PO-2026-91658 for Calder Heavy Hydraulics (ACCT-4255): confirm PO value, SQL freight-accrual variance and delivery cutoff date, controller exception code and approved expedite fee, plus procurement threshold policy.",
+    "critical_facts": [
+      "PO-2026-91658",
+      "ACCT-4255",
+      "$114,900.00",
+      "$3,480.00",
+      "2026-12-21",
+      "EXC-4366",
+      "$11,140.00",
+      "POL-PRC-05",
+      "10.5%"
+    ]
+  },
+  {
+    "trajectory_id": "TRJ-016",
+    "workflow": "invoice_dispute",
+    "account_name": "Harrow Precision Tooling",
+    "account_id": "ACCT-4310",
+    "query": "Investigate invoice dispute INV-2026-81555 for Harrow Precision Tooling (ACCT-4310): confirm original billed amount, GL ledger variance and settlement cutoff date, controller exception code and approved credit amount, plus applicable finance policy ceiling.",
+    "critical_facts": [
+      "INV-2026-81555",
+      "ACCT-4310",
+      "$50,250.00",
+      "$2,695.00",
+      "2026-12-22",
+      "EXC-4385",
+      "$7,425.00",
+      "POL-FIN-04",
+      "12.5%"
+    ]
+  },
+  {
+    "trajectory_id": "TRJ-017",
+    "workflow": "sla_breach_audit",
+    "account_name": "Bayside Rail Components",
+    "account_id": "ACCT-4418",
+    "query": "Audit SLA breach on shipment SHP-2026-52656 for Bayside Rail Components (ACCT-4418): verify shipment value, SQL freight accrual variance and filing cutoff date, controller exception code and authorized penalty claim, plus carrier SLA threshold policy.",
+    "critical_facts": [
+      "SHP-2026-52656",
+      "ACCT-4418",
+      "$93,120.00",
+      "$2,220.00",
+      "2026-12-23",
+      "EXC-4404",
+      "$6,030.00",
+      "POL-FRT-07",
+      "98.5%"
+    ]
+  },
+  {
+    "trajectory_id": "TRJ-018",
+    "workflow": "renewal_discount",
+    "account_name": "Glenview Power Controls",
+    "account_id": "ACCT-4492",
+    "query": "Review renewal contract CNTR-2026-33493 for Glenview Power Controls (ACCT-4492): confirm annual contract value, SQL deferred-revenue variance and signature cutoff date, controller exception code and approved discount amount, plus Deal Desk policy cap.",
+    "critical_facts": [
+      "CNTR-2026-33493",
+      "ACCT-4492",
+      "$217,250.00",
+      "$5,775.00",
+      "2026-12-24",
+      "EXC-4423",
+      "$29,080.00",
+      "POL-SLS-09",
+      "15.0%"
+    ]
+  },
+  {
+    "trajectory_id": "TRJ-019",
+    "workflow": "warranty_rma_triage",
+    "account_name": "Northbridge Valve Corp",
+    "account_id": "ACCT-4102",
+    "query": "Triage warranty claim RMA-2026-71954 for Northbridge Valve Corp (ACCT-4102): verify covered hardware value, SQL RMA reserve variance and resolution cutoff date, controller exception code and waived fee credit, plus warranty restocking policy.",
+    "critical_facts": [
+      "RMA-2026-71954",
+      "ACCT-4102",
+      "$36,180.00",
+      "$1,700.00",
+      "2026-12-25",
+      "EXC-4442",
+      "$5,170.00",
+      "POL-WAR-11",
+      "16.0%"
+    ]
+  },
+  {
+    "trajectory_id": "TRJ-020",
+    "workflow": "supplier_backorder",
+    "account_name": "Redwood Turbine Systems",
+    "account_id": "ACCT-4189",
+    "query": "Evaluate backorder expedite request on PO-2026-91893 for Redwood Turbine Systems (ACCT-4189): confirm PO value, SQL freight-accrual variance and delivery cutoff date, controller exception code and approved expedite fee, plus procurement threshold policy.",
+    "critical_facts": [
+      "PO-2026-91893",
+      "ACCT-4189",
+      "$126,650.00",
+      "$3,955.00",
+      "2026-12-26",
+      "EXC-4461",
+      "$12,690.00",
+      "POL-PRC-05",
+      "11.5%"
+    ]
+  },
+  {
+    "trajectory_id": "TRJ-021",
+    "workflow": "invoice_dispute",
+    "account_name": "Calder Heavy Hydraulics",
+    "account_id": "ACCT-4255",
+    "query": "Investigate invoice dispute INV-2026-81740 for Calder Heavy Hydraulics (ACCT-4255): confirm original billed amount, GL ledger variance and settlement cutoff date, controller exception code and approved credit amount, plus applicable finance policy ceiling.",
+    "critical_facts": [
+      "INV-2026-81740",
+      "ACCT-4255",
+      "$57,500.00",
+      "$3,120.00",
+      "2026-12-27",
+      "EXC-4480",
+      "$8,500.00",
+      "POL-FIN-04",
+      "12.5%"
+    ]
+  },
+  {
+    "trajectory_id": "TRJ-022",
+    "workflow": "sla_breach_audit",
+    "account_name": "Harrow Precision Tooling",
+    "account_id": "ACCT-4310",
+    "query": "Audit SLA breach on shipment SHP-2026-52861 for Harrow Precision Tooling (ACCT-4310): verify shipment value, SQL freight accrual variance and filing cutoff date, controller exception code and authorized penalty claim, plus carrier SLA threshold policy.",
+    "critical_facts": [
+      "SHP-2026-52861",
+      "ACCT-4310",
+      "$102,220.00",
+      "$2,545.00",
+      "2026-12-28",
+      "EXC-4499",
+      "$6,930.00",
+      "POL-FRT-07",
+      "98.0%"
+    ]
+  },
+  {
+    "trajectory_id": "TRJ-023",
+    "workflow": "renewal_discount",
+    "account_name": "Bayside Rail Components",
+    "account_id": "ACCT-4418",
+    "query": "Review renewal contract CNTR-2026-33638 for Bayside Rail Components (ACCT-4418): confirm annual contract value, SQL deferred-revenue variance and signature cutoff date, controller exception code and approved discount amount, plus Deal Desk policy cap.",
+    "critical_facts": [
+      "CNTR-2026-33638",
+      "ACCT-4418",
+      "$238,500.00",
+      "$6,400.00",
+      "2026-12-07",
+      "EXC-4518",
+      "$32,280.00",
+      "POL-SLS-09",
+      "16.0%"
+    ]
+  },
+  {
+    "trajectory_id": "TRJ-024",
+    "workflow": "warranty_rma_triage",
+    "account_name": "Glenview Power Controls",
+    "account_id": "ACCT-4492",
+    "query": "Triage warranty claim RMA-2026-72219 for Glenview Power Controls (ACCT-4492): verify covered hardware value, SQL RMA reserve variance and resolution cutoff date, controller exception code and waived fee credit, plus warranty restocking policy.",
+    "critical_facts": [
+      "RMA-2026-72219",
+      "ACCT-4492",
+      "$40,730.00",
+      "$1,925.00",
+      "2026-12-08",
+      "EXC-4537",
+      "$5,870.00",
+      "POL-WAR-11",
+      "16.0%"
+    ]
+  },
+  {
+    "trajectory_id": "TRJ-025",
+    "workflow": "supplier_backorder",
+    "account_name": "Northbridge Valve Corp",
+    "account_id": "ACCT-4102",
+    "query": "Evaluate backorder expedite request on PO-2026-92128 for Northbridge Valve Corp (ACCT-4102): confirm PO value, SQL freight-accrual variance and delivery cutoff date, controller exception code and approved expedite fee, plus procurement threshold policy.",
+    "critical_facts": [
+      "PO-2026-92128",
+      "ACCT-4102",
+      "$138,400.00",
+      "$4,430.00",
+      "2026-12-09",
+      "EXC-4556",
+      "$14,240.00",
+      "POL-PRC-05",
+      "8.5%"
+    ]
+  },
+  {
+    "trajectory_id": "TRJ-026",
+    "workflow": "invoice_dispute",
+    "account_name": "Redwood Turbine Systems",
+    "account_id": "ACCT-4189",
+    "query": "Investigate invoice dispute INV-2026-81925 for Redwood Turbine Systems (ACCT-4189): confirm original billed amount, GL ledger variance and settlement cutoff date, controller exception code and approved credit amount, plus applicable finance policy ceiling.",
+    "critical_facts": [
+      "INV-2026-81925",
+      "ACCT-4189",
+      "$64,750.00",
+      "$3,545.00",
+      "2026-12-10",
+      "EXC-4575",
+      "$9,575.00",
+      "POL-FIN-04",
+      "12.5%"
+    ]
+  },
+  {
+    "trajectory_id": "TRJ-027",
+    "workflow": "sla_breach_audit",
+    "account_name": "Calder Heavy Hydraulics",
+    "account_id": "ACCT-4255",
+    "query": "Audit SLA breach on shipment SHP-2026-53066 for Calder Heavy Hydraulics (ACCT-4255): verify shipment value, SQL freight accrual variance and filing cutoff date, controller exception code and authorized penalty claim, plus carrier SLA threshold policy.",
+    "critical_facts": [
+      "SHP-2026-53066",
+      "ACCT-4255",
+      "$111,320.00",
+      "$2,870.00",
+      "2026-12-11",
+      "EXC-4594",
+      "$7,830.00",
+      "POL-FRT-07",
+      "97.5%"
+    ]
+  },
+  {
+    "trajectory_id": "TRJ-028",
+    "workflow": "renewal_discount",
+    "account_name": "Harrow Precision Tooling",
+    "account_id": "ACCT-4310",
+    "query": "Review renewal contract CNTR-2026-33783 for Harrow Precision Tooling (ACCT-4310): confirm annual contract value, SQL deferred-revenue variance and signature cutoff date, controller exception code and approved discount amount, plus Deal Desk policy cap.",
+    "critical_facts": [
+      "CNTR-2026-33783",
+      "ACCT-4310",
+      "$259,750.00",
+      "$7,025.00",
+      "2026-12-12",
+      "EXC-4613",
+      "$35,480.00",
+      "POL-SLS-09",
+      "17.0%"
+    ]
+  },
+  {
+    "trajectory_id": "TRJ-029",
+    "workflow": "warranty_rma_triage",
+    "account_name": "Bayside Rail Components",
+    "account_id": "ACCT-4418",
+    "query": "Triage warranty claim RMA-2026-72484 for Bayside Rail Components (ACCT-4418): verify covered hardware value, SQL RMA reserve variance and resolution cutoff date, controller exception code and waived fee credit, plus warranty restocking policy.",
+    "critical_facts": [
+      "RMA-2026-72484",
+      "ACCT-4418",
+      "$45,280.00",
+      "$2,150.00",
+      "2026-12-13",
+      "EXC-4632",
+      "$6,570.00",
+      "POL-WAR-11",
+      "16.0%"
+    ]
+  },
+  {
+    "trajectory_id": "TRJ-030",
+    "workflow": "supplier_backorder",
+    "account_name": "Glenview Power Controls",
+    "account_id": "ACCT-4492",
+    "query": "Evaluate backorder expedite request on PO-2026-92363 for Glenview Power Controls (ACCT-4492): confirm PO value, SQL freight-accrual variance and delivery cutoff date, controller exception code and approved expedite fee, plus procurement threshold policy.",
+    "critical_facts": [
+      "PO-2026-92363",
+      "ACCT-4492",
+      "$150,150.00",
+      "$4,905.00",
+      "2026-12-14",
+      "EXC-4651",
+      "$15,790.00",
+      "POL-PRC-05",
+      "9.5%"
+    ]
+  }
+]

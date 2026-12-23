@@ -1,0 +1,11 @@
+=== Silveroak Industrial Supply — Context Compression Benchmark (30 Trajectories) ===
+Token Budget: 4,096 tokens | Total Ground-Truth Critical Facts: 270
+
+Exp 1 — Token Reduction, Compression Ratio, Critical Fact Retention & SNR:
+  raw_uncompressed           |  6337.7 tok (  0.0% red, 1.00x) | Fact Ret: 100.0% (270/270) | SNR:   5.7% | Dist Elim:   0.0% | <=4096 Intact:  0/30 (  0.0%) | p50:  0.18ms p95:  0.21ms
+  naive_head_tail            |  4057.0 tok ( 36.0% red, 1.56x) | Fact Ret:  83.7% (226/270) | SNR:   7.4% | Dist Elim:   0.0% | <=4096 Intact:  0/30 (  0.0%) | p50:  8.06ms p95:  8.19ms
+  generic_extractive_tfidf   |   532.4 tok ( 91.6% red, 11.91x) | Fact Ret:  79.6% (215/270) | SNR:  53.8% | Dist Elim:  90.0% | <=4096 Intact:  0/30 (  0.0%) | p50:  4.27ms p95:  4.77ms
+  four_stage_fact_anchored   |   407.3 tok ( 93.6% red, 15.56x) | Fact Ret: 100.0% (270/270) | SNR:  88.4% | Dist Elim: 100.0% | <=4096 Intact: 30/30 (100.0%) | p50:  5.35ms p95:  5.94ms
+
+Stage Funnel (avg tokens): Raw 6337.7 -> S1 Schema 1652.6 -> S2 Dedup 1340.1 -> S3 TF-IDF 322.9 -> S4 Fact-Anchored 407.3
+10k Runs/Day Projection ($3/1M input): 63,377,000 -> 4,073,000 tok/day (saves 59,304,000 tok/day | $177.91/day | $5,337.30/mo | $64,937.15/yr)

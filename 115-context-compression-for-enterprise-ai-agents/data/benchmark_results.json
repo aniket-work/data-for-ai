@@ -1,0 +1,122 @@
+{
+  "enterprise": "Silveroak Industrial Supply",
+  "trajectory_count": 30,
+  "token_budget": 4096,
+  "exp1_compression_and_retention": {
+    "raw_uncompressed": {
+      "avg_raw_tokens": 6337.7,
+      "avg_compressed_tokens": 6337.7,
+      "token_reduction_pct": 0.0,
+      "compression_ratio": 1.0,
+      "fact_retention_pct": 100.0,
+      "facts_kept_total": 270,
+      "facts_total": 270,
+      "avg_snr_pct": 5.68
+    },
+    "naive_head_tail": {
+      "avg_raw_tokens": 6337.7,
+      "avg_compressed_tokens": 4057.0,
+      "token_reduction_pct": 35.99,
+      "compression_ratio": 1.56,
+      "fact_retention_pct": 83.71,
+      "facts_kept_total": 226,
+      "facts_total": 270,
+      "avg_snr_pct": 7.43
+    },
+    "generic_extractive_tfidf": {
+      "avg_raw_tokens": 6337.7,
+      "avg_compressed_tokens": 532.4,
+      "token_reduction_pct": 91.6,
+      "compression_ratio": 11.91,
+      "fact_retention_pct": 79.63,
+      "facts_kept_total": 215,
+      "facts_total": 270,
+      "avg_snr_pct": 53.83
+    },
+    "four_stage_fact_anchored": {
+      "avg_raw_tokens": 6337.7,
+      "avg_compressed_tokens": 407.3,
+      "token_reduction_pct": 93.57,
+      "compression_ratio": 15.56,
+      "fact_retention_pct": 100.0,
+      "facts_kept_total": 270,
+      "facts_total": 270,
+      "avg_snr_pct": 88.4
+    }
+  },
+  "exp2_distractors_and_budget": {
+    "raw_uncompressed": {
+      "distractor_elimination_pct": 0.0,
+      "budget_fit_count": 0,
+      "budget_fit_pct": 0.0,
+      "budget_fit_intact_count": 0,
+      "budget_fit_intact_pct": 0.0
+    },
+    "naive_head_tail": {
+      "distractor_elimination_pct": 0.0,
+      "budget_fit_count": 30,
+      "budget_fit_pct": 100.0,
+      "budget_fit_intact_count": 0,
+      "budget_fit_intact_pct": 0.0
+    },
+    "generic_extractive_tfidf": {
+      "distractor_elimination_pct": 90.0,
+      "budget_fit_count": 30,
+      "budget_fit_pct": 100.0,
+      "budget_fit_intact_count": 0,
+      "budget_fit_intact_pct": 0.0
+    },
+    "four_stage_fact_anchored": {
+      "distractor_elimination_pct": 100.0,
+      "budget_fit_count": 30,
+      "budget_fit_pct": 100.0,
+      "budget_fit_intact_count": 30,
+      "budget_fit_intact_pct": 100.0
+    }
+  },
+  "stage_funnel_avg_tokens": {
+    "raw": 6337.7,
+    "stage1_schema_proj": 1652.6,
+    "stage2_dedup_fold": 1340.1,
+    "stage3_tfidf_salience": 322.9,
+    "stage4_fact_anchored": 407.3
+  },
+  "exp3_latency_ms": {
+    "raw_uncompressed": {
+      "runs": 150,
+      "p50_ms": 0.177,
+      "p95_ms": 0.21,
+      "mean_ms": 0.381
+    },
+    "naive_head_tail": {
+      "runs": 150,
+      "p50_ms": 8.063,
+      "p95_ms": 8.188,
+      "mean_ms": 8.097
+    },
+    "generic_extractive_tfidf": {
+      "runs": 150,
+      "p50_ms": 4.273,
+      "p95_ms": 4.766,
+      "mean_ms": 4.348
+    },
+    "four_stage_fact_anchored": {
+      "runs": 150,
+      "p50_ms": 5.354,
+      "p95_ms": 5.939,
+      "mean_ms": 5.393
+    }
+  },
+  "exp3_cost_projection_10k_runs_day": {
+    "runs_per_day": 10000,
+    "price_per_1m_input_tokens_usd": 3.0,
+    "daily_raw_tokens": 63377000,
+    "daily_compressed_tokens": 4073000,
+    "daily_saved_tokens": 59304000,
+    "daily_raw_cost_usd": 190.13,
+    "daily_compressed_cost_usd": 12.22,
+    "daily_savings_usd": 177.91,
+    "monthly_savings_usd": 5337.3,
+    "annual_savings_usd": 64937.15
+  }
+}
