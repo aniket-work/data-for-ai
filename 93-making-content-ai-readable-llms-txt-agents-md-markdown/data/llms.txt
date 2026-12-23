@@ -1,0 +1,53 @@
+# QuillGrid Cloud Documentation
+
+> QuillGrid Cloud is a developer platform for webhook orchestration, declarative event routing, edge token-bucket rate limiting, and multi-language SDKs. Every HTML documentation page also serves a clean Markdown endpoint via `Accept: text/markdown` and RFC 8288 `Link: <...>; rel="alternate"; type="text/markdown"` headers.
+
+- **Format:** llms.txt v2 (curated Markdown index with link relations)
+- **Content Negotiation:** Send `Accept: text/markdown` to any `/docs/<slug>` URL or append `.md` directly.
+- **Full Bundle:** [/llms-full.txt](/llms-full.txt)
+- **Coding Agent Guide:** [/AGENTS.md](/AGENTS.md)
+
+## Core Webhooks & Delivery
+
+- [Webhooks Delivery Overview](/docs/webhooks-overview.md): Register HTTPS endpoints, configure delivery timeouts, and inspect live webhook delivery states. (`POST /v2/webhooks/endpoints`, default `timeout_ms=8000`)
+- [HMAC-SHA256 Webhook Signature Verification](/docs/webhook-signing-hmac.md): Verify X-QuillGrid-Signature headers using constant-time HMAC-SHA256 and a 300-second replay window. (`POST /v2/webhooks/secrets/rotate`, default `tolerance_sec=300`)
+- [Exponential Retry & Backoff Policy](/docs/retry-backoff-policy.md): Configure automatic exponential backoff with full jitter up to 12 attempts over 48 hours. (`PUT /v2/webhooks/retry-policies`, default `max_attempts=12`)
+- [Dead-Letter Queues & Bulk Replay](/docs/dead-letter-queues.md): Inspect exhausted webhook deliveries retained for 14 days and replay filtered batches safely. (`POST /v2/dlq/replay`, default `retention_days=14`)
+- [Idempotency Keys for Event Ingestion](/docs/idempotency-keys.md): Prevent duplicate event publication across network retries using 24-hour Idempotency-Key locks. (`POST /v2/events/publish`, default `lock_ttl_hours=24`)
+
+## Event Routing & Filters
+
+- [Declarative Event Routing Rules](/docs/routing-rules-syntax.md): Route events to multiple destinations using deterministic prefix, numeric, and array-contains predicates. (`POST /v2/routes`, default `max_rules_per_topic=100`)
+- [In-Flight JSONPath Payload Transforms](/docs/jsonpath-transforms.md): Project, rename, or redact fields before outbound delivery without deploying middleware lambdas. (`PUT /v2/routes/{id}/transform`, default `max_payload_kb=256`)
+- [JSON Schema Contract Enforcement](/docs/schema-validation.md): Enforce Draft 2020-12 JSON Schema contracts at publish time with strict or warn-only modes. (`PUT /v2/schemas/{topic}`, default `enforcement=strict`)
+- [Multi-Destination Fanout & Ordering](/docs/fanout-destinations.md): Fan out a single topic to HTTPS webhooks, S3/R2 object sinks, and Kafka bridges with partition keys. (`POST /v2/destinations`, default `max_fanout=16`)
+- [Automatic Endpoint Circuit Breakers](/docs/circuit-breakers.md): Trip unhealthy webhook endpoints automatically after sustained failure rates and probe recovery safely. (`PATCH /v2/webhooks/endpoints/{id}/circuit`, default `failure_threshold_pct=60`)
+
+## Edge Rate Limiting & Quotas
+
+- [API Rate-Limit Tiers & Quotas](/docs/rate-limit-tiers.md): Understand per-workspace RPS limits across Free, Growth, and Enterprise tiers with standard headers. (`GET /v2/quotas/status`, default `growth_rps=250`)
+- [Distributed Edge Token Bucket Limiter](/docs/token-bucket-algorithm.md): Configure custom per-tenant token buckets enforced in under 2 ms at QuillGrid edge PoPs. (`POST /v2/ratelimits/buckets`, default `refill_rate_per_sec=100`)
+- [Burst Credits & Soft-Limit Warnings](/docs/burst-quotas.md): Absorb sudden 3x traffic spikes using accrued burst credits before triggering HTTP 429 responses. (`PATCH /v2/quotas/burst`, default `burst_multiplier=3.0`)
+- [Static Egress IPs & CIDR Allowlisting](/docs/ip-allowlisting.md): Lock down inbound webhook firewalls using QuillGrid's deterministic egress CIDR blocks. (`GET /v2/network/egress-ips`, default `ipv6_enabled=true`)
+- [Custom 429 Responses & Throttle Headers](/docs/custom-throttle-headers.md): Customize HTTP 429 JSON error bodies and Retry-After hints for downstream API consumers. (`PUT /v2/ratelimits/responses`, default `status_code=429`)
+
+## SDKs & CLI
+
+- [Python SDK Quickstart (v3.4)](/docs/python-sdk-quickstart.md): Install quillgrid>=3.4 on Python 3.10+, publish events with async httpx, and verify webhooks. (`POST /v2/events/publish`, default `max_retries=3`)
+- [TypeScript SDK Quickstart (Node 20+ & Edge)](/docs/typescript-sdk-quickstart.md): Zero-dependency TypeScript SDK compatible with Node 20+, Deno, Bun, and Cloudflare Workers. (`POST /v2/events/publish`, default `fetch=globalThis.fetch`)
+- [Go SDK Quickstart (go 1.22+)](/docs/go-sdk-quickstart.md): Context-aware Go client with typed webhook structs and zero external dependencies. (`POST /v2/events/publish`, default `Timeout=10s`)
+- [CLI Local Webhook Tunnel (qg listen)](/docs/cli-local-tunnel.md): Forward live or replayed webhooks to localhost with automatic signature forwarding. (`POST /v2/tunnels/connect`, default `local_port=3000`)
+- [OpenAPI 3.1 Spec & Markdown Discovery](/docs/openapi-spec-reference.md): Fetch machine-readable OpenAPI 3.1 JSON and discover Markdown docs via HTTP Link headers. (`GET /v2/openapi.json`, default `openapi_version=3.1.0`)
+
+## Operations, Security & Billing
+
+- [OAuth 2.0 Scopes & Least-Privilege Tokens](/docs/oauth2-scopes.md): Issue short-lived scoped tokens with granular read/write permissions for CI and AI agents. (`POST /v2/oauth/token`, default `token_ttl_sec=3600`)
+- [Immutable Audit Logs & SIEM Streaming](/docs/audit-log-exports.md): Export tamper-evident control-plane audit trails in JSONL format to S3, Datadog, or Splunk. (`POST /v2/audit/exports`, default `retention_days=365`)
+- [Active-Active Multi-Region Failover](/docs/multi-region-failover.md): Survive regional outages with automatic DNS failover and cross-region event replication under 5 seconds. (`PUT /v2/regions/failover-policy`, default `rpo_sec=5`)
+- [Prometheus & OpenTelemetry Metrics](/docs/prometheus-metrics.md): Scrape delivery latency histograms, DLQ depth, and rate-limit drops via /v2/metrics. (`GET /v2/metrics`, default `scrape_interval_sec=15`)
+- [Usage-Based Billing & Spend Alerts](/docs/usage-based-billing.md): Track billable event deliveries, set hard monthly spend caps, and query real-time invoice previews. (`GET /v2/billing/usage`, default `free_monthly_events=100000`)
+
+## Optional
+
+- [Full Documentation Bundle](/llms-full.txt): Single concatenated Markdown file containing all 25 QuillGrid Cloud documentation pages.
+- [Repository AGENTS.md](/AGENTS.md): Concise build, test, lint, and architecture rules for coding agents working on the QuillGrid SDK repo.

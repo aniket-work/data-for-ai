@@ -1,0 +1,455 @@
+{
+  "company": "QuillGrid Cloud",
+  "exp1_token_efficiency": {
+    "num_pages": 25,
+    "raw_html": {
+      "total_tokens": 213267,
+      "avg_tokens_per_page": 8530.7,
+      "total_kb": 489.6,
+      "boilerplate_waste_pct": 94.93,
+      "structure_fidelity_pct": 80.0,
+      "http_requests_to_find_page": 26
+    },
+    "heuristic_scraper": {
+      "total_tokens": 22274,
+      "avg_tokens_per_page": 891.0,
+      "boilerplate_waste_pct": 51.46,
+      "structure_fidelity_pct": 40.0,
+      "http_requests_to_find_page": 26
+    },
+    "markdown_llms_v2": {
+      "total_tokens": 10812,
+      "avg_tokens_per_page": 432.5,
+      "total_kb": 28.6,
+      "llms_txt_index_tokens": 2420,
+      "boilerplate_waste_pct": 0.0,
+      "structure_fidelity_pct": 100.0,
+      "http_requests_to_find_page": 2
+    },
+    "reduction_vs_raw_html_pct": 94.93,
+    "reduction_vs_raw_html_x": 19.73,
+    "reduction_vs_scraper_pct": 51.46,
+    "per_page": [
+      {
+        "slug": "webhooks-overview",
+        "title": "Webhooks Delivery Overview",
+        "category": "Core Webhooks & Delivery",
+        "raw_html_tokens": 8587,
+        "scraped_html_tokens": 909,
+        "markdown_tokens": 467,
+        "html_waste_pct": 94.56,
+        "scraped_waste_pct": 48.62,
+        "token_reduction_vs_html_x": 18.39
+      },
+      {
+        "slug": "webhook-signing-hmac",
+        "title": "HMAC-SHA256 Webhook Signature Verification",
+        "category": "Core Webhooks & Delivery",
+        "raw_html_tokens": 8654,
+        "scraped_html_tokens": 1002,
+        "markdown_tokens": 541,
+        "html_waste_pct": 93.75,
+        "scraped_waste_pct": 46.01,
+        "token_reduction_vs_html_x": 16.0
+      },
+      {
+        "slug": "retry-backoff-policy",
+        "title": "Exponential Retry & Backoff Policy",
+        "category": "Core Webhooks & Delivery",
+        "raw_html_tokens": 8604,
+        "scraped_html_tokens": 878,
+        "markdown_tokens": 431,
+        "html_waste_pct": 94.99,
+        "scraped_waste_pct": 50.91,
+        "token_reduction_vs_html_x": 19.96
+      },
+      {
+        "slug": "dead-letter-queues",
+        "title": "Dead-Letter Queues & Bulk Replay",
+        "category": "Core Webhooks & Delivery",
+        "raw_html_tokens": 8532,
+        "scraped_html_tokens": 893,
+        "markdown_tokens": 436,
+        "html_waste_pct": 94.89,
+        "scraped_waste_pct": 51.18,
+        "token_reduction_vs_html_x": 19.57
+      },
+      {
+        "slug": "idempotency-keys",
+        "title": "Idempotency Keys for Event Ingestion",
+        "category": "Core Webhooks & Delivery",
+        "raw_html_tokens": 8491,
+        "scraped_html_tokens": 877,
+        "markdown_tokens": 418,
+        "html_waste_pct": 95.08,
+        "scraped_waste_pct": 52.34,
+        "token_reduction_vs_html_x": 20.31
+      },
+      {
+        "slug": "routing-rules-syntax",
+        "title": "Declarative Event Routing Rules",
+        "category": "Event Routing & Filters",
+        "raw_html_tokens": 8596,
+        "scraped_html_tokens": 924,
+        "markdown_tokens": 469,
+        "html_waste_pct": 94.54,
+        "scraped_waste_pct": 49.24,
+        "token_reduction_vs_html_x": 18.33
+      },
+      {
+        "slug": "jsonpath-transforms",
+        "title": "In-Flight JSONPath Payload Transforms",
+        "category": "Event Routing & Filters",
+        "raw_html_tokens": 8558,
+        "scraped_html_tokens": 910,
+        "markdown_tokens": 449,
+        "html_waste_pct": 94.75,
+        "scraped_waste_pct": 50.66,
+        "token_reduction_vs_html_x": 19.06
+      },
+      {
+        "slug": "schema-validation",
+        "title": "JSON Schema Contract Enforcement",
+        "category": "Event Routing & Filters",
+        "raw_html_tokens": 8559,
+        "scraped_html_tokens": 913,
+        "markdown_tokens": 458,
+        "html_waste_pct": 94.65,
+        "scraped_waste_pct": 49.84,
+        "token_reduction_vs_html_x": 18.69
+      },
+      {
+        "slug": "fanout-destinations",
+        "title": "Multi-Destination Fanout & Ordering",
+        "category": "Event Routing & Filters",
+        "raw_html_tokens": 8554,
+        "scraped_html_tokens": 914,
+        "markdown_tokens": 453,
+        "html_waste_pct": 94.7,
+        "scraped_waste_pct": 50.44,
+        "token_reduction_vs_html_x": 18.88
+      },
+      {
+        "slug": "circuit-breakers",
+        "title": "Automatic Endpoint Circuit Breakers",
+        "category": "Event Routing & Filters",
+        "raw_html_tokens": 8468,
+        "scraped_html_tokens": 856,
+        "markdown_tokens": 398,
+        "html_waste_pct": 95.3,
+        "scraped_waste_pct": 53.5,
+        "token_reduction_vs_html_x": 21.28
+      },
+      {
+        "slug": "rate-limit-tiers",
+        "title": "API Rate-Limit Tiers & Quotas",
+        "category": "Edge Rate Limiting & Quotas",
+        "raw_html_tokens": 8481,
+        "scraped_html_tokens": 861,
+        "markdown_tokens": 403,
+        "html_waste_pct": 95.25,
+        "scraped_waste_pct": 53.19,
+        "token_reduction_vs_html_x": 21.04
+      },
+      {
+        "slug": "token-bucket-algorithm",
+        "title": "Distributed Edge Token Bucket Limiter",
+        "category": "Edge Rate Limiting & Quotas",
+        "raw_html_tokens": 8488,
+        "scraped_html_tokens": 863,
+        "markdown_tokens": 407,
+        "html_waste_pct": 95.2,
+        "scraped_waste_pct": 52.84,
+        "token_reduction_vs_html_x": 20.86
+      },
+      {
+        "slug": "burst-quotas",
+        "title": "Burst Credits & Soft-Limit Warnings",
+        "category": "Edge Rate Limiting & Quotas",
+        "raw_html_tokens": 8489,
+        "scraped_html_tokens": 864,
+        "markdown_tokens": 402,
+        "html_waste_pct": 95.26,
+        "scraped_waste_pct": 53.47,
+        "token_reduction_vs_html_x": 21.12
+      },
+      {
+        "slug": "ip-allowlisting",
+        "title": "Static Egress IPs & CIDR Allowlisting",
+        "category": "Edge Rate Limiting & Quotas",
+        "raw_html_tokens": 8483,
+        "scraped_html_tokens": 858,
+        "markdown_tokens": 398,
+        "html_waste_pct": 95.31,
+        "scraped_waste_pct": 53.61,
+        "token_reduction_vs_html_x": 21.31
+      },
+      {
+        "slug": "custom-throttle-headers",
+        "title": "Custom 429 Responses & Throttle Headers",
+        "category": "Edge Rate Limiting & Quotas",
+        "raw_html_tokens": 8541,
+        "scraped_html_tokens": 887,
+        "markdown_tokens": 428,
+        "html_waste_pct": 94.99,
+        "scraped_waste_pct": 51.75,
+        "token_reduction_vs_html_x": 19.96
+      },
+      {
+        "slug": "python-sdk-quickstart",
+        "title": "Python SDK Quickstart (v3.4)",
+        "category": "SDKs & CLI",
+        "raw_html_tokens": 8543,
+        "scraped_html_tokens": 898,
+        "markdown_tokens": 443,
+        "html_waste_pct": 94.81,
+        "scraped_waste_pct": 50.67,
+        "token_reduction_vs_html_x": 19.28
+      },
+      {
+        "slug": "typescript-sdk-quickstart",
+        "title": "TypeScript SDK Quickstart (Node 20+ & Edge)",
+        "category": "SDKs & CLI",
+        "raw_html_tokens": 8568,
+        "scraped_html_tokens": 920,
+        "markdown_tokens": 460,
+        "html_waste_pct": 94.63,
+        "scraped_waste_pct": 50.0,
+        "token_reduction_vs_html_x": 18.63
+      },
+      {
+        "slug": "go-sdk-quickstart",
+        "title": "Go SDK Quickstart (go 1.22+)",
+        "category": "SDKs & CLI",
+        "raw_html_tokens": 8501,
+        "scraped_html_tokens": 891,
+        "markdown_tokens": 433,
+        "html_waste_pct": 94.91,
+        "scraped_waste_pct": 51.4,
+        "token_reduction_vs_html_x": 19.63
+      },
+      {
+        "slug": "cli-local-tunnel",
+        "title": "CLI Local Webhook Tunnel (qg listen)",
+        "category": "SDKs & CLI",
+        "raw_html_tokens": 8480,
+        "scraped_html_tokens": 880,
+        "markdown_tokens": 422,
+        "html_waste_pct": 95.02,
+        "scraped_waste_pct": 52.05,
+        "token_reduction_vs_html_x": 20.09
+      },
+      {
+        "slug": "openapi-spec-reference",
+        "title": "OpenAPI 3.1 Spec & Markdown Discovery",
+        "category": "SDKs & CLI",
+        "raw_html_tokens": 8521,
+        "scraped_html_tokens": 892,
+        "markdown_tokens": 435,
+        "html_waste_pct": 94.89,
+        "scraped_waste_pct": 51.23,
+        "token_reduction_vs_html_x": 19.59
+      },
+      {
+        "slug": "oauth2-scopes",
+        "title": "OAuth 2.0 Scopes & Least-Privilege Tokens",
+        "category": "Operations, Security & Billing",
+        "raw_html_tokens": 8515,
+        "scraped_html_tokens": 870,
+        "markdown_tokens": 396,
+        "html_waste_pct": 95.35,
+        "scraped_waste_pct": 54.48,
+        "token_reduction_vs_html_x": 21.5
+      },
+      {
+        "slug": "audit-log-exports",
+        "title": "Immutable Audit Logs & SIEM Streaming",
+        "category": "Operations, Security & Billing",
+        "raw_html_tokens": 8513,
+        "scraped_html_tokens": 877,
+        "markdown_tokens": 415,
+        "html_waste_pct": 95.13,
+        "scraped_waste_pct": 52.68,
+        "token_reduction_vs_html_x": 20.51
+      },
+      {
+        "slug": "multi-region-failover",
+        "title": "Active-Active Multi-Region Failover",
+        "category": "Operations, Security & Billing",
+        "raw_html_tokens": 8526,
+        "scraped_html_tokens": 879,
+        "markdown_tokens": 416,
+        "html_waste_pct": 95.12,
+        "scraped_waste_pct": 52.67,
+        "token_reduction_vs_html_x": 20.5
+      },
+      {
+        "slug": "prometheus-metrics",
+        "title": "Prometheus & OpenTelemetry Metrics",
+        "category": "Operations, Security & Billing",
+        "raw_html_tokens": 8487,
+        "scraped_html_tokens": 866,
+        "markdown_tokens": 405,
+        "html_waste_pct": 95.23,
+        "scraped_waste_pct": 53.23,
+        "token_reduction_vs_html_x": 20.96
+      },
+      {
+        "slug": "usage-based-billing",
+        "title": "Usage-Based Billing & Spend Alerts",
+        "category": "Operations, Security & Billing",
+        "raw_html_tokens": 8528,
+        "scraped_html_tokens": 892,
+        "markdown_tokens": 429,
+        "html_waste_pct": 94.97,
+        "scraped_waste_pct": 51.91,
+        "token_reduction_vs_html_x": 19.88
+      }
+    ]
+  },
+  "exp2_retrieval_grounding": {
+    "num_questions": 30,
+    "sitemap_html_crawl": {
+      "top1_precision_pct": 93.3,
+      "grounded_answer_pct": 93.3,
+      "avg_context_tokens_per_query": 1777.8,
+      "total_context_tokens_30q": 53334,
+      "avg_latency_ms": 4.06
+    },
+    "llms_full_stuffing": {
+      "top1_precision_pct": 100.0,
+      "grounded_answer_pct": 100.0,
+      "avg_context_tokens_per_query": 10906,
+      "total_context_tokens_30q": 327180,
+      "avg_latency_ms": 0.13
+    },
+    "llms_txt_v2_md": {
+      "top1_precision_pct": 93.3,
+      "grounded_answer_pct": 93.3,
+      "llms_txt_index_tokens": 2420,
+      "avg_context_tokens_per_query": 435.4,
+      "total_context_tokens_30q": 13062,
+      "avg_latency_ms": 0.37
+    }
+  },
+  "exp3_ci_gate": {
+    "clean_pr": {
+      "verdict": "PASS_BUILD",
+      "passed": 8,
+      "total": 8,
+      "elapsed_ms": 0.93,
+      "llms_txt_tokens": 2420,
+      "agents_md_tokens": 681,
+      "checks": [
+        {
+          "rule_id": "LLMS-01",
+          "name": "llms.txt v2 Link-Relation Metadata",
+          "passed": true,
+          "detail": "v2 link-relation metadata present"
+        },
+        {
+          "rule_id": "LLMS-02",
+          "name": "Zero Broken .md Links in llms.txt",
+          "passed": true,
+          "detail": "25/25 links valid"
+        },
+        {
+          "rule_id": "LLMS-03",
+          "name": "llms.txt Token Budget (< 4,000 tokens, no HTML)",
+          "passed": true,
+          "detail": "2,420 tokens (budget 4,000), clean Markdown"
+        },
+        {
+          "rule_id": "HTTP-01",
+          "name": "HTML <link rel=alternate type=text/markdown>",
+          "passed": true,
+          "detail": "All 25 HTML pages include markdown <link> tag"
+        },
+        {
+          "rule_id": "HTTP-02",
+          "name": "RFC 8288 HTTP Link Header + Vary: Accept",
+          "passed": true,
+          "detail": "All 25 endpoints emit Link + Vary: Accept"
+        },
+        {
+          "rule_id": "HTTP-03",
+          "name": "Accept: text/markdown Content Negotiation",
+          "passed": true,
+          "detail": "Accept: text/markdown returns 200 text/markdown"
+        },
+        {
+          "rule_id": "AGNT-01",
+          "name": "AGENTS.md Verification Commands & Token Budget",
+          "passed": true,
+          "detail": "681 tokens; test & lint/CI commands verified"
+        },
+        {
+          "rule_id": "AGNT-02",
+          "name": "AGENTS.md Architecture Map & Guardrails",
+          "passed": true,
+          "detail": "Architecture map & secret-safety guardrails present"
+        }
+      ],
+      "pr_id": "PR #204 (Clean Release)"
+    },
+    "broken_pr": {
+      "verdict": "BLOCK_BUILD",
+      "passed": 1,
+      "total": 8,
+      "elapsed_ms": 0.6,
+      "llms_txt_tokens": 7830,
+      "agents_md_tokens": 24,
+      "checks": [
+        {
+          "rule_id": "LLMS-01",
+          "name": "llms.txt v2 Link-Relation Metadata",
+          "passed": true,
+          "detail": "v2 link-relation metadata present"
+        },
+        {
+          "rule_id": "LLMS-02",
+          "name": "Zero Broken .md Links in llms.txt",
+          "passed": false,
+          "detail": "1 broken .md link(s): /docs/dlq-legacy-v1.md"
+        },
+        {
+          "rule_id": "LLMS-03",
+          "name": "llms.txt Token Budget (< 4,000 tokens, no HTML)",
+          "passed": false,
+          "detail": "Bloated or noisy llms.txt: 7,830 tokens (budget 4,000), raw_html=False"
+        },
+        {
+          "rule_id": "HTTP-01",
+          "name": "HTML <link rel=alternate type=text/markdown>",
+          "passed": false,
+          "detail": "2 page(s) missing <link rel=alternate type=text/markdown>: webhook-signing-hmac, rate-limit-tiers"
+        },
+        {
+          "rule_id": "HTTP-02",
+          "name": "RFC 8288 HTTP Link Header + Vary: Accept",
+          "passed": false,
+          "detail": "1 endpoint(s) missing Link/Vary headers: webhook-signing-hmac"
+        },
+        {
+          "rule_id": "HTTP-03",
+          "name": "Accept: text/markdown Content Negotiation",
+          "passed": false,
+          "detail": "Content negotiation returned text/html instead of text/markdown"
+        },
+        {
+          "rule_id": "AGNT-01",
+          "name": "AGENTS.md Verification Commands & Token Budget",
+          "passed": false,
+          "detail": "Missing test/lint commands (has_test=False, has_ci=False) or over budget (24 tokens)"
+        },
+        {
+          "rule_id": "AGNT-02",
+          "name": "AGENTS.md Architecture Map & Guardrails",
+          "passed": false,
+          "detail": "Missing repository architecture map or security guardrails"
+        }
+      ],
+      "pr_id": "PR #205 (Broken Regressions)"
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "clean_pr": {
+    "verdict": "PASS_BUILD",
+    "passed": 8,
+    "total": 8,
+    "elapsed_ms": 0.93,
+    "llms_txt_tokens": 2420,
+    "agents_md_tokens": 681,
+    "checks": [
+      {
+        "rule_id": "LLMS-01",
+        "name": "llms.txt v2 Link-Relation Metadata",
+        "passed": true,
+        "detail": "v2 link-relation metadata present"
+      },
+      {
+        "rule_id": "LLMS-02",
+        "name": "Zero Broken .md Links in llms.txt",
+        "passed": true,
+        "detail": "25/25 links valid"
+      },
+      {
+        "rule_id": "LLMS-03",
+        "name": "llms.txt Token Budget (< 4,000 tokens, no HTML)",
+        "passed": true,
+        "detail": "2,420 tokens (budget 4,000), clean Markdown"
+      },
+      {
+        "rule_id": "HTTP-01",
+        "name": "HTML <link rel=alternate type=text/markdown>",
+        "passed": true,
+        "detail": "All 25 HTML pages include markdown <link> tag"
+      },
+      {
+        "rule_id": "HTTP-02",
+        "name": "RFC 8288 HTTP Link Header + Vary: Accept",
+        "passed": true,
+        "detail": "All 25 endpoints emit Link + Vary: Accept"
+      },
+      {
+        "rule_id": "HTTP-03",
+        "name": "Accept: text/markdown Content Negotiation",
+        "passed": true,
+        "detail": "Accept: text/markdown returns 200 text/markdown"
+      },
+      {
+        "rule_id": "AGNT-01",
+        "name": "AGENTS.md Verification Commands & Token Budget",
+        "passed": true,
+        "detail": "681 tokens; test & lint/CI commands verified"
+      },
+      {
+        "rule_id": "AGNT-02",
+        "name": "AGENTS.md Architecture Map & Guardrails",
+        "passed": true,
+        "detail": "Architecture map & secret-safety guardrails present"
+      }
+    ],
+    "pr_id": "PR #204 (Clean Release)"
+  },
+  "broken_pr": {
+    "verdict": "BLOCK_BUILD",
+    "passed": 1,
+    "total": 8,
+    "elapsed_ms": 0.6,
+    "llms_txt_tokens": 7830,
+    "agents_md_tokens": 24,
+    "checks": [
+      {
+        "rule_id": "LLMS-01",
+        "name": "llms.txt v2 Link-Relation Metadata",
+        "passed": true,
+        "detail": "v2 link-relation metadata present"
+      },
+      {
+        "rule_id": "LLMS-02",
+        "name": "Zero Broken .md Links in llms.txt",
+        "passed": false,
+        "detail": "1 broken .md link(s): /docs/dlq-legacy-v1.md"
+      },
+      {
+        "rule_id": "LLMS-03",
+        "name": "llms.txt Token Budget (< 4,000 tokens, no HTML)",
+        "passed": false,
+        "detail": "Bloated or noisy llms.txt: 7,830 tokens (budget 4,000), raw_html=False"
+      },
+      {
+        "rule_id": "HTTP-01",
+        "name": "HTML <link rel=alternate type=text/markdown>",
+        "passed": false,
+        "detail": "2 page(s) missing <link rel=alternate type=text/markdown>: webhook-signing-hmac, rate-limit-tiers"
+      },
+      {
+        "rule_id": "HTTP-02",
+        "name": "RFC 8288 HTTP Link Header + Vary: Accept",
+        "passed": false,
+        "detail": "1 endpoint(s) missing Link/Vary headers: webhook-signing-hmac"
+      },
+      {
+        "rule_id": "HTTP-03",
+        "name": "Accept: text/markdown Content Negotiation",
+        "passed": false,
+        "detail": "Content negotiation returned text/html instead of text/markdown"
+      },
+      {
+        "rule_id": "AGNT-01",
+        "name": "AGENTS.md Verification Commands & Token Budget",
+        "passed": false,
+        "detail": "Missing test/lint commands (has_test=False, has_ci=False) or over budget (24 tokens)"
+      },
+      {
+        "rule_id": "AGNT-02",
+        "name": "AGENTS.md Architecture Map & Guardrails",
+        "passed": false,
+        "detail": "Missing repository architecture map or security guardrails"
+      }
+    ],
+    "pr_id": "PR #205 (Broken Regressions)"
+  }
+}

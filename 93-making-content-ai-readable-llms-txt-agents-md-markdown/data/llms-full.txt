@@ -1,0 +1,915 @@
+# QuillGrid Cloud — Full Documentation Bundle (/llms-full.txt)
+
+# Webhooks Delivery Overview
+
+> Register HTTPS endpoints, configure delivery timeouts, and inspect live webhook delivery states.
+
+- **Category:** Core Webhooks & Delivery
+- **Endpoint:** `POST /v2/webhooks/endpoints`
+- **Key Default:** `timeout_ms=8000`
+- **Key Header / Flag:** `X-QuillGrid-Event-Id`
+- **Canonical Markdown:** `/docs/webhooks-overview.md`
+- **Last Updated:** 2026-12-18
+
+## Quick Example
+
+```python
+import quillgrid
+
+client = quillgrid.Client(api_key="qg_live_example_key")
+ep = client.webhooks.create_endpoint(
+    url="https://api.example.org/hooks/orders",
+    events=["order.created", "order.refunded"],
+    timeout_ms=8000,
+)
+print(ep.id, ep.status)
+```
+
+## Parameters & Configuration
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `url` | string | `required` | Public HTTPS destination URL (TLS 1.2+ required). |
+| `events` | string[] | `required` | Subscribed event types (max 40 per endpoint). |
+| `timeout_ms` | integer | `8000` | Per-attempt HTTP response timeout in milliseconds (1000-15000). |
+| `max_inflight` | integer | `64` | Concurrent outbound deliveries allowed per endpoint. |
+
+## Production Edge Case
+
+QuillGrid treats any 2xx status within timeout_ms as acknowledged; 3xx redirects are not followed for security.
+
+---
+
+# HMAC-SHA256 Webhook Signature Verification
+
+> Verify X-QuillGrid-Signature headers using constant-time HMAC-SHA256 and a 300-second replay window.
+
+- **Category:** Core Webhooks & Delivery
+- **Endpoint:** `POST /v2/webhooks/secrets/rotate`
+- **Key Default:** `tolerance_sec=300`
+- **Key Header / Flag:** `X-QuillGrid-Signature`
+- **Canonical Markdown:** `/docs/webhook-signing-hmac.md`
+- **Last Updated:** 2026-12-18
+
+## Quick Example
+
+```python
+import hmac, hashlib, time
+
+def verify_signature(raw_body: bytes, header: str, secret: str, tolerance_sec: int = 300) -> bool:
+    parts = dict(kv.split("=", 1) for kv in header.split(","))
+    ts = int(parts["t"])
+    if abs(int(time.time()) - ts) > tolerance_sec:
+        return False
+    signed = f"{ts}.".encode() + raw_body
+    expected = hmac.new(secret.encode(), signed, hashlib.sha256).hexdigest()
+    return hmac.compare_digest(expected, parts["v1"])
+```
+
+## Parameters & Configuration
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `X-QuillGrid-Signature` | header | `required` | Format t=<unix_sec>,v1=<hex_hmac_sha256>. |
+| `tolerance_sec` | integer | `300` | Maximum clock skew allowed before rejecting replays. |
+| `grace_period_hours` | integer | `24` | Overlap window where both old and rotated secrets remain valid. |
+
+## Production Edge Case
+
+Always hash the raw request bytes before JSON parsing; re-serializing JSON alters whitespace and breaks v1 signatures.
+
+---
+
+# Exponential Retry & Backoff Policy
+
+> Configure automatic exponential backoff with full jitter up to 12 attempts over 48 hours.
+
+- **Category:** Core Webhooks & Delivery
+- **Endpoint:** `PUT /v2/webhooks/retry-policies`
+- **Key Default:** `max_attempts=12`
+- **Key Header / Flag:** `Retry-After`
+- **Canonical Markdown:** `/docs/retry-backoff-policy.md`
+- **Last Updated:** 2026-12-18
+
+## Quick Example
+
+```json
+{
+  "policy_name": "critical-payments",
+  "max_attempts": 12,
+  "initial_delay_sec": 5,
+  "max_delay_sec": 14400,
+  "jitter_mode": "full",
+  "respect_retry_after_header": true
+}
+```
+
+## Parameters & Configuration
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `max_attempts` | integer | `12` | Total delivery attempts before moving the event to DLQ. |
+| `initial_delay_sec` | integer | `5` | Base delay after first 5xx or 429 failure. |
+| `max_delay_sec` | integer | `14400` | Cap on backoff interval (4 hours default). |
+| `jitter_mode` | enum | `full` | One of none, equal, or full to prevent thundering herds. |
+
+## Production Edge Case
+
+HTTP 400, 401, 403, and 404 are terminal client errors and are never retried; 408, 429, and 5xx trigger backoff.
+
+---
+
+# Dead-Letter Queues & Bulk Replay
+
+> Inspect exhausted webhook deliveries retained for 14 days and replay filtered batches safely.
+
+- **Category:** Core Webhooks & Delivery
+- **Endpoint:** `POST /v2/dlq/replay`
+- **Key Default:** `retention_days=14`
+- **Key Header / Flag:** `X-QuillGrid-Replay`
+- **Canonical Markdown:** `/docs/dead-letter-queues.md`
+- **Last Updated:** 2026-12-18
+
+## Quick Example
+
+```bash
+curl -X POST https://api.quillgrid.dev/v2/dlq/replay   -H "Authorization: Bearer $QG_TOKEN"   -H "Content-Type: application/json"   -d '{"endpoint_id":"ep_01J9","since":"2026-12-17T00:00:00Z","rate_per_sec":50}' 
+```
+
+## Parameters & Configuration
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `endpoint_id` | string | `required` | Target endpoint whose dead-lettered events will be replayed. |
+| `retention_days` | integer | `14` | DLQ payload retention window before automatic purge (max 30). |
+| `rate_per_sec` | integer | `50` | Pacing throttle during replay so downstream services stay healthy. |
+
+## Production Edge Case
+
+Replayed deliveries include X-QuillGrid-Replay: true and preserve the original X-QuillGrid-Event-Id.
+
+---
+
+# Idempotency Keys for Event Ingestion
+
+> Prevent duplicate event publication across network retries using 24-hour Idempotency-Key locks.
+
+- **Category:** Core Webhooks & Delivery
+- **Endpoint:** `POST /v2/events/publish`
+- **Key Default:** `lock_ttl_hours=24`
+- **Key Header / Flag:** `Idempotency-Key`
+- **Canonical Markdown:** `/docs/idempotency-keys.md`
+- **Last Updated:** 2026-12-18
+
+## Quick Example
+
+```python
+resp = client.events.publish(
+    topic="billing.invoice.paid",
+    payload={"invoice_id": "inv_8841", "amount_cents": 4900},
+    idempotency_key="inv_8841_paid_v1",
+)
+assert resp.deduplicated in (True, False)
+```
+
+## Parameters & Configuration
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `Idempotency-Key` | header | `optional` | Client-generated UUID or deterministic key (max 128 chars). |
+| `lock_ttl_hours` | integer | `24` | Duration the response fingerprint is cached for exact replay. |
+| `strict_payload_match` | boolean | `true` | Returns HTTP 409 Conflict if the same key is reused with a different body. |
+
+## Production Edge Case
+
+Reusing an Idempotency-Key with a modified JSON payload returns HTTP 409 idempotency_payload_mismatch.
+
+---
+
+# Declarative Event Routing Rules
+
+> Route events to multiple destinations using deterministic prefix, numeric, and array-contains predicates.
+
+- **Category:** Event Routing & Filters
+- **Endpoint:** `POST /v2/routes`
+- **Key Default:** `max_rules_per_topic=100`
+- **Key Header / Flag:** `X-QuillGrid-Route-Id`
+- **Canonical Markdown:** `/docs/routing-rules-syntax.md`
+- **Last Updated:** 2026-12-18
+
+## Quick Example
+
+```json
+{
+  "route_name": "high-value-eu-orders",
+  "topic": "orders.*",
+  "where": {
+    "region": {"eq": "eu-central"},
+    "total_usd": {"gte": 500},
+    "tags": {"contains": "priority"}
+  },
+  "destination_id": "dest_eu_erp"
+}
+```
+
+## Parameters & Configuration
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `topic` | string | `required` | Dot-delimited topic pattern supporting single (*) and multi-level (**) wildcards. |
+| `where` | object | `{}` | Predicate tree supporting eq, neq, gt, gte, lt, lte, prefix, and contains. |
+| `priority` | integer | `100` | Evaluation order (lower runs first when stop_on_match is true). |
+
+## Production Edge Case
+
+Regex predicates are intentionally disallowed in edge routes to guarantee O(n) linear evaluation latency.
+
+---
+
+# In-Flight JSONPath Payload Transforms
+
+> Project, rename, or redact fields before outbound delivery without deploying middleware lambdas.
+
+- **Category:** Event Routing & Filters
+- **Endpoint:** `PUT /v2/routes/{id}/transform`
+- **Key Default:** `max_payload_kb=256`
+- **Key Header / Flag:** `X-QuillGrid-Transform-Version`
+- **Canonical Markdown:** `/docs/jsonpath-transforms.md`
+- **Last Updated:** 2026-12-18
+
+## Quick Example
+
+```json
+{
+  "mode": "project",
+  "fields": {
+    "order_id": "$.data.id",
+    "customer_tier": "$.data.account.tier",
+    "amount_cents": "$.data.total_cents"
+  },
+  "redact": ["$.data.customer.email", "$.data.payment.card_last4"]
+}
+```
+
+## Parameters & Configuration
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `mode` | enum | `project` | Either project (allowlist output fields) or patch (mutate in place). |
+| `redact` | string[] | `[]` | JSONPath expressions replaced with [REDACTED] before dispatch. |
+| `max_payload_kb` | integer | `256` | Maximum transformed payload size allowed by edge workers. |
+
+## Production Edge Case
+
+Transforms run before HMAC signing, so downstream receivers verify the signature of the transformed body.
+
+---
+
+# JSON Schema Contract Enforcement
+
+> Enforce Draft 2020-12 JSON Schema contracts at publish time with strict or warn-only modes.
+
+- **Category:** Event Routing & Filters
+- **Endpoint:** `PUT /v2/schemas/{topic}`
+- **Key Default:** `enforcement=strict`
+- **Key Header / Flag:** `X-QuillGrid-Schema-Version`
+- **Canonical Markdown:** `/docs/schema-validation.md`
+- **Last Updated:** 2026-12-18
+
+## Quick Example
+
+```python
+client.schemas.register(
+    topic="orders.created",
+    version="2.1.0",
+    enforcement="strict",
+    json_schema={
+        "type": "object",
+        "required": ["order_id", "currency", "amount_cents"],
+        "properties": {"amount_cents": {"type": "integer", "minimum": 1}},
+    },
+)
+```
+
+## Parameters & Configuration
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `enforcement` | enum | `strict` | strict rejects invalid events with HTTP 422; warn logs violations and delivers. |
+| `compatibility` | enum | `backward` | Schema evolution rule: backward, forward, full, or none. |
+| `draft` | string | `2020-12` | JSON Schema specification draft supported by the validator. |
+
+## Production Edge Case
+
+In strict mode, invalid events return HTTP 422 with a structured list of JSON Pointer error paths.
+
+---
+
+# Multi-Destination Fanout & Ordering
+
+> Fan out a single topic to HTTPS webhooks, S3/R2 object sinks, and Kafka bridges with partition keys.
+
+- **Category:** Event Routing & Filters
+- **Endpoint:** `POST /v2/destinations`
+- **Key Default:** `max_fanout=16`
+- **Key Header / Flag:** `X-QuillGrid-Partition-Key`
+- **Canonical Markdown:** `/docs/fanout-destinations.md`
+- **Last Updated:** 2026-12-18
+
+## Quick Example
+
+```typescript
+import { QuillGrid } from "@quillgrid/sdk";
+
+const qg = new QuillGrid({ apiKey: process.env.QG_API_KEY! });
+await qg.destinations.create({
+  name: "warehouse-s3-sink",
+  type: "s3_parquet",
+  bucket: "analytics-events-prod",
+  flushIntervalSec: 60,
+  partitionKey: "customer_id",
+});
+```
+
+## Parameters & Configuration
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `type` | enum | `https` | Destination adapter: https, s3_parquet, kafka_bridge, or pubsub. |
+| `max_fanout` | integer | `16` | Maximum independent destinations attached to a single topic. |
+| `partitionKey` | string | `none` | Optional FIFO ordering key preserved per destination. |
+
+## Production Edge Case
+
+Each fanout destination maintains its own independent retry queue and DLQ so one slow consumer never blocks others.
+
+---
+
+# Automatic Endpoint Circuit Breakers
+
+> Trip unhealthy webhook endpoints automatically after sustained failure rates and probe recovery safely.
+
+- **Category:** Event Routing & Filters
+- **Endpoint:** `PATCH /v2/webhooks/endpoints/{id}/circuit`
+- **Key Default:** `failure_threshold_pct=60`
+- **Key Header / Flag:** `X-QuillGrid-Circuit-State`
+- **Canonical Markdown:** `/docs/circuit-breakers.md`
+- **Last Updated:** 2026-12-18
+
+## Quick Example
+
+```json
+{
+  "failure_threshold_pct": 60,
+  "min_sample_size": 25,
+  "open_cooldown_sec": 180,
+  "half_open_probe_count": 3
+}
+```
+
+## Parameters & Configuration
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `failure_threshold_pct` | integer | `60` | 5xx/timeout percentage over a 60s rolling window that trips the breaker. |
+| `min_sample_size` | integer | `25` | Minimum deliveries in the window before tripping. |
+| `open_cooldown_sec` | integer | `180` | Seconds the breaker stays open before sending half-open probes. |
+
+## Production Edge Case
+
+While open, incoming events are buffered in the endpoint's durable queue rather than dropped.
+
+---
+
+# API Rate-Limit Tiers & Quotas
+
+> Understand per-workspace RPS limits across Free, Growth, and Enterprise tiers with standard headers.
+
+- **Category:** Edge Rate Limiting & Quotas
+- **Endpoint:** `GET /v2/quotas/status`
+- **Key Default:** `growth_rps=250`
+- **Key Header / Flag:** `RateLimit-Remaining`
+- **Canonical Markdown:** `/docs/rate-limit-tiers.md`
+- **Last Updated:** 2026-12-18
+
+## Quick Example
+
+```bash
+curl -i https://api.quillgrid.dev/v2/quotas/status   -H "Authorization: Bearer $QG_TOKEN"
+# RateLimit-Limit: 250
+# RateLimit-Remaining: 241
+# RateLimit-Reset: 1
+```
+
+## Parameters & Configuration
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `free_rps` | integer | `25` | Sustained requests per second on Free tier. |
+| `growth_rps` | integer | `250` | Sustained requests per second on Growth tier. |
+| `enterprise_rps` | integer | `2500` | Default sustained RPS on Enterprise (scalable via support). |
+
+## Production Edge Case
+
+QuillGrid emits IETF draft RateLimit-Limit, RateLimit-Remaining, and RateLimit-Reset headers on every response.
+
+---
+
+# Distributed Edge Token Bucket Limiter
+
+> Configure custom per-tenant token buckets enforced in under 2 ms at QuillGrid edge PoPs.
+
+- **Category:** Edge Rate Limiting & Quotas
+- **Endpoint:** `POST /v2/ratelimits/buckets`
+- **Key Default:** `refill_rate_per_sec=100`
+- **Key Header / Flag:** `X-QuillGrid-Bucket-Key`
+- **Canonical Markdown:** `/docs/token-bucket-algorithm.md`
+- **Last Updated:** 2026-12-18
+
+## Quick Example
+
+```python
+bucket = client.ratelimits.create_bucket(
+    name="public-search-api",
+    key_expr="header:X-Tenant-Id",
+    capacity=300,
+    refill_rate_per_sec=100,
+    sync_mode="crdt_delta",
+)
+```
+
+## Parameters & Configuration
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `capacity` | integer | `300` | Maximum burst tokens held in the bucket. |
+| `refill_rate_per_sec` | integer | `100` | Sustained token refill rate per second. |
+| `sync_mode` | enum | `crdt_delta` | crdt_delta (sub-2ms eventual) or strong_quorum (regional consensus). |
+
+## Production Edge Case
+
+crdt_delta keeps p99 overhead under 1.8 ms globally with <2% burst drift across regions.
+
+---
+
+# Burst Credits & Soft-Limit Warnings
+
+> Absorb sudden 3x traffic spikes using accrued burst credits before triggering HTTP 429 responses.
+
+- **Category:** Edge Rate Limiting & Quotas
+- **Endpoint:** `PATCH /v2/quotas/burst`
+- **Key Default:** `burst_multiplier=3.0`
+- **Key Header / Flag:** `X-QuillGrid-Burst-Active`
+- **Canonical Markdown:** `/docs/burst-quotas.md`
+- **Last Updated:** 2026-12-18
+
+## Quick Example
+
+```json
+{
+  "burst_multiplier": 3.0,
+  "max_burst_duration_sec": 30,
+  "soft_warning_pct": 80,
+  "alert_webhook_topic": "quota.soft_limit_reached"
+}
+```
+
+## Parameters & Configuration
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `burst_multiplier` | number | `3.0` | Peak multiple over baseline RPS permitted while credits remain. |
+| `max_burst_duration_sec` | integer | `30` | Maximum continuous burst window at peak multiplier. |
+| `soft_warning_pct` | integer | `80` | Threshold that emits a quota.soft_limit_reached system event. |
+
+## Production Edge Case
+
+Burst credits regenerate linearly during off-peak seconds when traffic stays below 50% of baseline RPS.
+
+---
+
+# Static Egress IPs & CIDR Allowlisting
+
+> Lock down inbound webhook firewalls using QuillGrid's deterministic egress CIDR blocks.
+
+- **Category:** Edge Rate Limiting & Quotas
+- **Endpoint:** `GET /v2/network/egress-ips`
+- **Key Default:** `ipv6_enabled=true`
+- **Key Header / Flag:** `X-QuillGrid-Region`
+- **Canonical Markdown:** `/docs/ip-allowlisting.md`
+- **Last Updated:** 2026-12-18
+
+## Quick Example
+
+```bash
+curl -s https://api.quillgrid.dev/v2/network/egress-ips | jq '.cidrs'
+# ["198.51.100.0/28", "203.0.113.16/28", "2001:db8:qg::/48"]
+```
+
+## Parameters & Configuration
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `region` | string | `all` | Filter CIDRs by region: us-east, eu-central, or ap-south. |
+| `ipv6_enabled` | boolean | `true` | Include IPv6 egress prefixes alongside IPv4 blocks. |
+| `change_notice_days` | integer | `30` | Advance notice window before any egress CIDR rotation. |
+
+## Production Edge Case
+
+Use both CIDR allowlisting and HMAC-SHA256 verification for defense in depth.
+
+---
+
+# Custom 429 Responses & Throttle Headers
+
+> Customize HTTP 429 JSON error bodies and Retry-After hints for downstream API consumers.
+
+- **Category:** Edge Rate Limiting & Quotas
+- **Endpoint:** `PUT /v2/ratelimits/responses`
+- **Key Default:** `status_code=429`
+- **Key Header / Flag:** `Retry-After`
+- **Canonical Markdown:** `/docs/custom-throttle-headers.md`
+- **Last Updated:** 2026-12-18
+
+## Quick Example
+
+```json
+{
+  "status_code": 429,
+  "include_retry_after": true,
+  "body_template": {
+    "error": "rate_limit_exceeded",
+    "retry_after_sec": "{{retry_after}}",
+    "docs_url": "https://quillgrid.dev/docs/rate-limit-tiers.md"
+  }
+}
+```
+
+## Parameters & Configuration
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `status_code` | integer | `429` | HTTP status returned on throttle (429 recommended; 503 optional). |
+| `include_retry_after` | boolean | `true` | Attach integer Retry-After seconds header. |
+| `body_template` | object | `standard` | JSON body returned to throttled callers (max 4 KB). |
+
+## Production Edge Case
+
+Returning a direct .md docs_url inside 429 payloads lets autonomous API agents self-correct backoff logic.
+
+---
+
+# Python SDK Quickstart (v3.4)
+
+> Install quillgrid>=3.4 on Python 3.10+, publish events with async httpx, and verify webhooks.
+
+- **Category:** SDKs & CLI
+- **Endpoint:** `POST /v2/events/publish`
+- **Key Default:** `max_retries=3`
+- **Key Header / Flag:** `QG_API_KEY`
+- **Canonical Markdown:** `/docs/python-sdk-quickstart.md`
+- **Last Updated:** 2026-12-18
+
+## Quick Example
+
+```python
+# pip install "quillgrid>=3.4,<4.0"
+import asyncio
+from quillgrid import AsyncClient
+
+async def main():
+    async with AsyncClient(max_retries=3, timeout=10.0) as qg:
+        res = await qg.events.publish("users.signup", {"user_id": "u_42"})
+        print(res.event_id)
+
+asyncio.run(main())
+```
+
+## Parameters & Configuration
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `api_key` | string | `env:QG_API_KEY` | API key; defaults to QG_API_KEY environment variable. |
+| `max_retries` | integer | `3` | Automatic client-side retries on connection resets and 5xx. |
+| `timeout` | float | `10.0` | Per-request HTTP timeout in seconds. |
+
+## Production Edge Case
+
+Always reuse a single AsyncClient instance across requests so HTTP/2 connection pooling stays warm.
+
+---
+
+# TypeScript SDK Quickstart (Node 20+ & Edge)
+
+> Zero-dependency TypeScript SDK compatible with Node 20+, Deno, Bun, and Cloudflare Workers.
+
+- **Category:** SDKs & CLI
+- **Endpoint:** `POST /v2/events/publish`
+- **Key Default:** `fetch=globalThis.fetch`
+- **Key Header / Flag:** `QG_API_KEY`
+- **Canonical Markdown:** `/docs/typescript-sdk-quickstart.md`
+- **Last Updated:** 2026-12-18
+
+## Quick Example
+
+```typescript
+// npm install @quillgrid/sdk@3.4
+import { QuillGrid } from "@quillgrid/sdk";
+
+const qg = new QuillGrid({ apiKey: process.env.QG_API_KEY! });
+const evt = await qg.events.publish({
+  topic: "orders.shipped",
+  payload: { orderId: "ord_901", carrier: "fastpost" },
+});
+console.log(evt.eventId);
+```
+
+## Parameters & Configuration
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `apiKey` | string | `required` | Workspace API key (never embed live keys in browser bundles). |
+| `baseUrl` | string | `https://api.quillgrid.dev` | Override for regional endpoints or local mock servers. |
+| `timeoutMs` | integer | `10000` | AbortController timeout per HTTP call. |
+
+## Production Edge Case
+
+The TypeScript SDK uses Web Crypto SubtleCrypto for HMAC verification so it runs unchanged on Edge runtimes.
+
+---
+
+# Go SDK Quickstart (go 1.22+)
+
+> Context-aware Go client with typed webhook structs and zero external dependencies.
+
+- **Category:** SDKs & CLI
+- **Endpoint:** `POST /v2/events/publish`
+- **Key Default:** `Timeout=10s`
+- **Key Header / Flag:** `QG_API_KEY`
+- **Canonical Markdown:** `/docs/go-sdk-quickstart.md`
+- **Last Updated:** 2026-12-18
+
+## Quick Example
+
+```go
+// go get github.com/quillgrid/quillgrid-go/v3
+client := quillgrid.NewClient(os.Getenv("QG_API_KEY"))
+res, err := client.Events.Publish(ctx, quillgrid.PublishInput{
+    Topic:   "billing.refund.issued",
+    Payload: map[string]any{"refund_id": "rf_77"},
+})
+```
+
+## Parameters & Configuration
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `ctx` | context.Context | `required` | Propagates deadlines and cancellation to outbound HTTP calls. |
+| `HTTPClient` | option | `http.DefaultClient` | Custom *http.Client for mTLS or proxy transport. |
+| `MaxRetries` | int | `3` | Automatic retries with jitter on transient errors. |
+
+## Production Edge Case
+
+The Go SDK automatically attaches an Idempotency-Key UUID on every Publish call unless explicitly disabled.
+
+---
+
+# CLI Local Webhook Tunnel (qg listen)
+
+> Forward live or replayed webhooks to localhost with automatic signature forwarding.
+
+- **Category:** SDKs & CLI
+- **Endpoint:** `POST /v2/tunnels/connect`
+- **Key Default:** `local_port=3000`
+- **Key Header / Flag:** `--forward-to`
+- **Canonical Markdown:** `/docs/cli-local-tunnel.md`
+- **Last Updated:** 2026-12-18
+
+## Quick Example
+
+```bash
+qg login
+qg listen --forward-to http://localhost:3000/webhooks --events "order.*"
+# Tunnel ready: https://tun-8a2f.quillgrid.dev -> http://localhost:3000/webhooks
+# Local signing secret: whsec_local_99381a
+```
+
+## Parameters & Configuration
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--forward-to` | string | `http://localhost:3000` | Local HTTP URL receiving tunneled webhook POSTs. |
+| `--events` | string | `*` | Comma-separated topic filters for the tunnel session. |
+| `--print-json` | boolean | `false` | Emit structured NDJSON logs for scripting or CI tests. |
+
+## Production Edge Case
+
+Local tunnel URLs expire automatically after 4 hours of inactivity and never expose production secrets.
+
+---
+
+# OpenAPI 3.1 Spec & Markdown Discovery
+
+> Fetch machine-readable OpenAPI 3.1 JSON and discover Markdown docs via HTTP Link headers.
+
+- **Category:** SDKs & CLI
+- **Endpoint:** `GET /v2/openapi.json`
+- **Key Default:** `openapi_version=3.1.0`
+- **Key Header / Flag:** `Accept: text/markdown`
+- **Canonical Markdown:** `/docs/openapi-spec-reference.md`
+- **Last Updated:** 2026-12-18
+
+## Quick Example
+
+```bash
+# Content negotiation for clean Markdown docs
+curl -sH "Accept: text/markdown" https://quillgrid.dev/docs/webhooks-overview
+
+# Or follow the RFC 8288 Link header from any HTML page:
+# Link: </docs/webhooks-overview.md>; rel="alternate"; type="text/markdown"
+```
+
+## Parameters & Configuration
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `Accept` | header | `text/html` | Send Accept: text/markdown to receive clean Markdown directly. |
+| `Link` | response_header | `always` | RFC 8288 rel=alternate header pointing to the canonical .md URL. |
+| `/llms.txt` | path | `curated_v2` | Curated v2 index listing all 25 .md endpoints grouped by domain. |
+
+## Production Edge Case
+
+Include Vary: Accept on negotiated responses so CDNs cache HTML and Markdown representations separately.
+
+---
+
+# OAuth 2.0 Scopes & Least-Privilege Tokens
+
+> Issue short-lived scoped tokens with granular read/write permissions for CI and AI agents.
+
+- **Category:** Operations, Security & Billing
+- **Endpoint:** `POST /v2/oauth/token`
+- **Key Default:** `token_ttl_sec=3600`
+- **Key Header / Flag:** `Authorization: Bearer`
+- **Canonical Markdown:** `/docs/oauth2-scopes.md`
+- **Last Updated:** 2026-12-18
+
+## Quick Example
+
+```json
+{
+  "grant_type": "client_credentials",
+  "scope": "events:publish webhooks:read dlq:replay",
+  "ttl_sec": 3600
+}
+```
+
+## Parameters & Configuration
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `scope` | string | `required` | Space-delimited scopes such as events:publish, routes:write, audit:read. |
+| `ttl_sec` | integer | `3600` | Access token lifetime in seconds (min 300, max 43200). |
+| `ip_bind` | boolean | `false` | Bind token usage to the issuing caller's IP prefix. |
+
+## Production Edge Case
+
+Give autonomous coding or ops agents read-only scopes (webhooks:read, audit:read) by default.
+
+---
+
+# Immutable Audit Logs & SIEM Streaming
+
+> Export tamper-evident control-plane audit trails in JSONL format to S3, Datadog, or Splunk.
+
+- **Category:** Operations, Security & Billing
+- **Endpoint:** `POST /v2/audit/exports`
+- **Key Default:** `retention_days=365`
+- **Key Header / Flag:** `X-QuillGrid-Audit-Hash`
+- **Canonical Markdown:** `/docs/audit-log-exports.md`
+- **Last Updated:** 2026-12-18
+
+## Quick Example
+
+```python
+export = client.audit.create_export(
+    format="jsonl",
+    since="2026-12-01T00:00:00Z",
+    until="2026-12-18T00:00:00Z",
+    include_hash_chain=True,
+)
+print(export.download_url)
+```
+
+## Parameters & Configuration
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `format` | enum | `jsonl` | Export format: jsonl or parquet. |
+| `retention_days` | integer | `365` | Control-plane audit log retention (365 days Enterprise, 30 days Growth). |
+| `include_hash_chain` | boolean | `true` | Attach SHA-256 chain hashes for tamper verification. |
+
+## Production Edge Case
+
+Audit exports never include raw webhook secret values or redacted payload fields.
+
+---
+
+# Active-Active Multi-Region Failover
+
+> Survive regional outages with automatic DNS failover and cross-region event replication under 5 seconds.
+
+- **Category:** Operations, Security & Billing
+- **Endpoint:** `PUT /v2/regions/failover-policy`
+- **Key Default:** `rpo_sec=5`
+- **Key Header / Flag:** `X-QuillGrid-Primary-Region`
+- **Canonical Markdown:** `/docs/multi-region-failover.md`
+- **Last Updated:** 2026-12-18
+
+## Quick Example
+
+```json
+{
+  "primary_region": "us-east",
+  "standby_regions": ["eu-central", "us-west"],
+  "auto_failover": true,
+  "health_check_interval_sec": 10
+}
+```
+
+## Parameters & Configuration
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `primary_region` | enum | `us-east` | Home region for ingestion and control plane. |
+| `auto_failover` | boolean | `true` | Shift traffic automatically after 3 consecutive regional probe failures. |
+| `rpo_sec` | integer | `5` | Target recovery point objective for replicated durable queues. |
+
+## Production Edge Case
+
+During failover, at-least-once delivery applies; consumers must rely on X-QuillGrid-Event-Id deduplication.
+
+---
+
+# Prometheus & OpenTelemetry Metrics
+
+> Scrape delivery latency histograms, DLQ depth, and rate-limit drops via /v2/metrics.
+
+- **Category:** Operations, Security & Billing
+- **Endpoint:** `GET /v2/metrics`
+- **Key Default:** `scrape_interval_sec=15`
+- **Key Header / Flag:** `Accept: text/plain`
+- **Canonical Markdown:** `/docs/prometheus-metrics.md`
+- **Last Updated:** 2026-12-18
+
+## Quick Example
+
+```bash
+curl -sH "Authorization: Bearer $QG_METRICS_TOKEN"   https://api.quillgrid.dev/v2/metrics | grep quillgrid_delivery
+# quillgrid_delivery_duration_ms_bucket{le="250"} 48912
+# quillgrid_dlq_depth{endpoint="ep_01J9"} 0
+```
+
+## Parameters & Configuration
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `scrape_interval_sec` | integer | `15` | Recommended Prometheus scrape interval. |
+| `format` | enum | `openmetrics` | Supports OpenMetrics text 1.0 and OTLP push. |
+| `cardinality_cap` | integer | `500` | Max distinct endpoint label series exported per workspace. |
+
+## Production Edge Case
+
+Metrics endpoints use a dedicated metrics:read token so observability scrapers cannot mutate routes.
+
+---
+
+# Usage-Based Billing & Spend Alerts
+
+> Track billable event deliveries, set hard monthly spend caps, and query real-time invoice previews.
+
+- **Category:** Operations, Security & Billing
+- **Endpoint:** `GET /v2/billing/usage`
+- **Key Default:** `free_monthly_events=100000`
+- **Key Header / Flag:** `X-QuillGrid-Billing-Cycle`
+- **Canonical Markdown:** `/docs/usage-based-billing.md`
+- **Last Updated:** 2026-12-18
+
+## Quick Example
+
+```python
+usage = client.billing.get_usage(month="2026-12")
+print(f"Delivered: {usage.delivered_events:,} | Projected: ${usage.projected_usd:.2f}")
+```
+
+## Parameters & Configuration
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `free_monthly_events` | integer | `100000` | Included monthly deliveries before metered overage ($0.60 per 100k). |
+| `soft_cap_usd` | number | `500.0` | Triggers billing.cap_warning webhook when projected spend crosses cap. |
+| `hard_cap_action` | enum | `alert_only` | alert_only (recommended) or pause_non_critical_routes. |
+
+## Production Edge Case
+
+Retries caused by QuillGrid internal 5xx errors are never billed; only customer-initiated deliveries count.
