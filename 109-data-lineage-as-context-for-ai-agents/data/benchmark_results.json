@@ -1,0 +1,520 @@
+{
+  "enterprise": "Brightspan Industrial",
+  "graph_stats": {
+    "tables": 36,
+    "columns": 180,
+    "kpis": 12,
+    "table_edges": 50,
+    "column_edges": 180,
+    "sql_transforms": 28
+  },
+  "duckdb_live_demo": {
+    "orders_count": 3000,
+    "order_lines_count": 5991,
+    "fx_rows_count": 240,
+    "clean_net_revenue_usd": 9695040.89,
+    "fanout_net_revenue_usd": 19341632.77,
+    "fanout_delta_pct": 99.5,
+    "dropped_discount_revenue_usd": 10491934.38,
+    "dropped_discount_delta_pct": 8.22,
+    "wrong_fx_revenue_usd": 9534028.06,
+    "wrong_fx_delta_pct": -1.66
+  },
+  "exp1_root_cause": {
+    "schema_only": {
+      "label": "Metric + Schema Only",
+      "correct": 13,
+      "total": 30,
+      "accuracy_pct": 43.3,
+      "false_blame_pct": 56.7,
+      "avg_candidates": 180,
+      "avg_pruned_pct": 0.0
+    },
+    "table_lineage": {
+      "label": "Table-Level Lineage",
+      "correct": 17,
+      "total": 30,
+      "accuracy_pct": 56.7,
+      "false_blame_pct": 43.3,
+      "avg_candidates": 148.6,
+      "avg_pruned_pct": 17.4
+    },
+    "column_lineage": {
+      "label": "Column-Level Lineage + SQL AST",
+      "correct": 30,
+      "total": 30,
+      "accuracy_pct": 100.0,
+      "false_blame_pct": 0.0,
+      "avg_candidates": 16.7,
+      "avg_pruned_pct": 90.7
+    }
+  },
+  "exp1_by_bug_class": {
+    "left_join_fanout": {
+      "total": 5,
+      "schema_only": 2,
+      "table_lineage": 2,
+      "column_lineage": 5
+    },
+    "wrong_fx_column": {
+      "total": 5,
+      "schema_only": 2,
+      "table_lineage": 3,
+      "column_lineage": 5
+    },
+    "tz_truncation_drift": {
+      "total": 5,
+      "schema_only": 1,
+      "table_lineage": 2,
+      "column_lineage": 5
+    },
+    "dropped_discount_filter": {
+      "total": 5,
+      "schema_only": 2,
+      "table_lineage": 3,
+      "column_lineage": 5
+    },
+    "stale_snapshot_join": {
+      "total": 5,
+      "schema_only": 1,
+      "table_lineage": 2,
+      "column_lineage": 5
+    },
+    "gross_net_column_swap": {
+      "total": 5,
+      "schema_only": 5,
+      "table_lineage": 5,
+      "column_lineage": 5
+    }
+  },
+  "exp2_context_compression": {
+    "full_codebase_tokens": 4088,
+    "table_lineage_avg_tokens": 2942.5,
+    "table_lineage_reduction_pct": 28.0,
+    "column_lineage_avg_tokens": 635.6,
+    "column_lineage_reduction_pct": 84.5,
+    "p50_trace_latency_ms": 0.128,
+    "p95_trace_latency_ms": 0.188,
+    "timed_runs": 150
+  },
+  "exp3_blast_radius": {
+    "table_level": {
+      "total_alerts": 312,
+      "true_positives": 56,
+      "false_positives": 256,
+      "precision_pct": 17.9,
+      "recall_pct": 100.0
+    },
+    "column_level": {
+      "total_alerts": 56,
+      "true_positives": 56,
+      "false_positives": 0,
+      "precision_pct": 100.0,
+      "recall_pct": 100.0
+    },
+    "false_alerts_avoided": 256,
+    "alert_noise_reduction_pct": 82.1,
+    "samples": [
+      {
+        "incident_id": "INC-01",
+        "root_column": "stg_fx_rates.effective_usd_rate",
+        "table_level_alerts": 12,
+        "column_level_alerts": 5,
+        "false_alerts_avoided": 7,
+        "true_kpis": [
+          "backlog_value_usd",
+          "credit_memo_rate_pct",
+          "dso_days",
+          "gross_margin_pct",
+          "net_revenue_usd"
+        ]
+      },
+      {
+        "incident_id": "INC-02",
+        "root_column": "mart_daily_revenue.backlog_open_usd",
+        "table_level_alerts": 12,
+        "column_level_alerts": 1,
+        "false_alerts_avoided": 11,
+        "true_kpis": [
+          "backlog_value_usd"
+        ]
+      },
+      {
+        "incident_id": "INC-03",
+        "root_column": "mart_ar_aging.total_credits_usd",
+        "table_level_alerts": 6,
+        "column_level_alerts": 1,
+        "false_alerts_avoided": 5,
+        "true_kpis": [
+          "credit_memo_rate_pct"
+        ]
+      },
+      {
+        "incident_id": "INC-04",
+        "root_column": "stg_fx_rates.is_spot_rate",
+        "table_level_alerts": 12,
+        "column_level_alerts": 1,
+        "false_alerts_avoided": 11,
+        "true_kpis": [
+          "gross_margin_pct"
+        ]
+      },
+      {
+        "incident_id": "INC-05",
+        "root_column": "mart_fulfillment_sla.fill_rate",
+        "table_level_alerts": 6,
+        "column_level_alerts": 1,
+        "false_alerts_avoided": 5,
+        "true_kpis": [
+          "order_fill_rate_pct"
+        ]
+      },
+      {
+        "incident_id": "INC-06",
+        "root_column": "stg_fx_rates.effective_usd_rate",
+        "table_level_alerts": 12,
+        "column_level_alerts": 5,
+        "false_alerts_avoided": 7,
+        "true_kpis": [
+          "backlog_value_usd",
+          "credit_memo_rate_pct",
+          "dso_days",
+          "gross_margin_pct",
+          "net_revenue_usd"
+        ]
+      }
+    ]
+  },
+  "incidents_detail": [
+    {
+      "incident_id": "INC-01",
+      "bug_class": "left_join_fanout",
+      "kpi": "kpi_finance_board.net_revenue_usd",
+      "root_column": "stg_fx_rates.effective_usd_rate",
+      "schema_only_ok": false,
+      "table_lineage_ok": false,
+      "column_lineage_ok": true,
+      "col_cands": 22,
+      "tbl_cands": 143
+    },
+    {
+      "incident_id": "INC-02",
+      "bug_class": "left_join_fanout",
+      "kpi": "kpi_ops_board.backlog_value_usd",
+      "root_column": "mart_daily_revenue.backlog_open_usd",
+      "schema_only_ok": true,
+      "table_lineage_ok": true,
+      "column_lineage_ok": true,
+      "col_cands": 19,
+      "tbl_cands": 157
+    },
+    {
+      "incident_id": "INC-03",
+      "bug_class": "left_join_fanout",
+      "kpi": "kpi_finance_board.credit_memo_rate_pct",
+      "root_column": "mart_ar_aging.total_credits_usd",
+      "schema_only_ok": false,
+      "table_lineage_ok": false,
+      "column_lineage_ok": true,
+      "col_cands": 19,
+      "tbl_cands": 143
+    },
+    {
+      "incident_id": "INC-04",
+      "bug_class": "left_join_fanout",
+      "kpi": "kpi_finance_board.gross_margin_pct",
+      "root_column": "stg_fx_rates.is_spot_rate",
+      "schema_only_ok": false,
+      "table_lineage_ok": false,
+      "column_lineage_ok": true,
+      "col_cands": 22,
+      "tbl_cands": 143
+    },
+    {
+      "incident_id": "INC-05",
+      "bug_class": "left_join_fanout",
+      "kpi": "kpi_ops_board.order_fill_rate_pct",
+      "root_column": "mart_fulfillment_sla.fill_rate",
+      "schema_only_ok": true,
+      "table_lineage_ok": true,
+      "column_lineage_ok": true,
+      "col_cands": 12,
+      "tbl_cands": 157
+    },
+    {
+      "incident_id": "INC-06",
+      "bug_class": "wrong_fx_column",
+      "kpi": "kpi_finance_board.net_revenue_usd",
+      "root_column": "stg_fx_rates.effective_usd_rate",
+      "schema_only_ok": false,
+      "table_lineage_ok": false,
+      "column_lineage_ok": true,
+      "col_cands": 22,
+      "tbl_cands": 143
+    },
+    {
+      "incident_id": "INC-07",
+      "bug_class": "wrong_fx_column",
+      "kpi": "kpi_finance_board.dso_days",
+      "root_column": "stg_invoices.invoice_usd_amount",
+      "schema_only_ok": false,
+      "table_lineage_ok": false,
+      "column_lineage_ok": true,
+      "col_cands": 20,
+      "tbl_cands": 143
+    },
+    {
+      "incident_id": "INC-08",
+      "bug_class": "wrong_fx_column",
+      "kpi": "kpi_finance_board.credit_memo_rate_pct",
+      "root_column": "stg_credit_memos.credit_usd_amount",
+      "schema_only_ok": true,
+      "table_lineage_ok": true,
+      "column_lineage_ok": true,
+      "col_cands": 19,
+      "tbl_cands": 143
+    },
+    {
+      "incident_id": "INC-09",
+      "bug_class": "wrong_fx_column",
+      "kpi": "kpi_finance_board.gross_margin_pct",
+      "root_column": "mart_gross_margin.total_cogs_usd",
+      "schema_only_ok": false,
+      "table_lineage_ok": true,
+      "column_lineage_ok": true,
+      "col_cands": 22,
+      "tbl_cands": 143
+    },
+    {
+      "incident_id": "INC-10",
+      "bug_class": "wrong_fx_column",
+      "kpi": "kpi_ops_board.backlog_value_usd",
+      "root_column": "mart_daily_revenue.backlog_open_usd",
+      "schema_only_ok": true,
+      "table_lineage_ok": true,
+      "column_lineage_ok": true,
+      "col_cands": 19,
+      "tbl_cands": 157
+    },
+    {
+      "incident_id": "INC-11",
+      "bug_class": "tz_truncation_drift",
+      "kpi": "kpi_finance_board.net_revenue_usd",
+      "root_column": "stg_invoices.fiscal_date",
+      "schema_only_ok": false,
+      "table_lineage_ok": false,
+      "column_lineage_ok": true,
+      "col_cands": 22,
+      "tbl_cands": 143
+    },
+    {
+      "incident_id": "INC-12",
+      "bug_class": "tz_truncation_drift",
+      "kpi": "kpi_ops_board.on_time_delivery_pct",
+      "root_column": "stg_shipments.is_on_time",
+      "schema_only_ok": false,
+      "table_lineage_ok": true,
+      "column_lineage_ok": true,
+      "col_cands": 12,
+      "tbl_cands": 157
+    },
+    {
+      "incident_id": "INC-13",
+      "bug_class": "tz_truncation_drift",
+      "kpi": "kpi_ops_board.avg_shipment_lead_days",
+      "root_column": "stg_shipments.lead_time_days",
+      "schema_only_ok": true,
+      "table_lineage_ok": true,
+      "column_lineage_ok": true,
+      "col_cands": 9,
+      "tbl_cands": 157
+    },
+    {
+      "incident_id": "INC-14",
+      "bug_class": "tz_truncation_drift",
+      "kpi": "kpi_ops_board.pipeline_win_rate_pct",
+      "root_column": "stg_opportunities.closed_month",
+      "schema_only_ok": false,
+      "table_lineage_ok": false,
+      "column_lineage_ok": true,
+      "col_cands": 9,
+      "tbl_cands": 157
+    },
+    {
+      "incident_id": "INC-15",
+      "bug_class": "tz_truncation_drift",
+      "kpi": "kpi_finance_board.dso_days",
+      "root_column": "stg_invoices.fiscal_date",
+      "schema_only_ok": false,
+      "table_lineage_ok": false,
+      "column_lineage_ok": true,
+      "col_cands": 20,
+      "tbl_cands": 143
+    },
+    {
+      "incident_id": "INC-16",
+      "bug_class": "dropped_discount_filter",
+      "kpi": "kpi_finance_board.net_revenue_usd",
+      "root_column": "stg_order_lines.net_line_amount",
+      "schema_only_ok": false,
+      "table_lineage_ok": true,
+      "column_lineage_ok": true,
+      "col_cands": 22,
+      "tbl_cands": 143
+    },
+    {
+      "incident_id": "INC-17",
+      "bug_class": "dropped_discount_filter",
+      "kpi": "kpi_finance_board.gross_margin_pct",
+      "root_column": "stg_order_lines.net_line_amount",
+      "schema_only_ok": false,
+      "table_lineage_ok": true,
+      "column_lineage_ok": true,
+      "col_cands": 22,
+      "tbl_cands": 143
+    },
+    {
+      "incident_id": "INC-18",
+      "bug_class": "dropped_discount_filter",
+      "kpi": "kpi_ops_board.order_fill_rate_pct",
+      "root_column": "stg_orders.is_active_order",
+      "schema_only_ok": true,
+      "table_lineage_ok": false,
+      "column_lineage_ok": true,
+      "col_cands": 12,
+      "tbl_cands": 157
+    },
+    {
+      "incident_id": "INC-19",
+      "bug_class": "dropped_discount_filter",
+      "kpi": "kpi_ops_board.pipeline_win_rate_pct",
+      "root_column": "stg_opportunities.is_won",
+      "schema_only_ok": false,
+      "table_lineage_ok": false,
+      "column_lineage_ok": true,
+      "col_cands": 9,
+      "tbl_cands": 157
+    },
+    {
+      "incident_id": "INC-20",
+      "bug_class": "dropped_discount_filter",
+      "kpi": "kpi_ops_board.avg_deal_size_usd",
+      "root_column": "mart_pipeline_conversion.avg_won_deal_usd",
+      "schema_only_ok": true,
+      "table_lineage_ok": true,
+      "column_lineage_ok": true,
+      "col_cands": 9,
+      "tbl_cands": 157
+    },
+    {
+      "incident_id": "INC-21",
+      "bug_class": "stale_snapshot_join",
+      "kpi": "kpi_finance_board.arr_run_rate_usd",
+      "root_column": "stg_accounts.active_arr_usd",
+      "schema_only_ok": false,
+      "table_lineage_ok": true,
+      "column_lineage_ok": true,
+      "col_cands": 8,
+      "tbl_cands": 143
+    },
+    {
+      "incident_id": "INC-22",
+      "bug_class": "stale_snapshot_join",
+      "kpi": "kpi_finance_board.net_retention_pct",
+      "root_column": "stg_accounts.is_retained",
+      "schema_only_ok": false,
+      "table_lineage_ok": true,
+      "column_lineage_ok": true,
+      "col_cands": 12,
+      "tbl_cands": 143
+    },
+    {
+      "incident_id": "INC-23",
+      "bug_class": "stale_snapshot_join",
+      "kpi": "kpi_finance_board.net_revenue_usd",
+      "root_column": "stg_fx_rates.effective_usd_rate",
+      "schema_only_ok": false,
+      "table_lineage_ok": false,
+      "column_lineage_ok": true,
+      "col_cands": 22,
+      "tbl_cands": 143
+    },
+    {
+      "incident_id": "INC-24",
+      "bug_class": "stale_snapshot_join",
+      "kpi": "kpi_finance_board.dso_days",
+      "root_column": "stg_invoices.days_to_pay",
+      "schema_only_ok": true,
+      "table_lineage_ok": false,
+      "column_lineage_ok": true,
+      "col_cands": 20,
+      "tbl_cands": 143
+    },
+    {
+      "incident_id": "INC-25",
+      "bug_class": "stale_snapshot_join",
+      "kpi": "kpi_ops_board.on_time_delivery_pct",
+      "root_column": "stg_shipments.shipped_date",
+      "schema_only_ok": false,
+      "table_lineage_ok": false,
+      "column_lineage_ok": true,
+      "col_cands": 12,
+      "tbl_cands": 157
+    },
+    {
+      "incident_id": "INC-26",
+      "bug_class": "gross_net_column_swap",
+      "kpi": "kpi_finance_board.net_revenue_usd",
+      "root_column": "sem_revenue_metrics.sem_net_revenue_usd",
+      "schema_only_ok": true,
+      "table_lineage_ok": true,
+      "column_lineage_ok": true,
+      "col_cands": 22,
+      "tbl_cands": 143
+    },
+    {
+      "incident_id": "INC-27",
+      "bug_class": "gross_net_column_swap",
+      "kpi": "kpi_finance_board.gross_margin_pct",
+      "root_column": "mart_gross_margin.gross_margin_ratio",
+      "schema_only_ok": true,
+      "table_lineage_ok": true,
+      "column_lineage_ok": true,
+      "col_cands": 22,
+      "tbl_cands": 143
+    },
+    {
+      "incident_id": "INC-28",
+      "bug_class": "gross_net_column_swap",
+      "kpi": "kpi_ops_board.backlog_value_usd",
+      "root_column": "mart_daily_revenue.backlog_open_usd",
+      "schema_only_ok": true,
+      "table_lineage_ok": true,
+      "column_lineage_ok": true,
+      "col_cands": 19,
+      "tbl_cands": 157
+    },
+    {
+      "incident_id": "INC-29",
+      "bug_class": "gross_net_column_swap",
+      "kpi": "kpi_finance_board.net_retention_pct",
+      "root_column": "sem_revenue_metrics.sem_net_retention_pct",
+      "schema_only_ok": true,
+      "table_lineage_ok": true,
+      "column_lineage_ok": true,
+      "col_cands": 12,
+      "tbl_cands": 143
+    },
+    {
+      "incident_id": "INC-30",
+      "bug_class": "gross_net_column_swap",
+      "kpi": "kpi_ops_board.avg_deal_size_usd",
+      "root_column": "stg_opportunities.won_deal_usd",
+      "schema_only_ok": true,
+      "table_lineage_ok": true,
+      "column_lineage_ok": true,
+      "col_cands": 9,
+      "tbl_cands": 157
+    }
+  ]
+}
