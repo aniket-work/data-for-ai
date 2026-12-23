@@ -1,0 +1,568 @@
+{
+  "sample_raw_order": {
+    "order_id": "ORD-000505",
+    "customer_id": "CUST-0106",
+    "customer_email": "buyer106@example.com",
+    "updated_at": "2026-02-02T01:15:00Z",
+    "order_total_usd": 61.0,
+    "currency": "USD",
+    "status": "in_transit",
+    "shipping_address": {
+      "city": "Seattle",
+      "region": "WA",
+      "postal_code": "98101",
+      "delivery_instructions": "Ring bell on arrival"
+    },
+    "line_items": [
+      {
+        "sku": "SR-ETH-01",
+        "roast_name": "Yirgacheffe Washed",
+        "grind": "pour_over",
+        "qty": 2,
+        "unit_price_usd": 19.5,
+        "lot_tags": [
+          "single-origin",
+          "washed"
+        ]
+      },
+      {
+        "sku": "SR-COL-02",
+        "roast_name": "Huila Pink Bourbon",
+        "grind": "espresso",
+        "qty": 1,
+        "unit_price_usd": 22.0,
+        "lot_tags": [
+          "single-origin",
+          "honey",
+          "citrus"
+        ]
+      }
+    ],
+    "shipment_events": [
+      {
+        "event_id": "EVT-000505-0",
+        "carrier": "Cascadia Express",
+        "stage": "label_created",
+        "event_ts": "2026-02-02T01:15:00Z",
+        "hub_code": "WA-HUB-2"
+      },
+      {
+        "event_id": "EVT-000505-1",
+        "carrier": "Cascadia Express",
+        "stage": "picked_up",
+        "event_ts": "2026-02-02T07:15:00Z",
+        "hub_code": "WA-HUB-2"
+      },
+      {
+        "event_id": "EVT-000505-2",
+        "carrier": "Cascadia Express",
+        "stage": "in_transit",
+        "event_ts": "2026-02-02T13:15:00Z",
+        "hub_code": "WA-HUB-2"
+      }
+    ],
+    "loyalty_tier": "silver",
+    "promo_discounts": [
+      {
+        "code": "FREESHIP",
+        "discount_usd": 6.0,
+        "campaign": "spring_drop_2026"
+      }
+    ]
+  },
+  "normalized_tables": {
+    "orders": {
+      "row_count": 650,
+      "columns": [
+        [
+          "order_id",
+          "VARCHAR"
+        ],
+        [
+          "customer_id",
+          "VARCHAR"
+        ],
+        [
+          "customer_email",
+          "VARCHAR"
+        ],
+        [
+          "updated_at",
+          "TIMESTAMP WITH TIME ZONE"
+        ],
+        [
+          "order_total_usd",
+          "DOUBLE"
+        ],
+        [
+          "currency",
+          "VARCHAR"
+        ],
+        [
+          "status",
+          "VARCHAR"
+        ],
+        [
+          "shipping_address__city",
+          "VARCHAR"
+        ],
+        [
+          "shipping_address__region",
+          "VARCHAR"
+        ],
+        [
+          "shipping_address__postal_code",
+          "VARCHAR"
+        ],
+        [
+          "_dlt_load_id",
+          "VARCHAR"
+        ],
+        [
+          "_dlt_id",
+          "VARCHAR"
+        ],
+        [
+          "loyalty_tier",
+          "VARCHAR"
+        ],
+        [
+          "shipping_address__delivery_instructions",
+          "VARCHAR"
+        ],
+        [
+          "order_total_usd__v_text",
+          "VARCHAR"
+        ]
+      ],
+      "sample_rows": [
+        {
+          "order_id": "ORD-000000",
+          "customer_id": "CUST-0001",
+          "customer_email": "buyer1@example.com",
+          "updated_at": "2026-01-31 19:00:00-05:00",
+          "order_total_usd": "19.5",
+          "currency": "USD",
+          "status": "in_transit",
+          "shipping_address__city": "Portland",
+          "shipping_address__region": "OR",
+          "shipping_address__postal_code": "97205",
+          "_dlt_load_id": "1798010967.7329254",
+          "_dlt_id": "7S7TF7278F5eBg",
+          "loyalty_tier": null,
+          "shipping_address__delivery_instructions": null,
+          "order_total_usd__v_text": null
+        },
+        {
+          "order_id": "ORD-000001",
+          "customer_id": "CUST-0002",
+          "customer_email": "buyer2@example.com",
+          "updated_at": "2026-01-31 19:03:00-05:00",
+          "order_total_usd": "61.25",
+          "currency": "USD",
+          "status": "fulfilled",
+          "shipping_address__city": "Seattle",
+          "shipping_address__region": "WA",
+          "shipping_address__postal_code": "98101",
+          "_dlt_load_id": "1798010967.7329254",
+          "_dlt_id": "X1je4AEI0SDaQA",
+          "loyalty_tier": null,
+          "shipping_address__delivery_instructions": null,
+          "order_total_usd__v_text": null
+        },
+        {
+          "order_id": "ORD-000002",
+          "customer_id": "CUST-0003",
+          "customer_email": "buyer3@example.com",
+          "updated_at": "2026-01-31 19:06:00-05:00",
+          "order_total_usd": "83.25",
+          "currency": "USD",
+          "status": "fulfilled",
+          "shipping_address__city": "Austin",
+          "shipping_address__region": "TX",
+          "shipping_address__postal_code": "78701",
+          "_dlt_load_id": "1798010967.7329254",
+          "_dlt_id": "VThXKq7o7ZhTqQ",
+          "loyalty_tier": null,
+          "shipping_address__delivery_instructions": null,
+          "order_total_usd__v_text": null
+        },
+        {
+          "order_id": "ORD-000003",
+          "customer_id": "CUST-0004",
+          "customer_email": "buyer4@example.com",
+          "updated_at": "2026-01-31 19:09:00-05:00",
+          "order_total_usd": "48.0",
+          "currency": "USD",
+          "status": "fulfilled",
+          "shipping_address__city": "Denver",
+          "shipping_address__region": "CO",
+          "shipping_address__postal_code": "80202",
+          "_dlt_load_id": "1798010967.7329254",
+          "_dlt_id": "a9d1PlSUoiyRmg",
+          "loyalty_tier": null,
+          "shipping_address__delivery_instructions": null,
+          "order_total_usd__v_text": null
+        },
+        {
+          "order_id": "ORD-000004",
+          "customer_id": "CUST-0005",
+          "customer_email": "buyer5@example.com",
+          "updated_at": "2026-01-31 19:12:00-05:00",
+          "order_total_usd": "57.0",
+          "currency": "USD",
+          "status": "fulfilled",
+          "shipping_address__city": "Chicago",
+          "shipping_address__region": "IL",
+          "shipping_address__postal_code": "60607",
+          "_dlt_load_id": "1798010967.7329254",
+          "_dlt_id": "eAic7hCG/fL+SA",
+          "loyalty_tier": null,
+          "shipping_address__delivery_instructions": null,
+          "order_total_usd__v_text": null
+        }
+      ]
+    },
+    "orders__line_items": {
+      "row_count": 1299,
+      "columns": [
+        [
+          "sku",
+          "VARCHAR"
+        ],
+        [
+          "roast_name",
+          "VARCHAR"
+        ],
+        [
+          "grind",
+          "VARCHAR"
+        ],
+        [
+          "qty",
+          "BIGINT"
+        ],
+        [
+          "unit_price_usd",
+          "DOUBLE"
+        ],
+        [
+          "_dlt_root_id",
+          "VARCHAR"
+        ],
+        [
+          "_dlt_parent_id",
+          "VARCHAR"
+        ],
+        [
+          "_dlt_list_idx",
+          "BIGINT"
+        ],
+        [
+          "_dlt_id",
+          "VARCHAR"
+        ]
+      ],
+      "sample_rows": [
+        {
+          "sku": "SR-GUA-03",
+          "roast_name": "Antigua Espresso Blend",
+          "grind": "whole_bean",
+          "qty": "1",
+          "unit_price_usd": "17.25",
+          "_dlt_root_id": "/RTN+BbJDnJo2A",
+          "_dlt_parent_id": "/RTN+BbJDnJo2A",
+          "_dlt_list_idx": "1",
+          "_dlt_id": "3DdSvxLVYXIUVw"
+        },
+        {
+          "sku": "SR-KEN-04",
+          "roast_name": "Nyeri AA Peaberry",
+          "grind": "pour_over",
+          "qty": "2",
+          "unit_price_usd": "24.0",
+          "_dlt_root_id": "/RTN+BbJDnJo2A",
+          "_dlt_parent_id": "/RTN+BbJDnJo2A",
+          "_dlt_list_idx": "2",
+          "_dlt_id": "Nt1LQcR0eHiz2w"
+        },
+        {
+          "sku": "SR-ETH-01",
+          "roast_name": "Yirgacheffe Washed",
+          "grind": "french_press",
+          "qty": "2",
+          "unit_price_usd": "19.5",
+          "_dlt_root_id": "8R+dhazD0VJSAQ",
+          "_dlt_parent_id": "8R+dhazD0VJSAQ",
+          "_dlt_list_idx": "1",
+          "_dlt_id": "o+Y6wtlurxEipg"
+        },
+        {
+          "sku": "SR-SUM-05",
+          "roast_name": "Gayo Mountain Dark",
+          "grind": "french_press",
+          "qty": "2",
+          "unit_price_usd": "18.0",
+          "_dlt_root_id": "lyvm6zdgEI7GFA",
+          "_dlt_parent_id": "lyvm6zdgEI7GFA",
+          "_dlt_list_idx": "2",
+          "_dlt_id": "A93M700heNhf1Q"
+        },
+        {
+          "sku": "SR-ETH-01",
+          "roast_name": "Yirgacheffe Washed",
+          "grind": "espresso",
+          "qty": "1",
+          "unit_price_usd": "19.5",
+          "_dlt_root_id": "FK03jCWYuK76Vw",
+          "_dlt_parent_id": "FK03jCWYuK76Vw",
+          "_dlt_list_idx": "0",
+          "_dlt_id": "805IR3oItRcOTw"
+        }
+      ]
+    },
+    "orders__line_items__lot_tags": {
+      "row_count": 3031,
+      "columns": [
+        [
+          "value",
+          "VARCHAR"
+        ],
+        [
+          "_dlt_root_id",
+          "VARCHAR"
+        ],
+        [
+          "_dlt_parent_id",
+          "VARCHAR"
+        ],
+        [
+          "_dlt_list_idx",
+          "BIGINT"
+        ],
+        [
+          "_dlt_id",
+          "VARCHAR"
+        ]
+      ],
+      "sample_rows": [
+        {
+          "value": "single-origin",
+          "_dlt_root_id": "a9d1PlSUoiyRmg",
+          "_dlt_parent_id": "07gAPXQsGRoOBw",
+          "_dlt_list_idx": "0",
+          "_dlt_id": "KSAJJ2+TKsvntw"
+        },
+        {
+          "value": "dark-roast",
+          "_dlt_root_id": "eAic7hCG/fL+SA",
+          "_dlt_parent_id": "ZWrwZdu12CfGxw",
+          "_dlt_list_idx": "0",
+          "_dlt_id": "R1oX+72RLKTrjA"
+        },
+        {
+          "value": "wet-hulled",
+          "_dlt_root_id": "eAic7hCG/fL+SA",
+          "_dlt_parent_id": "ZWrwZdu12CfGxw",
+          "_dlt_list_idx": "1",
+          "_dlt_id": "zahvNyFf7qhvjQ"
+        },
+        {
+          "value": "blend",
+          "_dlt_root_id": "5xTvvDJmlm6g4g",
+          "_dlt_parent_id": "JcnGvIcUeIKlXw",
+          "_dlt_list_idx": "0",
+          "_dlt_id": "/2egwMj/okC/cQ"
+        },
+        {
+          "value": "earthy",
+          "_dlt_root_id": "A3HqFLpMwwTUjg",
+          "_dlt_parent_id": "tgCEQ2kSK6pkMw",
+          "_dlt_list_idx": "2",
+          "_dlt_id": "zOCNuV/M7XTUlA"
+        }
+      ]
+    },
+    "orders__promo_discounts": {
+      "row_count": 100,
+      "columns": [
+        [
+          "code",
+          "VARCHAR"
+        ],
+        [
+          "discount_usd",
+          "DOUBLE"
+        ],
+        [
+          "campaign",
+          "VARCHAR"
+        ],
+        [
+          "_dlt_root_id",
+          "VARCHAR"
+        ],
+        [
+          "_dlt_parent_id",
+          "VARCHAR"
+        ],
+        [
+          "_dlt_list_idx",
+          "BIGINT"
+        ],
+        [
+          "_dlt_id",
+          "VARCHAR"
+        ]
+      ],
+      "sample_rows": [
+        {
+          "code": "ROAST10",
+          "discount_usd": "4.5",
+          "campaign": "spring_drop_2026",
+          "_dlt_root_id": "qHlc4BFJqUEHWg",
+          "_dlt_parent_id": "qHlc4BFJqUEHWg",
+          "_dlt_list_idx": "0",
+          "_dlt_id": "81Qto3Ya8/6ZTg"
+        },
+        {
+          "code": "ROAST10",
+          "discount_usd": "4.5",
+          "campaign": "spring_drop_2026",
+          "_dlt_root_id": "Xpxzf6OT8fdNZg",
+          "_dlt_parent_id": "Xpxzf6OT8fdNZg",
+          "_dlt_list_idx": "0",
+          "_dlt_id": "vdpd6eLAMUGnyQ"
+        },
+        {
+          "code": "FREESHIP",
+          "discount_usd": "6.0",
+          "campaign": "spring_drop_2026",
+          "_dlt_root_id": "uZUxhrq7ZTKhWQ",
+          "_dlt_parent_id": "uZUxhrq7ZTKhWQ",
+          "_dlt_list_idx": "0",
+          "_dlt_id": "oN5EC0IQ//h/IQ"
+        },
+        {
+          "code": "FREESHIP",
+          "discount_usd": "6.0",
+          "campaign": "spring_drop_2026",
+          "_dlt_root_id": "/e7w7xC4Ubw/hw",
+          "_dlt_parent_id": "/e7w7xC4Ubw/hw",
+          "_dlt_list_idx": "0",
+          "_dlt_id": "7a4FoQB5hXojIA"
+        },
+        {
+          "code": "FREESHIP",
+          "discount_usd": "6.0",
+          "campaign": "spring_drop_2026",
+          "_dlt_root_id": "BfQg+WW4i81VQA",
+          "_dlt_parent_id": "BfQg+WW4i81VQA",
+          "_dlt_list_idx": "0",
+          "_dlt_id": "3iP+TXvHbiRYHQ"
+        }
+      ]
+    },
+    "orders__shipment_events": {
+      "row_count": 1949,
+      "columns": [
+        [
+          "event_id",
+          "VARCHAR"
+        ],
+        [
+          "carrier",
+          "VARCHAR"
+        ],
+        [
+          "stage",
+          "VARCHAR"
+        ],
+        [
+          "event_ts",
+          "TIMESTAMP WITH TIME ZONE"
+        ],
+        [
+          "hub_code",
+          "VARCHAR"
+        ],
+        [
+          "_dlt_root_id",
+          "VARCHAR"
+        ],
+        [
+          "_dlt_parent_id",
+          "VARCHAR"
+        ],
+        [
+          "_dlt_list_idx",
+          "BIGINT"
+        ],
+        [
+          "_dlt_id",
+          "VARCHAR"
+        ]
+      ],
+      "sample_rows": [
+        {
+          "event_id": "EVT-000004-1",
+          "carrier": "Cascadia Express",
+          "stage": "picked_up",
+          "event_ts": "2026-02-01 01:12:00-05:00",
+          "hub_code": "IL-HUB-1",
+          "_dlt_root_id": "eAic7hCG/fL+SA",
+          "_dlt_parent_id": "eAic7hCG/fL+SA",
+          "_dlt_list_idx": "1",
+          "_dlt_id": "KV9z56vVeDNjiA"
+        },
+        {
+          "event_id": "EVT-000005-0",
+          "carrier": "Metro Freight",
+          "stage": "label_created",
+          "event_ts": "2026-01-31 19:15:00-05:00",
+          "hub_code": "MA-HUB-2",
+          "_dlt_root_id": "5xTvvDJmlm6g4g",
+          "_dlt_parent_id": "5xTvvDJmlm6g4g",
+          "_dlt_list_idx": "0",
+          "_dlt_id": "2044VrdBcEqklA"
+        },
+        {
+          "event_id": "EVT-000007-2",
+          "carrier": "Cascadia Express",
+          "stage": "in_transit",
+          "event_ts": "2026-02-01 07:21:00-05:00",
+          "hub_code": "WA-HUB-4",
+          "_dlt_root_id": "h+fcv5CHgmygtQ",
+          "_dlt_parent_id": "h+fcv5CHgmygtQ",
+          "_dlt_list_idx": "2",
+          "_dlt_id": "Yef90cADB/MxZw"
+        },
+        {
+          "event_id": "EVT-000008-2",
+          "carrier": "Metro Freight",
+          "stage": "in_transit",
+          "event_ts": "2026-02-01 07:24:00-05:00",
+          "hub_code": "TX-HUB-1",
+          "_dlt_root_id": "A3HqFLpMwwTUjg",
+          "_dlt_parent_id": "A3HqFLpMwwTUjg",
+          "_dlt_list_idx": "2",
+          "_dlt_id": "k3mdIOeKesosIw"
+        },
+        {
+          "event_id": "EVT-000014-0",
+          "carrier": "Metro Freight",
+          "stage": "label_created",
+          "event_ts": "2026-01-31 19:42:00-05:00",
+          "hub_code": "TX-HUB-3",
+          "_dlt_root_id": "8R+dhazD0VJSAQ",
+          "_dlt_parent_id": "8R+dhazD0VJSAQ",
+          "_dlt_list_idx": "0",
+          "_dlt_id": "3LAXNO10BZfMLg"
+        }
+      ]
+    }
+  },
+  "variant_columns_created": [
+    "order_total_usd__v_text"
+  ]
+}

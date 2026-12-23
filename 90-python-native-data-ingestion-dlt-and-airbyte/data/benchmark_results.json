@@ -1,0 +1,148 @@
+{
+  "company": "Sunstone Roastery",
+  "dlt_version": "1.34.0",
+  "duckdb_version": "2.0.1",
+  "experiment_1": {
+    "hand_rolled": {
+      "loc": 94,
+      "tables_created": 1,
+      "crash_retry_total_rows": 600,
+      "crash_retry_distinct_orders": 400,
+      "crash_retry_duplicate_rows": 200,
+      "crash_retry_duplicate_rate_pct": 33.33,
+      "drift1_new_field_status": "SILENTLY DROPPED",
+      "drift1_dropped_fields": [
+        "loyalty_tier",
+        "shipping_address.delivery_instructions"
+      ],
+      "drift2_new_array_status": "SILENTLY DROPPED",
+      "drift2_dropped_fields": [
+        "loyalty_tier",
+        "promo_discounts",
+        "shipping_address.delivery_instructions"
+      ],
+      "drift3_breaking_type_status": "CRASHED",
+      "drift3_error": "ValueError: could not convert string to float: '19.50 USD'"
+    },
+    "dlt_duckdb": {
+      "loc_minimal": 22,
+      "tables_created": 5,
+      "table_names": [
+        "orders",
+        "orders__line_items",
+        "orders__line_items__lot_tags",
+        "orders__promo_discounts",
+        "orders__shipment_events"
+      ],
+      "table_counts": {
+        "orders": 650,
+        "orders__line_items": 1299,
+        "orders__line_items__lot_tags": 3031,
+        "orders__promo_discounts": 100,
+        "orders__shipment_events": 1949
+      },
+      "crash_retry_total_orders": 400,
+      "crash_retry_distinct_orders": 400,
+      "crash_retry_duplicate_rows": 0,
+      "crash_retry_duplicate_rate_pct": 0.0,
+      "drift1_new_field_status": "AUTO-EVOLVED",
+      "drift2_new_array_status": "AUTO-NORMALIZED CHILD TABLE (orders__promo_discounts)",
+      "drift3_evolve_status": "SAFE VARIANT COLUMN",
+      "drift3_variant_columns": [
+        "order_total_usd__v_text"
+      ],
+      "drift3_freeze_caught": true,
+      "drift3_freeze_error": "PipelineStepFailed: Pipeline execution failed at `step=normalize` when processing package with `load_id=1798010970.8026307` with exception:\n\n<class 'dlt.normalize.exceptions.NormalizeJobFailed'>\nJob f"
+    }
+  },
+  "experiment_2": {
+    "delta_ratio_pct": 5,
+    "scales": [
+      {
+        "dataset_orders": 5000,
+        "delta_orders_synced": 250,
+        "total_normalized_rows": 53329,
+        "full_refresh_sec": 3.103,
+        "incremental_sync_sec": 0.535,
+        "speedup_x": 5.8,
+        "rows_processed_full": 53329,
+        "rows_processed_incremental_est": 2666,
+        "incremental_final_orders": 5000,
+        "incremental_duplicates": 0
+      },
+      {
+        "dataset_orders": 10000,
+        "delta_orders_synced": 500,
+        "total_normalized_rows": 106662,
+        "full_refresh_sec": 5.911,
+        "incremental_sync_sec": 0.734,
+        "speedup_x": 8.05,
+        "rows_processed_full": 106662,
+        "rows_processed_incremental_est": 5333,
+        "incremental_final_orders": 10000,
+        "incremental_duplicates": 0
+      },
+      {
+        "dataset_orders": 15000,
+        "delta_orders_synced": 750,
+        "total_normalized_rows": 160000,
+        "full_refresh_sec": 9.025,
+        "incremental_sync_sec": 1.039,
+        "speedup_x": 8.69,
+        "rows_processed_full": 160000,
+        "rows_processed_incremental_est": 8000,
+        "incremental_final_orders": 15000,
+        "incremental_duplicates": 0
+      },
+      {
+        "dataset_orders": 25000,
+        "delta_orders_synced": 1250,
+        "total_normalized_rows": 266662,
+        "full_refresh_sec": 14.956,
+        "incremental_sync_sec": 1.422,
+        "speedup_x": 10.52,
+        "rows_processed_full": 266662,
+        "rows_processed_incremental_est": 13333,
+        "incremental_final_orders": 25000,
+        "incremental_duplicates": 0
+      }
+    ]
+  },
+  "experiment_3": {
+    "tools": [
+      {
+        "name": "dlt (data load tool)",
+        "category": "Embedded Python Library",
+        "deployment_footprint": "pip install dlt (~60 MB); runs in scripts, notebooks, Lambda, Airflow, or AI agents \u2014 zero platform ops",
+        "idle_ram_mb": 0,
+        "prebuilt_connectors": "~30 verified sources + generic REST API / SQL / filesystem helpers",
+        "custom_api_speed": "Minutes (Python generator + @dlt.resource)",
+        "schema_drift": "Auto-evolve (variant columns) + declarative schema_contract (freeze/discard)",
+        "llm_agent_workflow": "Native \u2014 concise LLM-friendly docs, 25-line Python files, pytest-able in CI",
+        "best_for": "Python/AI teams, custom APIs, agent pipelines, serverless & DuckDB/lakehouse stacks"
+      },
+      {
+        "name": "Airbyte",
+        "category": "Open-Source / Cloud ELT Platform",
+        "deployment_footprint": "Docker / Kubernetes control plane (server, worker, scheduler, Temporal, Postgres) or Airbyte Cloud",
+        "idle_ram_mb": 4096,
+        "prebuilt_connectors": "700+ prebuilt connectors (SaaS, DBs, CDC) + Connector Builder UI",
+        "custom_api_speed": "Low-code Connector Builder UI or containerized CDK",
+        "schema_drift": "UI-configurable propagation (propagate columns/changes or pause sync)",
+        "llm_agent_workflow": "API/Terraform driven; heavier local loop for coding agents",
+        "best_for": "Teams syncing 10+ standard SaaS/DB sources (Salesforce, Stripe, Postgres CDC) with a shared UI"
+      },
+      {
+        "name": "Fivetran",
+        "category": "Fully Managed SaaS ELT",
+        "deployment_footprint": "100% vendor-hosted SaaS (zero infra to manage, commercial MAR pricing)",
+        "idle_ram_mb": 0,
+        "prebuilt_connectors": "500+ enterprise-maintained connectors with SLAs",
+        "custom_api_speed": "Connector SDK or cloud-function bridge (limited flexibility)",
+        "schema_drift": "Automatic schema migrations & managed alerts",
+        "llm_agent_workflow": "External managed control plane (not embedded in Python/agent code)",
+        "best_for": "Enterprise analytics teams prioritizing zero maintenance & vendor SLAs over cost/custom Python"
+      }
+    ]
+  }
+}
