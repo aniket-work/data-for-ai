@@ -1,0 +1,115 @@
+{
+  "company": "Crestline Commerce",
+  "warehouse_initial": {
+    "customers": 4960,
+    "products": 40,
+    "orders": 55000,
+    "subscriptions": 20000,
+    "support_tickets": 20000,
+    "total_rows": 100000
+  },
+  "warehouse_refreshed": {
+    "customers": 4960,
+    "products": 40,
+    "orders": 60500,
+    "subscriptions": 22500,
+    "support_tickets": 22000,
+    "total_rows": 110000
+  },
+  "semantic_metrics_count": 12,
+  "drill_hierarchies_count": 5,
+  "exp1": {
+    "requests": 30,
+    "disposable_chat": {
+      "metric_ok": 10,
+      "metric_pct": 33.3,
+      "grammar_ok": 2,
+      "grammar_pct": 6.7,
+      "drill_ok": 0,
+      "drill_pct": 0.0
+    },
+    "ungoverned_sql": {
+      "metric_ok": 17,
+      "metric_pct": 56.7,
+      "grammar_ok": 20,
+      "grammar_pct": 66.7,
+      "drill_ok": 5,
+      "drill_pct": 16.7
+    },
+    "agentic_bi": {
+      "metric_ok": 30,
+      "metric_pct": 100.0,
+      "grammar_ok": 30,
+      "grammar_pct": 100.0,
+      "drill_ok": 30,
+      "drill_pct": 100.0
+    }
+  },
+  "exp2": {
+    "initial_rows": 100000,
+    "refreshed_rows": 110000,
+    "added_rows": 10000,
+    "persisted_dashboards": 30,
+    "v1_to_v2_verified": 30,
+    "agentic_bi_replayed_ok": 30,
+    "agentic_bi_refresh_pct": 100.0,
+    "disposable_chat_refresh_pct": 0.0,
+    "ungoverned_sql_refresh_pct": 56.7,
+    "stale_numbers": 0,
+    "sample_deltas": [
+      {
+        "slug": "show-net-revenue-by-region-with-monthly-trend",
+        "metric": "net_revenue",
+        "before_100k": 416301452.24,
+        "after_110k": 461182043.33,
+        "delta": 44880591.09
+      },
+      {
+        "slug": "build-a-gross-margin-dashboard-by-product-catego",
+        "metric": "gross_margin_pct",
+        "before_100k": 68.31,
+        "after_110k": 68.45,
+        "delta": 0.14
+      },
+      {
+        "slug": "track-completed-order-count-by-customer-segment",
+        "metric": "order_count",
+        "before_100k": 50183.0,
+        "after_110k": 55255.0,
+        "delta": 5072.0
+      },
+      {
+        "slug": "analyze-average-order-value-across-customer-segm",
+        "metric": "avg_order_value",
+        "before_100k": 8295.67,
+        "after_110k": 8346.43,
+        "delta": 50.76
+      },
+      {
+        "slug": "monitor-refund-rate-by-product-category",
+        "metric": "refund_rate_pct",
+        "before_100k": 5.3,
+        "after_110k": 5.24,
+        "delta": -0.06
+      }
+    ]
+  },
+  "exp3": {
+    "runs_per_stage": 90,
+    "compile_ms": {
+      "p50": 0.61,
+      "p95": 1.22,
+      "mean": 0.6
+    },
+    "dashboard_exec_ms": {
+      "p50": 31.15,
+      "p95": 40.72,
+      "mean": 31.69
+    },
+    "drilldown_ms": {
+      "p50": 32.89,
+      "p95": 39.19,
+      "mean": 32.95
+    }
+  }
+}
