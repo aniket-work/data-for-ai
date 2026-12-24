@@ -1,0 +1,368 @@
+{
+  "enterprise": "Tidewater Logistics",
+  "harvest": {
+    "datasets_harvested": 36,
+    "production_count": 24,
+    "decoy_count": 12,
+    "zones": [
+      "apache_iceberg",
+      "fabric_onelake",
+      "object_storage"
+    ],
+    "harvest_ms": 560.35
+  },
+  "task_count": 25,
+  "exp1": {
+    "keyword_baseline": {
+      "label": "Keyword Table-Name Search",
+      "target_table_recall_pct": 87.9,
+      "stale_decoy_rejection_pct": 4.0,
+      "federated_join_success_pct": 4.0,
+      "recall_hits": 58,
+      "recall_total": 66,
+      "clean_tasks": 1,
+      "join_success_tasks": 1
+    },
+    "single_lakehouse": {
+      "label": "Single-Lakehouse Isolated",
+      "target_table_recall_pct": 34.8,
+      "stale_decoy_rejection_pct": 100.0,
+      "federated_join_success_pct": 0.0,
+      "recall_hits": 23,
+      "recall_total": 66,
+      "clean_tasks": 25,
+      "join_success_tasks": 0
+    },
+    "agentic": {
+      "label": "Agentic Multi-Lakehouse",
+      "target_table_recall_pct": 100.0,
+      "stale_decoy_rejection_pct": 100.0,
+      "federated_join_success_pct": 100.0,
+      "recall_hits": 66,
+      "recall_total": 66,
+      "clean_tasks": 25,
+      "join_success_tasks": 25
+    }
+  },
+  "exp2": {
+    "mismatched_join_bridges_verified": 30,
+    "mismatched_join_bridges_total": 30,
+    "mismatched_bridge_accuracy_pct": 100.0,
+    "unit_normalized_tasks_exact": 8,
+    "unguarded_cents_inflation_factor": 100.0,
+    "shadow_decoy_billing_error_pct": 84.7,
+    "zero_copy_tasks_passed": 25,
+    "zero_copy_reconciliation_pct": 100.0,
+    "baseline_unguarded_reconciliation_pct": 24.0,
+    "join_matrix_samples": [
+      {
+        "left_table": "fl_account_health",
+        "left_column": "cust_id",
+        "right_table": "ic_shipments",
+        "right_column": "account_uuid",
+        "type_match": true,
+        "name_mismatch": true,
+        "overlap_containment": 1.0,
+        "jaccard_similarity": 0.999,
+        "cardinality": "1:N",
+        "priority": 0.9298,
+        "sample_matches": [
+          "TW-C-00001",
+          "TW-C-00002",
+          "TW-C-00003"
+        ]
+      },
+      {
+        "left_table": "fl_account_health",
+        "left_column": "cust_id",
+        "right_table": "os_partner_feedback",
+        "right_column": "client_key",
+        "type_match": true,
+        "name_mismatch": true,
+        "overlap_containment": 1.0,
+        "jaccard_similarity": 0.595,
+        "cardinality": "1:N",
+        "priority": 0.8287,
+        "sample_matches": [
+          "TW-C-00002",
+          "TW-C-00003",
+          "TW-C-00005"
+        ]
+      },
+      {
+        "left_table": "fl_carrier_agreements",
+        "left_column": "carrier_code",
+        "right_table": "ic_carrier_performance",
+        "right_column": "carrier_id",
+        "type_match": true,
+        "name_mismatch": true,
+        "overlap_containment": 1.0,
+        "jaccard_similarity": 0.0196,
+        "cardinality": "1:N",
+        "priority": 0.6849,
+        "sample_matches": [
+          "CAR-01",
+          "CAR-02",
+          "CAR-03"
+        ]
+      },
+      {
+        "left_table": "fl_carrier_agreements",
+        "left_column": "carrier_code",
+        "right_table": "ic_shipments",
+        "right_column": "carrier_id",
+        "type_match": true,
+        "name_mismatch": true,
+        "overlap_containment": 1.0,
+        "jaccard_similarity": 0.0196,
+        "cardinality": "1:N",
+        "priority": 0.6849,
+        "sample_matches": [
+          "CAR-01",
+          "CAR-02",
+          "CAR-03"
+        ]
+      },
+      {
+        "left_table": "fl_contracts",
+        "left_column": "cust_id",
+        "right_table": "ic_shipments",
+        "right_column": "account_uuid",
+        "type_match": true,
+        "name_mismatch": true,
+        "overlap_containment": 0.9988,
+        "jaccard_similarity": 0.818,
+        "cardinality": "N:M",
+        "priority": 0.8038,
+        "sample_matches": [
+          "TW-C-00001",
+          "TW-C-00002",
+          "TW-C-00003"
+        ]
+      },
+      {
+        "left_table": "fl_customers",
+        "left_column": "cust_id",
+        "right_table": "fl_invoices",
+        "right_column": "cust_id",
+        "type_match": true,
+        "name_mismatch": false,
+        "overlap_containment": 1.0,
+        "jaccard_similarity": 0.999,
+        "cardinality": "1:N",
+        "priority": 0.9298,
+        "sample_matches": [
+          "TW-C-00001",
+          "TW-C-00002",
+          "TW-C-00003"
+        ]
+      },
+      {
+        "left_table": "fl_customers",
+        "left_column": "cust_id",
+        "right_table": "ic_cold_chain_excursions",
+        "right_column": "account_uuid",
+        "type_match": true,
+        "name_mismatch": true,
+        "overlap_containment": 1.0,
+        "jaccard_similarity": 0.68,
+        "cardinality": "1:N",
+        "priority": 0.85,
+        "sample_matches": [
+          "TW-C-00001",
+          "TW-C-00002",
+          "TW-C-00004"
+        ]
+      },
+      {
+        "left_table": "fl_customers",
+        "left_column": "cust_id",
+        "right_table": "ic_shipments",
+        "right_column": "account_uuid",
+        "type_match": true,
+        "name_mismatch": true,
+        "overlap_containment": 1.0,
+        "jaccard_similarity": 0.999,
+        "cardinality": "1:N",
+        "priority": 0.9298,
+        "sample_matches": [
+          "TW-C-00001",
+          "TW-C-00002",
+          "TW-C-00003"
+        ]
+      }
+    ]
+  },
+  "exp3": {
+    "harvest_all_36_tables_ms": 560.35,
+    "discovery_p50_ms": 10.87,
+    "discovery_p95_ms": 81.93,
+    "join_verify_p50_ms": 1.82,
+    "join_verify_p95_ms": 3.84,
+    "federated_sql_p50_ms": 25.82,
+    "federated_sql_p95_ms": 47.57,
+    "end_to_end_p50_ms": 39.88,
+    "end_to_end_p95_ms": 112.43
+  },
+  "sample_tasks": [
+    {
+      "id": "T01",
+      "tables": [
+        "fl_customers",
+        "fl_invoices",
+        "ic_shipments"
+      ],
+      "zones": [
+        "apache_iceberg",
+        "fabric_onelake"
+      ],
+      "rows_returned": 4,
+      "discovery_ms": 38.369,
+      "exec_ms": 28.833,
+      "decoys_blocked": 12
+    },
+    {
+      "id": "T02",
+      "tables": [
+        "ic_shipments",
+        "os_iot_telemetry"
+      ],
+      "zones": [
+        "apache_iceberg",
+        "object_storage"
+      ],
+      "rows_returned": 4,
+      "discovery_ms": 8.98,
+      "exec_ms": 24.318,
+      "decoys_blocked": 11
+    },
+    {
+      "id": "T03",
+      "tables": [
+        "fl_customers",
+        "ic_shipments",
+        "os_support_tickets"
+      ],
+      "zones": [
+        "apache_iceberg",
+        "fabric_onelake",
+        "object_storage"
+      ],
+      "rows_returned": 4,
+      "discovery_ms": 11.604,
+      "exec_ms": 46.126,
+      "decoys_blocked": 12
+    },
+    {
+      "id": "T04",
+      "tables": [
+        "fl_invoices",
+        "ic_customs_clearances"
+      ],
+      "zones": [
+        "apache_iceberg",
+        "fabric_onelake"
+      ],
+      "rows_returned": 8,
+      "discovery_ms": 12.617,
+      "exec_ms": 23.018,
+      "decoys_blocked": 12
+    },
+    {
+      "id": "T05",
+      "tables": [
+        "fl_sla_penalties",
+        "os_claims_settlements"
+      ],
+      "zones": [
+        "fabric_onelake",
+        "object_storage"
+      ],
+      "rows_returned": 4,
+      "discovery_ms": 10.867,
+      "exec_ms": 19.792,
+      "decoys_blocked": 12
+    },
+    {
+      "id": "T06",
+      "tables": [
+        "fl_invoices",
+        "ic_route_emissions"
+      ],
+      "zones": [
+        "apache_iceberg",
+        "fabric_onelake"
+      ],
+      "rows_returned": 3,
+      "discovery_ms": 161.485,
+      "exec_ms": 26.603,
+      "decoys_blocked": 10
+    },
+    {
+      "id": "T07",
+      "tables": [
+        "fl_hub_budgets",
+        "ic_port_congestion",
+        "os_weather_disruptions"
+      ],
+      "zones": [
+        "apache_iceberg",
+        "fabric_onelake",
+        "object_storage"
+      ],
+      "rows_returned": 10,
+      "discovery_ms": 3.08,
+      "exec_ms": 32.306,
+      "decoys_blocked": 6
+    },
+    {
+      "id": "T08",
+      "tables": [
+        "fl_carrier_agreements",
+        "ic_carrier_performance",
+        "os_fuel_spot_rates"
+      ],
+      "zones": [
+        "apache_iceberg",
+        "fabric_onelake",
+        "object_storage"
+      ],
+      "rows_returned": 8,
+      "discovery_ms": 3.415,
+      "exec_ms": 23.47,
+      "decoys_blocked": 5
+    },
+    {
+      "id": "T09",
+      "tables": [
+        "fl_customers",
+        "ic_cold_chain_excursions",
+        "os_iot_telemetry"
+      ],
+      "zones": [
+        "apache_iceberg",
+        "fabric_onelake",
+        "object_storage"
+      ],
+      "rows_returned": 4,
+      "discovery_ms": 14.752,
+      "exec_ms": 23.957,
+      "decoys_blocked": 6
+    },
+    {
+      "id": "T10",
+      "tables": [
+        "fl_account_health",
+        "os_partner_feedback"
+      ],
+      "zones": [
+        "fabric_onelake",
+        "object_storage"
+      ],
+      "rows_returned": 3,
+      "discovery_ms": 6.12,
+      "exec_ms": 33.374,
+      "decoys_blocked": 5
+    }
+  ]
+}

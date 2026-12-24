@@ -1,0 +1,226 @@
+{
+  "enterprise": "Tidewater Logistics",
+  "zones": 3,
+  "total_datasets": 36,
+  "production_datasets": 24,
+  "shadow_decoy_datasets": 12,
+  "total_rows": 111548,
+  "datasets": [
+    {
+      "zone": "fabric_onelake",
+      "table": "fl_customers",
+      "rows": 2000,
+      "lifecycle": "production"
+    },
+    {
+      "zone": "fabric_onelake",
+      "table": "fl_contracts",
+      "rows": 3500,
+      "lifecycle": "production"
+    },
+    {
+      "zone": "fabric_onelake",
+      "table": "fl_invoices",
+      "rows": 14000,
+      "lifecycle": "production"
+    },
+    {
+      "zone": "fabric_onelake",
+      "table": "fl_sla_penalties",
+      "rows": 3000,
+      "lifecycle": "production"
+    },
+    {
+      "zone": "fabric_onelake",
+      "table": "fl_account_health",
+      "rows": 2000,
+      "lifecycle": "production"
+    },
+    {
+      "zone": "fabric_onelake",
+      "table": "fl_revenue_allocations",
+      "rows": 4500,
+      "lifecycle": "production"
+    },
+    {
+      "zone": "fabric_onelake",
+      "table": "fl_carrier_agreements",
+      "rows": 408,
+      "lifecycle": "production"
+    },
+    {
+      "zone": "fabric_onelake",
+      "table": "fl_hub_budgets",
+      "rows": 40,
+      "lifecycle": "production"
+    },
+    {
+      "zone": "fabric_onelake",
+      "table": "fl_customers_v1_backup",
+      "rows": 1500,
+      "lifecycle": "deprecated"
+    },
+    {
+      "zone": "fabric_onelake",
+      "table": "fl_invoices_legacy_2024",
+      "rows": 4500,
+      "lifecycle": "stale"
+    },
+    {
+      "zone": "fabric_onelake",
+      "table": "fl_contracts_draft_copy",
+      "rows": 1500,
+      "lifecycle": "draft"
+    },
+    {
+      "zone": "fabric_onelake",
+      "table": "fl_sla_penalties_old",
+      "rows": 1500,
+      "lifecycle": "deprecated"
+    },
+    {
+      "zone": "apache_iceberg",
+      "table": "ic_shipments",
+      "rows": 14000,
+      "lifecycle": "production"
+    },
+    {
+      "zone": "apache_iceberg",
+      "table": "ic_customs_clearances",
+      "rows": 9000,
+      "lifecycle": "production"
+    },
+    {
+      "zone": "apache_iceberg",
+      "table": "ic_warehouse_inventory",
+      "rows": 3500,
+      "lifecycle": "production"
+    },
+    {
+      "zone": "apache_iceberg",
+      "table": "ic_carrier_performance",
+      "rows": 2500,
+      "lifecycle": "production"
+    },
+    {
+      "zone": "apache_iceberg",
+      "table": "ic_route_emissions",
+      "rows": 4500,
+      "lifecycle": "production"
+    },
+    {
+      "zone": "apache_iceberg",
+      "table": "ic_cold_chain_excursions",
+      "rows": 2200,
+      "lifecycle": "production"
+    },
+    {
+      "zone": "apache_iceberg",
+      "table": "ic_fleet_maintenance",
+      "rows": 1800,
+      "lifecycle": "production"
+    },
+    {
+      "zone": "apache_iceberg",
+      "table": "ic_port_congestion",
+      "rows": 1800,
+      "lifecycle": "production"
+    },
+    {
+      "zone": "apache_iceberg",
+      "table": "ic_shipments_staging_bak",
+      "rows": 4000,
+      "lifecycle": "stale"
+    },
+    {
+      "zone": "apache_iceberg",
+      "table": "ic_customs_old_eur",
+      "rows": 2500,
+      "lifecycle": "deprecated"
+    },
+    {
+      "zone": "apache_iceberg",
+      "table": "ic_route_emissions_v0",
+      "rows": 1800,
+      "lifecycle": "deprecated"
+    },
+    {
+      "zone": "apache_iceberg",
+      "table": "ic_warehouse_temp_dump",
+      "rows": 1200,
+      "lifecycle": "draft"
+    },
+    {
+      "zone": "object_storage",
+      "table": "os_iot_telemetry",
+      "rows": 6500,
+      "lifecycle": "production"
+    },
+    {
+      "zone": "object_storage",
+      "table": "os_support_tickets",
+      "rows": 3800,
+      "lifecycle": "production"
+    },
+    {
+      "zone": "object_storage",
+      "table": "os_claims_settlements",
+      "rows": 2200,
+      "lifecycle": "production"
+    },
+    {
+      "zone": "object_storage",
+      "table": "os_weather_disruptions",
+      "rows": 1600,
+      "lifecycle": "production"
+    },
+    {
+      "zone": "object_storage",
+      "table": "os_fuel_spot_rates",
+      "rows": 1000,
+      "lifecycle": "production"
+    },
+    {
+      "zone": "object_storage",
+      "table": "os_dock_sensor_logs",
+      "rows": 2400,
+      "lifecycle": "production"
+    },
+    {
+      "zone": "object_storage",
+      "table": "os_partner_feedback",
+      "rows": 1800,
+      "lifecycle": "production"
+    },
+    {
+      "zone": "object_storage",
+      "table": "os_tariffs_updates",
+      "rows": 800,
+      "lifecycle": "production"
+    },
+    {
+      "zone": "object_storage",
+      "table": "os_support_tickets_archive_2024",
+      "rows": 1200,
+      "lifecycle": "stale"
+    },
+    {
+      "zone": "object_storage",
+      "table": "os_iot_telemetry_corrupt",
+      "rows": 1200,
+      "lifecycle": "deprecated"
+    },
+    {
+      "zone": "object_storage",
+      "table": "os_claims_sandbox_test",
+      "rows": 1000,
+      "lifecycle": "draft"
+    },
+    {
+      "zone": "object_storage",
+      "table": "os_weather_legacy_feed",
+      "rows": 800,
+      "lifecycle": "deprecated"
+    }
+  ]
+}
