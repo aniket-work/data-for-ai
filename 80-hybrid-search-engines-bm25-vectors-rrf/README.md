@@ -1,6 +1,6 @@
 # Lesson 80 · Hybrid Search Engines (BM25 + Vectors + Reciprocal Rank Fusion)
 
-> **Video:** *(video publishing)*  
+> **Video:** [Watch on YouTube](https://youtu.be/T7gkrRzubYw)  
 > **Core Question:** Do you even need a dedicated vector database at all?
 
 Pure vector search struggles with exact identifiers (part numbers, SKUs, firmware error codes, regulatory clause IDs), while pure BM25 keyword search misses semantic paraphrases and human typos. **Reciprocal Rank Fusion (RRF)** combines both ranked lists without brittle score normalization.

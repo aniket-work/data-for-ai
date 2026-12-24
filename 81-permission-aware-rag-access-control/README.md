@@ -1,6 +1,6 @@
 # Lesson 81 — Permission-Aware RAG: Access Control with ReBAC, ABAC & wardowl (Hands-On)
 
-> **Video:** *(video publishing)*  
+> **Video:** [Watch on YouTube](https://youtu.be/28CgYT-sOEg)  
 > **Stack:** 100% Local CPU · `BAAI/bge-small-en-v1.5` (FastEmbed) · Qdrant · `wardowl 3.3.0` · ReBAC Tuple Graph (OpenFGA/SpiceDB model) · ABAC Rules (OPA/Cerbos model) · FastAPI (port `8583`)  
 > **Zero paid API keys required.**
 
