@@ -1,5 +1,7 @@
 # Lesson 92 · Finding and License-Checking Open Datasets for AI
 
+> **Video:** [Watch Lesson 92 on YouTube](https://youtu.be/ftxmT1w81Ds)
+
 > **Core takeaway:** Hugging Face (980,000+ datasets) and Kaggle are great discovery hubs, **not** legal clearinghouses — they carry no license clearance. And raw web archives like **Common Crawl** (March 2026 snapshot: ~1.97 billion pages) mix public domain content with copyrighted material and unfiltered opt-outs. Always audit **SPDX licenses**, **OSI tiers**, and **upstream provenance** before you train or index.
 
 ---
