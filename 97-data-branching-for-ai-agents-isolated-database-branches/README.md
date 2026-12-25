@@ -1,5 +1,7 @@
 # Lesson 97 · Data Branching for AI Agents: Isolated Database Branches & 3-Way Merge
 
+> **Video:** [Watch Lesson 97 on YouTube](https://youtu.be/9isxMb8LCGg)
+
 Letting AI agents run write experiments directly on shared production or staging databases causes silent data corruption, cross-agent race conditions, and painful full-snapshot rollbacks.
 
 In this hands-on lesson for **Data for AI**, we build a **100% local CPU Copy-on-Write (CoW) Database Branching & Three-Way Merge Engine** in Python (`sqlite3` + `DuckDB` verification) for the fictional enterprise **Cairnstone Clearing & Treasury** (**250,000 operational rows**), benchmark it across 3 local CPU experiments, and explore live branch diffs, write-write conflicts, and invariant blocks in an interactive **FastAPI Workbench (port 8599)**.
