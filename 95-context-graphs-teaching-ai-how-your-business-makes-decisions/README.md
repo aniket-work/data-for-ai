@@ -2,7 +2,7 @@
 
 > **Practical demonstration:** Capture decisions, exceptions, and their supporting evidence in an append-only Context Graph (SQLite + NetworkX) with a 3-experiment local CPU benchmark and interactive FastAPI Explorer.
 
-*YouTube video link TBD (publish queue).*
+[Watch Lesson 95 on YouTube](https://youtu.be/9yp3L1hgpkQ)
 
 ---
 
