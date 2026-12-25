@@ -1,6 +1,6 @@
 # Lesson 96 · Agentic Memory: How AI Remembers Enterprise Knowledge
 
-> **Video:** *Link TBD (publish queue)* · **Duration:** 12:13 · **100% Local CPU (Zero Paid APIs)**
+> **Video:** [Watch Lesson 96 on YouTube](https://youtu.be/A0mwqI27iHE) · **Duration:** 12:13 · **100% Local CPU (Zero Paid APIs)**
 
 Stateless LLM calls forget everything between sessions, unbounded chat logs blow up prompt token budgets, and flat vector RAG retrieves stale or contradictory facts whenever enterprise knowledge changes over time.
 
