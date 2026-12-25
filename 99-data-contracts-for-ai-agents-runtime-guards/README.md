@@ -1,5 +1,7 @@
 # Lesson 99 · Data Contracts for AI Agents (Runtime Guards, Circuit Breakers & DuckDB)
 
+> **Video:** [Watch Lesson 99 on YouTube](https://youtu.be/zx5gWMZiPJg)
+
 > **Data for AI** · Consumer-side runtime enforcement that stops silent unit flips, stale partitions, null spikes, enum drift, and duplicate primary keys *before* broken rows ever enter an LLM prompt.
 
 ## Producer CI (Lesson 86) vs Consumer Runtime (Lesson 99)
