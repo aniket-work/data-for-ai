@@ -1,5 +1,7 @@
 # Lesson 98 · Building an Agent Sandbox with Database Cloning (PII Masking & Zero Egress)
 
+> **Video:** [Watch Lesson 98 on YouTube](https://youtu.be/30Ta2xugcBM)
+
 Letting AI agents test multi-step business operations directly on production or unmasked staging databases risks double refunds, negative inventory, broken double-entry ledgers, customer PII exposure, and accidental live payment or email calls.
 
 In this hands-on lesson for **Data for AI**, we build a **100% local CPU Ephemeral Agent Sandbox & Database Cloning Harness** in Python (`sqlite3` + `DuckDB` cross-verification) for the fictional B2B distributor **Vespera Commerce & Fulfillment** (**252,000 operational rows**, **23.77 MB**, **50,000 raw PII fields**), benchmark it across 3 local CPU experiments, and inspect PII masking, intercepted side effects, and Promotion Plans in an interactive **FastAPI Workbench (port 8600)**.
