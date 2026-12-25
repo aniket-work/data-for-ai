@@ -1,5 +1,7 @@
 # Lesson 93 — Making Your Content AI-Readable (`llms.txt`, `AGENTS.md`, and Markdown Endpoints)
 
+> **Video:** [Watch Lesson 93 on YouTube](https://youtu.be/V3063GIhz8A)
+
 > **Data for AI — From the Publisher's Side.** Instead of forcing downstream AI agents to scrape bloated browser HTML, publish clean Markdown (`.md`) endpoints, RFC 8288 `Link: rel="alternate"; type="text/markdown"` headers, `Accept: text/markdown` content negotiation, a curated `/llms.txt` v2 index, and a concise repository-level `AGENTS.md`.
 
 ---
