@@ -2,7 +2,7 @@
 
 > **Core idea:** `dlt` (data load tool) is an open-source **Python library you embed** inside your scripts, notebooks, serverless functions, or AI agents — **not a platform you operate** (the key architectural contrast with **Airbyte** and **Fivetran**).
 
-- **Video:** *Publishing soon (Data for AI — Lesson 90)*
+- **Video:** [Watch Lesson 90 on YouTube](https://youtu.be/uUbXNucuXTg)
 - **Fictional Scenario:** **Sunstone Roastery** — a specialty coffee roaster with a paginated REST Orders API returning deeply nested JSON (`orders` → `line_items` → `lot_tags` + `shipment_events`) and evolving upstream schemas.
 - **Stack:** Real `dlt[duckdb]` (`dlt 1.34.0` + `DuckDB 2.0.1`), FastAPI + Uvicorn (port `8592`), Matplotlib — 100% local CPU, zero cloud accounts, zero Docker, zero API keys.
 
