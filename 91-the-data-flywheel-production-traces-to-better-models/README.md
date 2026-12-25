@@ -1,6 +1,6 @@
 # Lesson 91 · The Data Flywheel (Production Traces to Better Models)
 
-> **Video:** *Link TBD (publish queue)*
+> **Video:** [Watch Lesson 91 on YouTube](https://youtu.be/CJH9nutd9KA)
 > **Track:** Data Quality & Practical Skills · **100% Local CPU** (SQLite + `fastembed` `BAAI/bge-small-en-v1.5` + `scikit-learn` + FastAPI)
 
 Turn live production traces into faster, cheaper, and more accurate specialist models with a repeatable 4-stage engineering loop — no cloud API keys or heavy MLOps platform required.
