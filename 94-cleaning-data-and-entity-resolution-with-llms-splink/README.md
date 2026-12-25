@@ -1,6 +1,6 @@
 # Lesson 94 · Cleaning Data & Entity Resolution with LLMs: In-Context Clustering & 3-Agent Splink
 
-> **Video:** *Coming soon (publish queue)* · **Duration:** 12:34 · **Fictional Company:** HarborForge Industrial Supply
+> **Video:** [Watch Lesson 94 on YouTube](https://youtu.be/kOsrxp5YxRE) · **Duration:** 12:34 · **Fictional Company:** HarborForge Industrial Supply
 
 Entity resolution links messy records referring to the same real-world supplier, customer, or product across disconnected upstream systems. Naive exact joins miss 70% of duplicates, naive fuzzy matching merges hard-negative lookalikes, and naive pairwise LLM prompting explodes quadratically in API calls ($O(N^2)$).
 
