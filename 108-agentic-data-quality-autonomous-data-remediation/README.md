@@ -1,5 +1,7 @@
 # Lesson 108 — Agentic Data Quality & Autonomous Data Remediation (Hands-On)
 
+> **Video:** [Watch Lesson 108 on YouTube](https://youtu.be/4MLBsma5bMQ)
+
 > **Detect, Quarantine, Trace, Sandbox-Verify, and Safely Fix Broken Data Pipelines — 100% Local CPU with DuckDB & FastAPI (Zero Paid APIs).**
 
 ## Why This Matters
