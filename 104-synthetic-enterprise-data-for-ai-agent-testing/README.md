@@ -1,5 +1,7 @@
 # Lesson 104: Synthetic Enterprise Data for AI Agent Testing (Hands-On)
 
+> **Video:** [Watch Lesson 104 on YouTube](https://youtu.be/jCZDjApRbb4)
+
 **Generating Realistic Banking Transactions & Operational Exceptions on 100% Local CPU**
 
 Teams cannot test AI agents against real production banking ledgers due to PII, PCI, and compliance walls. Yet naive random or Faker mock datasets break relational invariants, flatten cross-column correlations, and omit rare multi-row operational exceptions — causing agents to pass toy CI suites and fail in production.
