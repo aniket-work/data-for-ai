@@ -1,6 +1,6 @@
 # Lesson 101: Time-Travel Analytics for AI Agents (Immutable Parquet Snapshots & DuckDB AS OF SQL)
 
-> **Video:** *Link TBD (queued for publishing on [Data for AI](https://github.com/aniket-work/data-for-ai))*
+> **Video:** [Watch Lesson 101 on YouTube](https://youtu.be/k7wYMLyEu1I)
 > **Stack:** 100% Local CPU — Python, **DuckDB**, **PyArrow Parquet**, **FastAPI** (zero paid APIs, zero external database servers)
 
 ## Why `WHERE event_date <= date` Fails Historical Audits
