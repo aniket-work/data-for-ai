@@ -1,6 +1,6 @@
 # Lesson 100: Temporal Knowledge Graphs for AI (Bi-Temporal Facts & Audit Recall)
 
-> **Video:** *Video link TBD (publish queue)*  
+> **Video:** [Watch Lesson 100 on YouTube](https://youtu.be/FHXg_sbBFeM)  
 > **Repo:** [`aniket-work/data-for-ai`](https://github.com/aniket-work/data-for-ai) · Lesson 100
 
 ## Why Static Knowledge Graphs and Flat RAG Break Over Time
