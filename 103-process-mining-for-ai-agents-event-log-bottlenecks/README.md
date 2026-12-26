@@ -1,6 +1,6 @@
 # Lesson 103 — Process Mining for AI Agents: Discovering Operational Bottlenecks from Enterprise Event Logs (Hands-On)
 
-> **Video:** *Link TBD (publish queue)* · **Channel:** [Data for AI](https://www.youtube.com/@data-4-ai)  
+> **Video:** [Watch Lesson 103 on YouTube](https://youtu.be/YMrooIVoEow) · **Channel:** [Data for AI](https://www.youtube.com/@data-4-ai)  
 > **Stack:** 100% Local CPU · Python + DuckDB + NetworkX + NumPy + Matplotlib + FastAPI (port `8605`)
 
 Asking an AI agent *"why are our orders or claims slow?"* over summary KPI tables or raw event log dumps misses the real operational choreography: **hidden waiting queues, costly rework loops, ping-pong handoffs, and maverick compliance bypasses**.
