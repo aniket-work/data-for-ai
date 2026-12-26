@@ -1,5 +1,7 @@
 # Lesson 105: Multimodal Data Infrastructure for Enterprise AI (Hands-On)
 
+> **Video:** [Watch Lesson 105 on YouTube](https://youtu.be/ecp8CVK4H_E)
+
 **Combining PDFs, Field Inspection Images, Sensor Tables & Structured ERP SQL Records on 100% Local CPU**
 
 Real enterprise investigations never live in a single modality: a single industrial inspection or warranty claim spans a **multi-page PDF report**, **field inspection images**, **CSV/Parquet sensor measurement tables**, and **structured ERP SQL records**. Text-only RAG misses visual defects, scrambles multi-column PDF tables, and cannot join unstructured findings with SQL records — whereas **Unified Multimodal Data Infrastructure** fuses all 4 modalities with full artifact-level provenance.
