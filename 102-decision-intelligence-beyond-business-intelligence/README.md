@@ -2,7 +2,7 @@
 
 > Move from passive descriptive BI dashboards to constrained, risk-aware, evidence-backed business decisions with a closed-loop Decision Ledger — running 100% locally on CPU.
 
-- **YouTube Video:** *(Link TBD — queued for publish)*
+- **YouTube Video:** [Watch Lesson 102 on YouTube](https://youtu.be/lXRlATgTLVU)
 - **Fictional Enterprise:** Kestrel MedSupply Corp (regional cold-chain medical supplies distributor)
 - **Stack:** Python 3, DuckDB, SQLite, NumPy, Matplotlib, FastAPI, Uvicorn (zero paid APIs)
 
