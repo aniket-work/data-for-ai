@@ -1,6 +1,6 @@
 # Lesson 106 · Apache Arrow & Flight for AI Data Access: Zero-Copy Streaming (Hands-On)
 
-> **Video:** *Link TBD (publish queue)* · **Duration:** 10:30 · **100% Local CPU**
+> **Video:** [Watch Lesson 106 on YouTube](https://youtu.be/pQ2CXTmvJZE) · **Duration:** 10:30 · **100% Local CPU**
 
 Pulling analytical datasets into AI agents over classic JSON REST APIs or row-based database cursors imposes a massive **serialization tax** — row-by-row UTF-8 encoding, bloated wire payloads, and huge Python dictionary memory spikes.
 
