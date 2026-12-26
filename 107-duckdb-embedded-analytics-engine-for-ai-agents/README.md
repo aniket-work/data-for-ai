@@ -1,5 +1,7 @@
 # Lesson 107 — DuckDB as an Embedded Analytics Engine for AI Agents: Analyzing Local Parquet Files Without a Database Server (Hands-On)
 
+> **Video:** [Watch Lesson 107 on YouTube](https://youtu.be/Dkl7XS7rUDU)
+
 > **Data for AI** · 100% Local CPU · Zero Database Server · Zero Paid APIs
 > **Fictional Enterprise:** Ironbark Cold-Chain Logistics (2,000,000 shipment telemetry rows across 12 Hive partitions & 84 Parquet row groups)
 
