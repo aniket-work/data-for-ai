@@ -1,5 +1,7 @@
 # Lesson 109 — Data Lineage as Context for AI Agents: Trace Broken Metrics to Exact SQL (Hands-On)
 
+> **Video:** [Watch Lesson 109 on YouTube](https://youtu.be/i1GukGKWKJQ)
+
 > **100% local CPU** (Python + **DuckDB** + **NetworkX** + **FastAPI**) — zero paid APIs, zero cloud accounts.
 
 When an executive KPI jumps or drops unexpectedly (for example, **Net Revenue** doubling from **$9.64M** to **$19.34M** overnight), handing an AI agent only the metric name and raw warehouse DDL causes it to guess the wrong column **56.7%** of the time. Even table-level lineage leaves **148.6** candidate columns and noisy distractor commits in the same upstream tables.
