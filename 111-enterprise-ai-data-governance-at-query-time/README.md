@@ -1,5 +1,7 @@
 # Lesson 111 — Enterprise AI Data Governance at Query Time: User-Specific RLS, Dynamic Masking & ABAC for Agents
 
+> **Video:** [Watch Lesson 111 on YouTube](https://youtu.be/JFVwO_miW4g)
+
 A 100% local CPU hands-on implementation and benchmark of a deterministic **Query-Time Policy Enforcement Proxy (PEP)** for structured SQL AI agents over **DuckDB**, **sqlglot**, **SQLite**, and **FastAPI**.
 
 Unlike **Lesson 81** (Permission-Aware RAG for unstructured documents), Lesson 111 enforces structured query-time policies directly inside the SQL execution boundary — **never in the LLM system prompt**:
