@@ -1,5 +1,7 @@
 # Lesson 113: Knowledge Graph Reasoning vs LLM Reasoning
 
+> **Video:** [Watch Lesson 113 on YouTube](https://youtu.be/xyfpohmZck0)
+
 **Deterministic Graph Traversal vs Model-Generated Multi-Hop Answers (100% Local CPU)**
 
 This hands-on lesson compares **Flat-Context Serialized-Triples LLM Reasoning** against **Pure Deterministic Knowledge Graph Traversal** and a **Hybrid Neuro-Symbolic Architecture** on an enterprise **Supply-Chain & Corporate Ownership Risk Graph** for the fictional **Ardenvale Global Holdings** (**3,500 typed nodes**, **11,110 directed typed edges**) stored in **SQLite** and queried with **Python + NetworkX + FastAPI**.
