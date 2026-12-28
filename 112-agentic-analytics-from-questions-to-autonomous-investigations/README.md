@@ -1,5 +1,7 @@
 # Lesson 112: Agentic Analytics — From Questions to Autonomous Multi-Dataset Revenue Investigations
 
+> **Video:** [Watch Lesson 112 on YouTube](https://youtu.be/Jd-qBbfkNcc)
+
 > **100% Local CPU Hands-On Build & Benchmark** using Python, **DuckDB**, and **FastAPI** — zero cloud warehouses, zero paid API keys, fully reproducible (`seed=112`).
 
 ## Why Single-Shot Text-to-SQL Stops Too Early
