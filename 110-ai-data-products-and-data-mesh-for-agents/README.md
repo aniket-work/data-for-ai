@@ -1,5 +1,7 @@
 # Lesson 110 · AI Data Products & Data Mesh for Agents (Hands-On)
 
+> **Video:** [Watch Lesson 110 on YouTube](https://youtu.be/IEC71YOlMbw)
+
 > **Publish reusable, discoverable, SLA-governed business data products so AI agents stop guessing over raw warehouse tables.**
 
 ## What You Will Build (100% Local CPU · Zero Paid APIs)
