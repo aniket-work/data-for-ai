@@ -1,5 +1,7 @@
 # Lesson 117: Data Provenance & Evidence-Based AI Answers
 
+> **Video:** [Watch Lesson 117 on YouTube](https://youtu.be/Q1Svo7F-kpw)
+
 > **Attach exact source records, executable SQL transformations, SHA-256 Merkle proofs, and an automated replay verifier to every executive AI claim — 100% local CPU, zero paid APIs.**
 
 ![Data Provenance Architecture](diagrams/data_provenance_architecture.png)
