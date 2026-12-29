@@ -1,5 +1,7 @@
 # Lesson 118 · Agentic BI: AI-Generated Interactive Dashboards with Live Drill-Downs & Persistent Specs
 
+> **Video:** [Watch Lesson 118 on YouTube](https://youtu.be/boMURfShUhg)
+
 Stop generating disposable static PNG charts in chat windows. This hands-on, 100% local CPU lesson builds an **Agentic BI Dashboard Compiler & Persistence Engine** for fictional enterprise **Crestline Commerce** using **Python + DuckDB + SQLite + FastAPI** (zero paid APIs).
 
 Instead of writing fragile ad-hoc SQL or throwaway images, the engine compiles natural-language executive questions into **versioned, persistent Declarative Dashboard Specs (JSON)** grounded in:
