@@ -1,5 +1,7 @@
 # Lesson 119 · Agentic Data Discovery Across Multiple Lakehouses: Fabric, Iceberg & Object Storage
 
+> **Video:** [Watch Lesson 119 on YouTube](https://youtu.be/Trkg7aEPa6o)
+
 > **Data for AI** · 100% local CPU runnable build, 3-zone multi-lakehouse dataset generator, 25-task 3-experiment benchmark, and interactive FastAPI Workbench (port `8621`). Zero paid cloud APIs.
 
 ![Architecture Diagram](diagrams/multi_lakehouse_architecture.png)
