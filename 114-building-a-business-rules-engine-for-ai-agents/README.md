@@ -1,5 +1,7 @@
 # Lesson 114 — Building a Business Rules Engine for AI Agents: Deterministic Policy Execution Instead of Prompts
 
+> **Video:** [Watch Lesson 114 on YouTube](https://youtu.be/gmEBQvVhzyY)
+
 > **Quarryline Commerce Systems** — 100% local CPU **Declarative Business Rules Engine** in Python + **SQLite** + **FastAPI** (zero paid APIs) with **35 versioned Expression-AST rules** across 4 enterprise domains, a **200-case evaluation suite**, shadow-mode policy versioning (`v1.0` -> `v2.0`), and cryptographic **SHA-256 Decision Audit Certificates**.
 
 ## Why Prompts Fail as Business Policy Engines
