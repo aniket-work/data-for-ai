@@ -1,5 +1,7 @@
 # Lesson 116 · Event-Driven AI Agents with Kafka & Streaming Data: Autonomous Incident Investigations
 
+> **Video:** [Watch Lesson 116 on YouTube](https://youtu.be/t--AKylzB4s)
+
 100% local CPU hands-on implementation and 3-experiment benchmark for **Anchorpoint Commerce**, demonstrating why hourly batch polling wakes agents too late and why wiring an AI agent directly to a raw Kafka firehose triggers alert storms, duplicate investigations, poison-pill crashes, and runaway token spend.
 
 ## Architecture
