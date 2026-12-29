@@ -1,5 +1,7 @@
 # Lesson 115 — Context Compression for Enterprise AI Agents: Cut Token Pollution Without Losing Critical Facts
 
+> **Video:** [Watch Lesson 115 on YouTube](https://youtu.be/wiBhJOqD-UA)
+
 > **100% Local CPU** · Python + SQLite + scikit-learn TF-IDF + FastAPI Workbench (port `8617`) · Zero paid APIs
 
 Enterprise AI agents routinely inject raw ERP JSON payloads, 28-column SQL dumps, duplicated support ticket threads, and long policy handbooks straight into the context window — wasting **75–94% of tokens on boilerplate noise** and causing lost-in-the-middle degradation.
