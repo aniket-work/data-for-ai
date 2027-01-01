@@ -1,5 +1,7 @@
 # Commercial loan management
 
+[Watch the Commercial Loan Management walkthrough on Data for AI](https://www.youtube.com/watch?v=o99BuOzDS8w)
+
 A synthetic credit team needs to choose which active loans to contact at the
 September month-end cut. One loan can occur in more than one snapshot, so the
 semantic model uses a loan-and-date grain and joins back to applications by
