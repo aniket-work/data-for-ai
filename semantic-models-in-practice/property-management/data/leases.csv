@@ -1,0 +1,4 @@
+lease_id,unit_id,tenant_id,start_date,end_date,lease_status
+L1,U1,T1,2026-07-01,2026-09-30,closed
+L2,U1,T2,2026-09-30,2026-12-31,active
+L3,U2,T3,2026-09-15,2026-12-31,active

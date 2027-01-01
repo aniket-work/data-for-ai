@@ -1,0 +1,8 @@
+loan_id,application_id,snapshot_date,branch,loan_status,approved_principal_usd,disbursed_principal_usd,principal_repaid_usd,outstanding_principal_usd,days_past_due,risk_grade
+L001,A01,2026-09-30,North,active,100000,100000,10000,90000,47,B
+L002,A02,2026-09-30,North,active,120000,100000,50000,50000,0,A
+L003,A03,2026-09-30,South,active,85000,85000,10000,75000,33,C
+L004,A04,2026-09-30,South,paid_off,100000,100000,100000,0,0,B
+L005,A05,2026-09-30,North,in_default,60000,60000,10000,50000,99,D
+L006,A06,2026-09-30,South,active,150000,125000,25000,100000,29,B
+L001,A01,2026-08-31,North,active,100000,100000,10000,90000,17,B

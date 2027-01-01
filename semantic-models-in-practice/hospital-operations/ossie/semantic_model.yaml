@@ -1,0 +1,112 @@
+version: 0.3.0.dev0
+name: default
+description: Find staffed capacity at the shift cutoff.
+datasets:
+- name: decision_fact
+  source: decision_fact
+  description: one staffed bed at the shift cutoff
+  primary_key:
+  - item
+  fields:
+  - name: item
+    datatype: String
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: item
+  - name: segment
+    datatype: String
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: segment
+  - name: amount
+    datatype: Integer
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: amount
+- name: bed_assignment
+  source: bed_assignments
+  fields:
+  - name: planned_discharge
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: planned_discharge
+    datatype: DateTime
+    description: "Stores the date and time scheduled for the patient's intended departure\
+      \ from the facility. \u2014 format: YYYY-MM-DD HH:MM:SS"
+  - name: assignment_start
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: assignment_start
+    datatype: DateTime
+    description: "Captures the timestamp indicating when a specific care assignment\
+      \ or task began. \u2014 format: YYYY-MM-DD HH:MM:SS"
+  - name: admitted_at
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: admitted_at
+    datatype: DateTime
+    description: "Records the specific date and time when a patient was admitted to\
+      \ the healthcare facility. \u2014 format: YYYY-MM-DD HH:MM:SS"
+  - name: actual_discharge
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: actual_discharge
+    datatype: DateTime
+    description: "Records the actual date and time the patient was discharged from\
+      \ the facility. \u2014 format: YYYY-MM-DD HH:MM:SS"
+  - name: assignment_end
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: assignment_end
+    datatype: DateTime
+    description: "Captures the timestamp indicating when a specific care assignment\
+      \ or task concluded. \u2014 format: YYYY-MM-DD HH:MM:SS"
+- name: staffed_bed
+  source: staffed_beds
+  fields:
+  - name: cutoff_time
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: cutoff
+    datatype: DateTime
+    description: "A timestamp specifying the specific date and time deadline or cutoff\
+      \ point for the record. \u2014 format: YYYY-MM-DD HH:MM:SS"
+  - name: ward
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: ward
+    datatype: String
+    description: The ward (East or West) that classifies the geographic or operational
+      division of the record.
+  - name: is_staffed
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: staffed
+    datatype: Boolean
+    description: A boolean flag indicating whether the entity is currently staffed.
+metrics:
+- name: occupied_beds
+  description: A transfer ends one bed assignment and starts another at the cutoff.
+    A planned discharge does not free a bed. The denominator includes staffed beds
+    only.
+  datatype: Integer
+  expression:
+    dialects:
+    - dialect: ANSI_SQL
+      expression: SUM(decision_fact.amount)
+ai_context:
+  instructions: Use occupied_beds as the decision total. Use decision_fact as the
+    fact dataset. The row grain is one staffed bed at the shift cutoff. A transfer
+    ends one bed assignment and starts another at the cutoff. A planned discharge
+    does not free a bed. The denominator includes staffed beds only.

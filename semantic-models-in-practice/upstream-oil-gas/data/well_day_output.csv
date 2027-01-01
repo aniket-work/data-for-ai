@@ -1,0 +1,4 @@
+well_id,field_id,rig_id,facility_id,day,planned_barrels,actual_barrels
+W1,F1,R1,P1,2026-09-30,350,260
+W2,F1,R1,P1,2026-09-30,300,200
+W3,F2,R2,P2,2026-09-30,320,290

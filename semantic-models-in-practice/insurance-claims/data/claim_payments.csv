@@ -1,0 +1,4 @@
+payment_id,claim_id,amount_usd
+P1,C02,700
+P2,C02,300
+P3,C04,250

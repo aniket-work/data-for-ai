@@ -1,0 +1,5 @@
+stop_id,shift_id,machine_id,start_minute,end_minute,stop_type
+T01,S1,M1,45,70,unplanned
+T02,S1,M1,65,90,unplanned
+T03,S1,M1,110,140,planned_changeover
+T04,S1,M2,290,305,unplanned

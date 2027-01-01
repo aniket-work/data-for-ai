@@ -1,0 +1,5 @@
+account_id,owner_id,financial_institution
+AC1,O1,F1
+AC2,O1,F1
+AC3,O2,F1
+EXT1,O3,F2

@@ -1,0 +1,62 @@
+[
+  [
+    "decision-total",
+    "Decision total",
+    "SELECT sum(amount) AS vacant_rentable_units FROM decision_fact",
+    [
+      [
+        1
+      ]
+    ]
+  ],
+  [
+    "group-breakdown",
+    "Building breakdown",
+    "SELECT segment, sum(amount) AS vacant_rentable_units FROM decision_fact GROUP BY segment ORDER BY segment",
+    [
+      [
+        "B1",
+        0
+      ],
+      [
+        "B2",
+        1
+      ]
+    ]
+  ],
+  [
+    "priority-queue",
+    "Records to review",
+    "SELECT item, segment, amount FROM decision_fact WHERE amount>0 ORDER BY amount DESC,item",
+    [
+      [
+        "U4",
+        "B2",
+        1
+      ]
+    ]
+  ],
+  [
+    "boundary-check",
+    "Excluded or offsetting records",
+    "SELECT segment, count(*) AS records, coalesce(sum(amount),0) AS amount FROM decision_fact WHERE amount<=0 GROUP BY segment ORDER BY segment",
+    [
+      [
+        "B1",
+        2,
+        0
+      ]
+    ]
+  ],
+  [
+    "source-reconciliation",
+    "Source reconciliation",
+    "SELECT count(*) AS rentable, count(*) FILTER (WHERE EXISTS (\n              SELECT 1 FROM leases l WHERE l.unit_id=u.unit_id AND l.start_date<=u.day AND l.end_date>=u.day\n           )) AS occupied FROM unit_days u WHERE NOT out_of_service;",
+    [
+      [
+        3,
+        2
+      ]
+    ]
+  ]
+]

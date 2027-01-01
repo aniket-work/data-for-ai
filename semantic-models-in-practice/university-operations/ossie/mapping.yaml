@@ -1,0 +1,12 @@
+version: 0.3.0.dev0
+name: decision_mapping
+ontology_ref:
+  name: decision_ontology
+  iri: ./ontology.yaml
+semantic_model_ref:
+  name: default
+  iri: ./semantic_model.yaml
+concept_mappings:
+- concept: DecisionRecord
+  object_mappings:
+  - expression: decision_fact.item

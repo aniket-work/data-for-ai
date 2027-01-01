@@ -1,0 +1,104 @@
+version: 0.3.0.dev0
+name: default
+description: Plan room allocation and housekeeping using occupancy.
+datasets:
+- name: decision_fact
+  source: decision_fact
+  description: one sellable room-night
+  primary_key:
+  - item
+  fields:
+  - name: item
+    datatype: String
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: item
+  - name: segment
+    datatype: String
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: segment
+  - name: amount
+    datatype: Integer
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: amount
+- name: reservation
+  source: reservations
+  fields:
+  - name: reservation_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: reservation_id
+    datatype: String
+    description: A unique alphanumeric identifier assigned to each individual hotel
+      reservation.
+  - name: posted_payment_usd
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: posted_payment_usd
+    datatype: Integer
+    description: The total monetary amount in US dollars that has been officially
+      recorded and charged for the reservation.
+  - name: room_night
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: room_night
+    datatype: Date
+    description: "The specific calendar date that represents one night of the guest's\
+      \ stay or service utilization. \u2014 format: YYYY-MM-DD"
+  - name: reservation_status
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: reservation_status
+    datatype: String
+    description: The current operational state of the reservation, indicating whether
+      the guest arrived as planned or failed to appear.
+- name: room_night
+  source: room_inventory
+  fields:
+  - name: room_night_date
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: room_night
+    datatype: Date
+    description: "This column records the specific calendar date associated with a\
+      \ room night entry. \u2014 format: YYYY-MM-DD"
+  - name: housekeeping_status
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: housekeeping_status
+    datatype: String
+    description: This text field tracks the current housekeeping condition of a room,
+      with sample states including ready, late_checkout, and out_of_service.
+  - name: available_for_sale
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: available_for_sale
+    datatype: Boolean
+    description: This boolean flag indicates whether a room night is currently available
+      for sale, as shown by True or False values.
+metrics:
+- name: occupied_room_nights
+  description: Use actual check-in for occupied room-nights. A no-show stays outside
+    occupancy. The out-of-service room stays outside sellable inventory.
+  datatype: Integer
+  expression:
+    dialects:
+    - dialect: ANSI_SQL
+      expression: SUM(decision_fact.amount)
+ai_context:
+  instructions: Use occupied_room_nights as the decision total. Use decision_fact
+    as the fact dataset. The row grain is one sellable room-night. Use actual check-in
+    for occupied room-nights. A no-show stays outside occupancy. The out-of-service
+    room stays outside sellable inventory.

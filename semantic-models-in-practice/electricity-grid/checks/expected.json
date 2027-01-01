@@ -1,0 +1,8 @@
+{
+  "metric": "customer_interruption_minutes",
+  "total": 70,
+  "bySegment": {
+    "Northern": 60,
+    "Southern": 10
+  }
+}

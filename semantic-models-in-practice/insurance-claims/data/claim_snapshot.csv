@@ -1,0 +1,5 @@
+claim_id,incident_id,policy_id,customer_id,adjuster_id,settlement_due,claim_status,snapshot_date
+C01,I01,P01,U01,A01,2026-09-20,open,2026-09-30
+C02,I02,P02,U02,A01,2026-09-27,settled,2026-09-30
+C03,I03,P03,U03,A02,2026-10-03,open,2026-09-30
+C04,I04,P04,U03,A02,2026-09-15,open,2026-09-30

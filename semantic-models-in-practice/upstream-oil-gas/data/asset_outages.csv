@@ -1,0 +1,5 @@
+event_id,well_id,facility_id,start_minute,end_minute,event_type
+E1,W1,P1,90,180,facility_shutdown
+E1,W2,P1,90,180,facility_shutdown
+E2,W1,P1,120,155,well_maintenance
+E3,W3,P2,60,90,well_maintenance

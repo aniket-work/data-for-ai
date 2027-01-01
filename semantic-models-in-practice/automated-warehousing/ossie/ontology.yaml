@@ -1,0 +1,17 @@
+version: 0.3.0.dev0
+name: decision_ontology
+prefixes:
+  decision: 'urn:automated-warehousing:'
+ontology:
+- concept: DecisionRecord
+  type: EntityType
+  iri: decision:record
+  description: one fulfillment line at its promised cutoff
+  relationships:
+  - name: item
+    iri: decision:item
+    roles:
+    - concept: String
+      multiplicity: OneToOne
+  identify_by:
+  - item

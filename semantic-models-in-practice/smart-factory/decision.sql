@@ -1,0 +1,1 @@
+SELECT m.machine_id AS item,m.line AS segment,(SELECT count(DISTINCT minute) FROM machine_stops s,LATERAL range(s.start_minute,s.end_minute) t(minute) WHERE s.machine_id=m.machine_id AND s.shift_id=m.shift_id AND s.stop_type='unplanned') AS amount FROM machine_shifts m;

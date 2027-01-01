@@ -1,0 +1,4 @@
+shift_id,machine_id,line,work_order,planned_production_minutes,units_produced,units_first_pass
+S1,M1,L1,WO1,420,215,201
+S1,M2,L2,WO2,450,290,280
+S1,M3,L2,WO3,450,301,296

@@ -1,0 +1,4 @@
+booking_id,passenger_id,inbound_leg,outbound_leg,protected_connection,outcome
+B1,P01,L1,L2,true,missed
+B2,P02,L1,L2,true,boarded
+B3,P03,,L3,true,cancelled

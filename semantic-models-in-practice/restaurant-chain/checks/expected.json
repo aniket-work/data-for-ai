@@ -1,0 +1,8 @@
+{
+  "metric": "unexplained_ingredient_grams",
+  "total": 225,
+  "bySegment": {
+    "L1": 200,
+    "L2": 25
+  }
+}

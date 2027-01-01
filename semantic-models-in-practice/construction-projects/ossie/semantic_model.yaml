@@ -1,0 +1,130 @@
+version: 0.3.0.dev0
+name: default
+description: Review forecast variance and identify a permit blocker.
+datasets:
+- name: decision_fact
+  source: decision_fact
+  description: one work package in the September reporting cut
+  primary_key:
+  - item
+  fields:
+  - name: item
+    datatype: String
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: item
+  - name: segment
+    datatype: String
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: segment
+  - name: amount
+    datatype: Integer
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: amount
+- name: change_order
+  source: change_orders
+  fields:
+  - name: status
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: status
+    datatype: String
+    description: The current workflow state of the record, indicating whether it is
+      proposed, approved, or superseded.
+  - name: revision_number
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: revision
+    datatype: Integer
+    description: A sequential integer identifier that tracks the specific version
+      or edition of a record.
+  - name: change_amount_usd
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: change_usd
+    datatype: Integer
+    description: The magnitude of a financial adjustment expressed in United States
+      Dollars.
+- name: work_package_forecast
+  source: work_package_forecasts
+  fields:
+  - name: permit_status
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: permit_status
+    datatype: String
+    description: permit_status is a text field indicating the current regulatory authorization
+      state, such as approved or pending.
+  - name: remaining_cost_usd
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: remaining_cost_usd
+    datatype: Integer
+    description: remaining_cost_usd is a bigint value indicating the leftover budget
+      in US dollars, with sample values including 280, 500, and 700.
+  - name: actual_cost_usd
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: actual_cost_usd
+    datatype: Integer
+    description: actual_cost_usd is a bigint value representing the incurred expenditure
+      in US dollars, with sample values ranging from 60 to 600.
+  - name: milestone
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: milestone
+    datatype: String
+    description: milestone is a text field describing specific project completion
+      stages, such as foundation, structural_frame, or utilities.
+  - name: forecast_period
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: period
+    datatype: Date
+    description: "period is a date field indicating the specific time interval associated\
+      \ with the cost and budget records. \u2014 format: YYYY-MM-DD"
+  - name: work_package
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: work_package
+    datatype: String
+    description: work_package is a text identifier representing individual segments
+      of project scope, such as W1, W2, or W3.
+  - name: approved_budget_usd
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: approved_budget_usd
+    datatype: Integer
+    description: approved_budget_usd is a bigint value denoting the total authorized
+      budget in US dollars, such as 200, 650, or 1000.
+metrics:
+- name: net_forecast_overrun
+  description: Use the current actual cost plus remaining cost and compare it to approved
+    budget. Summing cumulative monthly snapshots overstates the work. A permit can
+    block delivery even with a tracked budget.
+  datatype: Integer
+  expression:
+    dialects:
+    - dialect: ANSI_SQL
+      expression: SUM(decision_fact.amount)
+ai_context:
+  instructions: Use net_forecast_overrun as the decision total. Use decision_fact
+    as the fact dataset. The row grain is one work package in the September reporting
+    cut. Use the current actual cost plus remaining cost and compare it to approved
+    budget. Summing cumulative monthly snapshots overstates the work. A permit can
+    block delivery even with a tracked budget.

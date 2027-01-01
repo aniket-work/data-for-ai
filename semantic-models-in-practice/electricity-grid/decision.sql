@@ -1,0 +1,1 @@
+SELECT DISTINCT service_point||':'||CAST(minute AS VARCHAR) AS item,station AS segment,1 AS amount FROM service_interruptions,LATERAL range(start_minute,end_minute) t(minute) WHERE maintenance_type='unplanned';

@@ -1,0 +1,196 @@
+version: 0.3.0.dev0
+name: default
+description: Commercial loan applications and servicing snapshots in a synthetic portfolio.
+datasets:
+- name: loan_snapshot
+  source: loan_snapshot_semantic
+  description: A point-in-time capture of a loan's state, including its financial
+    balances, status, risk rating, and associated branch.
+  fields:
+  - name: risk_grade
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: risk_grade
+    datatype: String
+    description: risk_grade is a text field assigning a credit risk rating (such as
+      A, B, C, or D) to the borrower or loan.
+  - name: branch
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: branch
+    datatype: String
+    description: branch is a text field identifying the geographic branch (such as
+      North or South) associated with the loan.
+  - name: disbursed_principal
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: disbursed_principal_usd
+    datatype: Integer
+    description: disbursed_principal_usd is a bigint representing the actual principal
+      amount disbursed to the borrower in US dollars.
+  - name: outstanding_principal
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: outstanding_principal_usd
+    datatype: Integer
+    description: outstanding_principal_usd is a bigint representing the remaining
+      principal balance owed on the loan as of the snapshot date.
+  - name: snapshot_date
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: snapshot_date
+    datatype: Date
+    description: "snapshot_date is a date representing the point in time on which\
+      \ this loan record was captured as a point-in-time snapshot. \u2014 format:\
+      \ YYYY-MM-DD"
+  - name: loan_status
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: loan_status
+    datatype: String
+    description: loan_status is a text field indicating the current lifecycle state
+      of the loan, with values such as active, paid_off, or in_default.
+  - name: principal_repaid
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: principal_repaid_usd
+    datatype: Integer
+    description: principal_repaid_usd is a bigint representing the cumulative amount
+      of principal the borrower has repaid in US dollars.
+  - name: approved_principal
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: approved_principal_usd
+    datatype: Integer
+    description: approved_principal_usd is a bigint representing the original approved
+      loan principal amount expressed in US dollars.
+  - name: days_past_due
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: days_past_due
+    datatype: Integer
+    description: days_past_due is a bigint representing the number of days the loan
+      payment is overdue relative to its due date.
+  - name: application_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: application_id
+    datatype: String
+  - name: loan_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: loan_id
+    datatype: String
+  primary_key:
+  - loan_id
+  - snapshot_date
+- name: loan_application
+  source: loan_applications
+  description: The core record representing a loan submitted by an applicant, including
+    its financial request, status, and lifecycle dates.
+  fields:
+  - name: application_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: application_id
+    datatype: String
+    description: application_id (text) is a unique identifier for each loan application,
+      with values such as A01, A02, and A03.
+  - name: approval_status
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: approval_status
+    datatype: String
+    description: approval_status (text) indicates the outcome of the application,
+      taking values such as approved or declined.
+  - name: credit_assessed_on
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: credit_assessed_on
+    datatype: Date
+    description: "credit_assessed_on (date) records the date on which the applicant's\
+      \ credit was evaluated. \u2014 format: YYYY-MM-DD"
+  - name: requested_on
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: requested_on
+    datatype: Date
+    description: "requested_on (date) records the date on which the loan application\
+      \ was submitted. \u2014 format: YYYY-MM-DD"
+  - name: disbursed_on
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: disbursed_on
+    datatype: Date
+    description: "disbursed_on (date) records the date on which the loan funds were\
+      \ disbursed to the applicant. \u2014 format: YYYY-MM-DD"
+  - name: decision_on
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: decision_on
+    datatype: Date
+    description: "decision_on (date) records the date on which the final decision\
+      \ was made on the application. \u2014 format: YYYY-MM-DD"
+  - name: requested_principal_usd
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: requested_principal_usd
+    datatype: Integer
+    description: requested_principal_usd (bigint) is the loan amount in US dollars
+      requested by the applicant, such as 100000 or 120000.
+  primary_key:
+  - application_id
+relationships:
+- name: loan_snapshot_application_id_loan_id_to_loan_application
+  from: loan_snapshot
+  to: loan_application
+  from_columns:
+  - application_id
+  to_columns:
+  - application_id
+ai_context:
+  instructions: Each snapshot row is one loan at one reporting date. The lesson uses
+    September 30, 2026. The early intervention measure includes active loans at least
+    30 days past due and excludes defaults. This is a fictional internal servicing
+    rule. Use the branch dimension for the breakdown.
+metrics:
+- name: early_intervention_principal_usd
+  datatype: Integer
+  description: Outstanding principal in USD on active loans at least 30 days past
+    due at the September reporting cut.
+  expression:
+    sql: SUM(CASE WHEN loan_snapshot.snapshot_date = DATE '2026-09-30' AND loan_snapshot.loan_status
+      = 'active' AND loan_snapshot.days_past_due >= 30 THEN loan_snapshot.outstanding_principal
+      ELSE 0 END)
+- name: early_intervention_loan_count
+  datatype: Integer
+  description: Active loans in the early intervention queue at the September reporting
+    cut.
+  expression:
+    sql: SUM(CASE WHEN loan_snapshot.snapshot_date = DATE '2026-09-30' AND loan_snapshot.loan_status
+      = 'active' AND loan_snapshot.days_past_due >= 30 THEN 1 ELSE 0 END)
+- name: defaulted_principal_usd
+  datatype: Integer
+  description: Outstanding principal in USD on loans in the separate default queue
+    at the September reporting cut.
+  expression:
+    sql: SUM(CASE WHEN loan_snapshot.snapshot_date = DATE '2026-09-30' AND loan_snapshot.loan_status
+      = 'in_default' THEN loan_snapshot.outstanding_principal ELSE 0 END)

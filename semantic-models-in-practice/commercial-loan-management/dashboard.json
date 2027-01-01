@@ -1,0 +1,187 @@
+{
+  "id": "commercial-loan-management",
+  "name": "Commercial Loan Management",
+  "version": 1,
+  "tags": [
+    "synthetic",
+    "servicing"
+  ],
+  "layout": {
+    "cols": 12,
+    "tiles": [
+      {
+        "id": "hero",
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 2,
+        "type": "text",
+        "title": "September outreach",
+        "text": "# September outreach\n\nReview active loans at least 30 days past due. Route defaults separately."
+      },
+      {
+        "id": "early_intervention_principal_usd",
+        "x": 0,
+        "y": 2,
+        "w": 4,
+        "h": 3,
+        "type": "kpi",
+        "title": "Principal in early intervention (USD)",
+        "cube": {
+          "kind": "ossie",
+          "connectionName": "Commercial Loan Management",
+          "modelName": "default",
+          "catalog": "default",
+          "schema": "default",
+          "cubeName": "default"
+        },
+        "kpi": {
+          "measure": "early_intervention_principal_usd",
+          "format": "number",
+          "comparison": "none"
+        }
+      },
+      {
+        "id": "early_intervention_loan_count",
+        "x": 4,
+        "y": 2,
+        "w": 4,
+        "h": 3,
+        "type": "kpi",
+        "title": "Loans to contact",
+        "cube": {
+          "kind": "ossie",
+          "connectionName": "Commercial Loan Management",
+          "modelName": "default",
+          "catalog": "default",
+          "schema": "default",
+          "cubeName": "default"
+        },
+        "kpi": {
+          "measure": "early_intervention_loan_count",
+          "format": "number",
+          "comparison": "none"
+        }
+      },
+      {
+        "id": "defaulted_principal_usd",
+        "x": 8,
+        "y": 2,
+        "w": 4,
+        "h": 3,
+        "type": "kpi",
+        "title": "Separate default queue (USD)",
+        "cube": {
+          "kind": "ossie",
+          "connectionName": "Commercial Loan Management",
+          "modelName": "default",
+          "catalog": "default",
+          "schema": "default",
+          "cubeName": "default"
+        },
+        "kpi": {
+          "measure": "defaulted_principal_usd",
+          "format": "number",
+          "comparison": "none"
+        }
+      },
+      {
+        "id": "branch",
+        "x": 0,
+        "y": 5,
+        "w": 6,
+        "h": 6,
+        "type": "chart",
+        "title": "Principal by branch (USD)",
+        "chartType": "bar",
+        "cube": {
+          "kind": "ossie",
+          "connectionName": "Commercial Loan Management",
+          "modelName": "default",
+          "catalog": "default",
+          "schema": "default",
+          "cubeName": "default"
+        },
+        "query": {
+          "kind": "inline",
+          "body": {
+            "rows": [
+              {
+                "dataset": "loan_snapshot",
+                "field": "branch"
+              }
+            ],
+            "values": [
+              {
+                "metric": "early_intervention_principal_usd"
+              }
+            ],
+            "columns": [],
+            "filters": []
+          }
+        }
+      },
+      {
+        "id": "risk_grade",
+        "x": 6,
+        "y": 5,
+        "w": 6,
+        "h": 6,
+        "type": "chart",
+        "title": "Principal by credit grade (USD)",
+        "chartType": "bar",
+        "cube": {
+          "kind": "ossie",
+          "connectionName": "Commercial Loan Management",
+          "modelName": "default",
+          "catalog": "default",
+          "schema": "default",
+          "cubeName": "default"
+        },
+        "query": {
+          "kind": "inline",
+          "body": {
+            "rows": [
+              {
+                "dataset": "loan_snapshot",
+                "field": "risk_grade"
+              }
+            ],
+            "values": [
+              {
+                "metric": "early_intervention_principal_usd"
+              }
+            ],
+            "columns": [],
+            "filters": []
+          }
+        }
+      },
+      {
+        "id": "terms",
+        "x": 0,
+        "y": 11,
+        "w": 6,
+        "h": 3,
+        "type": "text",
+        "title": "Grain",
+        "text": "## Loan application and snapshot\n\nOne application captures assessment and approval. A snapshot represents one loan at one date."
+      },
+      {
+        "id": "join",
+        "x": 6,
+        "y": 11,
+        "w": 6,
+        "h": 3,
+        "type": "text",
+        "title": "Relationship",
+        "text": "## Application relationship\n\nApplication ID links the snapshot to the original application. Apply the September date before adding balances."
+      }
+    ]
+  },
+  "filters": [],
+  "filterPanel": {
+    "collapsed": false,
+    "filters": []
+  }
+}

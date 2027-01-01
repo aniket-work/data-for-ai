@@ -1,0 +1,121 @@
+version: 0.3.0.dev0
+name: default
+description: Triage unresolved approval and receipt holds.
+datasets:
+- name: decision_fact
+  source: decision_fact
+  description: one invoice line
+  primary_key:
+  - item
+  fields:
+  - name: item
+    datatype: String
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: item
+  - name: segment
+    datatype: String
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: segment
+  - name: amount
+    datatype: Integer
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: amount
+- name: invoice_line
+  source: invoice_lines
+  fields:
+  - name: invoice_line_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: invoice_line
+    datatype: String
+    description: This text field serves as a unique identifier for individual line
+      items within an invoice, formatted with a prefix indicating the invoice number
+      (e.g., I1-1).
+  - name: department
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: department
+    datatype: String
+    description: This text field stores the code identifying the organizational department
+      associated with the invoice line item.
+  - name: approval_state
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: approval_state
+    datatype: String
+    description: This text field indicates the current status of the approval process
+      for the invoice line, with values such as approved, missing, or exception_approved.
+  - name: unit_price_usd
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: unit_price_usd
+    datatype: Integer
+    description: This bigint field represents the price of a single unit in US dollars
+      for the items on the invoice line.
+  - name: quantity_billed
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: quantity_billed
+    datatype: Integer
+    description: This bigint field records the total quantity of items or units billed
+      for the specific invoice line.
+  - name: invoice_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: invoice_id
+    datatype: String
+- name: receipt
+  source: receipts
+  fields:
+  - name: ordered_quantity
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: ordered_quantity
+    datatype: Integer
+    description: The total number of units originally requested in the order, represented
+      as a large integer.
+  - name: received_quantity
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: received_quantity
+    datatype: Integer
+    description: The actual number of units physically received and logged, represented
+      as a large integer.
+  - name: receipt_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: receipt_id
+    datatype: String
+    description: A unique textual identifier used to reference a specific receipt
+      record within the system.
+metrics:
+- name: invoice_lines_on_hold
+  description: Aggregate split receipts by order line before comparing to billed quantity.
+    A missing approval differs from a receipt mismatch. A documented approved exception
+    clears this synthetic control.
+  datatype: Integer
+  expression:
+    dialects:
+    - dialect: ANSI_SQL
+      expression: SUM(decision_fact.amount)
+ai_context:
+  instructions: Use invoice_lines_on_hold as the decision total. Use decision_fact
+    as the fact dataset. The row grain is one invoice line. Aggregate split receipts
+    by order line before comparing to billed quantity. A missing approval differs
+    from a receipt mismatch. A documented approved exception clears this synthetic
+    control.

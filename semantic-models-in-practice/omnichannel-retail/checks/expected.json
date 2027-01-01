@@ -1,0 +1,8 @@
+{
+  "metric": "net_recognized_revenue",
+  "total": 140,
+  "bySegment": {
+    "online": 60,
+    "store": 80
+  }
+}

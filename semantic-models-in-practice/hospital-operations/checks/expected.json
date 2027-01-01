@@ -1,0 +1,8 @@
+{
+  "metric": "occupied_beds",
+  "total": 2,
+  "bySegment": {
+    "East": 0,
+    "West": 2
+  }
+}

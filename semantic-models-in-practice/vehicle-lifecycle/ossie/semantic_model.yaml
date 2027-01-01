@@ -1,0 +1,92 @@
+version: 0.3.0.dev0
+name: default
+description: Allocate recall outreach between dealerships.
+datasets:
+- name: decision_fact
+  source: decision_fact
+  description: one eligible vehicle and campaign
+  primary_key:
+  - item
+  fields:
+  - name: item
+    datatype: String
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: item
+  - name: segment
+    datatype: String
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: segment
+  - name: amount
+    datatype: Integer
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: amount
+- name: ownership_change
+  source: ownership_changes
+  fields:
+  - name: effective_date
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: effective_date
+    datatype: Date
+    description: "The specific calendar date on which a record or transaction becomes\
+      \ valid or takes effect. \u2014 format: YYYY-MM-DD"
+- name: recall_eligibility
+  source: recall_eligibility
+  fields:
+  - name: is_eligible
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: eligible
+    datatype: Boolean
+    description: A boolean flag indicating whether a record or entity is marked as
+      eligible, with values of True or False.
+  - name: manufacturing_lot
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: manufacturing_lot
+    datatype: String
+    description: The identifier for a specific manufacturing lot, represented by alphanumeric
+      codes such as M1 or M2.
+- name: vehicle_remedy
+  source: vehicle_remedies
+  fields:
+  - name: completion_date
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: complete_date
+    datatype: Date
+    description: "A date field representing the date on which an event or task was\
+      \ completed. \u2014 format: YYYY-MM-DD"
+  - name: event_identifier
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: event_id
+    datatype: String
+    description: A unique text identifier for a specific event, with sample values
+      such as 'E1' and 'E2'.
+metrics:
+- name: outstanding_recall_vehicles
+  description: Deduplicate completed remedies at vehicle and campaign grain. Use active
+    ownership when contacting customers. Eligibility and completed service remain
+    separate.
+  datatype: Integer
+  expression:
+    dialects:
+    - dialect: ANSI_SQL
+      expression: SUM(decision_fact.amount)
+ai_context:
+  instructions: Use outstanding_recall_vehicles as the decision total. Use decision_fact
+    as the fact dataset. The row grain is one eligible vehicle and campaign. Deduplicate
+    completed remedies at vehicle and campaign grain. Use active ownership when contacting
+    customers. Eligibility and completed service remain separate.

@@ -1,0 +1,8 @@
+{
+  "metric": "deferred_production_barrels",
+  "total": 220,
+  "bySegment": {
+    "P1": 190,
+    "P2": 30
+  }
+}

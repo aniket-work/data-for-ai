@@ -1,0 +1,70 @@
+[
+  [
+    "decision-total",
+    "Decision total",
+    "SELECT sum(amount) AS unexplained_ingredient_grams FROM decision_fact",
+    [
+      [
+        225
+      ]
+    ]
+  ],
+  [
+    "group-breakdown",
+    "Location breakdown",
+    "SELECT segment, sum(amount) AS unexplained_ingredient_grams FROM decision_fact GROUP BY segment ORDER BY segment",
+    [
+      [
+        "L1",
+        200
+      ],
+      [
+        "L2",
+        25
+      ]
+    ]
+  ],
+  [
+    "priority-queue",
+    "Records to review",
+    "SELECT item, segment, amount FROM decision_fact WHERE amount>0 ORDER BY amount DESC,item",
+    [
+      [
+        "I1:L1",
+        "L1",
+        200
+      ],
+      [
+        "I1:L2",
+        "L2",
+        25
+      ]
+    ]
+  ],
+  [
+    "boundary-check",
+    "Excluded or offsetting records",
+    "SELECT count(*) AS excluded_records, coalesce(sum(amount),0) AS amount FROM decision_fact WHERE amount<=0",
+    [
+      [
+        0,
+        0
+      ]
+    ]
+  ],
+  [
+    "source-reconciliation",
+    "Source reconciliation",
+    "WITH r AS (\n              SELECT o.location_id, o.day, r.ingredient_id, sum((units-units_returned)*grams_per_order) AS recipe_grams\n              FROM orders o JOIN recipe_versions r USING(menu_id,recipe_version)\n              GROUP BY o.location_id,o.day,r.ingredient_id\n           ) SELECT location_id, opening_grams+received_grams-closing_grams-recipe_grams-logged_waste_grams\n           FROM ingredient_day_movements JOIN r USING(location_id,ingredient_id,day)\n           WHERE day=DATE '2026-09-30' ORDER BY location_id;",
+    [
+      [
+        "L1",
+        200
+      ],
+      [
+        "L2",
+        25
+      ]
+    ]
+  ]
+]

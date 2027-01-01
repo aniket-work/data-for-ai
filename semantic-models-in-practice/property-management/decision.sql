@@ -1,0 +1,1 @@
+SELECT u.unit_id AS item,u.building_id AS segment,CAST(NOT EXISTS(SELECT 1 FROM leases l WHERE l.unit_id=u.unit_id AND l.start_date<=u.day AND l.end_date>=u.day) AS INTEGER) AS amount FROM unit_days u WHERE NOT out_of_service;

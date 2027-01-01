@@ -1,0 +1,100 @@
+version: 0.3.0.dev0
+name: default
+description: Prioritize maintenance review using customer impact.
+datasets:
+- name: decision_fact
+  source: decision_fact
+  description: one service point and interrupted minute
+  primary_key:
+  - item
+  fields:
+  - name: item
+    datatype: String
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: item
+  - name: segment
+    datatype: String
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: segment
+  - name: amount
+    datatype: Integer
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: amount
+- name: service_interruption
+  source: service_interruptions
+  fields:
+  - name: start_minute
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: start_minute
+    datatype: Integer
+    description: The minute mark within the operational period when the interruption
+      started.
+  - name: station
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: station
+    datatype: String
+    description: The name of the station where the interruption occurred, such as
+      Northern or Southern.
+  - name: maintenance_type
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: maintenance_type
+    datatype: String
+    description: The classification of the interruption as either planned or unplanned
+      maintenance.
+  - name: asset
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: asset
+    datatype: String
+    description: An identifier for the asset affected by the interruption.
+  - name: end_minute
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: end_minute
+    datatype: Integer
+    description: The minute mark within the operational period when the interruption
+      ended.
+  - name: service_point
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: service_point
+    datatype: String
+    description: An identifier for the specific service point associated with the
+      interruption.
+  - name: interruption_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: interruption_id
+    datatype: String
+    description: A unique identifier for a specific service interruption event.
+metrics:
+- name: customer_interruption_minutes
+  description: Count a point once per interrupted minute, even across overlapping
+    incident logs. Exclude the scheduled maintenance window from this unplanned impact
+    measure.
+  datatype: Integer
+  expression:
+    dialects:
+    - dialect: ANSI_SQL
+      expression: SUM(decision_fact.amount)
+ai_context:
+  instructions: Use customer_interruption_minutes as the decision total. Use decision_fact
+    as the fact dataset. The row grain is one service point and interrupted minute.
+    Count a point once per interrupted minute, even across overlapping incident logs.
+    Exclude the scheduled maintenance window from this unplanned impact measure.

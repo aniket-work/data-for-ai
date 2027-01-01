@@ -1,0 +1,143 @@
+version: 0.3.0.dev0
+name: default
+description: Compare channel performance before extending the promotion.
+datasets:
+- name: decision_fact
+  source: decision_fact
+  description: one original sold order line
+  primary_key:
+  - item
+  fields:
+  - name: item
+    datatype: String
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: item
+  - name: segment
+    datatype: String
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: segment
+  - name: amount
+    datatype: Integer
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: amount
+- name: customer_return
+  source: returns
+  fields:
+  - name: posted_date
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: posted_date
+    datatype: Date
+    description: "The calendar date on which the return transaction was recorded or\
+      \ posted to the system. \u2014 format: YYYY-MM-DD"
+  - name: return_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: return_id
+    datatype: String
+    description: A unique text identifier assigned to each customer return transaction.
+  - name: return_amount_usd
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: return_amount_usd
+    datatype: Integer
+    description: The monetary value of the refunded or credited amount for the return,
+      denominated in US dollars.
+  - name: return_channel
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: return_channel
+    datatype: String
+    description: The specific location or method through which the product return
+      was processed, such as a physical store.
+  - name: sale_line_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: sale_line_id
+    datatype: String
+- name: sold_order_line
+  source: sold_order_lines
+  fields:
+  - name: sale_date
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: sale_date
+    datatype: Date
+    description: "The calendar date on which the sale was recorded. \u2014 format:\
+      \ YYYY-MM-DD"
+  - name: gross_amount_usd
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: gross_usd
+    datatype: Integer
+    description: The total pre-discount value of the transaction in US dollars.
+  - name: allocated_discount_usd
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: allocated_discount_usd
+    datatype: Integer
+    description: The specific monetary amount deducted from the gross price for the
+      transaction, expressed in US dollars.
+  - name: sale_channel
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: sale_channel
+    datatype: String
+    description: The platform through which the transaction occurred, indicated as
+      either online or in-store.
+  - name: line_identifier
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: line_id
+    datatype: String
+    description: A unique identifier for a specific sales line item, represented by
+      a text code such as L1.
+- name: tender
+  source: tenders
+  fields:
+  - name: tender_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: tender_id
+    datatype: String
+    description: A unique identifier for a specific tender, represented as a text
+      string prefixed with 'T' followed by a sequential number.
+  - name: net_tender_usd
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: net_tender_usd
+    datatype: Integer
+    description: The net value of a tender expressed in whole United States dollars.
+metrics:
+- name: net_recognized_revenue
+  description: Apply allocated discounts and link refunds to the original sale. A
+    store return can reduce online revenue. Splitting the payment does not split the
+    sale.
+  datatype: Integer
+  expression:
+    dialects:
+    - dialect: ANSI_SQL
+      expression: SUM(decision_fact.amount)
+ai_context:
+  instructions: Use net_recognized_revenue as the decision total. Use decision_fact
+    as the fact dataset. The row grain is one original sold order line. Apply allocated
+    discounts and link refunds to the original sale. A store return can reduce online
+    revenue. Splitting the payment does not split the sale.

@@ -1,0 +1,5 @@
+receipt_id,po_line,ordered_quantity,received_quantity,tender_id
+R1,PO1,10,4,T1
+R2,PO1,10,2,T1
+R3,PO2,5,5,T2
+R4,PO3,10,10,T3

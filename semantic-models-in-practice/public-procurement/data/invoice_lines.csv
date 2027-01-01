@@ -1,0 +1,4 @@
+invoice_line,invoice_id,po_line,department,supplier_id,contract_id,approval_state,quantity_billed,unit_price_usd
+I1-1,I1,PO1,D1,S1,C1,approved,7,20
+I2-1,I2,PO2,D2,S2,C2,missing,5,10
+I3-1,I3,PO3,D1,S1,C1,exception_approved,11,10

@@ -1,0 +1,123 @@
+version: 0.3.0.dev0
+name: default
+description: Consolidate duplicate alerts and prioritize human review.
+datasets:
+- name: decision_fact
+  source: decision_fact
+  description: one case and unique underlying transaction group
+  primary_key:
+  - item
+  fields:
+  - name: item
+    datatype: String
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: item
+  - name: segment
+    datatype: String
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: segment
+  - name: amount
+    datatype: Integer
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: amount
+- name: account_owner
+  source: account_owners
+  fields:
+  - name: financial_institution
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: financial_institution
+    datatype: String
+    description: A text identifier representing a specific financial institution,
+      indicated by alphanumeric codes such as F1 or F2.
+- name: screening_alert
+  source: screening_alerts
+  fields:
+  - name: alert_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: alert_id
+    datatype: String
+    description: alert_id is a text field containing unique single-letter and number
+      identifiers for individual alerts, such as A1.
+  - name: alert_status
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: alert_status
+    datatype: String
+    description: alert_status is a text field denoting the current state of the alert,
+      with sample values including open.
+  - name: window_start_date
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: window_start
+    datatype: Date
+    description: "window_start is a date field indicating the beginning date of the\
+      \ time window associated with the alert. \u2014 format: YYYY-MM-DD"
+  - name: review_rule
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: rule_code
+    datatype: String
+    description: rule_code is a text field specifying the type of review rule applied,
+      including values like internal_review, ownership_review, and external_review.
+- name: transfer
+  source: transfers
+  fields:
+  - name: row_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: physical_row
+    datatype: String
+    description: A unique identifier for each individual data row within the dataset.
+  - name: amount_usd
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: amount_usd
+    datatype: Integer
+    description: The monetary value of the transaction expressed in United States
+      dollars.
+  - name: direction
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: direction
+    datatype: String
+    description: The flow of funds for the transaction, indicating whether money is
+      incoming or outgoing.
+  - name: transaction_group
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: transaction_group
+    datatype: String
+    description: A categorical label that groups related transactions together.
+metrics:
+- name: unique_case_exposure
+  description: Deduplicate alerts by underlying case evidence and match mirrored transfer
+    rows by the fixture transaction key. Observed exposure is a triage measure. It
+    does not establish wrongdoing.
+  datatype: Integer
+  expression:
+    dialects:
+    - dialect: ANSI_SQL
+      expression: SUM(decision_fact.amount)
+ai_context:
+  instructions: Use unique_case_exposure as the decision total. Use decision_fact
+    as the fact dataset. The row grain is one case and unique underlying transaction
+    group. Deduplicate alerts by underlying case evidence and match mirrored transfer
+    rows by the fixture transaction key. Observed exposure is a triage measure. It
+    does not establish wrongdoing.

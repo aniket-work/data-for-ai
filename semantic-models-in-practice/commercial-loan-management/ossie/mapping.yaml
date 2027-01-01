@@ -1,0 +1,13 @@
+version: 0.3.0.dev0
+name: loan_servicing_mapping
+description: Maps the application entity to its stable single-field key.
+ontology_ref:
+  name: loan_servicing_ontology
+  iri: ./ontology.yaml
+semantic_model_ref:
+  name: default
+  iri: ./semantic_model.yaml
+concept_mappings:
+  - concept: LoanApplication
+    object_mappings:
+      - expression: loan_application.application_id

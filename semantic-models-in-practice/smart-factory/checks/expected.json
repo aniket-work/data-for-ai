@@ -1,0 +1,8 @@
+{
+  "metric": "unplanned_downtime_minutes",
+  "total": 60,
+  "bySegment": {
+    "L1": 45,
+    "L2": 15
+  }
+}

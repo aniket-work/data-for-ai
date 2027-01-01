@@ -1,0 +1,143 @@
+version: 0.3.0.dev0
+name: default
+description: Separate ready vacancy from repair holds.
+datasets:
+- name: decision_fact
+  source: decision_fact
+  description: one rentable unit-day
+  primary_key:
+  - item
+  fields:
+  - name: item
+    datatype: String
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: item
+  - name: segment
+    datatype: String
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: segment
+  - name: amount
+    datatype: Integer
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: amount
+- name: lease
+  source: leases
+  fields:
+  - name: lease_status
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: lease_status
+    datatype: String
+    description: The current operational state of the lease, indicating whether it
+      is currently active or has been closed.
+  - name: start_date
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: start_date
+    datatype: Date
+    description: "The calendar date on which the lease agreement officially commences.\
+      \ \u2014 format: YYYY-MM-DD"
+  - name: lease_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: lease_id
+    datatype: String
+    description: A unique identifier for each individual lease agreement, represented
+      as a text code such as L1 or L2.
+  - name: end_date
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: end_date
+    datatype: Date
+    description: "The calendar date on which the lease agreement is scheduled to terminate\
+      \ or has terminated. \u2014 format: YYYY-MM-DD"
+  - name: unit_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: unit_id
+    datatype: String
+- name: maintenance_request
+  source: maintenance_requests
+  fields:
+  - name: status
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: status
+    datatype: String
+    description: This column indicates the current lifecycle state of the request,
+      such as whether it is actively being processed or completed.
+  - name: request_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: request_id
+    datatype: String
+    description: This column stores the unique alphanumeric identifier assigned to
+      each work request.
+  - name: work_description
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: work_description
+    datatype: String
+    description: This column contains the specific textual summary of the task or
+      maintenance work being performed.
+  - name: unit_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: unit_id
+    datatype: String
+- name: unit_day_status
+  source: unit_days
+  fields:
+  - name: is_out_of_service
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: out_of_service
+    datatype: Boolean
+    description: A boolean flag that indicates whether a unit was out of service on
+      the recorded date.
+  - name: service_date
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: day
+    datatype: Date
+    description: "A calendar date field indicating the specific day associated with\
+      \ each unit record. \u2014 format: YYYY-MM-DD"
+  - name: unit_identifier
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: unit_id
+    datatype: String
+    description: A unique text identifier that distinguishes specific operational
+      units within the system.
+metrics:
+- name: vacant_rentable_units
+  description: Use effective lease dates and a unit-day denominator. Overlapping leases
+    must not count twice. Exclude the repair hold from rentable supply.
+  datatype: Integer
+  expression:
+    dialects:
+    - dialect: ANSI_SQL
+      expression: SUM(decision_fact.amount)
+ai_context:
+  instructions: Use vacant_rentable_units as the decision total. Use decision_fact
+    as the fact dataset. The row grain is one rentable unit-day. Use effective lease
+    dates and a unit-day denominator. Overlapping leases must not count twice. Exclude
+    the repair hold from rentable supply.

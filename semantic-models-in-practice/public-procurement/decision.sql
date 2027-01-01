@@ -1,0 +1,1 @@
+SELECT i.invoice_line AS item,i.department AS segment,CAST(i.approval_state='missing' OR (i.quantity_billed>coalesce((SELECT sum(r.received_quantity) FROM receipts r WHERE r.po_line=i.po_line),0) AND i.approval_state<>'exception_approved') AS INTEGER) AS amount FROM invoice_lines i;

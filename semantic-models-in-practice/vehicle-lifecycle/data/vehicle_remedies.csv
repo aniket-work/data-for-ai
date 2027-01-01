@@ -1,0 +1,3 @@
+event_id,vehicle_id,campaign_id,dealer_id,complete_date
+E1,VIN01,R1,D1,2026-09-07
+E2,VIN01,R1,D1,2026-09-07

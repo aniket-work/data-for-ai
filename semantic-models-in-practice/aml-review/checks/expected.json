@@ -1,0 +1,8 @@
+{
+  "metric": "unique_case_exposure",
+  "total": 1400,
+  "bySegment": {
+    "C1": 900,
+    "C2": 500
+  }
+}

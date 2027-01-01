@@ -1,0 +1,5 @@
+incident_id,subscription_id,customer_id,tower_id,start_minute,restored_minute,sla_minutes
+I1,S1,C1,T1,30,103,60
+I1,S2,C1,T1,30,103,90
+I1,S3,C2,T1,30,105,60
+I2,S4,C3,T2,60,80,60

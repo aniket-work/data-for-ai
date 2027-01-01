@@ -1,0 +1,6 @@
+interruption_id,incident_id,service_point,station,asset,start_minute,end_minute,maintenance_type
+I1,E1,P1,Northern,A1,15,45,unplanned
+I2,E2,P1,Northern,A1,35,55,unplanned
+I3,E2,P2,Northern,A1,35,55,unplanned
+I4,E3,P3,Southern,A2,80,90,unplanned
+I5,E4,P4,Southern,A3,150,180,planned

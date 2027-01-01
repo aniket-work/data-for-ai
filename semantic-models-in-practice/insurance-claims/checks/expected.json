@@ -1,0 +1,8 @@
+{
+  "metric": "overdue_claims",
+  "total": 2,
+  "bySegment": {
+    "A01": 1,
+    "A02": 1
+  }
+}

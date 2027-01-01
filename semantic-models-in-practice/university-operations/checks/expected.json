@@ -1,0 +1,8 @@
+{
+  "metric": "missing_requirements",
+  "total": 1,
+  "bySegment": {
+    "S1": 0,
+    "S2": 1
+  }
+}

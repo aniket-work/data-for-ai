@@ -1,0 +1,4 @@
+referral_id,claim_id,reason,referral_status
+R1,C04,missing_invoice,open
+R2,C04,duplicate_document,open
+R3,C03,manual_check,closed

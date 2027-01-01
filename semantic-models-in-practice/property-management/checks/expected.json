@@ -1,0 +1,8 @@
+{
+  "metric": "vacant_rentable_units",
+  "total": 1,
+  "bySegment": {
+    "B1": 0,
+    "B2": 1
+  }
+}

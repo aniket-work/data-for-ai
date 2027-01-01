@@ -1,0 +1,4 @@
+tender_id,order_id,net_tender_usd
+T1,O1,80
+T2,O1,70
+T3,O2,80

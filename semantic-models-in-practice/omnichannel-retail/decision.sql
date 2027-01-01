@@ -1,0 +1,1 @@
+SELECT s.line_id AS item,s.sale_channel AS segment,s.gross_usd-s.allocated_discount_usd-coalesce((SELECT sum(r.return_amount_usd) FROM returns r WHERE r.sale_line_id=s.line_id),0) AS amount FROM sold_order_lines s;

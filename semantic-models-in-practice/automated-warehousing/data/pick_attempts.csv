@@ -1,0 +1,5 @@
+attempt_id,fulfillment_id,robot_id,minute,units_picked,status
+A1,F1,R1,80,2,success
+A2,F2,R1,100,0,retry
+A3,F2,R2,119,1,success
+A4,F4,R2,150,1,success

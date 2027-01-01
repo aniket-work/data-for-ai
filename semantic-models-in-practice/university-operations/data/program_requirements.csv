@@ -1,0 +1,5 @@
+student_id,program_id,requirement_id,course_code,required_credits
+S1,P1,R1,C201,3
+S1,P1,R2,C209,3
+S2,P1,R1,C201,3
+S2,P1,R2,C209,3

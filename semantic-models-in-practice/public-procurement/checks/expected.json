@@ -1,0 +1,8 @@
+{
+  "metric": "invoice_lines_on_hold",
+  "total": 2,
+  "bySegment": {
+    "D1": 1,
+    "D2": 1
+  }
+}

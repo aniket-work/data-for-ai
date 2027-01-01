@@ -1,0 +1,5 @@
+vehicle_id,campaign_id,manufacturing_lot,component_id,supplier_id,dealer_id,owner_id,eligible
+VIN01,R1,M1,P1,S1,D1,O1,true
+VIN02,R1,M1,P1,S1,D1,O2,true
+VIN03,R1,M1,P1,S1,D2,O3,true
+VIN04,R1,M2,P1,S1,D2,O4,false

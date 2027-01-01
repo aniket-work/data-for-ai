@@ -1,0 +1,71 @@
+[
+  [
+    "decision-total",
+    "Decision total",
+    "SELECT sum(amount) AS net_recognized_revenue FROM decision_fact",
+    [
+      [
+        140
+      ]
+    ]
+  ],
+  [
+    "group-breakdown",
+    "Sales channel breakdown",
+    "SELECT segment, sum(amount) AS net_recognized_revenue FROM decision_fact GROUP BY segment ORDER BY segment",
+    [
+      [
+        "online",
+        60
+      ],
+      [
+        "store",
+        80
+      ]
+    ]
+  ],
+  [
+    "priority-queue",
+    "Records to review",
+    "SELECT item, segment, amount FROM decision_fact WHERE amount>0 ORDER BY amount DESC,item",
+    [
+      [
+        "L3",
+        "store",
+        80
+      ],
+      [
+        "L2",
+        "online",
+        60
+      ]
+    ]
+  ],
+  [
+    "boundary-check",
+    "Excluded or offsetting records",
+    "SELECT segment, count(*) AS records, coalesce(sum(amount),0) AS amount FROM decision_fact WHERE amount<=0 GROUP BY segment ORDER BY segment",
+    [
+      [
+        "online",
+        1,
+        0
+      ]
+    ]
+  ],
+  [
+    "source-reconciliation",
+    "Source reconciliation",
+    "WITH r AS (SELECT sale_line_id, sum(return_amount_usd) AS refunded FROM returns GROUP BY sale_line_id)\n           SELECT sale_channel, sum(gross_usd-allocated_discount_usd-coalesce(refunded,0))\n           FROM sold_order_lines s LEFT JOIN r ON s.line_id=r.sale_line_id\n           GROUP BY sale_channel ORDER BY sale_channel;",
+    [
+      [
+        "online",
+        60
+      ],
+      [
+        "store",
+        80
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,71 @@
+[
+  [
+    "decision-total",
+    "Decision total",
+    "SELECT sum(amount) AS outstanding_recall_vehicles FROM decision_fact",
+    [
+      [
+        2
+      ]
+    ]
+  ],
+  [
+    "group-breakdown",
+    "Dealer breakdown",
+    "SELECT segment, sum(amount) AS outstanding_recall_vehicles FROM decision_fact GROUP BY segment ORDER BY segment",
+    [
+      [
+        "D1",
+        1
+      ],
+      [
+        "D2",
+        1
+      ]
+    ]
+  ],
+  [
+    "priority-queue",
+    "Records to review",
+    "SELECT item, segment, amount FROM decision_fact WHERE amount>0 ORDER BY amount DESC,item",
+    [
+      [
+        "VIN02:R1",
+        "D1",
+        1
+      ],
+      [
+        "VIN03:R1",
+        "D2",
+        1
+      ]
+    ]
+  ],
+  [
+    "boundary-check",
+    "Excluded or offsetting records",
+    "SELECT segment, count(*) AS records, coalesce(sum(amount),0) AS amount FROM decision_fact WHERE amount<=0 GROUP BY segment ORDER BY segment",
+    [
+      [
+        "D1",
+        1,
+        0
+      ]
+    ]
+  ],
+  [
+    "source-reconciliation",
+    "Source reconciliation",
+    "SELECT dealer_id, count(DISTINCT vehicle_id)\n           FROM recall_eligibility r WHERE eligible AND NOT EXISTS\n           (SELECT 1 FROM vehicle_remedies e WHERE e.vehicle_id=r.vehicle_id AND e.campaign_id=r.campaign_id)\n           GROUP BY dealer_id ORDER BY dealer_id;",
+    [
+      [
+        "D1",
+        1
+      ],
+      [
+        "D2",
+        1
+      ]
+    ]
+  ]
+]

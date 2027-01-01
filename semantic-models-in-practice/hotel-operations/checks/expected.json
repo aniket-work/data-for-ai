@@ -1,0 +1,7 @@
+{
+  "metric": "occupied_room_nights",
+  "total": 2,
+  "bySegment": {
+    "P1": 2
+  }
+}

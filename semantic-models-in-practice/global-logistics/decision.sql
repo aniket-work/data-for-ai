@@ -1,0 +1,1 @@
+SELECT c.order_line AS item,c.warehouse_id AS segment,c.ordered_units-coalesce((SELECT sum(r.received_units) FROM warehouse_receipts r WHERE r.order_line=c.order_line),0) AS amount FROM delivery_commitments c;

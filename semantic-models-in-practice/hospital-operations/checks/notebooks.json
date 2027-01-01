@@ -1,0 +1,67 @@
+[
+  [
+    "decision-total",
+    "Decision total",
+    "SELECT sum(amount) AS occupied_beds FROM decision_fact",
+    [
+      [
+        2
+      ]
+    ]
+  ],
+  [
+    "group-breakdown",
+    "Ward breakdown",
+    "SELECT segment, sum(amount) AS occupied_beds FROM decision_fact GROUP BY segment ORDER BY segment",
+    [
+      [
+        "East",
+        0
+      ],
+      [
+        "West",
+        2
+      ]
+    ]
+  ],
+  [
+    "priority-queue",
+    "Records to review",
+    "SELECT item, segment, amount FROM decision_fact WHERE amount>0 ORDER BY amount DESC,item",
+    [
+      [
+        "B2",
+        "West",
+        1
+      ],
+      [
+        "B4",
+        "West",
+        1
+      ]
+    ]
+  ],
+  [
+    "boundary-check",
+    "Excluded or offsetting records",
+    "SELECT segment, count(*) AS records, coalesce(sum(amount),0) AS amount FROM decision_fact WHERE amount<=0 GROUP BY segment ORDER BY segment",
+    [
+      [
+        "East",
+        2,
+        0
+      ]
+    ]
+  ],
+  [
+    "source-reconciliation",
+    "Source reconciliation",
+    "SELECT count(DISTINCT b.bed_id), count(DISTINCT a.bed_id)\n           FROM staffed_beds b LEFT JOIN bed_assignments a ON b.bed_id=a.bed_id\n           AND assignment_start<=cutoff AND (assignment_end IS NULL OR assignment_end>cutoff)\n           WHERE b.staffed;",
+    [
+      [
+        4,
+        2
+      ]
+    ]
+  ]
+]

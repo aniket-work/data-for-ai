@@ -1,0 +1,8 @@
+{
+  "metric": "outstanding_recall_vehicles",
+  "total": 2,
+  "bySegment": {
+    "D1": 1,
+    "D2": 1
+  }
+}

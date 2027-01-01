@@ -1,0 +1,5 @@
+hotel_id,room_id,room_night,available_for_sale,housekeeping_status
+P1,R1,2026-09-30,true,ready
+P1,R2,2026-09-30,true,late_checkout
+P1,R3,2026-09-30,false,out_of_service
+P1,R4,2026-09-30,true,ready

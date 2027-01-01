@@ -1,0 +1,42 @@
+version: 0.3.0.dev0
+name: loan_servicing_ontology
+description: Vocabulary for the synthetic commercial loan outreach decision.
+prefixes:
+  loan: 'urn:commercial-loan-management:'
+ontology:
+  - concept: LoanApplication
+    type: EntityType
+    iri: loan:application
+    description: A business request reviewed for credit approval and disbursement.
+    relationships:
+      - name: application_id
+        iri: loan:application-id
+        description: The unique application identifier.
+        roles:
+          - concept: String
+            multiplicity: OneToOne
+    identify_by: [application_id]
+  - concept: LoanSnapshot
+    type: EntityType
+    iri: loan:snapshot
+    description: One commercial loan at one reporting date.
+    relationships:
+      - name: loan_id
+        iri: loan:loan-id
+        description: Stable loan identifier repeated across reporting dates.
+        roles:
+          - concept: String
+            multiplicity: ManyToOne
+      - name: snapshot_date
+        iri: loan:snapshot-date
+        description: Reporting cut for the observed balance and status.
+        roles:
+          - concept: Date
+            multiplicity: ManyToOne
+      - name: source_application
+        iri: loan:source-application
+        description: The application reached by matching the application identifier.
+        roles:
+          - concept: LoanApplication
+            multiplicity: ManyToOne
+    identify_by: [loan_id, snapshot_date]

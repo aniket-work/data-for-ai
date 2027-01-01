@@ -1,0 +1,5 @@
+attempt_id,student_id,course_code,attempt_date,credits_awarded,status
+A1,S1,C201,2026-04-30,0,failed
+A2,S1,C201,2026-07-15,3,passed
+A3,S1,C209,2026-06-30,3,transfer_approved
+A4,S2,C201,2026-09-25,0,pending

@@ -1,0 +1,8 @@
+{
+  "metric": "unshipped_units",
+  "total": 3,
+  "bySegment": {
+    "V1": 1,
+    "V2": 2
+  }
+}

@@ -1,0 +1,5 @@
+work_package,project_id,contractor_id,period,actual_cost_usd,remaining_cost_usd,approved_budget_usd,milestone,permit_status
+W1,P1,C1,2026-08-31,100,500,650,foundation,approved
+W1,P1,C1,2026-09-30,420,280,650,foundation,approved
+W2,P1,C2,2026-09-30,500,700,1000,structural_frame,pending
+W3,P2,C3,2026-09-30,60,100,200,utilities,approved

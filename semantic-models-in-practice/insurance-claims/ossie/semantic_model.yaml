@@ -1,0 +1,134 @@
+version: 0.3.0.dev0
+name: default
+description: Assign overdue claims and route review indicators to an adjuster.
+datasets:
+- name: decision_fact
+  source: decision_fact
+  description: one claim at the reporting cut
+  primary_key:
+  - item
+  fields:
+  - name: item
+    datatype: String
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: item
+  - name: segment
+    datatype: String
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: segment
+  - name: amount
+    datatype: Integer
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: amount
+- name: claim_payment
+  source: claim_payments
+  fields:
+  - name: payment_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: payment_id
+    datatype: String
+    description: A unique text identifier used to distinguish individual payment transactions.
+  - name: amount_usd
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: amount_usd
+    datatype: Integer
+    description: A numeric value representing the total monetary amount of a payment
+      transaction in U.S. dollars.
+  - name: claim_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: claim_id
+    datatype: String
+- name: claim_referral
+  source: claim_referrals
+  fields:
+  - name: referral_reason
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: reason
+    datatype: String
+    description: The specific cause or justification for initiating the referral,
+      including categories like missing invoices or duplicate documents.
+  - name: referral_status
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: referral_status
+    datatype: String
+    description: The current processing state of the referral, indicating whether
+      it is currently open or has been closed.
+  - name: referral_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: referral_id
+    datatype: String
+    description: A unique alphanumeric identifier assigned to each individual referral
+      record, such as R1 or R2.
+  - name: claim_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: claim_id
+    datatype: String
+- name: claim_snapshot
+  source: claim_snapshot
+  fields:
+  - name: claim_snapshot_claim_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: claim_id
+    datatype: String
+    description: claim_id is a text field that serves as a unique identifier for individual
+      insurance claims, with sample values indicating a sequential coding format.
+  - name: claim_snapshot_date
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: snapshot_date
+    datatype: Date
+    description: "snapshot_date is a date field that indicates the point in time when\
+      \ the claim record data was captured or observed. \u2014 format: YYYY-MM-DD"
+  - name: claim_snapshot_status
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: claim_status
+    datatype: String
+    description: claim_status is a text field that tracks the current processing state
+      of a claim, distinguishing between open and settled cases.
+  - name: claim_snapshot_settlement_due
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: settlement_due
+    datatype: Date
+    description: "settlement_due is a date field that records the specific deadline\
+      \ by which a claim settlement must be processed. \u2014 format: YYYY-MM-DD"
+metrics:
+- name: overdue_claims
+  description: Count overdue unsettled claims once. Payments and referral flags are
+    separate evidence. Multiple flags on a claim open one human review item.
+  datatype: Integer
+  expression:
+    dialects:
+    - dialect: ANSI_SQL
+      expression: SUM(decision_fact.amount)
+ai_context:
+  instructions: Use overdue_claims as the decision total. Use decision_fact as the
+    fact dataset. The row grain is one claim at the reporting cut. Count overdue unsettled
+    claims once. Payments and referral flags are separate evidence. Multiple flags
+    on a claim open one human review item.

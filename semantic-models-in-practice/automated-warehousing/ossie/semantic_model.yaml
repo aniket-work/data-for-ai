@@ -1,0 +1,122 @@
+version: 0.3.0.dev0
+name: default
+description: Rebalance picking before the next carrier cutoff.
+datasets:
+- name: decision_fact
+  source: decision_fact
+  description: one fulfillment line at its promised cutoff
+  primary_key:
+  - item
+  fields:
+  - name: item
+    datatype: String
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: item
+  - name: segment
+    datatype: String
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: segment
+  - name: amount
+    datatype: Integer
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: amount
+- name: fulfillment_line
+  source: fulfillment_lines
+  fields:
+  - name: carrier_cutoff_minute
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: carrier_cutoff_minute
+    datatype: Integer
+    description: The number of minutes representing the latest time allowed to hand
+      off the shipment to the carrier.
+  - name: storage_location
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: storage_location
+    datatype: String
+    description: The alphanumeric code indicating the physical storage bin or zone
+      where the item is located.
+  - name: units_shipped
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: units_shipped
+    datatype: Integer
+    description: The number of units that have actually been dispatched for the fulfillment
+      order.
+  - name: units_required
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: units_required
+    datatype: Integer
+    description: The total quantity of units needed to complete the fulfillment order.
+  - name: fulfillment_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: fulfillment_id
+    datatype: String
+    description: The unique identifier assigned to a specific fulfillment record.
+- name: pick_attempt
+  source: pick_attempts
+  fields:
+  - name: minute
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: minute
+    datatype: Integer
+    description: The number of minutes elapsed or a specific minute mark associated
+      with the attempt.
+  - name: status
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: status
+    datatype: String
+    description: The current outcome or state of the attempt, such as success or retry.
+  - name: units_picked
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: units_picked
+    datatype: Integer
+    description: The total count of units picked during the attempt.
+  - name: attempt_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: attempt_id
+    datatype: String
+    description: The unique identifier for a specific processing attempt, represented
+      as a text string such as A1 or A2.
+  - name: fulfillment_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: fulfillment_id
+    datatype: String
+metrics:
+- name: unshipped_units
+  description: Measure open units from fulfilled quantities. A robot retry or reassignment
+    does not add a new order line. Keep utilization apart from shipped units.
+  datatype: Integer
+  expression:
+    dialects:
+    - dialect: ANSI_SQL
+      expression: SUM(decision_fact.amount)
+ai_context:
+  instructions: Use unshipped_units as the decision total. Use decision_fact as the
+    fact dataset. The row grain is one fulfillment line at its promised cutoff. Measure
+    open units from fulfilled quantities. A robot retry or reassignment does not add
+    a new order line. Keep utilization apart from shipped units.

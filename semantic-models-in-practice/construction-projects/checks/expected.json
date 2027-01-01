@@ -1,0 +1,9 @@
+{
+  "metric": "net_forecast_overrun",
+  "total": 210,
+  "bySegment": {
+    "W1": 50,
+    "W2": 200,
+    "W3": -40
+  }
+}

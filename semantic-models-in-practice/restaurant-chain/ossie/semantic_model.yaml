@@ -1,0 +1,156 @@
+version: 0.3.0.dev0
+name: default
+description: Find where ingredient usage needs review.
+datasets:
+- name: decision_fact
+  source: decision_fact
+  description: one ingredient, location and reporting day
+  primary_key:
+  - item
+  fields:
+  - name: item
+    datatype: String
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: item
+  - name: segment
+    datatype: String
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: segment
+  - name: amount
+    datatype: Integer
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: amount
+- name: ingredient_daily_movement
+  source: ingredient_day_movements
+  fields:
+  - name: date
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: day
+    datatype: Date
+    description: "The specific calendar date on which the inventory metrics were recorded.\
+      \ \u2014 format: YYYY-MM-DD"
+  - name: closing_grams
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: closing_grams
+    datatype: Integer
+    description: The total weight in grams of inventory present at the end of the
+      day.
+  - name: opening_grams
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: opening_grams
+    datatype: Integer
+    description: The total weight in grams of inventory present at the beginning of
+      the day.
+  - name: logged_waste_grams
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: logged_waste_grams
+    datatype: Integer
+    description: The weight in grams of inventory recorded as waste or discarded during
+      the day.
+  - name: received_grams
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: received_grams
+    datatype: Integer
+    description: The weight in grams of new inventory received during the day.
+- name: order
+  source: orders
+  fields:
+  - name: ordered_units
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: units
+    datatype: Integer
+    description: A whole number representing the total quantity of items processed
+      or ordered for the specific order and date.
+  - name: returned_units
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: units_returned
+    datatype: Integer
+    description: A whole number indicating the count of items from the order that
+      were returned by the customer.
+  - name: recipe_version
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: recipe_version
+    datatype: String
+    description: A text label indicating the specific version of the product recipe
+      or formulation used for the record, such as V1 or V2.
+  - name: order_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: order_id
+    datatype: String
+    description: A unique text identifier that links each record to a specific customer
+      order, such as O1 or O2.
+  - name: order_date
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: day
+    datatype: Date
+    description: "A date value representing the specific calendar day associated with\
+      \ the order or transaction activity. \u2014 format: YYYY-MM-DD"
+- name: recipe_version
+  source: recipe_versions
+  fields:
+  - name: grams_per_order
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: grams_per_order
+    datatype: Integer
+    description: Specifies the quantity of ingredients in grams required for a single
+      order or batch.
+  - name: effective_date
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: effective_date
+    datatype: Date
+    description: "Indicates the date on which the specific recipe version becomes\
+      \ active. \u2014 format: YYYY-MM-DD"
+  - name: version
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: recipe_version
+    datatype: String
+    description: Identifies the specific revision edition of the recipe, such as V1
+      or V2.
+metrics:
+- name: unexplained_ingredient_grams
+  description: Compare stock movement to the recipe version used on each order. The
+    fixture deducts returned quantities under its stated reconciliation policy. Keep
+    recorded waste separate from unexplained usage.
+  datatype: Integer
+  expression:
+    dialects:
+    - dialect: ANSI_SQL
+      expression: SUM(decision_fact.amount)
+ai_context:
+  instructions: Use unexplained_ingredient_grams as the decision total. Use decision_fact
+    as the fact dataset. The row grain is one ingredient, location and reporting day.
+    Compare stock movement to the recipe version used on each order. The fixture deducts
+    returned quantities under its stated reconciliation policy. Keep recorded waste
+    separate from unexplained usage.

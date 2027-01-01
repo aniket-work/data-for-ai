@@ -1,0 +1,112 @@
+version: 0.3.0.dev0
+name: default
+description: Pick the line whose unplanned downtime deserves attention.
+datasets:
+- name: decision_fact
+  source: decision_fact
+  description: one machine and shift
+  primary_key:
+  - item
+  fields:
+  - name: item
+    datatype: String
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: item
+  - name: segment
+    datatype: String
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: segment
+  - name: amount
+    datatype: Integer
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: amount
+- name: machine_shift
+  source: machine_shifts
+  fields:
+  - name: production_line
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: line
+    datatype: String
+    description: This text field identifies the specific production line code associated
+      with the record.
+  - name: first_pass_units
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: units_first_pass
+    datatype: Integer
+    description: This big integer value indicates the count of units that passed quality
+      inspection without requiring rework.
+  - name: units_produced
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: units_produced
+    datatype: Integer
+    description: This big integer field records the total number of units manufactured
+      during the period.
+  - name: planned_production_minutes
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: planned_production_minutes
+    datatype: Integer
+    description: This big integer value represents the scheduled duration of production
+      time in minutes.
+- name: machine_stop
+  source: machine_stops
+  fields:
+  - name: stop_type
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: stop_type
+    datatype: String
+    description: A categorical label indicating whether the stop was unplanned or
+      a planned changeover.
+  - name: end_minute
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: end_minute
+    datatype: Integer
+    description: The specific minute mark within the production cycle when a stop
+      event concluded.
+  - name: stop_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: stop_id
+    datatype: String
+    description: A unique alphanumeric identifier assigned to each individual production
+      stop event.
+  - name: start_minute
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: start_minute
+    datatype: Integer
+    description: The specific minute mark within the production cycle when a stop
+      event began.
+metrics:
+- name: unplanned_downtime_minutes
+  description: Merge overlapping unplanned stops before counting their minutes. Planned
+    changeover goes into a separate bucket. Keep first-pass yield independent of availability.
+  datatype: Integer
+  expression:
+    dialects:
+    - dialect: ANSI_SQL
+      expression: SUM(decision_fact.amount)
+ai_context:
+  instructions: Use unplanned_downtime_minutes as the decision total. Use decision_fact
+    as the fact dataset. The row grain is one machine and shift. Merge overlapping
+    unplanned stops before counting their minutes. Planned changeover goes into a
+    separate bucket. Keep first-pass yield independent of availability.

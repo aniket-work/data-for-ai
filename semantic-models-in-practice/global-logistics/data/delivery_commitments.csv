@@ -1,0 +1,4 @@
+order_line,supplier_id,warehouse_id,ordered_units,promised_date
+PL1,S1,W1,100,2026-09-25
+PL2,S1,W2,60,2026-09-25
+PL3,S2,W1,30,2026-09-29

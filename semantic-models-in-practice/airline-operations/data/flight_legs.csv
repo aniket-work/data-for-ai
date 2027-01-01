@@ -1,0 +1,4 @@
+leg_id,operating_flight,aircraft_id,crew_id,origin,destination,scheduled_departure,departure_time,status
+L1,F01,A1,C1,AAA,BBB,2026-09-30 08:00,2026-09-30 09:11,operated
+L2,F02,A2,C2,BBB,CCC,2026-09-30 10:30,2026-09-30 10:30,operated
+L3,F03,A3,C3,AAA,DDD,2026-09-30 11:00,,cancelled

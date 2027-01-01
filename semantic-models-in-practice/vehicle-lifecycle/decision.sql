@@ -1,0 +1,1 @@
+SELECT r.vehicle_id||':'||r.campaign_id AS item,r.dealer_id AS segment,CAST(NOT EXISTS(SELECT 1 FROM vehicle_remedies e WHERE e.vehicle_id=r.vehicle_id AND e.campaign_id=r.campaign_id) AS INTEGER) AS amount FROM recall_eligibility r WHERE eligible;

@@ -1,0 +1,1 @@
+SELECT r.student_id||':'||r.requirement_id AS item,r.student_id AS segment,CAST(NOT EXISTS(SELECT 1 FROM course_attempts a WHERE a.student_id=r.student_id AND a.course_code=r.course_code AND (a.status='pending' OR a.credits_awarded>=r.required_credits)) AS INTEGER) AS amount FROM program_requirements r;

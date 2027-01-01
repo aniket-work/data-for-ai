@@ -1,0 +1,73 @@
+[
+  [
+    "decision-total",
+    "Decision total",
+    "SELECT sum(amount) AS overdue_claims FROM decision_fact",
+    [
+      [
+        2
+      ]
+    ]
+  ],
+  [
+    "group-breakdown",
+    "Adjuster breakdown",
+    "SELECT segment, sum(amount) AS overdue_claims FROM decision_fact GROUP BY segment ORDER BY segment",
+    [
+      [
+        "A01",
+        1
+      ],
+      [
+        "A02",
+        1
+      ]
+    ]
+  ],
+  [
+    "priority-queue",
+    "Records to review",
+    "SELECT item, segment, amount FROM decision_fact WHERE amount>0 ORDER BY amount DESC,item",
+    [
+      [
+        "C01",
+        "A01",
+        1
+      ],
+      [
+        "C04",
+        "A02",
+        1
+      ]
+    ]
+  ],
+  [
+    "boundary-check",
+    "Excluded or offsetting records",
+    "SELECT segment, count(*) AS records, coalesce(sum(amount),0) AS amount FROM decision_fact WHERE amount<=0 GROUP BY segment ORDER BY segment",
+    [
+      [
+        "A01",
+        1,
+        0
+      ],
+      [
+        "A02",
+        1,
+        0
+      ]
+    ]
+  ],
+  [
+    "source-reconciliation",
+    "Source reconciliation",
+    "SELECT (SELECT count(*) FROM claim_snapshot WHERE claim_status='open' AND settlement_due<snapshot_date),\n                  (SELECT count(DISTINCT claim_id) FROM claim_referrals WHERE referral_status='open'),\n                  (SELECT sum(amount_usd) FROM claim_payments WHERE claim_id='C02');",
+    [
+      [
+        2,
+        1,
+        1000
+      ]
+    ]
+  ]
+]

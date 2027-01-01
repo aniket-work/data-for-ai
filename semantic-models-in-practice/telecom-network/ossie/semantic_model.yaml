@@ -1,0 +1,96 @@
+version: 0.3.0.dev0
+name: default
+description: Dispatch on breached restoration commitments.
+datasets:
+- name: decision_fact
+  source: decision_fact
+  description: one affected subscription and incident window
+  primary_key:
+  - item
+  fields:
+  - name: item
+    datatype: String
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: item
+  - name: segment
+    datatype: String
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: segment
+  - name: amount
+    datatype: Integer
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: amount
+- name: subscription_incident
+  source: subscription_incidents
+  fields:
+  - name: incident_start_minute
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: start_minute
+    datatype: Integer
+    description: The minute offset at which the incident began, measured from a defined
+      start point.
+  - name: incident_identifier
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: incident_id
+    datatype: String
+    description: A unique identifier for a specific incident, represented as a text
+      code starting with 'I' followed by a number.
+  - name: service_restored_minute
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: restored_minute
+    datatype: Integer
+    description: The minute offset at which the incident was resolved and service
+      was restored.
+  - name: sla_threshold_minutes
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: sla_minutes
+    datatype: Integer
+    description: The Service Level Agreement threshold in minutes allotted for resolving
+      the incident.
+  - name: tower_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: tower_id
+    datatype: String
+- name: ticket
+  source: tickets
+  fields:
+  - name: ticket_identifier
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: ticket_id
+    datatype: String
+    description: A unique identifier for individual tickets, represented as text strings
+      such as T1, T2, T3, T4, and T5.
+metrics:
+- name: breached_subscriptions
+  description: Apply the configured restoration target to each subscription. Two tickets
+    can refer to the same interrupted service. A single customer can hold two subscriptions
+    with different targets.
+  datatype: Integer
+  expression:
+    dialects:
+    - dialect: ANSI_SQL
+      expression: SUM(decision_fact.amount)
+ai_context:
+  instructions: Use breached_subscriptions as the decision total. Use decision_fact
+    as the fact dataset. The row grain is one affected subscription and incident window.
+    Apply the configured restoration target to each subscription. Two tickets can
+    refer to the same interrupted service. A single customer can hold two subscriptions
+    with different targets.

@@ -1,0 +1,67 @@
+[
+  [
+    "decision-total",
+    "Decision total",
+    "SELECT sum(amount) AS overdue_visits FROM decision_fact",
+    [
+      [
+        1
+      ]
+    ]
+  ],
+  [
+    "group-breakdown",
+    "Site breakdown",
+    "SELECT segment, sum(amount) AS overdue_visits FROM decision_fact GROUP BY segment ORDER BY segment",
+    [
+      [
+        "S01",
+        0
+      ],
+      [
+        "S02",
+        1
+      ]
+    ]
+  ],
+  [
+    "priority-queue",
+    "Records to review",
+    "SELECT item, segment, amount FROM decision_fact WHERE amount>0 ORDER BY amount DESC,item",
+    [
+      [
+        "V04",
+        "S02",
+        1
+      ]
+    ]
+  ],
+  [
+    "boundary-check",
+    "Excluded or offsetting records",
+    "SELECT segment, count(*) AS records, coalesce(sum(amount),0) AS amount FROM decision_fact WHERE amount<=0 GROUP BY segment ORDER BY segment",
+    [
+      [
+        "S01",
+        2,
+        0
+      ],
+      [
+        "S02",
+        1,
+        0
+      ]
+    ]
+  ],
+  [
+    "source-reconciliation",
+    "Source reconciliation",
+    "SELECT (SELECT count(*) FROM scheduled_visits WHERE visit_status='scheduled'\n                       AND scheduled_date<DATE '2026-09-30'),\n                  (SELECT count(DISTINCT event_id) FROM event_reports);",
+    [
+      [
+        1,
+        1
+      ]
+    ]
+  ]
+]

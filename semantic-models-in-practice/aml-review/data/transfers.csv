@@ -1,0 +1,4 @@
+physical_row,transaction_group,account_id,counterparty_account,amount_usd,direction
+P1,G1,AC1,AC2,900,out
+P2,G1,AC2,AC1,900,in
+P3,G2,AC3,EXT1,500,out

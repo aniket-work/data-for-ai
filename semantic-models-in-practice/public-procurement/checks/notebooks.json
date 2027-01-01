@@ -1,0 +1,75 @@
+[
+  [
+    "decision-total",
+    "Decision total",
+    "SELECT sum(amount) AS invoice_lines_on_hold FROM decision_fact",
+    [
+      [
+        2
+      ]
+    ]
+  ],
+  [
+    "group-breakdown",
+    "Department breakdown",
+    "SELECT segment, sum(amount) AS invoice_lines_on_hold FROM decision_fact GROUP BY segment ORDER BY segment",
+    [
+      [
+        "D1",
+        1
+      ],
+      [
+        "D2",
+        1
+      ]
+    ]
+  ],
+  [
+    "priority-queue",
+    "Records to review",
+    "SELECT item, segment, amount FROM decision_fact WHERE amount>0 ORDER BY amount DESC,item",
+    [
+      [
+        "I1-1",
+        "D1",
+        1
+      ],
+      [
+        "I2-1",
+        "D2",
+        1
+      ]
+    ]
+  ],
+  [
+    "boundary-check",
+    "Excluded or offsetting records",
+    "SELECT segment, count(*) AS records, coalesce(sum(amount),0) AS amount FROM decision_fact WHERE amount<=0 GROUP BY segment ORDER BY segment",
+    [
+      [
+        "D1",
+        1,
+        0
+      ]
+    ]
+  ],
+  [
+    "source-reconciliation",
+    "Source reconciliation",
+    "WITH receipt AS (SELECT po_line,sum(received_quantity) AS received FROM receipts GROUP BY po_line)\n           SELECT invoice_id, CASE WHEN approval_state='missing' THEN 'approval_missing'\n               WHEN quantity_billed>received AND approval_state<>'exception_approved' THEN 'quantity_mismatch'\n               ELSE 'clear' END FROM invoice_lines JOIN receipt USING(po_line) ORDER BY invoice_id;",
+    [
+      [
+        "I1",
+        "quantity_mismatch"
+      ],
+      [
+        "I2",
+        "approval_missing"
+      ],
+      [
+        "I3",
+        "clear"
+      ]
+    ]
+  ]
+]

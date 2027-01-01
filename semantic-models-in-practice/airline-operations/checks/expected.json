@@ -1,0 +1,8 @@
+{
+  "metric": "passengers_for_recovery",
+  "total": 2,
+  "bySegment": {
+    "missed": 1,
+    "cancelled": 1
+  }
+}

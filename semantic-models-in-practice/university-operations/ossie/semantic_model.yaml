@@ -1,0 +1,89 @@
+version: 0.3.0.dev0
+name: default
+description: Separate missing credits from pending grades before outreach.
+datasets:
+- name: decision_fact
+  source: decision_fact
+  description: one student and degree requirement
+  primary_key:
+  - item
+  fields:
+  - name: item
+    datatype: String
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: item
+  - name: segment
+    datatype: String
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: segment
+  - name: amount
+    datatype: Integer
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: amount
+- name: course_attempt
+  source: course_attempts
+  fields:
+  - name: credits_awarded
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: credits_awarded
+    datatype: Integer
+    description: The numerical count of academic credits granted to the student as
+      a result of the attempt.
+  - name: attempt_identifier
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: attempt_id
+    datatype: String
+    description: A unique text identifier for a specific exam or course attempt, such
+      as A1 or A2.
+  - name: attempt_date
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: attempt_date
+    datatype: Date
+    description: "The calendar date on which the student undertook the specific attempt.\
+      \ \u2014 format: YYYY-MM-DD"
+  - name: attempt_status
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: status
+    datatype: String
+    description: The current outcome or state of the attempt, indicating whether it
+      was passed, failed, pending, or approved for transfer.
+- name: program_requirement
+  source: program_requirements
+  fields:
+  - name: required_credits
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: required_credits
+    datatype: Integer
+    description: The number of credit hours required for a course or program requirement.
+metrics:
+- name: missing_requirements
+  description: Credit an approved attempt or accepted transfer course once. A pending
+    grade is its own state. One student can have a missing requirement and a pending
+    grade at the same time.
+  datatype: Integer
+  expression:
+    dialects:
+    - dialect: ANSI_SQL
+      expression: SUM(decision_fact.amount)
+ai_context:
+  instructions: Use missing_requirements as the decision total. Use decision_fact
+    as the fact dataset. The row grain is one student and degree requirement. Credit
+    an approved attempt or accepted transfer course once. A pending grade is its own
+    state. One student can have a missing requirement and a pending grade at the same
+    time.

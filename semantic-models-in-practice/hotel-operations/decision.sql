@@ -1,0 +1,1 @@
+SELECT i.room_id||':'||CAST(i.room_night AS VARCHAR) AS item,i.hotel_id AS segment,CAST(EXISTS(SELECT 1 FROM reservations r WHERE r.room_id=i.room_id AND r.room_night=i.room_night AND r.reservation_status='checked_in') AS INTEGER) AS amount FROM room_inventory i WHERE available_for_sale;

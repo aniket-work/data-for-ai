@@ -1,0 +1,8 @@
+{
+  "metric": "breached_subscriptions",
+  "total": 2,
+  "bySegment": {
+    "T1": 2,
+    "T2": 0
+  }
+}

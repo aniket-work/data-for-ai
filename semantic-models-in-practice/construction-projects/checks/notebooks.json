@@ -1,0 +1,82 @@
+[
+  [
+    "decision-total",
+    "Decision total",
+    "SELECT sum(amount) AS net_forecast_overrun FROM decision_fact",
+    [
+      [
+        210
+      ]
+    ]
+  ],
+  [
+    "group-breakdown",
+    "Work package breakdown",
+    "SELECT segment, sum(amount) AS net_forecast_overrun FROM decision_fact GROUP BY segment ORDER BY segment",
+    [
+      [
+        "W1",
+        50
+      ],
+      [
+        "W2",
+        200
+      ],
+      [
+        "W3",
+        -40
+      ]
+    ]
+  ],
+  [
+    "priority-queue",
+    "Records to review",
+    "SELECT item, segment, amount FROM decision_fact WHERE amount>0 ORDER BY amount DESC,item",
+    [
+      [
+        "W2",
+        "W2",
+        200
+      ],
+      [
+        "W1",
+        "W1",
+        50
+      ]
+    ]
+  ],
+  [
+    "boundary-check",
+    "Excluded or offsetting records",
+    "SELECT segment, count(*) AS records, coalesce(sum(amount),0) AS amount FROM decision_fact WHERE amount<=0 GROUP BY segment ORDER BY segment",
+    [
+      [
+        "W3",
+        1,
+        -40
+      ]
+    ]
+  ],
+  [
+    "source-reconciliation",
+    "Source reconciliation",
+    "SELECT work_package, actual_cost_usd+remaining_cost_usd-approved_budget_usd, permit_status\n           FROM work_package_forecasts WHERE period=DATE '2026-09-30' ORDER BY work_package;",
+    [
+      [
+        "W1",
+        50,
+        "approved"
+      ],
+      [
+        "W2",
+        200,
+        "pending"
+      ],
+      [
+        "W3",
+        -40,
+        "approved"
+      ]
+    ]
+  ]
+]

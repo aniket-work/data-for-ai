@@ -1,0 +1,105 @@
+version: 0.3.0.dev0
+name: default
+description: Assign site support to the overdue visit backlog.
+datasets:
+- name: decision_fact
+  source: decision_fact
+  description: one current scheduled participant visit
+  primary_key:
+  - item
+  fields:
+  - name: item
+    datatype: String
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: item
+  - name: segment
+    datatype: String
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: segment
+  - name: amount
+    datatype: Integer
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: amount
+- name: event_report
+  source: event_reports
+  fields:
+  - name: category
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: category
+    datatype: String
+    description: A text field classifying the type of observation, with sample values
+      including 'observational'.
+  - name: reported_date
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: reported_date
+    datatype: Date
+    description: "A date field representing the specific calendar day on which the\
+      \ observation or event was reported. \u2014 format: YYYY-MM-DD"
+  - name: revision_number
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: revision
+    datatype: Integer
+    description: A bigint identifier indicating the version or revision number of
+      the record, with sample values of 1 and 2.
+- name: scheduled_visit
+  source: scheduled_visits
+  fields:
+  - name: visit_status
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: visit_status
+    datatype: String
+    description: visit_status is a text field indicating the current lifecycle state
+      of the visit, such as scheduled, completed, or superseded.
+  - name: actual_date
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: actual_date
+    datatype: Date
+    description: "actual_date is the calendar date on which the visit was actually\
+      \ performed. \u2014 format: YYYY-MM-DD"
+  - name: scheduled_date
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: scheduled_date
+    datatype: Date
+    description: "scheduled_date is the calendar date originally planned for the visit\
+      \ to occur. \u2014 format: YYYY-MM-DD"
+  - name: visit_identifier
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: visit_id
+    datatype: String
+    description: visit_id is a unique text identifier for each scheduled or executed
+      visit record.
+metrics:
+- name: overdue_visits
+  description: The cutoff applies to the current schedule. A superseded appointment
+    drops out. An amended event report remains one underlying event and is tracked
+    separately.
+  datatype: Integer
+  expression:
+    dialects:
+    - dialect: ANSI_SQL
+      expression: SUM(decision_fact.amount)
+ai_context:
+  instructions: Use overdue_visits as the decision total. Use decision_fact as the
+    fact dataset. The row grain is one current scheduled participant visit. The cutoff
+    applies to the current schedule. A superseded appointment drops out. An amended
+    event report remains one underlying event and is tracked separately.

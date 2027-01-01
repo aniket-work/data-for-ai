@@ -1,0 +1,1 @@
+WITH linked AS (SELECT DISTINCT case_id,transaction_group FROM screening_alerts), canonical AS (SELECT transaction_group,max(amount_usd) AS amount FROM transfers GROUP BY transaction_group) SELECT case_id||':'||transaction_group AS item,case_id AS segment,amount FROM linked JOIN canonical USING(transaction_group);

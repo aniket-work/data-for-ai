@@ -1,0 +1,4 @@
+alert_id,case_id,rule_code,window_start,account_id,transaction_group,alert_status
+A1,C1,internal_review,2026-09-01,AC1,G1,open
+A2,C1,ownership_review,2026-09-01,AC2,G1,open
+A3,C2,external_review,2026-09-01,AC3,G2,open

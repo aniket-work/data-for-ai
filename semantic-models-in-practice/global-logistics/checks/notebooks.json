@@ -1,0 +1,73 @@
+[
+  [
+    "decision-total",
+    "Decision total",
+    "SELECT sum(amount) AS open_inbound_units FROM decision_fact",
+    [
+      [
+        25
+      ]
+    ]
+  ],
+  [
+    "group-breakdown",
+    "Warehouse breakdown",
+    "SELECT segment, sum(amount) AS open_inbound_units FROM decision_fact GROUP BY segment ORDER BY segment",
+    [
+      [
+        "W1",
+        0
+      ],
+      [
+        "W2",
+        25
+      ]
+    ]
+  ],
+  [
+    "priority-queue",
+    "Records to review",
+    "SELECT item, segment, amount FROM decision_fact WHERE amount>0 ORDER BY amount DESC,item",
+    [
+      [
+        "PL2",
+        "W2",
+        25
+      ]
+    ]
+  ],
+  [
+    "boundary-check",
+    "Excluded or offsetting records",
+    "SELECT segment, count(*) AS records, coalesce(sum(amount),0) AS amount FROM decision_fact WHERE amount<=0 GROUP BY segment ORDER BY segment",
+    [
+      [
+        "W1",
+        2,
+        0
+      ]
+    ]
+  ],
+  [
+    "source-reconciliation",
+    "Source reconciliation",
+    "SELECT c.order_line, ordered_units-sum(received_units),\n                  max(received_date)>promised_date AND sum(received_units)=ordered_units\n           FROM delivery_commitments c JOIN warehouse_receipts r USING(order_line)\n           GROUP BY c.order_line, ordered_units, promised_date ORDER BY c.order_line;",
+    [
+      [
+        "PL1",
+        0,
+        true
+      ],
+      [
+        "PL2",
+        25,
+        false
+      ],
+      [
+        "PL3",
+        0,
+        false
+      ]
+    ]
+  ]
+]

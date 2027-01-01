@@ -1,0 +1,72 @@
+[
+  [
+    "decision-total",
+    "Decision total",
+    "SELECT sum(amount) AS breached_subscriptions FROM decision_fact",
+    [
+      [
+        2
+      ]
+    ]
+  ],
+  [
+    "group-breakdown",
+    "Tower breakdown",
+    "SELECT segment, sum(amount) AS breached_subscriptions FROM decision_fact GROUP BY segment ORDER BY segment",
+    [
+      [
+        "T1",
+        2
+      ],
+      [
+        "T2",
+        0
+      ]
+    ]
+  ],
+  [
+    "priority-queue",
+    "Records to review",
+    "SELECT item, segment, amount FROM decision_fact WHERE amount>0 ORDER BY amount DESC,item",
+    [
+      [
+        "I1:S1",
+        "T1",
+        1
+      ],
+      [
+        "I1:S3",
+        "T1",
+        1
+      ]
+    ]
+  ],
+  [
+    "boundary-check",
+    "Excluded or offsetting records",
+    "SELECT segment, count(*) AS records, coalesce(sum(amount),0) AS amount FROM decision_fact WHERE amount<=0 GROUP BY segment ORDER BY segment",
+    [
+      [
+        "T1",
+        1,
+        0
+      ],
+      [
+        "T2",
+        1,
+        0
+      ]
+    ]
+  ],
+  [
+    "source-reconciliation",
+    "Source reconciliation",
+    "SELECT tower_id, count(DISTINCT (s.incident_id,s.subscription_id))\n           FROM subscription_incidents s JOIN tickets t USING(incident_id,subscription_id)\n           WHERE restored_minute-start_minute>sla_minutes GROUP BY tower_id;",
+    [
+      [
+        "T1",
+        2
+      ]
+    ]
+  ]
+]

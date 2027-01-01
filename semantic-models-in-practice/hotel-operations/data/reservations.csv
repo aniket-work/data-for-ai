@@ -1,0 +1,4 @@
+reservation_id,guest_id,room_id,room_night,reservation_status,posted_payment_usd
+B1,G1,R1,2026-09-30,checked_in,115
+B2,G2,R2,2026-09-30,checked_in,125
+B3,G3,R4,2026-09-30,no_show,30

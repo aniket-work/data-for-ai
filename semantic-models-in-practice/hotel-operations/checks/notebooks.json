@@ -1,0 +1,63 @@
+[
+  [
+    "decision-total",
+    "Decision total",
+    "SELECT sum(amount) AS occupied_room_nights FROM decision_fact",
+    [
+      [
+        2
+      ]
+    ]
+  ],
+  [
+    "group-breakdown",
+    "Hotel breakdown",
+    "SELECT segment, sum(amount) AS occupied_room_nights FROM decision_fact GROUP BY segment ORDER BY segment",
+    [
+      [
+        "P1",
+        2
+      ]
+    ]
+  ],
+  [
+    "priority-queue",
+    "Records to review",
+    "SELECT item, segment, amount FROM decision_fact WHERE amount>0 ORDER BY amount DESC,item",
+    [
+      [
+        "R1:2026-09-30",
+        "P1",
+        1
+      ],
+      [
+        "R2:2026-09-30",
+        "P1",
+        1
+      ]
+    ]
+  ],
+  [
+    "boundary-check",
+    "Excluded or offsetting records",
+    "SELECT segment, count(*) AS records, coalesce(sum(amount),0) AS amount FROM decision_fact WHERE amount<=0 GROUP BY segment ORDER BY segment",
+    [
+      [
+        "P1",
+        1,
+        0
+      ]
+    ]
+  ],
+  [
+    "source-reconciliation",
+    "Source reconciliation",
+    "SELECT count(*), count(*) FILTER (WHERE EXISTS (\n             SELECT 1 FROM reservations r WHERE r.room_id=i.room_id\n             AND r.room_night=i.room_night AND r.reservation_status='checked_in'\n           )) FROM room_inventory i WHERE available_for_sale;",
+    [
+      [
+        3,
+        2
+      ]
+    ]
+  ]
+]

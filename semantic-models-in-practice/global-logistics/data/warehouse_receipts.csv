@@ -1,0 +1,5 @@
+receipt_id,order_line,shipment_leg,container_id,carrier_id,customs_status,received_date,received_units
+R01,PL1,L1,C1,T1,cleared,2026-09-24,45
+R02,PL1,L2,C2,T1,cleared,2026-09-26,55
+R03,PL2,L3,C3,T2,cleared,2026-09-23,35
+R04,PL3,L4,C4,T2,cleared,2026-09-28,30

@@ -1,0 +1,76 @@
+[
+  [
+    "decision-total",
+    "Decision total",
+    "SELECT sum(amount) AS unshipped_units FROM decision_fact",
+    [
+      [
+        3
+      ]
+    ]
+  ],
+  [
+    "group-breakdown",
+    "Pick wave breakdown",
+    "SELECT segment, sum(amount) AS unshipped_units FROM decision_fact GROUP BY segment ORDER BY segment",
+    [
+      [
+        "V1",
+        1
+      ],
+      [
+        "V2",
+        2
+      ]
+    ]
+  ],
+  [
+    "priority-queue",
+    "Records to review",
+    "SELECT item, segment, amount FROM decision_fact WHERE amount>0 ORDER BY amount DESC,item",
+    [
+      [
+        "F3",
+        "V2",
+        2
+      ],
+      [
+        "F2",
+        "V1",
+        1
+      ]
+    ]
+  ],
+  [
+    "boundary-check",
+    "Excluded or offsetting records",
+    "SELECT segment, count(*) AS records, coalesce(sum(amount),0) AS amount FROM decision_fact WHERE amount<=0 GROUP BY segment ORDER BY segment",
+    [
+      [
+        "V1",
+        1,
+        0
+      ],
+      [
+        "V2",
+        1,
+        0
+      ]
+    ]
+  ],
+  [
+    "source-reconciliation",
+    "Source reconciliation",
+    "SELECT wave_id, sum(units_required-units_shipped)\n           FROM fulfillment_lines GROUP BY wave_id ORDER BY wave_id;",
+    [
+      [
+        "V1",
+        1
+      ],
+      [
+        "V2",
+        2
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,102 @@
+version: 0.3.0.dev0
+name: default
+description: Choose a delivery commitment to expedite.
+datasets:
+- name: decision_fact
+  source: decision_fact
+  description: one order line and destination
+  primary_key:
+  - item
+  fields:
+  - name: item
+    datatype: String
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: item
+  - name: segment
+    datatype: String
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: segment
+  - name: amount
+    datatype: Integer
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: amount
+- name: delivery_commitment
+  source: delivery_commitments
+  fields:
+  - name: ordered_units
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: ordered_units
+    datatype: Integer
+    description: ordered_units is a bigint column that records the total number of
+      units included in a specific order.
+  - name: promised_date
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: promised_date
+    datatype: Date
+    description: "promised_date is a date column that specifies the commitment date\
+      \ by which the ordered goods are scheduled to be delivered. \u2014 format: YYYY-MM-DD"
+  - name: order_line
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: order_line
+    datatype: String
+- name: warehouse_receipt
+  source: warehouse_receipts
+  fields:
+  - name: receipt_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: receipt_id
+    datatype: String
+    description: receipt_id is a text field that serves as the unique identifier for
+      a specific goods receipt record.
+  - name: received_units
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: received_units
+    datatype: Integer
+    description: received_units is a bigint field representing the total quantity
+      of physical units recorded as received.
+  - name: customs_status
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: customs_status
+    datatype: String
+    description: customs_status is a text field indicating the current clearance state
+      of the goods with customs authorities.
+  - name: received_date
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: received_date
+    datatype: Date
+    description: "received_date is a date field recording the specific calendar date\
+      \ when the goods were received. \u2014 format: YYYY-MM-DD"
+metrics:
+- name: open_inbound_units
+  description: Roll split-container receipts up to the order line. A late completed
+    delivery has zero open quantity. A partial receipt still needs follow-up.
+  datatype: Integer
+  expression:
+    dialects:
+    - dialect: ANSI_SQL
+      expression: SUM(decision_fact.amount)
+ai_context:
+  instructions: Use open_inbound_units as the decision total. Use decision_fact as
+    the fact dataset. The row grain is one order line and destination. Roll split-container
+    receipts up to the order line. A late completed delivery has zero open quantity.
+    A partial receipt still needs follow-up.

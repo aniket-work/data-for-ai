@@ -1,0 +1,5 @@
+fulfillment_id,warehouse_id,storage_location,wave_id,carrier_cutoff_minute,units_required,units_shipped
+F1,W1,A1,V1,120,2,2
+F2,W1,A2,V1,120,2,1
+F3,W1,B1,V2,180,2,0
+F4,W1,B2,V2,180,1,1

@@ -1,0 +1,160 @@
+version: 0.3.0.dev0
+name: default
+description: Create an outreach queue from protected disrupted itineraries.
+datasets:
+- name: decision_fact
+  source: decision_fact
+  description: one passenger with a disrupted protected itinerary
+  primary_key:
+  - item
+  fields:
+  - name: item
+    datatype: String
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: item
+  - name: segment
+    datatype: String
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: segment
+  - name: amount
+    datatype: Integer
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: amount
+- name: flight_leg
+  source: flight_legs
+  fields:
+  - name: operating_flight
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: operating_flight
+    datatype: String
+    description: The operating_flight field is a text identifier that references the
+      specific flight operation or schedule assignment for a leg, indicated by codes
+      like F01 and F02.
+  - name: leg_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: leg_id
+    datatype: String
+    description: The leg_id field is a text identifier that uniquely identifies each
+      individual flight leg, such as specific segments of a multi-leg journey, as
+      evidenced by sequential codes like L1, L2, and L3.
+  - name: departure_time
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: departure_time
+    datatype: DateTime
+    description: "The departure_time field is a timestamp without time zone that records\
+      \ the actual or realized departure time for a flight leg. \u2014 format: YYYY-MM-DD\
+      \ HH:MM:SS"
+  - name: origin
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: origin
+    datatype: String
+    description: The origin field is a text code that represents the departure airport
+      or station for a flight leg, as shown by sample codes like AAA and BBB.
+  - name: scheduled_departure
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: scheduled_departure
+    datatype: DateTime
+    description: "The scheduled_departure field is a timestamp without time zone that\
+      \ records the planned or published departure time for a flight leg. \u2014 format:\
+      \ YYYY-MM-DD HH:MM:SS"
+  - name: status
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: status
+    datatype: String
+    description: The status field is a text label that indicates the operational outcome
+      of a flight leg, with values such as 'operated' or 'cancelled'.
+  - name: destination
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: destination
+    datatype: String
+    description: The destination field is a text code that represents the arrival
+      airport or station for a flight leg, as indicated by sample codes like BBB,
+      CCC, and DDD.
+- name: marketing_flight
+  source: marketing_flights
+  fields:
+  - name: flight_label
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: flight_label
+    datatype: String
+    description: A text identifier serving as a unique label for individual flights,
+      represented by codes such as F01, F02, F03, and F04.
+  - name: leg_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: leg_id
+    datatype: String
+- name: passenger_connection
+  source: passenger_connections
+  fields:
+  - name: inbound_leg
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: inbound_leg
+    datatype: String
+    description: The identifier for the flight leg used to arrive at the connection
+      point, represented by a text code such as L1.
+  - name: outbound_leg
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: outbound_leg
+    datatype: String
+    description: The identifier for the flight leg departing from the connection point,
+      represented by a text code such as L2 or L3.
+  - name: protected_connection
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: protected_connection
+    datatype: Boolean
+    description: A boolean indicator specifying whether the connection between legs
+      is protected by the airline against disruptions.
+  - name: outcome
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: outcome
+    datatype: String
+    description: The final status of the connection attempt, categorized as missed,
+      boarded, or cancelled.
+metrics:
+- name: passengers_for_recovery
+  description: Build the passenger queue from protected connections. Codeshare marketing
+    labels can repeat a physical leg. Count leg cancellations separately from affected
+    travelers.
+  datatype: Integer
+  expression:
+    dialects:
+    - dialect: ANSI_SQL
+      expression: SUM(decision_fact.amount)
+ai_context:
+  instructions: Use passengers_for_recovery as the decision total. Use decision_fact
+    as the fact dataset. The row grain is one passenger with a disrupted protected
+    itinerary. Build the passenger queue from protected connections. Codeshare marketing
+    labels can repeat a physical leg. Count leg cancellations separately from affected
+    travelers.

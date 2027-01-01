@@ -1,0 +1,1 @@
+SELECT b.bed_id AS item,b.ward AS segment,CAST(EXISTS(SELECT 1 FROM bed_assignments a WHERE a.bed_id=b.bed_id AND a.assignment_start<=b.cutoff AND (a.assignment_end IS NULL OR a.assignment_end>b.cutoff)) AS INTEGER) AS amount FROM staffed_beds b WHERE b.staffed;

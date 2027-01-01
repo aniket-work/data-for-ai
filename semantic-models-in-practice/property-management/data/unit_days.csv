@@ -1,0 +1,5 @@
+unit_id,property_id,building_id,day,out_of_service
+U1,P1,B1,2026-09-30,false
+U2,P1,B1,2026-09-30,false
+U3,P1,B1,2026-09-30,true
+U4,P1,B2,2026-09-30,false
