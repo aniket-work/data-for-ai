@@ -6,6 +6,8 @@ This lesson uses synthetic data.
 
 **Verified result** · 2 beds for `occupied_beds`.
 
+[Watch the video](https://www.youtube.com/watch?v=4NNeGAIAK5w)
+
 ## Quickstart
 
 Use Git to check out the lesson folder. If you have already cloned the repository, enter the lesson folder and continue with Python setup.

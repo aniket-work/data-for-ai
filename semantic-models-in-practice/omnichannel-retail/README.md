@@ -6,6 +6,8 @@ This lesson uses synthetic data.
 
 **Verified result** · $140 for `net_recognized_revenue`.
 
+[Watch the video](https://www.youtube.com/watch?v=5q_zaV-DdE8)
+
 ## Quickstart
 
 Use Git to check out the lesson folder. If you have already cloned the repository, enter the lesson folder and continue with Python setup.
