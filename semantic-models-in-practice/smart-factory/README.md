@@ -6,7 +6,7 @@ This lesson uses synthetic data.
 
 **Verified result** · 60 minutes for `unplanned_downtime_minutes`.
 
-[Watch the video](https://www.youtube.com/watch?v=DZNkfqH2Fks)
+[![Watch Smart Factory on YouTube](https://i.ytimg.com/vi/DZNkfqH2Fks/maxresdefault.jpg)](https://www.youtube.com/watch?v=DZNkfqH2Fks)
 
 ## Quickstart
 

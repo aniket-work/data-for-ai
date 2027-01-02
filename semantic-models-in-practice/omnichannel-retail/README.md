@@ -6,7 +6,7 @@ This lesson uses synthetic data.
 
 **Verified result** · $140 for `net_recognized_revenue`.
 
-[Watch the video](https://www.youtube.com/watch?v=5q_zaV-DdE8)
+[![Watch Omnichannel Retail on YouTube](https://i.ytimg.com/vi/5q_zaV-DdE8/maxresdefault.jpg)](https://www.youtube.com/watch?v=5q_zaV-DdE8)
 
 ## Quickstart
 

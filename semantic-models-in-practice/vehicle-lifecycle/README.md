@@ -6,7 +6,7 @@ This lesson uses synthetic data.
 
 **Verified result** · 2 vehicles for `outstanding_recall_vehicles`.
 
-[Watch the video](https://www.youtube.com/watch?v=VXP89kKOtf4)
+[![Watch Vehicle Lifecycle on YouTube](https://i.ytimg.com/vi/VXP89kKOtf4/maxresdefault.jpg)](https://www.youtube.com/watch?v=VXP89kKOtf4)
 
 ## Quickstart
 

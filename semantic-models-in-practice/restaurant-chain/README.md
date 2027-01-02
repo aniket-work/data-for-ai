@@ -6,7 +6,7 @@ This lesson uses synthetic data.
 
 **Verified result** · 225 grams for `unexplained_ingredient_grams`.
 
-[Watch the video](https://www.youtube.com/watch?v=7RWPn04tGMk)
+[![Watch Restaurant Chain on YouTube](https://i.ytimg.com/vi/7RWPn04tGMk/maxresdefault.jpg)](https://www.youtube.com/watch?v=7RWPn04tGMk)
 
 ## Quickstart
 

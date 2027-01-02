@@ -4,23 +4,19 @@ Twenty hands-on Apache OSSIE examples with synthetic data. Each folder contains 
 
 Use Python 3.12 in a clean virtual environment. Open an episode folder for setup, decision rules, and expected output.
 
-1. [Commercial loan management](commercial-loan-management/)
-2. [Which claims need attention first?](insurance-claims/)
-3. [Which ward has room for the next admission?](hospital-operations/)
-4. [Which trial site needs help with follow-up?](clinical-trials/)
-5. [Which production line lost the most time?](smart-factory/)
-6. [Which inbound order should we expedite?](global-logistics/)
-7. [Did the promotion earn its keep?](omnichannel-retail/)
-8. [Which station had the greatest customer impact?](electricity-grid/)
-9. [Which outage needs a field team?](telecom-network/)
-10. [Which passengers need rebooking first?](airline-operations/)
-11. [Which vehicles still need recall service?](vehicle-lifecycle/)
-12. [Which construction milestone needs intervention?](construction-projects/)
-13. [Which vacant unit can we lease next?](property-management/)
-14. [Which graduation requirements still need attention?](university-operations/)
-15. [Which facility should investigate its lost production?](upstream-oil-gas/)
-16. [Which invoices need review before payment?](public-procurement/)
-17. [Which hotel rooms need service first?](hotel-operations/)
-18. [Which kitchen has the largest unexplained ingredient loss?](restaurant-chain/)
-19. [Which picking wave needs extra capacity?](automated-warehousing/)
-20. [Which alerts belong in the same analyst case?](aml-review/)
+[Watch all 20 videos in order](https://www.youtube.com/playlist?list=PLan2K9fg3Y28)
+
+## Video previews
+
+| | |
+| --- | --- |
+| [![Watch Commercial Loan Management on YouTube](https://i.ytimg.com/vi/tAa4lB4UMM0/mqdefault.jpg)](https://www.youtube.com/watch?v=tAa4lB4UMM0)<br>**1. Commercial Loan Management**<br>[Code and notebook checks](commercial-loan-management/) | [![Watch Insurance Claims on YouTube](https://i.ytimg.com/vi/E4WXldWPJkw/mqdefault.jpg)](https://www.youtube.com/watch?v=E4WXldWPJkw)<br>**2. Insurance Claims**<br>[Code and notebook checks](insurance-claims/) |
+| [![Watch Hospital Operations on YouTube](https://i.ytimg.com/vi/4NNeGAIAK5w/mqdefault.jpg)](https://www.youtube.com/watch?v=4NNeGAIAK5w)<br>**3. Hospital Operations**<br>[Code and notebook checks](hospital-operations/) | [![Watch Clinical Trials on YouTube](https://i.ytimg.com/vi/w9RsFZlonaY/mqdefault.jpg)](https://www.youtube.com/watch?v=w9RsFZlonaY)<br>**4. Clinical Trials**<br>[Code and notebook checks](clinical-trials/) |
+| [![Watch Smart Factory on YouTube](https://i.ytimg.com/vi/DZNkfqH2Fks/mqdefault.jpg)](https://www.youtube.com/watch?v=DZNkfqH2Fks)<br>**5. Smart Factory**<br>[Code and notebook checks](smart-factory/) | [![Watch Global Logistics on YouTube](https://i.ytimg.com/vi/EIYiprYG9-4/mqdefault.jpg)](https://www.youtube.com/watch?v=EIYiprYG9-4)<br>**6. Global Logistics**<br>[Code and notebook checks](global-logistics/) |
+| [![Watch Omnichannel Retail on YouTube](https://i.ytimg.com/vi/5q_zaV-DdE8/mqdefault.jpg)](https://www.youtube.com/watch?v=5q_zaV-DdE8)<br>**7. Omnichannel Retail**<br>[Code and notebook checks](omnichannel-retail/) | [![Watch Electricity Grid on YouTube](https://i.ytimg.com/vi/C1yP0M4F6xk/mqdefault.jpg)](https://www.youtube.com/watch?v=C1yP0M4F6xk)<br>**8. Electricity Grid**<br>[Code and notebook checks](electricity-grid/) |
+| [![Watch Telecom Network on YouTube](https://i.ytimg.com/vi/NpddAWoGLdg/mqdefault.jpg)](https://www.youtube.com/watch?v=NpddAWoGLdg)<br>**9. Telecom Network**<br>[Code and notebook checks](telecom-network/) | [![Watch Airline Operations on YouTube](https://i.ytimg.com/vi/JP8y8yUgH6M/mqdefault.jpg)](https://www.youtube.com/watch?v=JP8y8yUgH6M)<br>**10. Airline Operations**<br>[Code and notebook checks](airline-operations/) |
+| [![Watch Vehicle Lifecycle on YouTube](https://i.ytimg.com/vi/VXP89kKOtf4/mqdefault.jpg)](https://www.youtube.com/watch?v=VXP89kKOtf4)<br>**11. Vehicle Lifecycle**<br>[Code and notebook checks](vehicle-lifecycle/) | [![Watch Construction Projects on YouTube](https://i.ytimg.com/vi/4Eopfx13AQg/mqdefault.jpg)](https://www.youtube.com/watch?v=4Eopfx13AQg)<br>**12. Construction Projects**<br>[Code and notebook checks](construction-projects/) |
+| [![Watch Property Management on YouTube](https://i.ytimg.com/vi/IDC_XqVw6sI/mqdefault.jpg)](https://www.youtube.com/watch?v=IDC_XqVw6sI)<br>**13. Property Management**<br>[Code and notebook checks](property-management/) | [![Watch University Operations on YouTube](https://i.ytimg.com/vi/Mx9j9uzkQn4/mqdefault.jpg)](https://www.youtube.com/watch?v=Mx9j9uzkQn4)<br>**14. University Operations**<br>[Code and notebook checks](university-operations/) |
+| [![Watch Upstream Oil Gas on YouTube](https://i.ytimg.com/vi/5KMak6rnlUk/mqdefault.jpg)](https://www.youtube.com/watch?v=5KMak6rnlUk)<br>**15. Upstream Oil Gas**<br>[Code and notebook checks](upstream-oil-gas/) | [![Watch Public Procurement on YouTube](https://i.ytimg.com/vi/O18h6jyRmXI/mqdefault.jpg)](https://www.youtube.com/watch?v=O18h6jyRmXI)<br>**16. Public Procurement**<br>[Code and notebook checks](public-procurement/) |
+| [![Watch Hotel Operations on YouTube](https://i.ytimg.com/vi/OqeTsojV93c/mqdefault.jpg)](https://www.youtube.com/watch?v=OqeTsojV93c)<br>**17. Hotel Operations**<br>[Code and notebook checks](hotel-operations/) | [![Watch Restaurant Chain on YouTube](https://i.ytimg.com/vi/7RWPn04tGMk/mqdefault.jpg)](https://www.youtube.com/watch?v=7RWPn04tGMk)<br>**18. Restaurant Chain**<br>[Code and notebook checks](restaurant-chain/) |
+| [![Watch Automated Warehousing on YouTube](https://i.ytimg.com/vi/gRV6Ni33UQs/mqdefault.jpg)](https://www.youtube.com/watch?v=gRV6Ni33UQs)<br>**19. Automated Warehousing**<br>[Code and notebook checks](automated-warehousing/) | [![Watch AML Review on YouTube](https://i.ytimg.com/vi/qU7UB5MNMtY/mqdefault.jpg)](https://www.youtube.com/watch?v=qU7UB5MNMtY)<br>**20. AML Review**<br>[Code and notebook checks](aml-review/) |

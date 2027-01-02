@@ -6,7 +6,7 @@ This lesson uses synthetic data.
 
 **Verified result** · 70 customer-minutes for `customer_interruption_minutes`.
 
-[Watch the video](https://www.youtube.com/watch?v=C1yP0M4F6xk)
+[![Watch Electricity Grid on YouTube](https://i.ytimg.com/vi/C1yP0M4F6xk/maxresdefault.jpg)](https://www.youtube.com/watch?v=C1yP0M4F6xk)
 
 ## Quickstart
 

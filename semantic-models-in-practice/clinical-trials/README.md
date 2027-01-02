@@ -6,7 +6,7 @@ This lesson uses synthetic data.
 
 **Verified result** · 1 visit for `overdue_visits`.
 
-[Watch the video](https://www.youtube.com/watch?v=w9RsFZlonaY)
+[![Watch Clinical Trials on YouTube](https://i.ytimg.com/vi/w9RsFZlonaY/maxresdefault.jpg)](https://www.youtube.com/watch?v=w9RsFZlonaY)
 
 ## Quickstart
 

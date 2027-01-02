@@ -6,7 +6,7 @@ This lesson uses synthetic data.
 
 **Verified result** · 2 subscriptions for `breached_subscriptions`.
 
-[Watch the video](https://www.youtube.com/watch?v=NpddAWoGLdg)
+[![Watch Telecom Network on YouTube](https://i.ytimg.com/vi/NpddAWoGLdg/maxresdefault.jpg)](https://www.youtube.com/watch?v=NpddAWoGLdg)
 
 ## Quickstart
 

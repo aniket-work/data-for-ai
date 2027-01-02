@@ -6,7 +6,7 @@ This lesson uses synthetic data.
 
 **Verified result** · 25 units for `open_inbound_units`.
 
-[Watch the video](https://www.youtube.com/watch?v=EIYiprYG9-4)
+[![Watch Global Logistics on YouTube](https://i.ytimg.com/vi/EIYiprYG9-4/maxresdefault.jpg)](https://www.youtube.com/watch?v=EIYiprYG9-4)
 
 ## Quickstart
 

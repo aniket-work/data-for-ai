@@ -6,7 +6,7 @@ This lesson uses synthetic data.
 
 **Verified result** · 3 units for `unshipped_units`.
 
-[Watch the video](https://www.youtube.com/watch?v=gRV6Ni33UQs)
+[![Watch Automated Warehousing on YouTube](https://i.ytimg.com/vi/gRV6Ni33UQs/maxresdefault.jpg)](https://www.youtube.com/watch?v=gRV6Ni33UQs)
 
 ## Quickstart
 

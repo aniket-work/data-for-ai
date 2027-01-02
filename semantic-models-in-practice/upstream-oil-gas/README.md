@@ -6,7 +6,7 @@ This lesson uses synthetic data.
 
 **Verified result** · 220 barrels for `deferred_production_barrels`.
 
-[Watch the video](https://www.youtube.com/watch?v=5KMak6rnlUk)
+[![Watch Upstream Oil Gas on YouTube](https://i.ytimg.com/vi/5KMak6rnlUk/maxresdefault.jpg)](https://www.youtube.com/watch?v=5KMak6rnlUk)
 
 ## Quickstart
 

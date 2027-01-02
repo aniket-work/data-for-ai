@@ -6,7 +6,7 @@ This lesson uses synthetic data.
 
 **Verified result** · 2 passengers for `passengers_for_recovery`.
 
-[Watch the video](https://www.youtube.com/watch?v=JP8y8yUgH6M)
+[![Watch Airline Operations on YouTube](https://i.ytimg.com/vi/JP8y8yUgH6M/maxresdefault.jpg)](https://www.youtube.com/watch?v=JP8y8yUgH6M)
 
 ## Quickstart
 

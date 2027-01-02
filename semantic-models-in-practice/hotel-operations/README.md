@@ -6,7 +6,7 @@ This lesson uses synthetic data.
 
 **Verified result** · 2 room-nights for `occupied_room_nights`.
 
-[Watch the video](https://www.youtube.com/watch?v=OqeTsojV93c)
+[![Watch Hotel Operations on YouTube](https://i.ytimg.com/vi/OqeTsojV93c/maxresdefault.jpg)](https://www.youtube.com/watch?v=OqeTsojV93c)
 
 ## Quickstart
 

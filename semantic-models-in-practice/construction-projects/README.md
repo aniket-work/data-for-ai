@@ -6,7 +6,7 @@ This lesson uses synthetic data.
 
 **Verified result** · $210 for `net_forecast_overrun`.
 
-[Watch the video](https://www.youtube.com/watch?v=4Eopfx13AQg)
+[![Watch Construction Projects on YouTube](https://i.ytimg.com/vi/4Eopfx13AQg/maxresdefault.jpg)](https://www.youtube.com/watch?v=4Eopfx13AQg)
 
 ## Quickstart
 

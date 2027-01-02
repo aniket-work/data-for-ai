@@ -6,7 +6,7 @@ This lesson uses synthetic data.
 
 **Verified result** · 1 requirement for `missing_requirements`.
 
-[Watch the video](https://www.youtube.com/watch?v=Mx9j9uzkQn4)
+[![Watch University Operations on YouTube](https://i.ytimg.com/vi/Mx9j9uzkQn4/maxresdefault.jpg)](https://www.youtube.com/watch?v=Mx9j9uzkQn4)
 
 ## Quickstart
 

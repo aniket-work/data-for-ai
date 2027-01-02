@@ -6,7 +6,7 @@ This lesson uses synthetic data.
 
 **Verified result** · 1 unit for `vacant_rentable_units`.
 
-[Watch the video](https://www.youtube.com/watch?v=IDC_XqVw6sI)
+[![Watch Property Management on YouTube](https://i.ytimg.com/vi/IDC_XqVw6sI/maxresdefault.jpg)](https://www.youtube.com/watch?v=IDC_XqVw6sI)
 
 ## Quickstart
 

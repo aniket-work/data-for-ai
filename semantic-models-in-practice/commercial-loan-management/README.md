@@ -1,6 +1,6 @@
 # Commercial loan management
 
-[Watch the Commercial Loan Management walkthrough on Data for AI](https://www.youtube.com/watch?v=tAa4lB4UMM0)
+[![Watch Commercial Loan Management on YouTube](https://i.ytimg.com/vi/tAa4lB4UMM0/maxresdefault.jpg)](https://www.youtube.com/watch?v=tAa4lB4UMM0)
 
 A synthetic credit team needs to choose which active loans to contact at the
 September month-end cut. One loan can occur in more than one snapshot, so the

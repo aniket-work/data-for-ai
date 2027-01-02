@@ -6,7 +6,7 @@ This lesson uses synthetic data.
 
 **Verified result** · 2 claims for `overdue_claims`.
 
-[Watch the video](https://www.youtube.com/watch?v=E4WXldWPJkw)
+[![Watch Insurance Claims on YouTube](https://i.ytimg.com/vi/E4WXldWPJkw/maxresdefault.jpg)](https://www.youtube.com/watch?v=E4WXldWPJkw)
 
 ## Quickstart
 

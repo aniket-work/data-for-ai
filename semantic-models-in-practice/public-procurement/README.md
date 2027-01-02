@@ -6,7 +6,7 @@ This lesson uses synthetic data.
 
 **Verified result** · 2 invoice lines for `invoice_lines_on_hold`.
 
-[Watch the video](https://www.youtube.com/watch?v=O18h6jyRmXI)
+[![Watch Public Procurement on YouTube](https://i.ytimg.com/vi/O18h6jyRmXI/maxresdefault.jpg)](https://www.youtube.com/watch?v=O18h6jyRmXI)
 
 ## Quickstart
 

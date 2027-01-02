@@ -6,7 +6,7 @@ This lesson uses synthetic data.
 
 **Verified result** · 2 beds for `occupied_beds`.
 
-[Watch the video](https://www.youtube.com/watch?v=4NNeGAIAK5w)
+[![Watch Hospital Operations on YouTube](https://i.ytimg.com/vi/4NNeGAIAK5w/maxresdefault.jpg)](https://www.youtube.com/watch?v=4NNeGAIAK5w)
 
 ## Quickstart
 
