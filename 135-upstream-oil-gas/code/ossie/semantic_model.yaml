@@ -1,0 +1,103 @@
+version: 0.3.0.dev0
+name: default
+description: Locate the facility with the largest deferred volume.
+datasets:
+- name: decision_fact
+  source: decision_fact
+  description: one well and production day
+  primary_key:
+  - item
+  fields:
+  - name: item
+    datatype: String
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: item
+  - name: segment
+    datatype: String
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: segment
+  - name: amount
+    datatype: Integer
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: amount
+- name: asset_outage
+  source: asset_outages
+  fields:
+  - name: outage_event_id
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: event_id
+    datatype: String
+    description: A unique text identifier assigned to each operational event.
+  - name: outage_end_minute
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: end_minute
+    datatype: Integer
+    description: The number of minutes from a reference point when the operational
+      event concludes.
+  - name: outage_type
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: event_type
+    datatype: String
+    description: A categorical label describing the specific nature of the operational
+      event, such as facility shutdown or well maintenance.
+  - name: outage_start_minute
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: start_minute
+    datatype: Integer
+    description: The number of minutes from a reference point when the operational
+      event begins.
+- name: daily_well_output
+  source: well_day_output
+  fields:
+  - name: actual_barrels
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: actual_barrels
+    datatype: Integer
+    description: The number of barrels of oil actually produced on the given day.
+  - name: production_date
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: day
+    datatype: Date
+    description: "The specific calendar date associated with the production record.\
+      \ \u2014 format: YYYY-MM-DD"
+  - name: planned_barrels
+    expression:
+      dialects:
+      - dialect: ANSI_SQL
+        expression: planned_barrels
+    datatype: Integer
+    description: The number of barrels of oil scheduled for production on the given
+      day.
+metrics:
+- name: deferred_production_barrels
+  description: Compare actual output with the stated well-day baseline. Shared shutdown
+    and well events can overlap. The production gap is measured once at the well-day
+    grain.
+  datatype: Integer
+  expression:
+    dialects:
+    - dialect: ANSI_SQL
+      expression: SUM(decision_fact.amount)
+ai_context:
+  instructions: Use deferred_production_barrels as the decision total. Use decision_fact
+    as the fact dataset. The row grain is one well and production day. Compare actual
+    output with the stated well-day baseline. Shared shutdown and well events can
+    overlap. The production gap is measured once at the well-day grain.
