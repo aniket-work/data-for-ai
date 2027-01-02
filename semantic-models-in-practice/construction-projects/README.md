@@ -6,6 +6,8 @@ This lesson uses synthetic data.
 
 **Verified result** · $210 for `net_forecast_overrun`.
 
+[Watch the video](https://www.youtube.com/watch?v=4Eopfx13AQg)
+
 ## Quickstart
 
 Use Git to check out the lesson folder. If you have already cloned the repository, enter the lesson folder and continue with Python setup.

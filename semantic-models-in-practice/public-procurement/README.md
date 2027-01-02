@@ -6,6 +6,8 @@ This lesson uses synthetic data.
 
 **Verified result** · 2 invoice lines for `invoice_lines_on_hold`.
 
+[Watch the video](https://www.youtube.com/watch?v=O18h6jyRmXI)
+
 ## Quickstart
 
 Use Git to check out the lesson folder. If you have already cloned the repository, enter the lesson folder and continue with Python setup.

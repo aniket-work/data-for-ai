@@ -6,6 +6,8 @@ This lesson uses synthetic data.
 
 **Verified result** · 1 requirement for `missing_requirements`.
 
+[Watch the video](https://www.youtube.com/watch?v=Mx9j9uzkQn4)
+
 ## Quickstart
 
 Use Git to check out the lesson folder. If you have already cloned the repository, enter the lesson folder and continue with Python setup.

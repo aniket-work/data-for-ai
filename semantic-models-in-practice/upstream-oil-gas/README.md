@@ -6,6 +6,8 @@ This lesson uses synthetic data.
 
 **Verified result** · 220 barrels for `deferred_production_barrels`.
 
+[Watch the video](https://www.youtube.com/watch?v=5KMak6rnlUk)
+
 ## Quickstart
 
 Use Git to check out the lesson folder. If you have already cloned the repository, enter the lesson folder and continue with Python setup.
