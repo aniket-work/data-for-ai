@@ -6,6 +6,8 @@ This lesson uses synthetic data.
 
 **Verified result** · $1,400 for `unique_case_exposure`.
 
+[Watch the video](https://www.youtube.com/watch?v=qU7UB5MNMtY)
+
 ## Quickstart
 
 Use Git to check out the lesson folder. If you have already cloned the repository, enter the lesson folder and continue with Python setup.

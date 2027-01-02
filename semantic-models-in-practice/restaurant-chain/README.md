@@ -6,6 +6,8 @@ This lesson uses synthetic data.
 
 **Verified result** · 225 grams for `unexplained_ingredient_grams`.
 
+[Watch the video](https://www.youtube.com/watch?v=7RWPn04tGMk)
+
 ## Quickstart
 
 Use Git to check out the lesson folder. If you have already cloned the repository, enter the lesson folder and continue with Python setup.
