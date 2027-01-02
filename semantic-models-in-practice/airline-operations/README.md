@@ -6,6 +6,8 @@ This lesson uses synthetic data.
 
 **Verified result** · 2 passengers for `passengers_for_recovery`.
 
+[Watch the video](https://www.youtube.com/watch?v=JP8y8yUgH6M)
+
 ## Quickstart
 
 Use Git to check out the lesson folder. If you have already cloned the repository, enter the lesson folder and continue with Python setup.

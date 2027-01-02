@@ -6,6 +6,8 @@ This lesson uses synthetic data.
 
 **Verified result** · 70 customer-minutes for `customer_interruption_minutes`.
 
+[Watch the video](https://www.youtube.com/watch?v=C1yP0M4F6xk)
+
 ## Quickstart
 
 Use Git to check out the lesson folder. If you have already cloned the repository, enter the lesson folder and continue with Python setup.
